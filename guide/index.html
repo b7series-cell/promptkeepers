@@ -10,6 +10,7 @@
 /* Guide page, written in ASD-STE100 (Simplified Technical English): short sentences, simple words, one instruction per step. */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1714);--ink:light-dark(#101816,#e8f0ec);--mute:light-dark(#5b6b66,#9fb2ab);--line:light-dark(#dfe7e3,#24352f);--card:light-dark(#ffffff,#13211d);--band:light-dark(#00463c,#06302a);--lime:#e6f5c8;--coral:#ff6f59;--chip:light-dark(#eef5f1,#1b2c27)}
 *{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif}
 a{color:inherit}
 .band{padding:clamp(24px,4vw,48px) max(5vw,16px)}
@@ -142,5 +143,10 @@ footer{color:var(--mute);font-size:14px}
 
 </div></main>
 <footer class="band"><div class="wrap">Updated 2026-12-05. <a href="../">Back to the library</a>.</div></footer>
+<script>
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const t=document.getElementById(a.getAttribute('href').slice(1));if(!t)return;e.preventDefault();
+const y=t.getBoundingClientRect().top+scrollY-16,s=scrollY,d=y-s,T=600,t0=performance.now();
+const step=n=>{const k=Math.min(1,(n-t0)/T),ease=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;scrollTo({top:s+d*ease,behavior:'instant'});if(k<1)requestAnimationFrame(step);else history.replaceState(null,'','#'+t.id)};requestAnimationFrame(step)});
+</script>
 </body>
 </html>
