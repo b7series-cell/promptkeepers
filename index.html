@@ -291,8 +291,8 @@ document.getElementById('clear').addEventListener('click',()=>{st.q='';q.value='
 const fromHash=()=>{const h=decodeURIComponent(location.hash.slice(1));return tags.find(t=>t.replace(/[^a-z0-9-]/g,'')===h)||''};
 window.addEventListener('hashchange',()=>{st.tag=fromHash();render()});
 try{const s=JSON.parse(localStorage.getItem('cll-filters')||'{}');if(ST.includes(s.status))st.status=s.status;if(tags.includes(s.tag))st.tag=s.tag}catch(_){}
-try{const v=localStorage.getItem('cll-view');if(['videos','prompts',...GV].includes(v))st.view=v}catch(_){}
-const hv=location.hash.slice(1);if(['prompts',...GV].includes(hv))st.view=hv;else if(location.hash)st.tag=fromHash();
+st.view='prompts';
+const hv=location.hash.slice(1);if(['videos','prompts',...GV].includes(hv))st.view=hv;else if(location.hash)st.tag=fromHash();
 const guide=document.getElementById('guide'),gopen=document.getElementById('gopen');
 const showGuide=v=>{guide.hidden=!v;gopen.hidden=v;try{localStorage.setItem('cll-guide',v?'1':'0')}catch(_){}};
 try{if(localStorage.getItem('cll-guide')==='0'){guide.hidden=true;gopen.hidden=false}}catch(_){}
