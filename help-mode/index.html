@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Help mode sample · Claude Learning Library</title>
+<title>Claude Learning Library</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -97,7 +97,11 @@ footer{color:var(--mute);font-size:14px;padding-top:0}
 .gsteps h3{margin:0 0 4px}
 .ghide{font:600 14px Inter,sans-serif;min-height:40px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .gopen{font:500 14px Inter,sans-serif;min-height:36px;margin-top:12px;padding:0 14px;border-radius:999px;border:1px solid #5f9a8c;background:transparent;color:#fff;cursor:pointer}
-.gopen[hidden]{display:none}
+.hmenu{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.hmb,.hmenu .hw-btn,.hmenu .hm-btn{font:600 14px Inter,sans-serif;min-height:40px;margin:0;padding:0 16px;border-radius:999px;border:1px solid var(--lime);background:transparent;color:#fff;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+.hmb:hover,.hmenu .hw-btn:hover,.hmenu .hm-btn:hover{background:#ffffff1a}
+.hmenu .hw-btn[aria-expanded=true],.hmenu .hm-btn[aria-pressed=true]{background:var(--lime);color:#00463c}
+.hmb:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 .hr{display:flex;align-items:flex-start;gap:6px}
 .star{flex:none;width:36px;height:36px;margin:-6px -6px 0 0;border:0;background:none;cursor:pointer;font-size:22px;line-height:1;color:var(--mute);border-radius:6px;padding:0}
 .star:hover{color:#e0a800}.star[aria-pressed=true]{color:#e0a800}
@@ -112,35 +116,13 @@ footer{color:var(--mute);font-size:14px;padding-top:0}
 </style>
 </head>
 <body>
-<div class="band gband" id="gband"><div class="wrap">
-  <section class="guide" id="guide" aria-labelledby="gtitle">
-   <div class="ghead">
-    <div>
-     <h2 id="gtitle">Start here</h2>
-     <p>This is a working notebook for learning Claude and AI tools. Every video and article gets boiled down to its takeaways, and anything useful from it lands on one of five shelves. Pick a shelf to begin:</p>
-    </div>
-    <button class="ghide" id="ghide" type="button">Hide this guide</button>
-   </div>
-   <div class="gtabs">
-    <button class="gtab" type="button" data-go="videos"><b>Sources</b><span>The videos and articles, each with its key takeaways and a link to watch or read.</span></button>
-    <button class="gtab" type="button" data-go="prompts"><b>Prompts</b><span>Ready-to-use prompts. Hit Copy and paste them straight into Claude.</span></button>
-    <button class="gtab" type="button" data-go="tools"><b>Tools</b><span>Skills, plugins and commands worth knowing, and what each one does.</span></button>
-    <button class="gtab" type="button" data-go="habits"><b>Habits</b><span>Ways of working that make Claude more reliable, in one line each.</span></button>
-    <button class="gtab" type="button" data-go="concepts"><b>Concepts</b><span>The ideas behind it all, explained in plain words.</span></button>
-   </div>
-   <div class="gsteps">
-    <div><h3>Find things</h3><p>Type in the search box, or tap a filter chip to narrow the list. Tap any tag on a card to see everything with that tag. "Clear filters" resets it all.</p></div>
-    <div><h3>Read the stamps</h3><p>Sources are stamped <b>New</b> (just saved), <b>Reviewed</b> (takeaways written), <b>Tried</b> (put into practice) or <b>Keeper</b> (worth coming back to). Prompts carry a rating too, from Untested up to Keeper.</p></div>
-   </div>
-  </section>
-</div></div>
 <header class="band">
  <div class="wrap">
   <div class="top">
    <div>
     <h1>Claude learning library</h1>
     <p class="sub" id="sub">Every video, note and file saved while learning Claude, with what each one taught.</p>
-    <button class="gopen" id="gopen" type="button" hidden>How to use this library</button>
+    <nav class="hmenu" id="hmenu" aria-label="Page help"><a class="hmb" id="guideBtn" href="../guide/">Guide</a></nav>
    </div>
    <div>
     <div class="shelf" id="shelf" role="img" aria-label="Entries by status"></div>
@@ -327,13 +309,94 @@ window.addEventListener('hashchange',()=>{st.tag=fromHash();render()});
 try{const s=JSON.parse(localStorage.getItem('cll-filters')||'{}');if(ST.includes(s.status))st.status=s.status;if(tags.includes(s.tag))st.tag=s.tag}catch(_){}
 st.view='prompts';
 const hv=location.hash.slice(1);if(['videos','prompts',...GV].includes(hv))st.view=hv;else if(location.hash)st.tag=fromHash();
-const guide=document.getElementById('guide'),gopen=document.getElementById('gopen');
-const showGuide=v=>{guide.hidden=!v;gopen.hidden=v;try{localStorage.setItem('cll-guide',v?'1':'0')}catch(_){}};
-try{if(localStorage.getItem('cll-guide')==='0'){guide.hidden=true;gopen.hidden=false}}catch(_){}
-document.getElementById('ghide').addEventListener('click',()=>showGuide(false));
-gopen.addEventListener('click',()=>{showGuide(true);window.scrollTo({top:0,behavior:'smooth'})});
-guide.addEventListener('click',ev=>{const b=ev.target.closest('.gtab');if(b){st.view=b.dataset.go;render();document.querySelector('.tabs').scrollIntoView({behavior:'smooth'})}});
 render();
+}
+</script>
+<style>
+.hw-btn{font:600 14px Inter,sans-serif;min-height:40px;margin-top:12px;padding:0 16px;border-radius:999px;border:0;background:var(--lime);color:#00463c;cursor:pointer}
+.hw-btn:focus-visible,.hw-pin:focus-visible,.hw-item:focus-visible,.hw-close:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.hw-pin{position:absolute;z-index:50;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:2px solid #fff;background:var(--coral);color:#fff;font:700 13px/1 Inter,sans-serif;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 6px #0004;padding:0}
+.hw-panel{position:fixed;z-index:60;top:12px;right:12px;max-height:min(520px,calc(100vh - 24px));width:min(290px,calc(100vw - 24px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 40px #0005;display:flex;flex-direction:column}
+.hw-panel[hidden]{display:none}
+.hw-top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 10px 8px 14px;background:var(--band);color:#fff;border-radius:12px 12px 0 0}
+.hw-top h2{font:700 16px "Inter Tight",Inter,sans-serif;margin:0}
+.hw-close{font:600 13px Inter,sans-serif;min-height:32px;padding:0 12px;border-radius:999px;border:0;background:#fff;color:#00463c;cursor:pointer}
+.hw-list{overflow:auto;padding:4px 8px 10px;margin:0;list-style:none}
+.hw-intro{font-size:13px;color:var(--mute);padding:8px 14px 0;margin:0}
+.hw-item{display:flex;gap:10px;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:7px 6px;font-size:14px;color:inherit;font:inherit;cursor:pointer}
+.hw-item:hover{background:var(--chip)}
+.hw-item i{flex:none;width:22px;height:22px;border-radius:50%;background:var(--coral);color:#fff;font:700 12px/22px Inter,sans-serif;text-align:center;font-style:normal}
+.hw-item b{display:block;font-weight:600}.hw-item span{font-size:13px;line-height:1.4;color:var(--mute)}
+.hw-flash{animation:hwf 1.2s ease 2}
+@keyframes hwf{50%{box-shadow:0 0 0 4px var(--coral)}}
+@media(max-width:760px){.hw-panel{top:auto;left:8px;right:8px;bottom:8px;width:auto;max-height:42vh}}
+@media(prefers-reduced-motion:reduce){.hw-flash{animation:none;outline:3px solid var(--coral)}}
+</style>
+<div class="hw-panel" id="hwPanel" role="dialog" aria-labelledby="hwTitle" hidden>
+ <div class="hw-top"><h2 id="hwTitle">How it works</h2><button class="hw-close" id="hwClose" type="button">Close</button></div>
+ <p class="hw-intro">Each number is pinned on the page. Tap one here to jump to it.</p>
+ <ol class="hw-list" id="hwList"></ol>
+</div>
+<script>
+{
+const HELP=[
+ {sel:'h1',t:'Library title',d:'Everything below comes from one folder of notes, rebuilt each time something new is added.'},
+ {sel:'#sub',t:'Progress line',d:'How many entries are saved and how many have been worked through so far.'},
+ {sel:'#guideBtn',t:'Guide',d:'Opens the full guide on a new page. It tells you how to use this library and where to start learning Claude.'},
+ {sel:'#hwOpen',t:'How it works',d:'Puts numbers on the page and opens a list that explains each one. Tap a number in the list to jump to it.'},
+ {sel:'#hmBtn',t:'Help',d:'Turns Help mode on or off. When it is on, point at or tap any outlined part of the page to see what it does.'},
+ {sel:'#shelf',t:'Status bar',d:'Each colour is a status. The wider the colour, the more entries have that status. Lime means new, coral means keeper.'},
+ {sel:'#legend',t:'Colour key',d:'What each colour on the status bar means, from New (just saved) to Keeper (worth coming back to).'},
+ {sel:'.tabs',t:'Tabs',d:'Five shelves: Sources (videos and articles), Prompts, Tools, Habits and Concepts. The number is how many cards each one holds.'},
+ {sel:'#q',t:'Search',d:'Type any word to filter the cards on this tab. It searches titles, text and tags.'},
+ {sel:'#statusRow',t:'Status filter',d:'Show only sources with one status, such as New or Keeper.'},
+ {sel:'#tagRow',t:'Topic filter',d:'Show only sources about one topic. The number is how many match.'},
+ {sel:'#catRow',t:'Type filter',d:'Show only one kind of prompt, such as writing or planning.'},
+ {sel:'#rateRow',t:'Rating filter',d:'Show prompts by how well they worked. "Real feature" means it is built into Claude, not a trick.'},
+ {sel:'#kindRow',t:'Kind filter',d:'Show only one kind of card, such as official features or community skills.'},
+ {sel:'.count',t:'Results count',d:'How many cards match your search and filters. "Clear filters" appears here when any are on.'},
+ {sel:'#staronly',t:'Starred only',d:'Shows just the cards you starred on this tab. Tap again to see everything.'},
+ {sel:'#sortsel',t:'Sort',d:'Choose the order for this tab, such as Starred first or A to Z. Your pick is saved as this tab\'s default for next time.'},
+ {sel:'#grid .card',t:'Card',d:'One thing learned: a video, article, prompt, tool, habit or idea. Read the top, then open the extras below.'},
+ {sel:'#grid .stamp',t:'Stamp',d:'Where this card stands: its status or rating. It changes as things get tried.'},
+ {sel:'#grid .star',t:'Star',d:'Tap to star a card you want to keep handy. Stars are saved in this browser. Use Starred only or Sort to find them fast.'},
+ {sel:'#grid .ptext',t:'Prompt text',d:'The exact words to paste into Claude. Swap anything in angle brackets for your own.'},
+ {sel:'#grid .copy',t:'Copy prompt',d:'Copies the prompt so you can paste it straight into Claude.'},
+ {sel:'#grid .tags',t:'Tags',d:'Tap a tag to see every source with that topic.'},
+ {sel:'#grid .todo',t:'Things to try',d:'Small exercises that turn the idea into practice. Do one and it moves you a step forward.'},
+ {sel:'#grid details',t:'More detail',d:'Tap to open the notes, cautions or context behind this card.'},
+ {sel:'#grid .btn',t:'Open',d:'Opens the original video, article or tool page in a new tab.'},
+ {sel:'#grid .file',t:'Source',d:'Where this card came from. Tap the title to open that video or article.'}
+];
+
+const btn=document.createElement('button');btn.type='button';btn.className='hw-btn';btn.id='hwOpen';btn.textContent='How it works';btn.setAttribute('aria-expanded','false');
+document.getElementById('hmenu').appendChild(btn);
+const panel=document.getElementById('hwPanel'),list=document.getElementById('hwList');
+let open=false,pins=[];
+const visible=el=>{if(!el)return false;const r=el.getBoundingClientRect();return r.width>0&&r.height>0};
+const items=()=>HELP.map(h=>({...h,el:[...document.querySelectorAll(h.sel)].find(visible)})).filter(h=>h.el);
+function draw(){
+ pins.forEach(p=>p.remove());pins=[];if(!open)return;
+ const its=items();
+ list.innerHTML=its.map((h,i)=>`<li><button class="hw-item" type="button" data-i="${i}"><i>${i+1}</i><div><b>${h.t}</b><span>${h.d}</span></div></button></li>`).join('');
+ its.forEach((h,i)=>{const r=h.el.getBoundingClientRect(),p=document.createElement('button');
+  p.type='button';p.className='hw-pin';p.textContent=i+1;p.title=h.t;p.setAttribute('aria-label',`${i+1}: ${h.t}`);
+  p.style.left=Math.max(14,r.left+window.scrollX-6)+'px';p.style.top=Math.max(14,r.top+window.scrollY-6)+'px';
+  p.addEventListener('click',()=>{const b=list.querySelector(`[data-i="${i}"]`);b.scrollIntoView({block:'nearest'});b.focus()});
+  document.body.appendChild(p);pins.push(p)});
+ list._its=its;
+}
+function setOpen(v){open=v;panel.hidden=!v;btn.setAttribute('aria-expanded',v);draw();if(v)document.getElementById('hwClose').focus();else btn.focus()}
+btn.addEventListener('click',()=>setOpen(!open));
+document.getElementById('hwClose').addEventListener('click',()=>setOpen(false));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&open)setOpen(false)});
+list.addEventListener('click',e=>{const b=e.target.closest('.hw-item');if(!b)return;const h=list._its[+b.dataset.i];
+ h.el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:innerWidth<=760?'start':'center'});
+ h.el.classList.remove('hw-flash');void h.el.offsetWidth;h.el.classList.add('hw-flash');setTimeout(()=>h.el.classList.remove('hw-flash'),2600)});
+let t;const redraw=()=>{clearTimeout(t);t=setTimeout(draw,80)};
+window.addEventListener('resize',redraw);
+new MutationObserver(()=>{if(open)redraw()}).observe(document.querySelector('main'),{childList:true,subtree:true});
+new MutationObserver(()=>{if(open)redraw()}).observe(document.querySelector('header'),{attributes:true,subtree:true,attributeFilter:['hidden']});
 }
 </script>
 <style>
@@ -349,10 +412,11 @@ render();
 <script>
 {
 const HELP=[
- {sel:'#guide',t:'Start here',d:'A quick intro to the library and its five shelves. Tap a shelf to jump to it.'},
- {sel:'#ghide',t:'Hide this guide',d:'Folds the intro away. It stays hidden on your next visit; bring it back with "How to use this library".'},
  {sel:'h1',t:'Library title',d:'Everything below comes from one folder of notes, rebuilt each time something new is added.'},
  {sel:'#sub',t:'Progress line',d:'How many entries are saved and how many have been worked through so far.'},
+ {sel:'#guideBtn',t:'Guide',d:'Opens the full guide on a new page. It tells you how to use this library and where to start learning Claude.'},
+ {sel:'#hwOpen',t:'How it works',d:'Puts numbers on the page and opens a list that explains each one. Tap a number in the list to jump to it.'},
+ {sel:'#hmBtn',t:'Help',d:'Turns Help mode on or off. When it is on, point at or tap any outlined part of the page to see what it does.'},
  {sel:'#shelf',t:'Status bar',d:'Each colour is a status. The wider the colour, the more entries have that status. Lime means new, coral means keeper.'},
  {sel:'#legend',t:'Colour key',d:'What each colour on the status bar means, from New (just saved) to Keeper (worth coming back to).'},
  {sel:'.tabs',t:'Tabs',d:'Five shelves: Sources (videos and articles), Prompts, Tools, Habits and Concepts. The number is how many cards each one holds.'},
@@ -378,9 +442,8 @@ const HELP=[
 ];
 
 const KEY='pk-help';
-const sub=document.getElementById('sub');
 const btn=document.createElement('button');btn.type='button';btn.className='hm-btn';btn.id='hmBtn';btn.textContent='Help';
-sub.insertAdjacentElement('afterend',btn);
+document.getElementById('hmenu').appendChild(btn);
 const tip=document.getElementById('hmTip');
 let on=false,cur=null;
 function mark(){
@@ -409,5 +472,6 @@ try{set(localStorage.getItem(KEY)==='1')}catch(_){set(false)}
 }
 </script>
 
+<script>if(document.getElementById('hmBtn').getAttribute('aria-pressed')!=='true')document.getElementById('hmBtn').click()</script>
 </body>
 </html>
