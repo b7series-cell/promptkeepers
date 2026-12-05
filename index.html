@@ -82,17 +82,56 @@ footer{color:var(--mute);font-size:14px;padding-top:0}
 .tabs{overflow-x:auto;scrollbar-width:none}
 .g-untried{color:light-dark(#5b6b66,#9fb2ab)}.g-tried,.g-learning{color:light-dark(#8a5a00,#f2c66b)}.g-using,.g-understood{color:light-dark(#2d6b1f,#bfe6a0)}.g-skip{color:light-dark(#c23a24,#ff8a77)}
 .cat{font:600 12px Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.guide{background:var(--chip);border-radius:12px;padding:22px clamp(16px,3vw,28px);margin-bottom:28px}
+.guide[hidden],.gband:has(.guide[hidden]){display:none}
+.gband{padding-bottom:0}
+.gband .guide{margin-bottom:0}
+.ghead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.guide h2{font:700 24px/1.2 "Inter Tight",Inter,sans-serif;margin:0 0 6px;letter-spacing:-.01em}
+.guide p{margin:0 0 4px;max-width:70ch}
+.gtabs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:12px;margin:18px 0}
+.gtab{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;text-align:left;font:inherit;color:inherit;cursor:pointer;display:flex;flex-direction:column;gap:4px}
+.gtab:hover{border-color:var(--band)}.gtab:focus-visible,.ghide:focus-visible,.gopen:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.gtab b{font:600 17px "Inter Tight",Inter,sans-serif}.gtab span{font-size:14px;color:var(--mute)}
+.gsteps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px 28px;font-size:15px}
+.gsteps h3{margin:0 0 4px}
+.ghide{font:600 14px Inter,sans-serif;min-height:40px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.gopen{font:500 14px Inter,sans-serif;min-height:36px;margin-top:12px;padding:0 14px;border-radius:999px;border:1px solid #5f9a8c;background:transparent;color:#fff;cursor:pointer}
+.gopen[hidden]{display:none}
 @media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.shelf div{transition:none}}
 </style>
 </head>
 <body>
+<div class="band gband" id="gband"><div class="wrap">
+  <section class="guide" id="guide" aria-labelledby="gtitle">
+   <div class="ghead">
+    <div>
+     <h2 id="gtitle">Start here</h2>
+     <p>This is a working notebook for learning Claude and AI tools. Every video and article gets boiled down to its takeaways, and anything useful from it lands on one of five shelves. Pick a shelf to begin:</p>
+    </div>
+    <button class="ghide" id="ghide" type="button">Hide this guide</button>
+   </div>
+   <div class="gtabs">
+    <button class="gtab" type="button" data-go="videos"><b>Sources</b><span>The videos and articles, each with its key takeaways and a link to watch or read.</span></button>
+    <button class="gtab" type="button" data-go="prompts"><b>Prompts</b><span>Ready-to-use prompts. Hit Copy and paste them straight into Claude.</span></button>
+    <button class="gtab" type="button" data-go="tools"><b>Tools</b><span>Skills, plugins and commands worth knowing, and what each one does.</span></button>
+    <button class="gtab" type="button" data-go="habits"><b>Habits</b><span>Ways of working that make Claude more reliable, in one line each.</span></button>
+    <button class="gtab" type="button" data-go="concepts"><b>Concepts</b><span>The ideas behind it all, explained in plain words.</span></button>
+   </div>
+   <div class="gsteps">
+    <div><h3>Find things</h3><p>Type in the search box, or tap a filter chip to narrow the list. Tap any tag on a card to see everything with that tag. "Clear filters" resets it all.</p></div>
+    <div><h3>Read the stamps</h3><p>Sources are stamped <b>New</b> (just saved), <b>Reviewed</b> (takeaways written), <b>Tried</b> (put into practice) or <b>Keeper</b> (worth coming back to). Prompts carry a rating too, from Untested up to Keeper.</p></div>
+   </div>
+  </section>
+</div></div>
 <header class="band">
  <div class="wrap">
   <div class="top">
    <div>
     <h1>Claude learning library</h1>
     <p class="sub" id="sub">Every video, note and file saved while learning Claude, with what each one taught.</p>
+    <button class="gopen" id="gopen" type="button" hidden>How to use this library</button>
    </div>
    <div>
     <div class="shelf" id="shelf" role="img" aria-label="Entries by status"></div>
@@ -254,6 +293,12 @@ window.addEventListener('hashchange',()=>{st.tag=fromHash();render()});
 try{const s=JSON.parse(localStorage.getItem('cll-filters')||'{}');if(ST.includes(s.status))st.status=s.status;if(tags.includes(s.tag))st.tag=s.tag}catch(_){}
 try{const v=localStorage.getItem('cll-view');if(['videos','prompts',...GV].includes(v))st.view=v}catch(_){}
 const hv=location.hash.slice(1);if(['prompts',...GV].includes(hv))st.view=hv;else if(location.hash)st.tag=fromHash();
+const guide=document.getElementById('guide'),gopen=document.getElementById('gopen');
+const showGuide=v=>{guide.hidden=!v;gopen.hidden=v;try{localStorage.setItem('cll-guide',v?'1':'0')}catch(_){}};
+try{if(localStorage.getItem('cll-guide')==='0'){guide.hidden=true;gopen.hidden=false}}catch(_){}
+document.getElementById('ghide').addEventListener('click',()=>showGuide(false));
+gopen.addEventListener('click',()=>{showGuide(true);window.scrollTo({top:0,behavior:'smooth'})});
+guide.addEventListener('click',ev=>{const b=ev.target.closest('.gtab');if(b){st.view=b.dataset.go;render();document.querySelector('.tabs').scrollIntoView({behavior:'smooth'})}});
 render();
 }
 </script>
