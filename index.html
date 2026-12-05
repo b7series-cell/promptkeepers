@@ -79,7 +79,7 @@ footer{color:var(--mute);font-size:14px;padding-top:0}
 .copy:hover{background:#00382f}.copy:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 .copy.ok{background:#2d6b1f}
 .r-untested{color:light-dark(#5b6b66,#9fb2ab)}.r-works{color:light-dark(#2d6b1f,#bfe6a0)}.r-meh{color:light-dark(#8a5a00,#f2c66b)}.r-built-in{color:light-dark(#1f5f8a,#9ccdf0)}.r-keeper{color:light-dark(#c23a24,#ff8a77)}
-.tabs{overflow-x:auto;scrollbar-width:none}
+.tabs{overflow-x:auto;scrollbar-width:none}.tabs button{flex:none}
 .g-untried{color:light-dark(#5b6b66,#9fb2ab)}.g-tried,.g-learning{color:light-dark(#8a5a00,#f2c66b)}.g-using,.g-understood{color:light-dark(#2d6b1f,#bfe6a0)}.g-skip{color:light-dark(#c23a24,#ff8a77)}
 .cat{font:600 12px Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
 .guide{background:var(--chip);border-radius:12px;padding:22px clamp(16px,3vw,28px);margin-bottom:28px}
@@ -98,6 +98,15 @@ footer{color:var(--mute);font-size:14px;padding-top:0}
 .ghide{font:600 14px Inter,sans-serif;min-height:40px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .gopen{font:500 14px Inter,sans-serif;min-height:36px;margin-top:12px;padding:0 14px;border-radius:999px;border:1px solid #5f9a8c;background:transparent;color:#fff;cursor:pointer}
 .gopen[hidden]{display:none}
+.hr{display:flex;align-items:flex-start;gap:6px}
+.star{flex:none;width:36px;height:36px;margin:-6px -6px 0 0;border:0;background:none;cursor:pointer;font-size:22px;line-height:1;color:var(--mute);border-radius:6px;padding:0}
+.star:hover{color:#e0a800}.star[aria-pressed=true]{color:#e0a800}
+.star:focus-visible,.sortsel:focus-visible,.staronly:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.sortbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sortbar label{font-size:14px}
+.sortsel{font:500 14px Inter,sans-serif;min-height:36px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.staronly{font:500 14px Inter,sans-serif;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.staronly[aria-pressed=true]{background:#fff3c4;color:#5a4300;border-color:#e0a800}
 @media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.shelf div{transition:none}}
 </style>
@@ -158,7 +167,7 @@ footer{color:var(--mute);font-size:14px;padding-top:0}
 </header>
 <main class="band">
  <div class="wrap">
-  <div class="count"><span id="count"></span><button class="clear" id="clear" type="button" hidden>Clear filters</button></div>
+  <div class="count"><span id="count"></span><div class="sortbar"><button class="clear" id="clear" type="button" hidden>Clear filters</button><button class="staronly" id="staronly" type="button" aria-pressed="false">★ Starred only</button><label for="sortsel">Sort</label><select class="sortsel" id="sortsel"></select></div></div>
   <div class="grid" id="grid"></div>
  </div>
 </main>
@@ -193,7 +202,7 @@ function gcard(x){
  const w=sec(x,'what it is'),y=sec(x,'why it matters'),o=sec(x,'watch out'),t=sec(x,'things to try');
  const link=safeUrl(x.link),stl=GS[x.status]||x.status;
  return `<article class="card">
- <div class="head"><div><div class="cat">${esc(x.label)}</div><h2>${link?`<a href="${esc(link)}" target="_blank" rel="noopener">${esc(x.title)}</a>`:esc(x.title)}</h2></div><span class="stamp g-${esc(x.status)}">${esc(stl)}</span></div>
+ <div class="head"><div><div class="cat">${esc(x.label)}</div><h2>${link?`<a href="${esc(link)}" target="_blank" rel="noopener">${esc(x.title)}</a>`:esc(x.title)}</h2></div><div class="hr"><span class="stamp g-${esc(x.status)}">${esc(stl)}</span><button class="star" type="button" data-star="${esc(x.file)}" aria-pressed="${isStar(x.file)}" aria-label="${isStar(x.file)?'Unstar':'Star'} this card" title="Star">${isStar(x.file)?'★':'☆'}</button></div></div>
  ${w.prose?`<p style="margin:0">${md(w.prose)}</p>`:''}
  ${y.prose?`<div><h3>Why it matters</h3><p style="margin:0">${md(y.prose)}</p></div>`:''}
  ${t.todos.length?`<div><h3>Try</h3><ul class="todo">${t.todos.map(z=>`<li class="${z.done?'done':''}">${md(z.text)}</li>`).join('')}</ul></div>`:''}
@@ -204,7 +213,7 @@ function gcard(x){
 function pcard(p,i){
  const src=safeUrl(p.source_link);
  return `<article class="card">
- <div class="head"><div><div class="cat">${esc(p.category)}</div><h2>${esc(p.title)}</h2></div><span class="stamp r-${p.rating}">${RL[p.rating]}</span></div>
+ <div class="head"><div><div class="cat">${esc(p.category)}</div><h2>${esc(p.title)}</h2></div><div class="hr"><span class="stamp r-${p.rating}">${RL[p.rating]}</span><button class="star" type="button" data-star="${esc(p.file)}" aria-pressed="${isStar(p.file)}" aria-label="${isStar(p.file)?'Unstar':'Star'} this card" title="Star">${isStar(p.file)?'★':'☆'}</button></div></div>
  <pre class="ptext">${esc(p.text)}</pre>
  ${p.use?`<div><h3>Use it when</h3><p style="margin:0">${md(p.use)}</p></div>`:''}
  ${p.notes?`<details><summary>Notes</summary><p>${md(p.notes)}</p></details>`:''}
@@ -229,7 +238,7 @@ function card(e){
  const link=safeUrl(e.link),cu=safeUrl(e.creator_url);
  const take=t.items.length?`<ol>${t.items.map(i=>`<li>${md(i)}</li>`).join('')}</ol>`:`<p class="pending">${t.prose?md(t.prose):'Takeaways not captured yet.'}</p>`;
  return `<article class="card" id="${esc(e.file.replace(/[^a-z0-9]+/gi,'-'))}">
- <div class="head"><h2>${link?`<a href="${esc(link)}" target="_blank" rel="noopener">${esc(e.title)}</a>`:esc(e.title)}</h2><span class="stamp s-${e.status}">${SL[e.status]}</span></div>
+ <div class="head"><h2>${link?`<a href="${esc(link)}" target="_blank" rel="noopener">${esc(e.title)}</a>`:esc(e.title)}</h2><div class="hr"><span class="stamp s-${e.status}">${SL[e.status]}</span><button class="star" type="button" data-star="${esc(e.file)}" aria-pressed="${isStar(e.file)}" aria-label="${isStar(e.file)?'Unstar':'Star'} this card" title="Star">${isStar(e.file)?'★':'☆'}</button></div></div>
  <div class="meta">${e.creator?`<span>${cu?`<a href="${esc(cu)}" target="_blank" rel="noopener">${esc(e.creator)}</a>`:esc(e.creator)}</span>`:''}${e.format?`<span>${esc(e.format)}</span>`:''}${e.added?`<span>Added ${esc(e.added)}</span>`:''}</div>
  <div class="tags">${e.tags.map(x=>`<button class="tag" type="button" data-t="${esc(x)}">${esc(x)}</button>`).join('')}</div>
  <div><h3>Key takeaways</h3>${take}</div>
@@ -238,6 +247,28 @@ function card(e){
  ${c.prose||c.items.length?`<details><summary>Context worth knowing</summary><p>${md(c.prose)}</p>${c.items.length?`<ul>${c.items.map(i=>`<li>${md(i)}</li>`).join('')}</ul>`:''}</details>`:''}
  <div class="foot">${link?`<a class="btn" href="${esc(link)}" target="_blank" rel="noopener">${/article/i.test(e.format)?'Read':'Watch'}</a>`:'<span></span>'}<span class="file">${esc(e.file)}</span></div>
  </article>`;
+}
+let STARS=new Set();try{STARS=new Set(JSON.parse(localStorage.getItem('pk-stars')||'[]'))}catch(_){}
+const isStar=f=>STARS.has(f);
+const saveStars=()=>{try{localStorage.setItem('pk-stars',JSON.stringify([...STARS]))}catch(_){}};
+const GORD={untried:0,tried:1,using:2,skip:3,learning:0,understood:1};
+const SORTS={
+ videos:[['new','Newest first',null],['star','Starred first',null],['az','A to Z',(a,b)=>a.title.localeCompare(b.title)],['status','By status',(a,b)=>ST.indexOf(b.status)-ST.indexOf(a.status)]],
+ prompts:[['default','Default order',null],['star','Starred first',null],['az','A to Z',(a,b)=>a.title.localeCompare(b.title)],['rating','By rating',(a,b)=>['keeper','works','built-in','untested','meh'].indexOf(a.rating)-['keeper','works','built-in','untested','meh'].indexOf(b.rating)],['type','By type',(a,b)=>a.category.localeCompare(b.category)]],
+ items:[['default','Default order',null],['star','Starred first',null],['az','A to Z',(a,b)=>a.title.localeCompare(b.title)],['status','By status',(a,b)=>(GORD[a.status]??9)-(GORD[b.status]??9)],['kind','By kind',(a,b)=>a.label.localeCompare(b.label)]]};
+const sortsel=document.getElementById('sortsel'),staronly=document.getElementById('staronly');
+let starOnly=false;
+const sortKey=()=>{const opts=SORTS[GV.includes(st.view)?'items':st.view];let k='';try{k=localStorage.getItem('pk-sort-'+st.view)||''}catch(_){}return opts.some(o=>o[0]===k)?k:opts[0][0]};
+function applySort(list,get){
+ const opts=SORTS[GV.includes(st.view)?'items':st.view],k=sortKey(),o=opts.find(x=>x[0]===k);
+ sortsel.innerHTML=opts.map(x=>`<option value="${x[0]}"${x[0]===k?' selected':''}>${x[1]}</option>`).join('');
+ staronly.setAttribute('aria-pressed',starOnly);
+ let out=list.map((x,i)=>[x,i]);
+ if(starOnly)out=out.filter(([x])=>isStar(get(x).file));
+ out.sort((A,B)=>{const a=get(A[0]),b=get(B[0]);
+  if(k==='star'){const d=isStar(b.file)-isStar(a.file);if(d)return d}
+  return (o[2]?o[2](a,b):0)||A[1]-B[1]});
+ return out.map(z=>z[0]);
 }
 function render(){
  const words=st.q.toLowerCase().split(/\s+/).filter(Boolean);
@@ -250,8 +281,8 @@ function render(){
   const all=G[st.view],kinds=[...new Set(all.map(x=>x.label))].sort();
   if(!kinds.includes(st.kind))st.kind='';
   kindRow.innerHTML='<span class="lbl">Kind</span>'+['',...kinds].map(k=>`<button class="f" type="button" data-k="${esc(k)}" aria-pressed="${k===st.kind}">${k?esc(k):'All'}<b>${k?all.filter(x=>x.label===k).length:all.length}</b></button>`).join('');
-  const list=all.filter(x=>(!st.kind||x.label===st.kind)&&words.every(w=>x._h.includes(w)));
-  grid.innerHTML=list.length?list.map(gcard).join(''):`<div class="empty">${all.length?'Nothing matches. Try another word or clear the filters.':'Nothing saved here yet.'}</div>`;
+  const list=applySort(all.filter(x=>(!st.kind||x.label===st.kind)&&words.every(w=>x._h.includes(w))),x=>x);
+  grid.innerHTML=list.length?list.map(gcard).join(''):`<div class="empty">${all.length?(starOnly?'No starred cards here yet. Tap the ☆ on a card to star it.':'Nothing matches. Try another word or clear the filters.'):'Nothing saved here yet.'}</div>`;
   document.getElementById('count').textContent=`Showing ${list.length} of ${all.length} ${st.view}`;
   document.getElementById('clear').hidden=!(st.q||st.kind);
   try{localStorage.setItem('cll-view',st.view)}catch(_){}
@@ -259,16 +290,16 @@ function render(){
  }
  try{localStorage.setItem('cll-view',st.view)}catch(_){}
  if(pv){
-  const list=P.map((p,i)=>[p,i]).filter(([p])=>(!st.cat||p.category===st.cat)&&(!st.rate||p.rating===st.rate)&&words.every(w=>p._h.includes(w)));
-  grid.innerHTML=list.length?list.map(([p,i])=>pcard(p,i)).join(''):`<div class="empty">${P.length?'No prompts match. Try another word or clear the filters.':'No prompts saved yet.'}</div>`;
+  const list=applySort(P.map((p,i)=>[p,i]).filter(([p])=>(!st.cat||p.category===st.cat)&&(!st.rate||p.rating===st.rate)&&words.every(w=>p._h.includes(w))),x=>x[0]);
+  grid.innerHTML=list.length?list.map(([p,i])=>pcard(p,i)).join(''):`<div class="empty">${P.length?(starOnly?'No starred prompts yet. Tap the ☆ on a card to star it.':'No prompts match. Try another word or clear the filters.'):'No prompts saved yet.'}</div>`;
   document.getElementById('count').textContent=`Showing ${list.length} of ${P.length} prompts`;
   document.getElementById('clear').hidden=!(st.q||st.cat||st.rate);
   catRow.querySelectorAll('.f').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===st.cat));
   rateRow.querySelectorAll('.f').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===st.rate));
   return;
  }
- const list=D.filter(e=>(!st.status||e.status===st.status)&&(!st.tag||e.tags.includes(st.tag))&&words.every(w=>e._h.includes(w)));
- grid.innerHTML=list.length?list.map(card).join(''):`<div class="empty">${D.length?'Nothing matches. Try another word or clear the filters.':'The library is empty. Add a link in the project and it will show up here.'}</div>`;
+ const list=applySort(D.filter(e=>(!st.status||e.status===st.status)&&(!st.tag||e.tags.includes(st.tag))&&words.every(w=>e._h.includes(w))),x=>x);
+ grid.innerHTML=list.length?list.map(card).join(''):`<div class="empty">${D.length?(starOnly?'No starred cards here yet. Tap the ☆ on a card to star it.':'Nothing matches. Try another word or clear the filters.'):'The library is empty. Add a link in the project and it will show up here.'}</div>`;
  document.getElementById('count').textContent=`Showing ${list.length} of ${D.length}`;
  document.getElementById('clear').hidden=!(st.q||st.status||st.tag);
  statusRow.querySelectorAll('.f').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===st.status));
@@ -279,6 +310,9 @@ function setTag(t){st.tag=t;const h=t?'#'+t.replace(/[^a-z0-9-]/g,''):'';if(loca
 statusRow.addEventListener('click',ev=>{const b=ev.target.closest('.f');if(b){st.status=b.dataset.s;render()}});
 tagRow.addEventListener('click',ev=>{const b=ev.target.closest('.f');if(b)setTag(b.dataset.t)});
 grid.addEventListener('click',ev=>{const b=ev.target.closest('.tag');if(b){setTag(st.tag===b.dataset.t?'':b.dataset.t);window.scrollTo({top:0,behavior:'smooth'})}});
+grid.addEventListener('click',ev=>{const b=ev.target.closest('.star');if(!b)return;const f=b.dataset.star;STARS.has(f)?STARS.delete(f):STARS.add(f);saveStars();render();const nb=grid.querySelector(`.star[data-star="${CSS.escape(f)}"]`);if(nb)nb.focus()});
+sortsel.addEventListener('change',()=>{try{localStorage.setItem('pk-sort-'+st.view,sortsel.value)}catch(_){}render()});
+staronly.addEventListener('click',()=>{starOnly=!starOnly;render()});
 q.addEventListener('input',()=>{st.q=q.value;render()});
 document.querySelector('.tabs').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b){st.view=b.dataset.v;render()}});
 catRow.addEventListener('click',ev=>{const b=ev.target.closest('.f');if(b){st.cat=b.dataset.c;render()}});
@@ -287,7 +321,7 @@ rateRow.addEventListener('click',ev=>{const b=ev.target.closest('.f');if(b){st.r
 grid.addEventListener('click',async ev=>{const b=ev.target.closest('.copy');if(!b)return;const t=P[+b.dataset.i].text;let ok=false;
  try{await navigator.clipboard.writeText(t);ok=true}catch(_){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{ok=document.execCommand('copy')}catch(_){}a.remove()}
  b.textContent=ok?'Copied':'Select the text to copy';b.classList.toggle('ok',ok);setTimeout(()=>{b.textContent='Copy prompt';b.classList.remove('ok')},1800)});
-document.getElementById('clear').addEventListener('click',()=>{st.q='';q.value='';st.status='';st.cat='';st.rate='';st.kind='';setTag('')});
+document.getElementById('clear').addEventListener('click',()=>{st.q='';starOnly=false;q.value='';st.status='';st.cat='';st.rate='';st.kind='';setTag('')});
 const fromHash=()=>{const h=decodeURIComponent(location.hash.slice(1));return tags.find(t=>t.replace(/[^a-z0-9-]/g,'')===h)||''};
 window.addEventListener('hashchange',()=>{st.tag=fromHash();render()});
 try{const s=JSON.parse(localStorage.getItem('cll-filters')||'{}');if(ST.includes(s.status))st.status=s.status;if(tags.includes(s.tag))st.tag=s.tag}catch(_){}
