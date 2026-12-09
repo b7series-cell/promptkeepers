@@ -110,7 +110,10 @@ function render(art,src){const L=src.split('\n');let title='',meta={},body=[],st
  art.querySelector('.nmeta').innerHTML=esc(meta.date||'')+tags.map(t=>' <span class="tag">'+esc(t)+'</span>').join('');
  art.querySelector('.nbody').innerHTML=md(body)}
 const KEY=f=>'pk-note:'+f;
-function bar(art){const file=art.dataset.file,orig=art.querySelector('.nsrc').value,view=art.querySelector('.nview');
+const LIVE=/(^|\.)promptkeepers\.com$|\.github\.io$/.test(location.hostname);
+const EDIT_URL='https://claude.ai/artifact/UZsVHgxYLY3SzCMw4KexFY';
+function bar(art){
+ if(LIVE){const b=document.createElement('div');b.className='nbar';b.innerHTML='<a class="nbtn" style="display:inline-flex;align-items:center;text-decoration:none" href="'+EDIT_URL+'">Edit</a>';art.appendChild(b);return}const file=art.dataset.file,orig=art.querySelector('.nsrc').value,view=art.querySelector('.nview');
  const b=document.createElement('div');b.className='nbar';art.appendChild(b);
  const draw=()=>{const ed=localStorage.getItem(KEY(file));
   const h2=art.querySelector('h2');h2.querySelector('.nflag')?.remove();
