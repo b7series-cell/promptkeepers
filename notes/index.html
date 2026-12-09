@@ -67,12 +67,12 @@ footer{color:var(--mute);font-size:14px}
  <nav class="toc" aria-label="Notes on this page"><a href="#2026-12-09websites">Websites</a><a href="#2026-12-09audio">Audio</a></nav>
 </div></header>
 <main class="band"><div class="wrap" id="notes">
-<article class="note" id="2026-12-09websites" data-file="notes/2026-12-09_websites.md"><div class="nview"><h2>Websites</h2><p class="nmeta">2026-12-09 <span class="tag">design</span> <span class="tag">websites</span> <span class="tag">skills</span></p><div class="nbody"><ul><li>Use <b>Impeccable</b> for existing website updates: <a href="https://github.com/pbakaus/impeccable">pbakaus/impeccable</a></li><li>Use <b>Hallmark</b> for new websites: <a href="https://github.com/Nutlope/hallmark">Nutlope/hallmark</a></li></ul></div></div><textarea class="nsrc" hidden># Websites
+<article class="note" id="2026-12-09websites" data-file="notes/2026-12-09_websites.md"><div class="nview"><h2>Websites</h2><p class="nmeta">2026-12-09 <span class="tag">design</span> <span class="tag">websites</span> <span class="tag">skills</span></p><div class="nbody"><ul><li>Use <b>Impeccable</b> for existing website updates: <a href="https://github.com/pbakaus/impeccable">pbakaus/impeccable</a> (not installed yet)</li><li>Use <b>Hallmark</b> for new websites: <a href="https://github.com/Nutlope/hallmark">Nutlope/hallmark</a></li></ul></div></div><textarea class="nsrc" hidden># Websites
 
 - **Date:** 2026-12-09
 - **Tags:** design, websites, skills
 
-- Use **Impeccable** for existing website updates: [pbakaus/impeccable](https://github.com/pbakaus/impeccable)
+- Use **Impeccable** for existing website updates: [pbakaus/impeccable](https://github.com/pbakaus/impeccable) (not installed yet)
 - Use **Hallmark** for new websites: [Nutlope/hallmark](https://github.com/Nutlope/hallmark)</textarea></article>
 <article class="note" id="2026-12-09audio" data-file="notes/2026-12-09_audio.md"><div class="nview"><h2>Audio</h2><p class="nmeta">2026-12-09 <span class="tag">voice</span> <span class="tag">audio</span></p><div class="nbody"><ul><li>Use <b>VoiceStudio</b> for automated voices. It is its own Windows app, not a Claude skill: <a href="https://github.com/debpalash/VoiceStudio">debpalash/VoiceStudio</a></li><li>VoiceStudio's audio models total about 10 GB, so leave room on disk.</li></ul></div></div><textarea class="nsrc" hidden># Audio
 
@@ -112,23 +112,45 @@ function render(art,src){const L=src.split('\n');let title='',meta={},body=[],st
 const KEY=f=>'pk-note:'+f;
 const LIVE=/(^|\.)promptkeepers\.com$|\.github\.io$/.test(location.hostname);
 const EDIT_URL='https://claude.ai/artifact/UZsVHgxYLY3SzCMw4KexFY';
+// Store: edits saved in the Claude page's database (collection "notes", one doc per note file).
+// Claude syncs them into library/notes/*.md and the public site on request, then deletes the docs.
+let db=null,mode='wait';const saved={};const shows=[];
+const showAll=()=>shows.forEach(f=>f());
+async function connect(){
+ if(LIVE||!(window.claude&&window.claude.use)){mode='local';showAll();return}
+ try{db=await Promise.race([window.claude.use('db'),new Promise(r=>setTimeout(()=>r(null),15000))])}catch(_){db=null}
+ if(!db){mode='local';showAll();return}
+ try{const snap=await db.collection('notes').get();snap.docs.forEach(d=>{const x=d.data();if(x&&x.file&&typeof x.src==='string')saved[x.file]=x.src});mode='db';
+  Object.keys(localStorage).filter(k=>k.startsWith('pk-note:')).forEach(k=>localStorage.removeItem(k))}
+ catch(_){mode='local'}
+ showAll()}
+const cur=f=>mode==='db'?saved[f]:(mode==='local'?localStorage.getItem(KEY(f)):undefined);
 function bar(art){
- if(LIVE){const b=document.createElement('div');b.className='nbar';b.innerHTML='<a class="nbtn" style="display:inline-flex;align-items:center;text-decoration:none" href="'+EDIT_URL+'">Edit</a>';art.appendChild(b);return}const file=art.dataset.file,orig=art.querySelector('.nsrc').value,view=art.querySelector('.nview');
- const b=document.createElement('div');b.className='nbar';art.appendChild(b);
- const draw=()=>{const ed=localStorage.getItem(KEY(file));
+ if(LIVE){const b=document.createElement('div');b.className='nbar';b.innerHTML='<a class="nbtn" style="display:inline-flex;align-items:center;text-decoration:none" href="'+EDIT_URL+'">Edit</a>';art.appendChild(b);return}
+ const file=art.dataset.file,orig=art.querySelector('.nsrc').value,view=art.querySelector('.nview'),docId='notes/'+art.id;
+ const b=document.createElement('div');b.className='nbar';art.appendChild(b);let msg='';
+ const draw=()=>{const ed=cur(file);const has=ed!=null;
   const h2=art.querySelector('h2');h2.querySelector('.nflag')?.remove();
-  if(ed!==null){const f=document.createElement('span');f.className='nflag';f.textContent='Edited here';h2.appendChild(f)}
-  b.innerHTML='<button type="button" class="nbtn" data-a="edit">Edit</button>'+(ed!==null?'<button type="button" class="nbtn" data-a="copy">Copy edit for Claude</button><button type="button" class="nbtn" data-a="undo">Undo my edit</button>':'')+
-   (ed!==null?'<p class="nhint" style="flex-basis:100%">This edit is saved in this browser only. To make it permanent, select <i>Copy edit for Claude</i> and paste it in the project.</p>':'')};
- const show=()=>{const ed=localStorage.getItem(KEY(file));render(art,ed!==null?ed:orig);draw()};
- b.addEventListener('click',async e=>{const a=e.target.closest('button')?.dataset.a;if(!a)return;
-  if(a==='edit'){const t=document.createElement('textarea');t.className='ned';t.setAttribute('aria-label','Edit note');t.value=localStorage.getItem(KEY(file))??orig;view.hidden=true;art.insertBefore(t,b);
+  if(has){const f=document.createElement('span');f.className='nflag';f.textContent='Edited';h2.appendChild(f)}
+  const hint=msg||(has?(mode==='db'?'Saved. Ask Claude to "sync my notes" to put this edit on promptkeepers.com.':'This edit is saved in this browser only, because the page storage did not load. Select <i>Copy edit for Claude</i> and paste it in the project.'):'');
+  b.innerHTML='<button type="button" class="nbtn" data-a="edit"'+(mode==='wait'?' disabled title="Loading saved notes"':'')+'>'+(mode==='wait'?'Loading…':'Edit')+'</button>'+
+   (has&&mode==='local'?'<button type="button" class="nbtn" data-a="copy">Copy edit for Claude</button>':'')+
+   (has?'<button type="button" class="nbtn" data-a="undo">Undo my edit</button>':'')+
+   (hint?'<p class="nhint" style="flex-basis:100%">'+hint+'</p>':'')};
+ const show=()=>{const ed=cur(file);render(art,ed!=null?ed:orig);draw()};shows.push(show);
+ async function store(v){msg='';
+  if(mode==='db'){try{if(v==null){await db.doc(docId).delete();delete saved[file]}else{await db.doc(docId).set({file,src:v,updated:new Date().toISOString()});saved[file]=v}}
+   catch(err){msg='Could not save: '+esc(String(err&&err.message||err))+'. Try again.'}}
+  else{if(v==null)localStorage.removeItem(KEY(file));else localStorage.setItem(KEY(file),v)}}
+ b.addEventListener('click',async e=>{const btn=e.target.closest('button');const a=btn?.dataset.a;if(!a)return;
+  if(a==='edit'){const t=document.createElement('textarea');t.className='ned';t.setAttribute('aria-label','Edit note');t.value=cur(file)??orig;view.hidden=true;art.insertBefore(t,b);
    b.innerHTML='<button type="button" class="nbtn pri" data-a="save">Save</button><button type="button" class="nbtn" data-a="cancel">Cancel</button><p class="nhint" style="flex-basis:100%">First line is the title (# Title). Use - for a list, ## for a heading, **bold**, [text](link).</p>';t.focus()}
-  else if(a==='save'||a==='cancel'){const t=art.querySelector('.ned');if(a==='save'){const v=t.value.trim();if(v===orig.trim())localStorage.removeItem(KEY(file));else localStorage.setItem(KEY(file),v)}t.remove();view.hidden=false;show()}
-  else if(a==='undo'){localStorage.removeItem(KEY(file));show()}
-  else if(a==='copy'){const txt='Update my note '+file+' to this:\n\n'+localStorage.getItem(KEY(file));try{await navigator.clipboard.writeText(txt);e.target.textContent='Copied'}catch(_){const t=document.createElement('textarea');t.className='ned';t.value=txt;t.readOnly=true;b.after(t);t.select()}setTimeout(()=>{e.target.textContent='Copy edit for Claude'},1500)}});
+  else if(a==='save'||a==='cancel'){const t=art.querySelector('.ned');if(a==='save'){btn.disabled=true;btn.textContent='Saving…';const v=t.value.trim();await store(v===orig.trim()?null:v)}t.remove();view.hidden=false;show()}
+  else if(a==='undo'){btn.disabled=true;await store(null);show()}
+  else if(a==='copy'){const txt='Update my note '+file+' to this:\n\n'+cur(file);try{await navigator.clipboard.writeText(txt);btn.textContent='Copied'}catch(_){const t=document.createElement('textarea');t.className='ned';t.value=txt;t.readOnly=true;b.after(t);t.select()}setTimeout(()=>{btn.textContent='Copy edit for Claude'},1500)}});
  show()}
 document.querySelectorAll('.note').forEach(bar);
+connect();
 })();
 const q=document.getElementById('nq');
 q&&q.addEventListener('input',()=>{const s=q.value.trim().toLowerCase();document.querySelectorAll('.note').forEach(n=>{n.hidden=!!s&&!n.textContent.toLowerCase().includes(s)})});
