@@ -339,8 +339,10 @@ render();
 <script>
 (async()=>{try{if(!(window.claude&&window.claude.use))return;const d=await window.claude.use('desktop');if(!d||!d.app)return;
  const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.fillStyle='#00463c';x.fillRect(0,0,256,256);
- x.fillStyle='#e6f5c8';x.font='700 120px Inter, Arial, sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('PK',128,136);
- x.fillStyle='#ff6f59';x.fillRect(40,200,176,14);await d.app.dock.setIcon(c.toDataURL('image/png'))}catch(_){}})();
+ x.fillStyle='#fff';x.strokeStyle='#00463c';x.lineWidth=6;x.lineJoin='round';
+ x.beginPath();x.moveTo(128,78);x.bezierCurveTo(104,60,70,58,44,66);x.lineTo(44,190);x.bezierCurveTo(70,182,104,184,128,200);x.closePath();x.fill();
+ x.beginPath();x.moveTo(128,78);x.bezierCurveTo(152,60,186,58,212,66);x.lineTo(212,190);x.bezierCurveTo(186,182,152,184,128,200);x.closePath();x.fill();
+ x.beginPath();x.moveTo(128,80);x.lineTo(128,198);x.stroke();await d.app.dock.setIcon(c.toDataURL('image/png'))}catch(_){}})();
 </script>
 <style>
 .hw-btn{font:600 14px Inter,sans-serif;min-height:40px;margin-top:12px;padding:0 16px;border-radius:999px;border:0;background:var(--lime);color:#00463c;cursor:pointer}
