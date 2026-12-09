@@ -47,6 +47,13 @@ footer{color:var(--mute);font-size:14px}
 .note code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
 .note blockquote{margin:0 0 10px;padding-left:14px;border-left:3px solid var(--coral);color:var(--mute)}
 .empty{background:var(--chip);border-radius:12px;padding:22px}
+.nbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.nbtn{font:600 14px Inter,sans-serif;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.nbtn:hover{background:var(--chip)}.nbtn:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.nbtn.pri{background:var(--band);color:#fff;border-color:var(--band)}
+.ned{width:100%;min-height:220px;border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--card);color:var(--ink);font:15px/1.5 ui-monospace,Menlo,Consolas,monospace}
+.nflag{display:inline-block;font:600 12px Inter,sans-serif;padding:2px 8px;border-radius:999px;background:var(--lime);color:#10301f;margin-left:8px;vertical-align:middle}
+.nhint{color:var(--mute);font-size:14px;margin:8px 0 0}
 #nq{width:100%;max-width:420px;margin-top:18px;min-height:40px;border-radius:999px;border:1px solid var(--lime);background:#ffffff14;color:#fff;padding:0 16px;font:15px Inter,sans-serif}
 #nq::placeholder{color:#cfe3da}
 </style>
@@ -60,11 +67,66 @@ footer{color:var(--mute);font-size:14px}
  <nav class="toc" aria-label="Notes on this page"><a href="#2026-12-09websites">Websites</a><a href="#2026-12-09audio">Audio</a></nav>
 </div></header>
 <main class="band"><div class="wrap" id="notes">
-<article class="note" id="2026-12-09websites"><h2>Websites</h2><p class="nmeta">2026-12-09 <span class="tag">design</span> <span class="tag">websites</span> <span class="tag">skills</span></p><ul><li>Use <b>Impeccable</b> for existing website updates: <a href="https://github.com/pbakaus/impeccable">pbakaus/impeccable</a></li><li>Use <b>Hallmark</b> for new websites: <a href="https://github.com/Nutlope/hallmark">Nutlope/hallmark</a></li></ul></article>
-<article class="note" id="2026-12-09audio"><h2>Audio</h2><p class="nmeta">2026-12-09 <span class="tag">voice</span> <span class="tag">audio</span></p><ul><li>Use <b>VoiceStudio</b> for automated voices. It is its own Windows app, not a Claude skill: <a href="https://github.com/debpalash/VoiceStudio">debpalash/VoiceStudio</a></li><li>VoiceStudio's audio models total about 10 GB, so leave room on disk.</li></ul></article>
+<article class="note" id="2026-12-09websites" data-file="notes/2026-12-09_websites.md"><div class="nview"><h2>Websites</h2><p class="nmeta">2026-12-09 <span class="tag">design</span> <span class="tag">websites</span> <span class="tag">skills</span></p><div class="nbody"><ul><li>Use <b>Impeccable</b> for existing website updates: <a href="https://github.com/pbakaus/impeccable">pbakaus/impeccable</a></li><li>Use <b>Hallmark</b> for new websites: <a href="https://github.com/Nutlope/hallmark">Nutlope/hallmark</a></li></ul></div></div><textarea class="nsrc" hidden># Websites
+
+- **Date:** 2026-12-09
+- **Tags:** design, websites, skills
+
+- Use **Impeccable** for existing website updates: [pbakaus/impeccable](https://github.com/pbakaus/impeccable)
+- Use **Hallmark** for new websites: [Nutlope/hallmark](https://github.com/Nutlope/hallmark)</textarea></article>
+<article class="note" id="2026-12-09audio" data-file="notes/2026-12-09_audio.md"><div class="nview"><h2>Audio</h2><p class="nmeta">2026-12-09 <span class="tag">voice</span> <span class="tag">audio</span></p><div class="nbody"><ul><li>Use <b>VoiceStudio</b> for automated voices. It is its own Windows app, not a Claude skill: <a href="https://github.com/debpalash/VoiceStudio">debpalash/VoiceStudio</a></li><li>VoiceStudio's audio models total about 10 GB, so leave room on disk.</li></ul></div></div><textarea class="nsrc" hidden># Audio
+
+- **Date:** 2026-12-09
+- **Tags:** voice, audio
+
+- Use **VoiceStudio** for automated voices. It is its own Windows app, not a Claude skill: [debpalash/VoiceStudio](https://github.com/debpalash/VoiceStudio)
+- VoiceStudio&#x27;s audio models total about 10 GB, so leave room on disk.</textarea></article>
 </div></main>
 <footer class="band"><div class="wrap">Updated 2026-12-09. <a href="../">Back to the library</a>.</div></footer>
 <script>
+(function(){
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const inl=t=>esc(t).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')
+ .replace(/(^|[^\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])/g,'$1<i>$2</i>')
+ .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,'<a href="$2">$1</a>')
+ .replace(/(^|[^"'>])(https?:\/\/[^\s<]+)/g,'$1<a href="$2">$2</a>');
+function md(lines){let out=[],para=[],lst=null,code=null;
+ const flush=()=>{if(para.length){out.push('<p>'+inl(para.join(' '))+'</p>');para=[]}if(lst){out.push('<'+lst[0]+'>'+lst[1].map(x=>'<li>'+x+'</li>').join('')+'</'+lst[0]+'>');lst=null}};
+ for(const ln of lines){if(code){if(ln.trim().startsWith('```')){out.push('<pre><code>'+esc(code.join('\n'))+'</code></pre>');code=null}else code.push(ln);continue}
+  const s=ln.trim();if(s.startsWith('```')){flush();code=[];continue}if(!s){flush();continue}
+  let h=s.match(/^(#{2,4})\s+(.*)$/),cb=s.match(/^[-*]\s+\[( |x|X)\]\s*(.*)$/),ul=s.match(/^[-*]\s+(.*)$/),ol=s.match(/^\d+\.\s+(.*)$/);
+  if(h){flush();const n=Math.min(h[1].length+1,4);out.push(`<h${n}>${inl(h[2])}</h${n}>`)}
+  else if(cb||ul||ol){if(para.length){out.push('<p>'+inl(para.join(' '))+'</p>');para=[]}const k=ol?'ol':'ul';if(!lst||lst[0]!==k){flush();lst=[k,[]]}
+   lst[1].push(cb?(cb[1].toLowerCase()==='x'?'☑ ':'☐ ')+inl(cb[2]):inl((ul||ol)[1]))}
+  else if(s.startsWith('>')){flush();out.push('<blockquote>'+inl(s.replace(/^>\s*/,''))+'</blockquote>')}
+  else{if(lst)flush();para.push(s)}}
+ if(code)out.push('<pre><code>'+esc(code.join('\n'))+'</code></pre>');flush();return out.join('\n')}
+function render(art,src){const L=src.split('\n');let title='',meta={},body=[],st=false;
+ for(const ln of L){if(!st&&!title&&ln.startsWith('# ')){title=ln.slice(2).trim();continue}
+  const m=ln.match(/^- \*\*(.+?):\*\*\s*(.*)$/);if(!st&&m){meta[m[1].trim().toLowerCase()]=m[2].trim();continue}
+  if(!st&&!ln.trim())continue;st=true;body.push(ln)}
+ const tags=(meta.tags||'').split(',').map(t=>t.trim().toLowerCase()).filter(Boolean);
+ art.querySelector('h2').textContent=title||'Untitled';
+ art.querySelector('.nmeta').innerHTML=esc(meta.date||'')+tags.map(t=>' <span class="tag">'+esc(t)+'</span>').join('');
+ art.querySelector('.nbody').innerHTML=md(body)}
+const KEY=f=>'pk-note:'+f;
+function bar(art){const file=art.dataset.file,orig=art.querySelector('.nsrc').value,view=art.querySelector('.nview');
+ const b=document.createElement('div');b.className='nbar';art.appendChild(b);
+ const draw=()=>{const ed=localStorage.getItem(KEY(file));
+  const h2=art.querySelector('h2');h2.querySelector('.nflag')?.remove();
+  if(ed!==null){const f=document.createElement('span');f.className='nflag';f.textContent='Edited here';h2.appendChild(f)}
+  b.innerHTML='<button type="button" class="nbtn" data-a="edit">Edit</button>'+(ed!==null?'<button type="button" class="nbtn" data-a="copy">Copy edit for Claude</button><button type="button" class="nbtn" data-a="undo">Undo my edit</button>':'')+
+   (ed!==null?'<p class="nhint" style="flex-basis:100%">This edit is saved in this browser only. To make it permanent, select <i>Copy edit for Claude</i> and paste it in the project.</p>':'')};
+ const show=()=>{const ed=localStorage.getItem(KEY(file));render(art,ed!==null?ed:orig);draw()};
+ b.addEventListener('click',async e=>{const a=e.target.closest('button')?.dataset.a;if(!a)return;
+  if(a==='edit'){const t=document.createElement('textarea');t.className='ned';t.setAttribute('aria-label','Edit note');t.value=localStorage.getItem(KEY(file))??orig;view.hidden=true;art.insertBefore(t,b);
+   b.innerHTML='<button type="button" class="nbtn pri" data-a="save">Save</button><button type="button" class="nbtn" data-a="cancel">Cancel</button><p class="nhint" style="flex-basis:100%">First line is the title (# Title). Use - for a list, ## for a heading, **bold**, [text](link).</p>';t.focus()}
+  else if(a==='save'||a==='cancel'){const t=art.querySelector('.ned');if(a==='save'){const v=t.value.trim();if(v===orig.trim())localStorage.removeItem(KEY(file));else localStorage.setItem(KEY(file),v)}t.remove();view.hidden=false;show()}
+  else if(a==='undo'){localStorage.removeItem(KEY(file));show()}
+  else if(a==='copy'){const txt='Update my note '+file+' to this:\n\n'+localStorage.getItem(KEY(file));try{await navigator.clipboard.writeText(txt);e.target.textContent='Copied'}catch(_){const t=document.createElement('textarea');t.className='ned';t.value=txt;t.readOnly=true;b.after(t);t.select()}setTimeout(()=>{e.target.textContent='Copy edit for Claude'},1500)}});
+ show()}
+document.querySelectorAll('.note').forEach(bar);
+})();
 const q=document.getElementById('nq');
 q&&q.addEventListener('input',()=>{const s=q.value.trim().toLowerCase();document.querySelectorAll('.note').forEach(n=>{n.hidden=!!s&&!n.textContent.toLowerCase().includes(s)})});
 </script>
