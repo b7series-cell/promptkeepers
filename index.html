@@ -129,6 +129,7 @@ footer{color:var(--mute);font-size:14px;padding-top:0}
 @media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}.tright .hmenu{justify-content:flex-start}}
 @media(prefers-reduced-motion:reduce){.shelf div{transition:none}}
 </style>
+<script type="application/json" id="claude-artifacts-manifest">{"permissions": ["full-access"]}</script>
 </head>
 <body>
 <header class="band">
@@ -334,6 +335,12 @@ st.view='prompts';
 const hv=location.hash.slice(1);if(['videos','prompts',...GV].includes(hv))st.view=hv;else if(location.hash)st.tag=fromHash();
 render();
 }
+</script>
+<script>
+(async()=>{try{if(!(window.claude&&window.claude.use))return;const d=await window.claude.use('desktop');if(!d||!d.app)return;
+ const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.fillStyle='#00463c';x.fillRect(0,0,256,256);
+ x.fillStyle='#e6f5c8';x.font='700 120px Inter, Arial, sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('PK',128,136);
+ x.fillStyle='#ff6f59';x.fillRect(40,200,176,14);await d.app.dock.setIcon(c.toDataURL('image/png'))}catch(_){}})();
 </script>
 <style>
 .hw-btn{font:600 14px Inter,sans-serif;min-height:40px;margin-top:12px;padding:0 16px;border-radius:999px;border:0;background:var(--lime);color:#00463c;cursor:pointer}
