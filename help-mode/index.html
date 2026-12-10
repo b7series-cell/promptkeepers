@@ -128,7 +128,18 @@ footer{color:var(--mute);font-size:14px;padding-top:0}
 .staronly{font:500 14px Inter,sans-serif;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .staronly[aria-pressed=true]{background:#fff3c4;color:#5a4300;border-color:#e0a800}
 @media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}.tright .hmenu{justify-content:flex-start}}
-@media(prefers-reduced-motion:reduce){.shelf div{transition:none}}
+@keyframes pk-up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes pk-in{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+@keyframes pk-open{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.grid.anim .card.tut{animation:pk-up .45s cubic-bezier(.2,.7,.2,1) both}
+.grid.anim .tut .steps li{animation:pk-in .4s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(.15s + var(--i,0)*90ms)}
+.tut{transition:box-shadow .25s,transform .25s}.tut:hover{box-shadow:0 10px 28px -14px rgba(0,70,60,.35);transform:translateY(-2px)}
+.tut .steps li{border-radius:6px;padding:4px 6px;margin-left:-6px;transition:background .2s}.tut .steps li:hover{background:light-dark(#f2f8ec,#1f2b1a)}
+.tut .ts{transition:transform .15s,background .15s}.tut .ts:hover{transform:scale(1.08);background:light-dark(#cfeaa6,#3c5230)}
+.tut details[open]>*:not(summary){animation:pk-open .3s ease both}
+.tut summary::before{content:"▸";display:inline-block;margin-right:6px;transition:transform .2s}.tut details[open] summary::before{transform:rotate(90deg)}
+.tut summary{list-style:none}.tut summary::-webkit-details-marker{display:none}
+@media(prefers-reduced-motion:reduce){.shelf div{transition:none}.grid.anim .card.tut,.grid.anim .tut .steps li,.tut details[open]>*{animation:none}.tut,.tut .ts,.tut summary::before{transition:none}.tut:hover{transform:none}}
 </style>
 <script type="application/json" id="claude-artifacts-manifest">{"permissions": ["full-access"]}</script>
 </head>
@@ -214,7 +225,7 @@ function tcard(x){
  ${w.prose?`<p style="margin:0">${md(w.prose)}</p>`:''}
  ${need.items.length?`<div><h3>You need</h3><ul>${need.items.map(i=>`<li>${md(i)}</li>`).join('')}</ul></div>`:''}
  ${x.cost?`<p class="cost" style="margin:0"><b>Cost:</b> ${md(x.cost)}</p>`:''}
- ${steps.items.length?`<div><h3>Steps</h3><ol class="steps">${steps.items.map(i=>`<li>${ts(i)}</li>`).join('')}</ol></div>`:''}
+ ${steps.items.length?`<div><h3>Steps</h3><ol class="steps">${steps.items.map((i,n)=>`<li style="--i:${n}">${ts(i)}</li>`).join('')}</ol></div>`:''}
  ${t.todos.length?`<div><h3>Try</h3><ul class="todo">${t.todos.map(z=>`<li class="${z.done?'done':''}">${md(z.text)}</li>`).join('')}</ul></div>`:''}
  ${tips.items.length?`<details><summary>Tips</summary><ul>${tips.items.map(i=>`<li>${md(i)}</li>`).join('')}</ul></details>`:''}
  ${o.prose?`<details><summary>Watch out</summary><p>${md(o.prose)}</p></details>`:''}
@@ -298,7 +309,9 @@ function applySort(list,get){
 {const N=JSON.parse(document.getElementById('ndata').textContent||'[]');
  document.getElementById('ngrid').innerHTML=N.map(n=>{const l=safeUrl(n.link);return `<article class="ncard${n.placeholder?' ph':''}">${n.placeholder?'<span class="nph">Coming soon</span>':''}<h3>${l?`<a href="${esc(l)}" target="_blank" rel="noopener">${esc(n.title)}</a>`:esc(n.title)}</h3><p>${md(n.summary)}</p>${n.source||n.date?`<div class="nmeta">${esc([n.source,n.date].filter(Boolean).join(' · '))}</div>`:''}</article>`}).join('');
  if(!N.length)document.getElementById('news').hidden=true;}
+let lastView=null;
 function render(){
+ grid.classList.toggle('anim',st.view!==lastView);lastView=st.view;
  const words=st.q.toLowerCase().split(/\s+/).filter(Boolean);
  const pv=st.view==='prompts';
  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===st.view));
