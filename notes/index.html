@@ -21,7 +21,7 @@
  <input id="nq" class="search nq" type="search" placeholder="Search notes" aria-label="Search notes">
 </div></header>
 <div class="doc container">
-<nav class="toc" aria-label="Notes on this page"><a href="#2026-12-09websites">Websites</a><a href="#2026-12-09audio">Audio</a></nav>
+<nav class="toc" aria-label="Notes on this page"><a href="#2026-12-09websites">Websites</a><a href="#2026-12-09audio">Audio</a><a href="#2026-12-11video">Video</a></nav>
 <main class="notes" id="notes">
 <article class="note" id="2026-12-09websites" data-file="notes/2026-12-09_websites.md"><div class="nview"><h2>Websites</h2><p class="nmeta">2026-12-09 <span class="tag">design</span> <span class="tag">websites</span> <span class="tag">skills</span></p><div class="nbody"><ul><li>Use <b>Impeccable</b> for existing website updates: <a href="https://github.com/pbakaus/impeccable">pbakaus/impeccable</a> (not installed yet)</li><li>Use <b>Hallmark</b> for new websites: <a href="https://github.com/Nutlope/hallmark">Nutlope/hallmark</a></li><li><b>Taste</b> builds new sites so they look professionally designed, not like an AI template: <a href="https://github.com/Leonxlnx/taste-skill">Leonxlnx/taste-skill</a></li><li><b>Playwright</b> tests pages in a browser, taking screenshots and checking them at phone and desktop sizes: <a href="https://github.com/microsoft/playwright-cli">microsoft/playwright-cli</a></li></ul></div></div><textarea class="nsrc" hidden># Websites
 
@@ -39,6 +39,24 @@
 
 - Use **VoiceStudio** for automated voices. It is its own Windows app, not a Claude skill: [debpalash/VoiceStudio](https://github.com/debpalash/VoiceStudio)
 - VoiceStudio&#x27;s audio models total about 10 GB, so leave room on disk.</textarea></article>
+<article class="note" id="2026-12-11video" data-file="notes/2026-12-11_video.md"><div class="nview"><h2>Video</h2><p class="nmeta">2026-12-11 <span class="tag">video</span> <span class="tag">skills</span> <span class="tag">ai-film</span></p><div class="nbody"><p>Video skill set (8, used from their files)</p>
+<ul><li><a href="https://github.com/wuwangzhang1216/DirectorSKILL">Cinematic Director</a>: genre playbooks, shot lists, image and video prompts.</li><li><a href="https://github.com/smixs/visual-skills">Nano Banana image prompts</a>: character sheets, storyboard grids, consistent faces.</li><li><a href="https://github.com/musegen/music-prompt-skill">Music prompts</a>: soundtrack cues for Suno or Udio.</li><li>From <a href="https://github.com/jtydhr88/screenwriting-skills">screenwriting-skills</a>:<ul><li>Workflow: story bible that carries between sessions.</li><li>Story structure: hook, twist and ending.</li><li>Character bios: background for cast sheets.</li><li>Scene craft: what each shot must accomplish.</li><li>Dialogue: short lines that fit the shot.</li></ul></li></ul></div></div><textarea class="nsrc" hidden># Video
+
+- **Date:** 2026-12-11
+- **Tags:** video, skills, ai-film
+- **Order:** 1
+
+Video skill set (8, used from their files)
+
+- [Cinematic Director](https://github.com/wuwangzhang1216/DirectorSKILL): genre playbooks, shot lists, image and video prompts.
+- [Nano Banana image prompts](https://github.com/smixs/visual-skills): character sheets, storyboard grids, consistent faces.
+- [Music prompts](https://github.com/musegen/music-prompt-skill): soundtrack cues for Suno or Udio.
+- From [screenwriting-skills](https://github.com/jtydhr88/screenwriting-skills):
+  - Workflow: story bible that carries between sessions.
+  - Story structure: hook, twist and ending.
+  - Character bios: background for cast sheets.
+  - Scene craft: what each shot must accomplish.
+  - Dialogue: short lines that fit the shot.</textarea></article>
 </main>
 </div>
 <footer class="foot-page"><div class="container"><p>Updated 2026-12-11. <a href="../">Back to the library</a>.</p></div></footer>
@@ -50,13 +68,13 @@ const inl=t=>esc(t).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*(.+?)\*
  .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,'<a href="$2">$1</a>')
  .replace(/(^|[^"'>])(https?:\/\/[^\s<]+)/g,'$1<a href="$2">$2</a>');
 function md(lines){let out=[],para=[],lst=null,code=null;
- const flush=()=>{if(para.length){out.push('<p>'+inl(para.join(' '))+'</p>');para=[]}if(lst){out.push('<'+lst[0]+'>'+lst[1].map(x=>'<li>'+x+'</li>').join('')+'</'+lst[0]+'>');lst=null}};
+ const flush=()=>{if(para.length){out.push('<p>'+inl(para.join(' '))+'</p>');para=[]}if(lst){out.push('<'+lst[0]+'>'+lst[1].map(x=>'<li>'+x[0]+(x[1].length?'<ul>'+x[1].map(y=>'<li>'+y+'</li>').join('')+'</ul>':'')+'</li>').join('')+'</'+lst[0]+'>');lst=null}};
  for(const ln of lines){if(code){if(ln.trim().startsWith('```')){out.push('<pre><code>'+esc(code.join('\n'))+'</code></pre>');code=null}else code.push(ln);continue}
   const s=ln.trim();if(s.startsWith('```')){flush();code=[];continue}if(!s){flush();continue}
   let h=s.match(/^(#{2,4})\s+(.*)$/),cb=s.match(/^[-*]\s+\[( |x|X)\]\s*(.*)$/),ul=s.match(/^[-*]\s+(.*)$/),ol=s.match(/^\d+\.\s+(.*)$/);
   if(h){flush();const n=Math.min(h[1].length+1,4);out.push(`<h${n}>${inl(h[2])}</h${n}>`)}
   else if(cb||ul||ol){if(para.length){out.push('<p>'+inl(para.join(' '))+'</p>');para=[]}const k=ol?'ol':'ul';if(!lst||lst[0]!==k){flush();lst=[k,[]]}
-   lst[1].push(cb?(cb[1].toLowerCase()==='x'?'☑ ':'☐ ')+inl(cb[2]):inl((ul||ol)[1]))}
+   const it=cb?(cb[1].toLowerCase()==='x'?'☑ ':'☐ ')+inl(cb[2]):inl((ul||ol)[1]);if(lst&&lst[1].length&&/^\s{2,}/.test(ln)){lst[1][lst[1].length-1][1].push(it);continue}lst[1].push([it,[]])}
   else if(s.startsWith('>')){flush();out.push('<blockquote>'+inl(s.replace(/^>\s*/,''))+'</blockquote>')}
   else{if(lst)flush();para.push(s)}}
  if(code)out.push('<pre><code>'+esc(code.join('\n'))+'</code></pre>');flush();return out.join('\n')}
