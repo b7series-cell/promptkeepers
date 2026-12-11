@@ -338,3 +338,14 @@ code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:v
 
 .tabnote{margin:0;padding:10px 0 0;font-size:15px;color:var(--muted);max-width:75ch}
 .tabnote::before{content:"";display:inline-block;width:10px;height:10px;margin-right:8px;background:var(--series);border:1.5px solid var(--ink);vertical-align:0}
+
+/* Tutorials animations (Bryant asked 2026-12-10). The reduced-motion rule above turns them off. */
+@keyframes pk-up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes pk-in{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+@keyframes pk-open{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.grid.anim .card.tut{animation:pk-up .45s cubic-bezier(.2,.7,.2,1) both}
+.card.tut.open>:is(.body,.foot){animation:pk-open .3s ease both}
+.card.tut.open .steps li{animation:pk-in .4s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(.1s + var(--i,0)*90ms)}
+.tut .steps li{padding:4px 6px;margin-left:-6px;transition:background .2s}.tut .steps li:hover{background:var(--series-soft)}
+.tut .ts{transition:transform .15s,background .15s}.tut .ts:hover{transform:scale(1.08)}
+.tut details[open]>*:not(summary){animation:pk-open .3s ease both}
