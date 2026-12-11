@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About | Prompt Keepers</title>
+<script>(function(){var t;try{t=localStorage.getItem('pk-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
+<meta name="description" content="Who keeps Prompt Keepers, a personal library for learning Claude and AI tools.">
+<link rel="canonical" href="https://promptkeepers.com/about/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="docpage blogpage">
+<header class="mast"><div class="container">
+ <a class="back" href="../">Back to the library</a><button class="hmb theme-btn" type="button" aria-label="Switch to the dark theme"></button>
+ <h1>About</h1>
+ <p class="sub">Who keeps this library, and why.</p>
+</div></header>
+<div class="container blogwrap">
+<main class="post">
+<p>I'm Bryant. Prompt Keepers is my personal library for learning Claude and AI tools.</p>
+<p>I save the videos, notes, prompts, tools and habits I learn from. Each entry says what it taught me. When a habit works for me, I write it up on the <a href="../blog/">blog</a>.</p>
+<ul><li><a href="../">The library</a>: sources, prompts, tools, habits and concepts.</li><li><a href="../guide/">The guide</a>: how to use the library and where to start with Claude.</li><li><a href="../notes/">My notes</a>: what I learn, newest first.</li><li><a href="../blog/">The blog</a>: short posts about working with Claude.</li></ul>
+</main>
+</div>
+<footer class="foot-page"><div class="container"><p><a href="../">Back to the library</a>.</p></div></footer>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "ProfilePage", "url": "https://promptkeepers.com/about/", "mainEntity": {"@type": "Person", "name": "Bryant", "url": "https://promptkeepers.com/about/"}}
+</script>
+<script>
+{const bs=document.querySelectorAll('.theme-btn'),de=document.documentElement;
+const sync=()=>{const d=de.dataset.theme==='dark';bs.forEach(b=>{b.setAttribute('aria-label',d?'Switch to the light theme':'Switch to the dark theme');b.title=d?'Switch to the light theme':'Switch to the dark theme'})};
+bs.forEach(b=>b.addEventListener('click',()=>{const n=de.dataset.theme==='dark'?'light':'dark';de.dataset.theme=n;try{localStorage.setItem('pk-theme',n)}catch(_){}sync()}));
+new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:['data-theme']});sync()}
+</script>
+</body>
+</html>

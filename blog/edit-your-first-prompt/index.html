@@ -6,6 +6,83 @@
 <title>Fix the prompt, not the reply | Prompt Keepers blog</title>
 <script>(function(){var t;try{t=localStorage.getItem('pk-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
 <meta name="description" content="When Claude gets it wrong, don&#x27;t send a correction. Edit your first message and send it again. Here is why that works better, and how to do it in the Claude app and in Claude Code.">
+<link rel="canonical" href="https://promptkeepers.com/blog/edit-your-first-prompt/">
+<meta name="author" content="Bryant">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Prompt Keepers">
+<meta property="og:title" content="Fix the prompt, not the reply">
+<meta property="og:description" content="When Claude gets it wrong, don&#x27;t send a correction. Edit your first message and send it again. Here is why that works better, and how to do it in the Claude app and in Claude Code.">
+<meta property="og:url" content="https://promptkeepers.com/blog/edit-your-first-prompt/">
+<meta property="og:image" content="https://promptkeepers.com/blog/img/edit-your-first-prompt.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="600">
+<meta property="og:image:alt" content="A first prompt with &quot;Keep it short and friendly&quot; added, and a short answer marked Nailed it.">
+<meta property="article:published_time" content="2026-12-11">
+<meta property="article:modified_time" content="2026-12-11">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "Fix the prompt, not the reply",
+ "description": "When Claude gets it wrong, don't send a correction. Edit your first message and send it again. Here is why that works better, and how to do it in the Claude app and in Claude Code.",
+ "image": "https://promptkeepers.com/blog/img/edit-your-first-prompt.png",
+ "url": "https://promptkeepers.com/blog/edit-your-first-prompt/",
+ "mainEntityOfPage": "https://promptkeepers.com/blog/edit-your-first-prompt/",
+ "datePublished": "2026-12-11",
+ "dateModified": "2026-12-11",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "name": "Bryant",
+  "url": "https://promptkeepers.com/about/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Prompt Keepers",
+  "url": "https://promptkeepers.com/"
+ },
+ "keywords": [
+  "prompting",
+  "Claude",
+  "Claude Code",
+  "context window",
+  "ASD-STE100"
+ ],
+ "citation": [
+  "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+  "https://code.claude.com/docs/en/checkpointing",
+  "https://en.wikipedia.org/wiki/Simplified_Technical_English",
+  "https://www.youtube.com/shorts/1WZUSkHyEfE"
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Prompt Keepers",
+   "item": "https://promptkeepers.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Blog",
+   "item": "https://promptkeepers.com/blog/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Fix the prompt, not the reply",
+   "item": "https://promptkeepers.com/blog/edit-your-first-prompt/"
+  }
+ ]
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
@@ -16,15 +93,18 @@
  <a class="back" href="../">Back to the blog</a><button class="hmb theme-btn" type="button" aria-label="Switch to the dark theme"></button>
  <h1>Fix the prompt, not the reply</h1>
  <p class="sub">When Claude gets it wrong, don't send a correction. Edit your first message and send it again. Here is why that works better, and how to do it in the Claude app and in Claude Code.</p>
- <p class="nmeta postmeta">2026-12-11 <span class="tag">prompting</span> <span class="tag">habits</span> <span class="tag">context</span> <span class="tag">asd-ste100</span></p>
+ <p class="nmeta postmeta">By <a href="../../about/">Bryant</a> · 2026-12-11 <span class="tag">prompting</span> <span class="tag">habits</span> <span class="tag">context</span> <span class="tag">asd-ste100</span></p>
 </div></header>
 <figure class="hero container"><img src="../img/edit-your-first-prompt.svg" alt="Animation: a pencil adds &quot;Keep it short and friendly&quot; to the first prompt, and a short, correct answer replaces a long, wrong answer." width="1200" height="600"></figure>
 <div class="doc container">
-<nav class="toc" aria-label="In this post"><a href="#claude-rereads-the-whole-chat-every-time">Claude rereads the whole chat every time</a><a href="#long-chats-can-make-answers-worse">Long chats can make answers worse</a><a href="#an-edit-gives-claude-one-clear-request">An edit gives Claude one clear request</a><a href="#how-to-edit-your-first-prompt">How to edit your first prompt</a><a href="#when-a-quick-reply-is-fine">When a quick reply is fine</a><a href="#try-it-once">Try it once</a><a href="#a-note-on-how-this-post-is-written">A note on how this post is written</a><a href="#sources">Sources</a></nav>
+<nav class="toc" aria-label="In this post"><a href="#what-changed-for-me">What changed for me</a><a href="#claude-rereads-the-whole-chat-every-time">Claude rereads the whole chat every time</a><a href="#long-chats-can-make-answers-worse">Long chats can make answers worse</a><a href="#an-edit-gives-claude-one-clear-request">An edit gives Claude one clear request</a><a href="#how-to-edit-your-first-prompt">How to edit your first prompt</a><a href="#when-a-quick-reply-is-fine">When a quick reply is fine</a><a href="#try-it-once">Try it once</a><a href="#faq">FAQ</a><a href="#a-note-on-how-this-post-is-written">A note on how this post is written</a><a href="#sources">Sources</a></nav>
 <main class="post">
+<p><b>Quick answer:</b> Should you send a correction or edit your first prompt? Edit the first prompt when Claude misunderstood the task. Send a quick reply only when the answer is good and you want the next step.</p>
 <p>You ask Claude for something. The answer is close, but not right. Maybe the tone is off. Maybe Claude skipped the part you cared about most.</p>
 <p>Most people then send a correction: "No, I meant...". The next answer is still a bit off, so they send another one. Five messages later, the result is good. But the good request is now spread over five messages.</p>
 <p>There is a better way. Go back to your first message. Change it so it says everything you want. Then send it again.</p>
+<h2 id="what-changed-for-me">What changed for me</h2>
+<p>I used to fix answers by sending new prompts with corrections. Now I edit my first prompt and send it again. Claude seems to get the point better. The rest of this post explains why that works.</p>
 <h2 id="claude-rereads-the-whole-chat-every-time">Claude rereads the whole chat every time</h2>
 <p>Claude doesn't hold your chat in its head between messages. Each time you send a message, Claude reads the whole chat again from the start. Anthropic's docs say this directly: every message and every answer stays in the context window, and the full history goes in again with each new message.</p>
 <p>So the wrong answer never goes away. When you send "No, make it shorter and friendlier", Claude has three things to work from:</p>
@@ -38,6 +118,8 @@
 <h2 id="an-edit-gives-claude-one-clear-request">An edit gives Claude one clear request</h2>
 <p>When you edit the first message, Claude never sees the wrong answer. It sees one clear request with everything it needs. There are no patches to compare.</p>
 <p>You also end up with a better prompt. If you only send corrections, the full request never exists in one place. If you fix the first message, it does. You can copy it, save it and use it again. That is how the prompts on the <a href="../../#prompts">Prompts tab</a> got good.</p>
+<p><b>An example.</b> This is the one in the animation at the top. The first prompt says "Write a welcome email for new members." Claude writes a long, stiff email.</p>
+<ul><li><b>Correction route:</b> you send "Make it shorter", then "Make it friendlier". That is three prompts, and the wrong email stays in the chat.</li><li><b>Edit route:</b> you change the first prompt to "Write a welcome email for new members. Keep it short and friendly." That is one prompt, and Claude never sees the long email.</li></ul>
 <p>An edit also shows you what you left out. Do you keep telling Claude the same thing? For example: "keep it under 200 words" or "this is for beginners". Then that line belongs in your first prompt.</p>
 <h2 id="how-to-edit-your-first-prompt">How to edit your first prompt</h2>
 <p><b>In the Claude app or claude.ai:</b></p>
@@ -47,6 +129,8 @@
 <ol><li>Make sure the prompt box is empty.</li><li>Press <code>Esc</code> twice, or type <code>/rewind</code>.</li><li>Pick the message you want to go back to.</li><li>Select <i>Restore conversation</i>. Claude Code puts your old prompt back in the box.</li><li>Change the prompt, then send it.</li></ol>
 <p>Did Claude already change files you don't want? Select <i>Restore code and conversation</i> instead. That also undoes those file changes.</p>
 <p><b>Watch out:</b> rewind only undoes changes that Claude made with its own file tools. Keep using Git for anything important.</p>
+<p><b>Chat too long, but you want to keep it?</b> In the same menu, select <i>Summarize from here</i>. Claude Code shrinks the messages after that point into a short summary. This frees space and keeps your first instructions as they are.</p>
+<p><b>In the VS Code extension:</b> hover over a message and select its rewind button. Then pick an option, for example <i>Fork session from here</i>.</p>
 <h2 id="when-a-quick-reply-is-fine">When a quick reply is fine</h2>
 <p>You don't need to edit every time. A quick reply is the right call when:</p>
 <ul><li>The answer is good and you want the next step. For example: "Now write the intro".</li><li>You want a small change you couldn't have known at the start. For example: "Try a warmer color".</li><li>The chat holds a lot of good work that you want to keep.</li></ul>
@@ -55,18 +139,23 @@
 <h2 id="try-it-once">Try it once</h2>
 <p>Next time an answer misses, don't reply. Go back to your first message. Add the one thing you left out. Send it again. Then compare the result with what you usually get after three corrections.</p>
 <p>This post grew out of the habit card <i>Fix the first prompt, don't pile on follow-ups</i> on the <a href="../../#habits">Habits tab</a>.</p>
+<h2 id="faq">FAQ</h2>
+<h3>Does editing a prompt delete the old answer?</h3>
+<p>No. In the Claude app, your old version stays. Use the small arrows under your message to switch between versions.</p>
+<h3>Does /rewind undo file changes in Claude Code?</h3>
+<p>Only if you select Restore code and conversation, or Restore code. Rewind undoes the changes that Claude made with its own file tools. It doesn't undo a file that only Bash commands changed, so keep using Git.</p>
+<h3>When should I start a new chat instead?</h3>
+<p>Start a new chat when a long session goes in circles and one edit doesn't fix it. Ask Claude to write a handoff file first. Then start a fresh chat with that file.</p>
+<h3>Should I ever send a correction instead of editing?</h3>
+<p>Yes. Send a quick reply when the answer is good and you want the next step, or when you want a small change you couldn't have known at the start.</p>
 <h2 id="a-note-on-how-this-post-is-written">A note on how this post is written</h2>
-<p>This post uses about 80% of the ASD-STE100 style. ASD-STE100 is also called Simplified Technical English (STE).</p>
-<p>The European aerospace industry made STE in the 1980s for aircraft maintenance manuals. Many mechanics don't speak English as their first language, and STE helps them read the manuals correctly. Its main rules:</p>
-<ul><li>Keep sentences short: at most 20 words for an instruction, 25 for a description.</li><li>Give each word one meaning.</li><li>Use the active voice.</li><li>Put one instruction in each step.</li></ul>
-<p><b>Why 80%?</b> An earlier version of this post followed STE strictly. It was very clear, but it read like a manual. So we relaxed it a little. The sentences are still short and the steps are still numbered. But we allow contractions ("don't"), a few everyday words, and a friendlier tone.</p>
-<p><b>Why STE at all?</b></p>
-<ol><li><b>It is easy to read.</b> Most sentences carry one idea. You can skim the post fast, and it translates well.</li><li><b>It shows a prompt from this library.</b> You can tell Claude to "answer using ASD-STE100". Claude knows the standard, so a short name brings a full set of rules. Add "about 80% of" for the softer version you are reading now. The <a href="../../#prompts">Prompts tab</a> has this prompt.</li><li><b>It matches the library Guide,</b> which also uses STE.</li></ol>
+<p>This post uses about 80% of the ASD-STE100 style, also called Simplified Technical English (STE). I got the idea from <a href="https://www.youtube.com/shorts/1WZUSkHyEfE">a short video by xajeel</a>. STE was made in the 1980s for aircraft maintenance manuals. Its main rules: short sentences, one meaning per word, active voice, and one instruction per step.</p>
+<p>Strict STE read like a manual, so I relaxed it to allow contractions and a friendlier tone. You can use it too: tell Claude to "answer using about 80% of ASD-STE100". The <a href="../../#prompts">Prompts tab</a> has this prompt.</p>
 <h2 id="sources">Sources</h2>
-<ul><li>Anthropic docs: <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Context windows</a> (how the chat grows with each message, and context rot)</li><li>Claude Code docs: <a href="https://code.claude.com/docs/en/checkpointing">Checkpointing</a> (<code>Esc</code> twice and <code>/rewind</code>)</li><li><a href="https://en.wikipedia.org/wiki/Simplified_Technical_English">Simplified Technical English</a> (the STE rules and history)</li></ul>
+<ul><li>Anthropic docs: <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Context windows</a> (how the chat grows with each message, and context rot)</li><li>Claude Code docs: <a href="https://code.claude.com/docs/en/checkpointing">Checkpointing</a> (<code>Esc</code> twice and <code>/rewind</code>)</li><li><a href="https://en.wikipedia.org/wiki/Simplified_Technical_English">Simplified Technical English</a> (the STE rules and history)</li><li>xajeel on YouTube: <a href="https://www.youtube.com/shorts/1WZUSkHyEfE">Make Your AI Explain Things Simply (ASD-STE100 prompt trick)</a> (where the idea to use STE came from)</li></ul>
 </main>
 </div>
-<footer class="foot-page"><div class="container"><p>Updated 2026-12-11. <a href="../">More posts</a> · <a href="../../">Back to the library</a>.</p></div></footer>
+<footer class="foot-page"><div class="container"><p>Updated 2026-12-11. <a href="../">More posts</a> · <a href="../../about/">About</a> · <a href="../../">Back to the library</a>.</p></div></footer>
 <script>
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const t=document.getElementById(a.getAttribute('href').slice(1));if(!t)return;e.preventDefault();
 const y=t.getBoundingClientRect().top+scrollY-16,s=scrollY,d=y-s,T=matchMedia('(prefers-reduced-motion: reduce)').matches?0:600,t0=performance.now();
@@ -77,6 +166,46 @@ const step=n=>{const k=T?Math.min(1,(n-t0)/T):1,ease=k<.5?2*k*k:1-Math.pow(-2*k+
 const sync=()=>{const d=de.dataset.theme==='dark';bs.forEach(b=>{b.setAttribute('aria-label',d?'Switch to the light theme':'Switch to the dark theme');b.title=d?'Switch to the light theme':'Switch to the dark theme'})};
 bs.forEach(b=>b.addEventListener('click',()=>{const n=de.dataset.theme==='dark'?'light':'dark';de.dataset.theme=n;try{localStorage.setItem('pk-theme',n)}catch(_){}sync()}));
 new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:['data-theme']});sync()}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Does editing a prompt delete the old answer?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. In the Claude app, your old version stays. Use the small arrows under your message to switch between versions."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does /rewind undo file changes in Claude Code?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Only if you select Restore code and conversation, or Restore code. Rewind undoes the changes that Claude made with its own file tools. It doesn't undo a file that only Bash commands changed, so keep using Git."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "When should I start a new chat instead?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Start a new chat when a long session goes in circles and one edit doesn't fix it. Ask Claude to write a handoff file first. Then start a fresh chat with that file."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should I ever send a correction instead of editing?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Send a quick reply when the answer is good and you want the next step, or when you want a small change you couldn't have known at the start."
+   }
+  }
+ ]
+}
 </script>
 </body>
 </html>
