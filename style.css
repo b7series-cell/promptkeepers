@@ -18,6 +18,7 @@ body:has(.tabs [data-v=habits][aria-selected=true]){--series:var(--c-habits)}
 body:has(.tabs [data-v=concepts][aria-selected=true]){--series:var(--c-concepts)}
 .docpage{--series:var(--c-sources)}
 .notespage{--series:var(--c-habits)}
+.blogpage{--series:var(--c-concepts)}
 
 *,*::before,*::after{box-sizing:border-box}
 html,body{overflow-x:clip}
@@ -225,6 +226,19 @@ code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:v
 .note .tag:hover{background:var(--card);border-color:var(--hair)}
 .note pre{padding:12px 14px;background:var(--paper-2);border-radius:var(--r);overflow:auto}
 .note blockquote{margin:10px 0;padding:8px 14px;background:var(--series-soft);border:1.5px solid var(--hair);border-radius:var(--r)}
+.postmeta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:14px;font-size:14px}
+.postmeta .tag{display:inline-block;min-height:0;padding:1px 8px;cursor:default;background:var(--card)}
+.blogpage .sub{max-width:62ch}
+.doc main.post{max-width:64ch;font-size:17px;line-height:1.65}
+.post h2{margin-top:40px;padding-top:24px;border-top:2px solid var(--ink)}
+.post h2:first-child{margin-top:0;padding-top:0;border-top:0}
+.post p,.post li{margin:12px 0}
+.post code{padding:1px 5px;background:var(--paper-2);border-radius:var(--r);font-size:.92em}
+.post a{text-decoration-color:var(--series-deep);text-decoration-thickness:2px}
+.blogwrap{padding-top:32px;padding-bottom:56px}
+.posts{max-width:68ch}
+.postcard h2 a{text-decoration:none}
+.postcard h2 a:hover{text-decoration:underline}
 .nbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:12px}
 .nbtn{min-height:40px;padding:0 16px;border:2px solid var(--ink);border-radius:var(--r);background:var(--card);font-weight:700;cursor:pointer}
 .nbtn:hover{background:var(--ink);color:var(--on-ink)}

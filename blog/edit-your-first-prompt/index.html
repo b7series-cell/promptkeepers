@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fix the prompt, not the reply | Prompt Keepers blog</title>
+<script>(function(){var t;try{t=localStorage.getItem('pk-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
+<meta name="description" content="When Claude misses, go back and edit your first message instead of sending a correction. Here is why that works better, and how to do it in the Claude app and in Claude Code.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="docpage blogpage">
+<header class="mast"><div class="container">
+ <a class="back" href="../">Back to the blog</a><button class="hmb theme-btn" type="button" aria-label="Switch to the dark theme"></button>
+ <h1>Fix the prompt, not the reply</h1>
+ <p class="sub">When Claude misses, go back and edit your first message instead of sending a correction. Here is why that works better, and how to do it in the Claude app and in Claude Code.</p>
+ <p class="nmeta postmeta">2026-12-11 <span class="tag">prompting</span> <span class="tag">habits</span> <span class="tag">context</span></p>
+</div></header>
+<div class="doc container">
+<nav class="toc" aria-label="In this post"><a href="#claude-rereads-the-whole-chat-every-time">Claude rereads the whole chat every time</a><a href="#long-chats-get-worse-not-better">Long chats get worse, not better</a><a href="#editing-gives-claude-one-clean-brief">Editing gives Claude one clean brief</a><a href="#how-to-do-it">How to do it</a><a href="#when-a-quick-reply-is-fine">When a quick reply is fine</a><a href="#try-it-once">Try it once</a><a href="#sources">Sources</a></nav>
+<main class="post">
+<p>You ask Claude for something. The answer comes back close, but wrong. Maybe it used the wrong tone, or skipped the part you cared about most. The natural move is to type a reply: "No, I meant..."</p>
+<p>Then the next answer is a bit off too, so you send another fix. Five messages later you have something that works, buried under a pile of patches.</p>
+<p>There is a better move. Scroll up, edit your first message so it says what you actually wanted, and send it again.</p>
+<h2 id="claude-rereads-the-whole-chat-every-time">Claude rereads the whole chat every time</h2>
+<p>Claude doesn't carry your chat around in its head between messages. Each time you send something, it reads the entire conversation from the top: your first prompt, its first answer, your correction, its second answer, and so on. Anthropic's docs describe it this way: every message and reply stays in the context window, and the whole history goes in again with each new message.</p>
+<p>That means the wrong answer never goes away. When you send "No, make it shorter and friendlier," Claude now has three things to work from:</p>
+<ul><li>your original request, which didn't say short or friendly</li><li>its long, stiff first attempt</li><li>your correction</li></ul>
+<p>It has to work out which parts still count. Usually it does fine. But the bad draft is sitting right there, and the next answer tends to be a tweaked copy of it instead of a fresh start.</p>
+<h2 id="long-chats-get-worse-not-better">Long chats get worse, not better</h2>
+<p>Every correction also makes the conversation longer. Anthropic's docs are direct about this: "more context isn't automatically better. As token count grows, accuracy and recall degrade," something they call <i>context rot</i>.</p>
+<p>So each "no, I meant..." costs you twice. It keeps the mistake in view, and it adds more text for Claude to sort through. In a long working session, that is a big part of why Claude starts repeating old mistakes or forgetting things you said earlier.</p>
+<h2 id="editing-gives-claude-one-clean-brief">Editing gives Claude one clean brief</h2>
+<p>When you edit the first message instead, Claude answers as if the miss never happened. It sees one clear request with everything you need, and nothing else. No wrong draft to anchor on, no trail of patches to reconcile.</p>
+<p>You also end up with a better prompt. If you only fix things in follow-ups, the good version of your request never exists in one place. If you fix the original, you can copy it, save it, and reuse it next time. That is how most of the prompts on the <a href="../../#prompts">Prompts tab</a> got good.</p>
+<p>It also helps you notice what you left out. If you keep having to tell Claude the same thing ("keep it under 200 words", "this is for beginners"), that line belongs in the first prompt.</p>
+<h2 id="how-to-do-it">How to do it</h2>
+<p><b>In the Claude app or claude.ai:</b> hover over your message and select the pencil icon to edit it. Change the text and save. Claude writes a new answer from that point. The old version isn't lost: small arrows under the message let you flip between versions.</p>
+<p><b>In Claude Code:</b> press <code>Esc</code> twice with an empty prompt box, or type <code>/rewind</code>. Pick the message you want to go back to. <i>Restore conversation</i> goes back to that point and puts your original prompt back in the box, ready to edit. If Claude already changed files you don't want, <i>Restore code and conversation</i> undoes those edits too. One catch: rewind only undoes changes Claude made with its own file tools, so keep using Git for anything important.</p>
+<h2 id="when-a-quick-reply-is-fine">When a quick reply is fine</h2>
+<p>This isn't a rule for every message. A follow-up is the right call when:</p>
+<ul><li>the answer is good and you want the next step ("now write the intro")</li><li>it's a small taste change you couldn't have known up front ("try a warmer color")</li><li>the chat has built up a lot of useful work you don't want to throw away</li></ul>
+<p>The edit habit is for when Claude misunderstood the task itself. If you catch yourself typing "no, I meant", that's the signal to scroll up instead.</p>
+<p>And if a session has run long and keeps going in circles, editing one message may not be enough. That's when to ask Claude for a handoff file and start a fresh chat. The <a href="../../#habits">Habits tab</a> has a card for that too.</p>
+<h2 id="try-it-once">Try it once</h2>
+<p>Next time an answer misses, don't reply. Go back to your first message, add the one thing that was missing, and send it again. Compare the result with what you usually get after three corrections.</p>
+<p>This post grew out of the habit card <i>Fix the first prompt, don't pile on follow-ups</i> on the <a href="../../#habits">Habits tab</a>.</p>
+<h2 id="sources">Sources</h2>
+<ul><li>Anthropic docs: <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Context windows</a> (how the conversation builds up each turn, and context rot)</li><li>Claude Code docs: <a href="https://code.claude.com/docs/en/checkpointing">Checkpointing</a> (<code>Esc</code> twice and <code>/rewind</code>)</li></ul>
+</main>
+</div>
+<footer class="foot-page"><div class="container"><p>Updated 2026-12-11. <a href="../">More posts</a> · <a href="../../">Back to the library</a>.</p></div></footer>
+<script>
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const t=document.getElementById(a.getAttribute('href').slice(1));if(!t)return;e.preventDefault();
+const y=t.getBoundingClientRect().top+scrollY-16,s=scrollY,d=y-s,T=matchMedia('(prefers-reduced-motion: reduce)').matches?0:600,t0=performance.now();
+const step=n=>{const k=T?Math.min(1,(n-t0)/T):1,ease=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;scrollTo({top:s+d*ease,behavior:'instant'});if(k<1)requestAnimationFrame(step);else history.replaceState(null,'','#'+t.id)};requestAnimationFrame(step)});
+</script>
+<script>
+{const bs=document.querySelectorAll('.theme-btn'),de=document.documentElement;
+const sync=()=>{const d=de.dataset.theme==='dark';bs.forEach(b=>{b.setAttribute('aria-label',d?'Switch to the light theme':'Switch to the dark theme');b.title=d?'Switch to the light theme':'Switch to the dark theme'})};
+bs.forEach(b=>b.addEventListener('click',()=>{const n=de.dataset.theme==='dark'?'light':'dark';de.dataset.theme=n;try{localStorage.setItem('pk-theme',n)}catch(_){}sync()}));
+new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:['data-theme']});sync()}
+</script>
+</body>
+</html>
