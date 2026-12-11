@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blog | Claude Learning Library</title>
+<script>(function(){var t;try{t=localStorage.getItem('pk-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
+<meta name="description" content="Short posts about working with Claude, from the Claude learning library.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="docpage blogpage">
+<header class="mast"><div class="container">
+ <a class="back" href="../">Back to the library</a><button class="hmb theme-btn" type="button" aria-label="Switch to the dark theme"></button>
+ <h1>Blog</h1>
+ <p class="sub">Short posts about working with Claude: what works, why, and how to try it. Newest first.</p>
+</div></header>
+<div class="container blogwrap">
+<main class="notes posts">
+<article class="note postcard"><h2><a href="edit-your-first-prompt/">Fix the prompt, not the reply</a></h2><p class="nmeta">2026-12-11 <span class="tag">prompting</span> <span class="tag">habits</span> <span class="tag">context</span></p><p>When Claude misses, go back and edit your first message instead of sending a correction. Here is why that works better, and how to do it in the Claude app and in Claude Code.</p><p><a class="go" href="edit-your-first-prompt/">Read the post</a></p></article>
+</main>
+</div>
+<footer class="foot-page"><div class="container"><p>Updated 2026-12-11. <a href="../">Back to the library</a>.</p></div></footer>
+<script>
+{const bs=document.querySelectorAll('.theme-btn'),de=document.documentElement;
+const sync=()=>{const d=de.dataset.theme==='dark';bs.forEach(b=>{b.setAttribute('aria-label',d?'Switch to the light theme':'Switch to the dark theme');b.title=d?'Switch to the light theme':'Switch to the dark theme'})};
+bs.forEach(b=>b.addEventListener('click',()=>{const n=de.dataset.theme==='dark'?'light':'dark';de.dataset.theme=n;try{localStorage.setItem('pk-theme',n)}catch(_){}sync()}));
+new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:['data-theme']});sync()}
+</script>
+</body>
+</html>
