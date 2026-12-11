@@ -1,0 +1,14 @@
+# Prompt Keepers
+
+> A personal library for learning Claude and AI tools, kept by Bryant: sources, prompts, tools, habits and concepts, each with what it taught. Written in plain, short sentences (about 80% of the ASD-STE100 style).
+
+## Blog
+
+- [Fix the prompt, not the reply](https://promptkeepers.com/blog/edit-your-first-prompt/): When Claude gets an answer wrong, edit your first message and send it again instead of sending corrections. Explains why (the whole chat is reread each turn; context rot) and gives steps for the Claude app and Claude Code (Esc twice or /rewind).
+
+## Pages
+
+- [Library](https://promptkeepers.com/): Every video, note and file saved while learning Claude, with what each one taught.
+- [Guide](https://promptkeepers.com/guide/): How to use the library and where to start with Claude.
+- [Notes](https://promptkeepers.com/notes/): Bryant's own notes while learning Claude, newest first.
+- [About](https://promptkeepers.com/about/): Who keeps the library and why.
