@@ -235,6 +235,10 @@ code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:v
 .post p,.post li{margin:12px 0}
 .post code{padding:1px 5px;background:var(--paper-2);border-radius:var(--r);font-size:.92em}
 .post a{text-decoration-color:var(--series-deep);text-decoration-thickness:2px}
+.hero{margin-top:32px}
+.hero img,.postcard .thumb img{display:block;width:100%;height:auto;border:2px solid var(--ink);border-radius:var(--r);box-shadow:8px 8px 0 var(--ink);background:var(--series)}
+.hero img{max-width:960px}
+.postcard .thumb{display:block;margin-bottom:18px}
 .blogwrap{padding-top:32px;padding-bottom:56px}
 .posts{max-width:68ch}
 .postcard h2 a{text-decoration:none}

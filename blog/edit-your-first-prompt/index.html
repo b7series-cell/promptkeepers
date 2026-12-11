@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fix the prompt, not the reply | Prompt Keepers blog</title>
 <script>(function(){var t;try{t=localStorage.getItem('pk-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
-<meta name="description" content="When Claude misses, go back and edit your first message instead of sending a correction. Here is why that works better, and how to do it in the Claude app and in Claude Code.">
+<meta name="description" content="When Claude gives a wrong answer, do not send a correction. Edit your first message and send it again. This post tells you why, and how to do it in the Claude app and in Claude Code.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
@@ -15,40 +15,55 @@
 <header class="mast"><div class="container">
  <a class="back" href="../">Back to the blog</a><button class="hmb theme-btn" type="button" aria-label="Switch to the dark theme"></button>
  <h1>Fix the prompt, not the reply</h1>
- <p class="sub">When Claude misses, go back and edit your first message instead of sending a correction. Here is why that works better, and how to do it in the Claude app and in Claude Code.</p>
- <p class="nmeta postmeta">2026-12-11 <span class="tag">prompting</span> <span class="tag">habits</span> <span class="tag">context</span></p>
+ <p class="sub">When Claude gives a wrong answer, do not send a correction. Edit your first message and send it again. This post tells you why, and how to do it in the Claude app and in Claude Code.</p>
+ <p class="nmeta postmeta">2026-12-11 <span class="tag">prompting</span> <span class="tag">habits</span> <span class="tag">context</span> <span class="tag">asd-ste100</span></p>
 </div></header>
+<figure class="hero container"><img src="../img/edit-your-first-prompt.svg" alt="Animation: a pencil adds &quot;Keep it short and friendly&quot; to the first prompt, and a short, correct answer replaces a long, wrong answer." width="1200" height="600"></figure>
 <div class="doc container">
-<nav class="toc" aria-label="In this post"><a href="#claude-rereads-the-whole-chat-every-time">Claude rereads the whole chat every time</a><a href="#long-chats-get-worse-not-better">Long chats get worse, not better</a><a href="#editing-gives-claude-one-clean-brief">Editing gives Claude one clean brief</a><a href="#how-to-do-it">How to do it</a><a href="#when-a-quick-reply-is-fine">When a quick reply is fine</a><a href="#try-it-once">Try it once</a><a href="#sources">Sources</a></nav>
+<nav class="toc" aria-label="In this post"><a href="#claude-reads-all-of-the-chat-each-time">Claude reads all of the chat each time</a><a href="#a-long-chat-can-make-the-answers-worse">A long chat can make the answers worse</a><a href="#an-edit-gives-claude-one-clear-request">An edit gives Claude one clear request</a><a href="#how-to-edit-your-first-prompt">How to edit your first prompt</a><a href="#when-a-short-reply-is-correct">When a short reply is correct</a><a href="#do-this-one-time">Do this one time</a><a href="#why-this-post-uses-asd-ste100">Why this post uses ASD-STE100</a><a href="#sources">Sources</a></nav>
 <main class="post">
-<p>You ask Claude for something. The answer comes back close, but wrong. Maybe it used the wrong tone, or skipped the part you cared about most. The natural move is to type a reply: "No, I meant..."</p>
-<p>Then the next answer is a bit off too, so you send another fix. Five messages later you have something that works, buried under a pile of patches.</p>
-<p>There is a better move. Scroll up, edit your first message so it says what you actually wanted, and send it again.</p>
-<h2 id="claude-rereads-the-whole-chat-every-time">Claude rereads the whole chat every time</h2>
-<p>Claude doesn't carry your chat around in its head between messages. Each time you send something, it reads the entire conversation from the top: your first prompt, its first answer, your correction, its second answer, and so on. Anthropic's docs describe it this way: every message and reply stays in the context window, and the whole history goes in again with each new message.</p>
-<p>That means the wrong answer never goes away. When you send "No, make it shorter and friendlier," Claude now has three things to work from:</p>
-<ul><li>your original request, which didn't say short or friendly</li><li>its long, stiff first attempt</li><li>your correction</li></ul>
-<p>It has to work out which parts still count. Usually it does fine. But the bad draft is sitting right there, and the next answer tends to be a tweaked copy of it instead of a fresh start.</p>
-<h2 id="long-chats-get-worse-not-better">Long chats get worse, not better</h2>
-<p>Every correction also makes the conversation longer. Anthropic's docs are direct about this: "more context isn't automatically better. As token count grows, accuracy and recall degrade," something they call <i>context rot</i>.</p>
-<p>So each "no, I meant..." costs you twice. It keeps the mistake in view, and it adds more text for Claude to sort through. In a long working session, that is a big part of why Claude starts repeating old mistakes or forgetting things you said earlier.</p>
-<h2 id="editing-gives-claude-one-clean-brief">Editing gives Claude one clean brief</h2>
-<p>When you edit the first message instead, Claude answers as if the miss never happened. It sees one clear request with everything you need, and nothing else. No wrong draft to anchor on, no trail of patches to reconcile.</p>
-<p>You also end up with a better prompt. If you only fix things in follow-ups, the good version of your request never exists in one place. If you fix the original, you can copy it, save it, and reuse it next time. That is how most of the prompts on the <a href="../../#prompts">Prompts tab</a> got good.</p>
-<p>It also helps you notice what you left out. If you keep having to tell Claude the same thing ("keep it under 200 words", "this is for beginners"), that line belongs in the first prompt.</p>
-<h2 id="how-to-do-it">How to do it</h2>
-<p><b>In the Claude app or claude.ai:</b> hover over your message and select the pencil icon to edit it. Change the text and save. Claude writes a new answer from that point. The old version isn't lost: small arrows under the message let you flip between versions.</p>
-<p><b>In Claude Code:</b> press <code>Esc</code> twice with an empty prompt box, or type <code>/rewind</code>. Pick the message you want to go back to. <i>Restore conversation</i> goes back to that point and puts your original prompt back in the box, ready to edit. If Claude already changed files you don't want, <i>Restore code and conversation</i> undoes those edits too. One catch: rewind only undoes changes Claude made with its own file tools, so keep using Git for anything important.</p>
-<h2 id="when-a-quick-reply-is-fine">When a quick reply is fine</h2>
-<p>This isn't a rule for every message. A follow-up is the right call when:</p>
-<ul><li>the answer is good and you want the next step ("now write the intro")</li><li>it's a small taste change you couldn't have known up front ("try a warmer color")</li><li>the chat has built up a lot of useful work you don't want to throw away</li></ul>
-<p>The edit habit is for when Claude misunderstood the task itself. If you catch yourself typing "no, I meant", that's the signal to scroll up instead.</p>
-<p>And if a session has run long and keeps going in circles, editing one message may not be enough. That's when to ask Claude for a handoff file and start a fresh chat. The <a href="../../#habits">Habits tab</a> has a card for that too.</p>
-<h2 id="try-it-once">Try it once</h2>
-<p>Next time an answer misses, don't reply. Go back to your first message, add the one thing that was missing, and send it again. Compare the result with what you usually get after three corrections.</p>
-<p>This post grew out of the habit card <i>Fix the first prompt, don't pile on follow-ups</i> on the <a href="../../#habits">Habits tab</a>.</p>
+<p>You ask Claude for a task. The answer is almost correct, but not fully correct. Maybe the tone is wrong. Maybe Claude did not do the most important part.</p>
+<p>Most people then send a correction: "No, I meant...". The next answer is also not fully correct, so they send a second correction. After five messages, the result is good. But the good request is in five different messages.</p>
+<p>There is a better method. Go back to your first message. Change it so that it tells Claude all that you want. Then send it again.</p>
+<h2 id="claude-reads-all-of-the-chat-each-time">Claude reads all of the chat each time</h2>
+<p>Claude does not keep the chat in its memory between messages. Each time that you send a message, Claude reads all of the chat again from the start. Anthropic's documentation tells you this: each message and each answer stays in the context window. All of the history goes in again with each new message.</p>
+<p>Thus the wrong answer stays in the chat. After you send "No, make it shorter and friendlier", Claude must use three items:</p>
+<ul><li>Your first request. It did not tell Claude "short" or "friendly".</li><li>The first answer. It is long and not friendly.</li><li>Your correction.</li></ul>
+<p>Claude must find which parts are still important. Usually, Claude does this well. But the wrong answer is still there. Thus the next answer is frequently a changed copy of the wrong answer. It is not a new answer.</p>
+<h2 id="a-long-chat-can-make-the-answers-worse">A long chat can make the answers worse</h2>
+<p>Each correction also makes the chat longer. Anthropic's documentation tells you this: "more context isn't automatically better. As token count grows, accuracy and recall degrade". Anthropic calls this <i>context rot</i>.</p>
+<p>Thus each correction has two bad effects:</p>
+<ul><li>The mistake stays in the chat.</li><li>Claude has more text to examine.</li></ul>
+<p>In a long session, these effects are an important cause of two problems. Claude makes the same mistake again. Claude also forgets the things that you told it at the start.</p>
+<h2 id="an-edit-gives-claude-one-clear-request">An edit gives Claude one clear request</h2>
+<p>When you edit the first message, Claude does not see the wrong answer. Claude sees one clear request. The request has all the data that Claude must have. There are no corrections to compare.</p>
+<p>You also get a better prompt. If you only send corrections, the full request is not in one place. If you edit the first message, the full request is in that message. You can copy it, keep it and use it again. The prompts on the <a href="../../#prompts">Prompts tab</a> became good in this way.</p>
+<p>An edit also shows you what you did not tell Claude. Do you tell Claude the same thing again and again? For example: "use less than 200 words" or "this is for new users". Then put that sentence in your first prompt.</p>
+<h2 id="how-to-edit-your-first-prompt">How to edit your first prompt</h2>
+<p><b>In the Claude app or claude.ai:</b></p>
+<ol><li>Put the pointer on your message.</li><li>Select the pencil icon.</li><li>Change the text.</li><li>Save the message. Claude writes a new answer from that point.</li></ol>
+<p>Claude keeps the old version. To see the old version, use the small arrows below the message.</p>
+<p><b>In Claude Code:</b></p>
+<ol><li>Make sure that the prompt box is empty.</li><li>Push <code>Esc</code> two times, or type <code>/rewind</code>.</li><li>Select the message that you want to go back to.</li><li>Select <i>Restore conversation</i>. Claude Code puts your old prompt back in the prompt box.</li><li>Change the prompt. Then send it.</li></ol>
+<p>Did Claude change files that you do not want? Then select <i>Restore code and conversation</i>. This step also removes those file changes.</p>
+<p>CAUTION: Rewind removes only the changes that Claude made with its file tools. Use Git to keep a record of all important files.</p>
+<h2 id="when-a-short-reply-is-correct">When a short reply is correct</h2>
+<p>Do not edit the first prompt each time. A short reply is correct in these conditions:</p>
+<ul><li>The answer is good, and you want the next step. For example: "Now write the introduction".</li><li>You want a small change that you did not know at the start. For example: "Use a warmer color".</li><li>The chat has much good work, and you want to keep that work.</li></ul>
+<p>Edit the first prompt when Claude did not understand the task. When you start to type "No, I meant", stop. Go back to the first prompt.</p>
+<p>Sometimes a long session goes in a circle. Then one edit is possibly not sufficient. Tell Claude to write a handoff file. Then start a new chat with that file. The <a href="../../#habits">Habits tab</a> has a card for this.</p>
+<h2 id="do-this-one-time">Do this one time</h2>
+<p>The next time that an answer is wrong, do not reply. Go back to your first message. Add the item that you did not tell Claude. Then send the message again. Compare the result with the result that you usually get after three corrections.</p>
+<p>This post comes from the habit card <i>Fix the first prompt, don't pile on follow-ups</i> on the <a href="../../#habits">Habits tab</a>.</p>
+<h2 id="why-this-post-uses-asd-ste100">Why this post uses ASD-STE100</h2>
+<p>This post uses ASD-STE100. Its other name is Simplified Technical English (STE).</p>
+<p>The European aerospace industry made STE in the 1980s for aircraft maintenance manuals. Many mechanics do not speak English as their first language. STE helps them read the manuals correctly. STE has these rules:</p>
+<ul><li>Use short sentences. An instruction has a maximum of 20 words. A description has a maximum of 25 words.</li><li>Use one word for one meaning.</li><li>Use the active voice.</li><li>Write one instruction in each step.</li></ul>
+<p>We use STE for three reasons:</p>
+<ol><li><b>It is easy to read.</b> Each sentence gives one idea. You can read the post fast, and you can translate it easily.</li><li><b>It shows a prompt from this library.</b> You can tell Claude to "answer using ASD-STE100". Claude knows the standard, so a short name gives a full set of rules. The <a href="../../#prompts">Prompts tab</a> has this prompt.</li><li><b>The library Guide also uses STE.</b> Thus the Guide and the blog have the same style.</li></ol>
+<p>STE can feel stiff. If you want a softer style, tell Claude to use "about 80% of the ASD-STE100 style".</p>
 <h2 id="sources">Sources</h2>
-<ul><li>Anthropic docs: <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Context windows</a> (how the conversation builds up each turn, and context rot)</li><li>Claude Code docs: <a href="https://code.claude.com/docs/en/checkpointing">Checkpointing</a> (<code>Esc</code> twice and <code>/rewind</code>)</li></ul>
+<ul><li>Anthropic documentation: <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Context windows</a> (how the chat gets longer with each message, and context rot)</li><li>Claude Code documentation: <a href="https://code.claude.com/docs/en/checkpointing">Checkpointing</a> (<code>Esc</code> two times and <code>/rewind</code>)</li><li><a href="https://en.wikipedia.org/wiki/Simplified_Technical_English">Simplified Technical English</a> (the STE rules and history)</li></ul>
 </main>
 </div>
 <footer class="foot-page"><div class="container"><p>Updated 2026-12-11. <a href="../">More posts</a> · <a href="../../">Back to the library</a>.</p></div></footer>
