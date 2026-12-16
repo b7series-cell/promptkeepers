@@ -5713,6 +5713,75 @@
    ]
   },
   {
+   "file": "tools/video-to-skill.md",
+   "kind": "tools",
+   "title": "Video to Skill (turn tutorials into Agent Skills)",
+   "sections": {
+    "what it is": {
+     "items": [
+      "**Build a skill:** in Claude Code, run `/video-to-skill <YouTube URL or playlist>`. You can add a goal, for example \"focused on applying this workflow to my repo\". Then use the new skill to learn, practice, apply or look things up (for example `/react-performance-course start`).",
+      "**Learn one step fast:** `video-to-skill learn \"Blender 4.3 glass dispersion\" --hud` searches several tutorials, picks the best one and shows a card with the timed steps, shortcuts and up to three frames. Add `--save` to keep it as a skill."
+     ],
+     "todos": [],
+     "prose": "A free tool that turns a video tutorial, a playlist or a whole course into an Agent Skill that Claude can load later. It reads the captions or speech, looks at key frames and on-screen text, then writes a skill folder: a short `SKILL.md`, chapters, exercises, playbooks and a few checked screenshots, plus `sources.md` with timestamps for every claim. Long or mixed videos are split into several focused skills. It works with YouTube, Bilibili, other sites that yt-dlp supports, and local video or audio files. It has two modes: Install (from the README): `npx skills add Lum1104/video-to-skill --skill video-to-skill --global --agent claude-code --yes`, or ask Claude Code \"Install video-to-skill globally from https://github.com/Lum1104/video-to-skill and verify its private runtime.\" Start a new session after. For the MCP server: `claude mcp add video-to-skill -- video-to-skill mcp`."
+    },
+    "why it matters": {
+     "items": [],
+     "todos": [],
+     "prose": "A video teaches once and then you forget. This keeps what a tutorial taught as a skill Claude can reuse, with links back to the exact minute it came from. It fits this library well: the how-to videos on the Tutorials tab could become skills Claude follows step by step."
+    },
+    "watch out": {
+     "items": [
+      "Needs Python 3.11 to 3.13 and FFmpeg on your computer, and internet on first run. It sets up its own private Python, so no pip work. YouTube search needs Deno 2.3+ or Node.js 22+.",
+      "Free by default: it uses Claude's own vision. `--synthesize` sends one request to OpenAI and needs your own `OPENAI_API_KEY`.",
+      "Raw video, transcripts and cookies stay local and are left out of the skill. Only use videos you have the right to process and share.",
+      "Compared with [Claude Eyes](https://github.com/moritzkremb/claude-eyes) (own card): Eyes lets Claude watch and search one video; Video to Skill keeps the lesson as a skill for later.",
+      "MIT license, ~130 stars, created 2026-07-30, updated 2026-12-16 (checked 2026-12-16). Young project: read it before you install."
+     ],
+     "todos": [],
+     "prose": ""
+    },
+    "things to try": {
+     "items": [],
+     "todos": [
+      {
+       "done": false,
+       "text": "Run `/video-to-skill` on one saved tutorial from the Tutorials tab and compare its steps with our card."
+      },
+      {
+       "done": false,
+       "text": "Try `video-to-skill learn \"<app> <version> <task>\" --hud` the next time an app step blocks you."
+      }
+     ],
+     "prose": ""
+    }
+   },
+   "link": "https://github.com/Lum1104/video-to-skill",
+   "creator": "",
+   "creator_url": "",
+   "format": "",
+   "added": "",
+   "status": "untried",
+   "label": "Open-source skill + command-line tool + MCP server (Claude Code, Codex, Cursor)",
+   "level": "",
+   "cost": "",
+   "source": [
+    {
+     "title": "Added directly by Bryant (2026-12-16)",
+     "link": ""
+    }
+   ],
+   "tags": [
+    "claude-code",
+    "learning",
+    "mcp",
+    "open-source",
+    "skills",
+    "tools",
+    "video"
+   ]
+  },
+  {
    "file": "tools/voicestudio.md",
    "kind": "tools",
    "title": "VoiceStudio (replaces ElevenLabs)",
