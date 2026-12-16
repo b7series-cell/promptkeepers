@@ -8,7 +8,14 @@
 
 ## Pages
 
-- [Library](https://promptkeepers.com/): Every video, note and file saved while learning Claude, with what each one taught.
+- [Library home](https://promptkeepers.com/): The seven sections, with the newest cards.
+- [Sources](https://promptkeepers.com/sources/): Videos and articles, each with the main points it taught and a link to the original.
+- [Tutorials](https://promptkeepers.com/tutorials/): Step-by-step guides with links to each moment in the video.
+- [Prompts](https://promptkeepers.com/prompts/): Prompts you can copy and use in Claude, rated by how well they worked.
+- [Tools](https://promptkeepers.com/tools/): Skills, plugins, commands and free apps, with what each one does and what to watch out for.
+- [Habits](https://promptkeepers.com/habits/): Ways of working with Claude that give better results.
+- [Concepts](https://promptkeepers.com/concepts/): The ideas behind how Claude works, in plain words.
+- [Video](https://promptkeepers.com/video/): Everything about making videos with Claude, gathered from the other sections.
 - [Guide](https://promptkeepers.com/guide/): How to use the library and where to start with Claude.
 - [Notes](https://promptkeepers.com/notes/): Bryant's own notes while learning Claude, newest first.
 - [About](https://promptkeepers.com/about/): Who keeps the library and why.

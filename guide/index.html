@@ -31,14 +31,15 @@
 
 <section id="tabs">
  <h2>The tabs</h2>
- <p>The library has six tabs. Select a tab to see its cards.</p>
+ <p>The library has seven tabs. Each tab is its own page. Select a tab to open its page. You can bookmark a page or send its link. The home page shows all seven tabs and the newest cards.</p>
  <div class="shelves">
-  <div><b><a href="../#videos">Sources</a></b>Videos and articles. Each card shows the main points and a link to the original.</div>
-  <div><b><a href="../#tutorials">Tutorials</a></b>Step-by-step guides. Each card tells you what you make, what you need and the steps. Select a time to go to that part of the video.</div>
-  <div><b><a href="../#prompts">Prompts</a></b>Prompts that you can use. Select <i>Copy prompt</i>. Then paste the prompt into Claude.</div>
-  <div><b><a href="../#tools">Tools</a></b>Skills, commands and add-ons. Each card tells you what the tool does.</div>
-  <div><b><a href="../#habits">Habits</a></b>Ways to work with Claude. These habits give better results.</div>
-  <div><b><a href="../#concepts">Concepts</a></b>The ideas behind Claude. Each idea has a short, plain explanation.</div>
+  <div><b><a href="../sources/">Sources</a></b>Videos and articles. Each card shows the main points and a link to the original.</div>
+  <div><b><a href="../tutorials/">Tutorials</a></b>Step-by-step guides. Each card tells you what you make, what you need and the steps. Select a time to go to that part of the video.</div>
+  <div><b><a href="../prompts/">Prompts</a></b>Prompts that you can use. Select <i>Copy prompt</i>. Then paste the prompt into Claude.</div>
+  <div><b><a href="../tools/">Tools</a></b>Skills, commands and add-ons. Each card tells you what the tool does.</div>
+  <div><b><a href="../habits/">Habits</a></b>Ways to work with Claude. These habits give better results.</div>
+  <div><b><a href="../concepts/">Concepts</a></b>The ideas behind Claude. Each idea has a short, plain explanation.</div>
+  <div><b><a href="../video/">Video</a></b>Everything about making videos with Claude in one place. The cards also stay on their own tabs.</div>
  </div>
 </section>
 
@@ -135,19 +136,19 @@
  <h2>Learn Claude in 7 steps</h2>
  <p>Do these steps in sequence. Each step tells you which cards to read. Each step has one task for you.</p>
  <ol class="stepsdoc">
-  <li><div><h3>Know the parts</h3><p>A skill tells Claude how to do a task. A connector lets Claude use an app, for example Gmail. Many “secret codes” in videos are only short words. A clear request in plain words also works.</p><p class="go">Task: Open the Claude settings. Look at your connectors and skills. Read <a href="../#concepts">Concepts</a>.</p></div></li>
-  <li><div><h3>Ask better questions</h3><p>Tell Claude the type of answer that you want. For example: simple words, one answer only, or a human tone.</p><p class="go">Task: Ask one question two times. Use plain words first. Then use a prompt from <a href="../#prompts">Prompts</a>. Compare the answers.</p></div></li>
+  <li><div><h3>Know the parts</h3><p>A skill tells Claude how to do a task. A connector lets Claude use an app, for example Gmail. Many “secret codes” in videos are only short words. A clear request in plain words also works.</p><p class="go">Task: Open the Claude settings. Look at your connectors and skills. Read <a href="../concepts/">Concepts</a>.</p></div></li>
+  <li><div><h3>Ask better questions</h3><p>Tell Claude the type of answer that you want. For example: simple words, one answer only, or a human tone.</p><p class="go">Task: Ask one question two times. Use plain words first. Then use a prompt from <a href="../prompts/">Prompts</a>. Compare the answers.</p></div></li>
   <li><div><h3>Make a plan first</h3><p>Ask Claude for a plan before it builds. A plan shows errors early. Agree on the plan. Then tell Claude to start.</p><p class="go">Task: On your next project, ask for a plan in steps. Read the plan before you start.</p></div></li>
-  <li><div><h3>Start again when a session goes bad</h3><p>A long session can become worse. Claude can make the same mistake again and again. Tell Claude to write a handoff file. Then start a new session with that file.</p><p class="go">Task: Use the <i>Handoff file</i> prompt on the <a href="../#prompts">Prompts</a> tab.</p></div></li>
+  <li><div><h3>Start again when a session goes bad</h3><p>A long session can become worse. Claude can make the same mistake again and again. Tell Claude to write a handoff file. Then start a new session with that file.</p><p class="go">Task: Use the <i>Handoff file</i> prompt on the <a href="../prompts/">Prompts</a> tab.</p></div></li>
   <li><div><h3>Let Claude check its work</h3><p>Give Claude a test with a number. For example: all tests pass, or no errors. If you correct Claude two times for the same problem, write the rule down. Then Claude can use the rule again.</p><p class="go">Task: Write a list of the checks that you do after each change.</p></div></li>
   <li><div><h3>Use loops</h3><p>A loop lets Claude work until a task is done. Use <code>/goal</code> for a task with a clear end. Use <code>/loop</code> or <code>/schedule</code> for work that repeats. Start with a small run. Look at your usage.</p><p class="go">Task: Use <code>/goal</code> one time. Give a number for the end and a limit on tries.</p></div></li>
-  <li><div><h3>Add tools with care</h3><p>Use the parts that Claude already has first. Some add-ons can read your files or use your accounts. Before you install an add-on, tell Claude to read it. Claude then tells you what the add-on can do.</p><p class="go">Task: Select one tool on the <a href="../#tools">Tools</a> tab. Tell Claude to read its instructions before you install it.</p></div></li>
+  <li><div><h3>Add tools with care</h3><p>Use the parts that Claude already has first. Some add-ons can read your files or use your accounts. Before you install an add-on, tell Claude to read it. Claude then tells you what the add-on can do.</p><p class="go">Task: Select one tool on the <a href="../tools/">Tools</a> tab. Tell Claude to read its instructions before you install it.</p></div></li>
  </ol>
 </section>
 
 </main>
 </div>
-<footer class="foot-page"><div class="container"><p>Updated 2026-12-11. <a href="../">Back to the library</a>.</p></div></footer>
+<footer class="foot-page"><div class="container"><p>Updated 2026-12-16. <a href="../">Back to the library</a>.</p></div></footer>
 <script>
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const t=document.getElementById(a.getAttribute('href').slice(1));if(!t)return;e.preventDefault();
 const y=t.getBoundingClientRect().top+scrollY-16,s=scrollY,d=y-s,T=matchMedia('(prefers-reduced-motion: reduce)').matches?0:600,t0=performance.now();
