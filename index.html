@@ -4,76 +4,38 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prompt Keepers: a Claude learning library</title>
-<script>(function(){var h=location.hash.slice(1);if(!h)return;var V={videos:'sources',sources:'sources',tutorials:'tutorials',prompts:'prompts',tools:'tools',habits:'habits',concepts:'concepts',video:'video'};var go=function(u){location.replace(u)};
- if(V[h])return go(V[h]+'/');var m=h.match(/^card=([^\/]+)\//);if(m){var d=decodeURIComponent(m[1]);d=(d==='videos'||d==='articles'||d==='data')?'sources':d;return go(d+'/'+location.hash)}
- if(/^[a-z0-9-]+$/.test(h))go('sources/'+location.hash)})()</script>
 <script>(function(){var t;try{t=localStorage.getItem('pk-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
-<meta name="description" content="Videos, prompts, tools, habits and ideas saved while learning Claude, sorted into sections with what each one taught.">
+<meta name="description" content="Videos, prompts, tools, habits and ideas saved while learning Claude, with what each one taught.">
 <link rel="canonical" href="https://promptkeepers.com/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script type="application/json" id="claude-artifacts-manifest">{"permissions": ["full-access"]}</script>
+<script>(function(){var h=location.hash.slice(1);if(!h)return;var V={videos:"sources",sources:"sources",tutorials:"sources?type=tutorials",prompts:"prompts",tools:"tools",habits:"habits",concepts:"habits?type=concepts",video:"video"};var go=function(u){location.replace(u)};if(V[h])return go(V[h].replace(/(\?|$)/,"/$1"));var m=h.match(/^card=([^\/]+)\//);if(m){var d=decodeURIComponent(m[1]);d=(d==="videos"||d==="articles"||d==="data"||d==="tutorials")?"sources":d==="concepts"?"habits":d;return go(d+"/"+location.hash)}if(/^[a-z0-9-]+$/.test(h))go("sources/#topic="+h)})()</script>
 </head>
-<body class="lib home">
-<header class="mast">
- <div class="cover">
-  <div class="container top">
-   <div class="title">
-    <h1>Claude learning library</h1>
-    <p class="sub" id="sub">21 videos and articles saved while learning Claude, sorted into the prompts, tools, habits and ideas they taught.</p>
-   </div>
-   <nav class="hmenu" id="hmenu" aria-label="More pages"><a class="hmb" id="guideBtn" href="guide/">Guide</a><a class="hmb" id="notesBtn" href="notes/">Notes</a><a class="hmb" id="blogBtn" href="blog/">Blog</a><button class="hmb theme-btn" id="themeBtn" type="button" aria-label="Switch to the dark theme"></button></nav>
-  </div>
- </div>
- <div class="band-white">
-  <div class="container">
-  <nav class="tabs" aria-label="Library sections">
-   <a href="sources/" data-v="videos">Sources<b>21</b></a>
-   <a href="tutorials/" data-v="tutorials">Tutorials<b>3</b></a>
-   <a href="prompts/" data-v="prompts">Prompts<b>16</b></a>
-   <a href="tools/" data-v="tools">Tools<b>69</b></a>
-   <a href="habits/" data-v="habits">Habits<b>12</b></a>
-   <a href="concepts/" data-v="concepts">Concepts<b>9</b></a>
-   <a href="video/" data-v="video">Video<b>30</b></a>
-  </nav>
-  </div>
- </div>
- <div class="cover-foot" aria-hidden="true"></div>
-</header>
-<main class="container home-main">
- <p class="home-intro">Pick a section. New here? Start with <a href="prompts/">Prompts</a>: copy one and try it in Claude today. The <a href="guide/">Guide</a> explains how the library works.</p>
- <div class="home-tiles">
-  <a class="tile t-sources" href="sources/"><h2>Sources<b>21</b></h2><p>Videos and articles, each with the main points it taught and a link to the original.</p></a>
-  <a class="tile t-tutorials" href="tutorials/"><h2>Tutorials<b>3</b></h2><p>Step-by-step guides: what you make, what you need, and each step with a link to that moment in the video.</p></a>
-  <a class="tile t-prompts" href="prompts/"><h2>Prompts<b>16</b></h2><p>Prompts you can copy and use in Claude today, rated by how well they worked.</p></a>
-  <a class="tile t-tools" href="tools/"><h2>Tools<b>69</b></h2><p>Skills, plugins, commands and free apps, with what each one does and what to watch out for.</p></a>
-  <a class="tile t-habits" href="habits/"><h2>Habits<b>12</b></h2><p>Ways of working with Claude that give better results.</p></a>
-  <a class="tile t-concepts" href="concepts/"><h2>Concepts<b>9</b></h2><p>The ideas behind how Claude works, each explained in plain words.</p></a>
-  <a class="tile t-video" href="video/"><h2>Video<b>30</b></h2><p>Everything about making videos with Claude, gathered from all the other sections.</p></a>
- </div>
- <section class="home-sec" aria-labelledby="recentTitle">
-  <h2 class="hs" id="recentTitle">Recently added</h2>
-  <ul class="recent">
-   <li><span>Source</span><a href="sources/#card=videos/2026-12-16_morensaraev_ai-service-business-free-repos">Start an AI service business with free GitHub repos (Pipecat, Firecrawl, OpenShorts, Uptime Kuma, Invoice Ninja)</a><i>2026-12-16</i></li>
-   <li><span>Source</span><a href="sources/#card=videos/2026-12-16_corey-ganim_43-repos-you-can-sell">I investigated 43 open-source GitHub repos that print $$$ (43 free repos, each with a service to sell)</a><i>2026-12-16</i></li>
-   <li><span>Source</span><a href="sources/#card=videos/2026-12-16_ben-kimball-ai_four-repos-ai-videos">4 free GitHub repos for AI videos that don&#x27;t look like AI slop (Vox Explainer, Bang Motion, Claude Drawing, Huashu Art Motion)</a><i>2026-12-16</i></li>
-   <li><span>Tutorial</span><a href="tutorials/#card=tutorials/2026-12-14_nick-automates_build-mobile-app-claude-code-expo">Build and launch a mobile app with Claude Code, React Native and Expo</a><i>2026-12-14</i></li>
-   <li><span>Source</span><a href="sources/#card=videos/2026-12-14_nilo-minihan_three-free-sound-effect-tools">3 free tools that fix Claude&#x27;s sound effects (Openverse, Earshot, Real SFX)</a><i>2026-12-14</i></li>
-   <li><span>Source</span><a href="sources/#card=videos/2026-12-13_samin-yasar_improve-system-skill">Turn Claude into a system that gets better at helping you (Improve System skill)</a><i>2026-12-13</i></li>
-   <li><span>Source</span><a href="sources/#card=videos/2026-12-13_ben-kimball-ai_claude-eyes-watch-videos">This Free AI Tool Lets Claude Analyze Any Video Frame by Frame (Claude Eyes)</a><i>2026-12-13</i></li>
-   <li><span>Source</span><a href="sources/#card=videos/2026-12-13_duncan-rogoff_six-claude-skills-shouldnt-be-allowed">6 Claude Skills That Feel Like They Shouldn&#x27;t Be Allowed</a><i>2026-12-13</i></li>
-  </ul>
- </section>
-
+<body class="lib2 home2">
+<!-- pk-topbar --><div class="topbar"><div class="container tb"><a class="brand" href=""><b>Prompt Keepers</b><span>Claude learning library</span></a><nav class="menu" aria-label="Site"><a href="" aria-current=page>Library</a><a href="guide/">Guide</a><a href="blog/">Blog</a><a href="notes/">Notes</a><a href="about/">About</a><button class="theme-btn tbtheme" type="button" aria-label="Switch to the dark theme"></button></nav></div></div><!-- /pk-topbar -->
+<header class="sechead hero2"><div class="container"><h1>Claude learning library</h1><p>24 videos, articles and tutorials saved while learning Claude, sorted into the prompts, tools, habits and ideas they taught. New here? Start with <a href="prompts/">Prompts</a>: copy one and try it in Claude today.</p></div></header>
+<main class="container home-main2">
+<div class="tiles2"><a class="tile2 c-sources" href="sources/"><h2>Watch and read<b>24</b></h2><p>Videos, articles and step-by-step tutorials. Each card has the main points and a link to the original.</p></a><a class="tile2 c-prompts" href="prompts/"><h2>Prompts<b>16</b></h2><p>Prompts you can use today. Select Copy prompt, then paste it into Claude.</p></a><a class="tile2 c-tools" href="tools/"><h2>Tools<b>69</b></h2><p>Skills, plugins, Claude features and free apps. Each card tells you what the tool does and what to watch out for.</p></a><a class="tile2 c-habits" href="habits/"><h2>Habits and ideas<b>21</b></h2><p>Ways of working with Claude that give better results, and the ideas behind how Claude works.</p></a></div>
+<section class="home-sec2"><h2 class="hs">Collections</h2><div class="tiles2 coll"><a class="tile2 c-video" href="video/"><h2>Making videos<b>30</b></h2><p>Everything about making videos with Claude, from every section.</p></a><a class="tile2 c-guide" href="guide/"><h2>Guide</h2><p>How to use this library and where to start with Claude.</p></a></div></section>
+<section class="home-sec2" aria-labelledby="recentTitle"><h2 class="hs" id="recentTitle">Recently added</h2><ul class="recent"><li><span>Video</span><a href="sources/2026-12-16_morensaraev_ai-service-business-free-repos/">Start an AI service business with free GitHub repos (Pipecat, Firecrawl, OpenShorts, Uptime Kuma, Invoice Ninja)</a><i>2026-12-16</i></li><li><span>Video</span><a href="sources/2026-12-16_corey-ganim_43-repos-you-can-sell/">I investigated 43 open-source GitHub repos that print $$$ (43 free repos, each with a service to sell)</a><i>2026-12-16</i></li><li><span>Video</span><a href="sources/2026-12-16_ben-kimball-ai_four-repos-ai-videos/">4 free GitHub repos for AI videos that don&#x27;t look like AI slop (Vox Explainer, Bang Motion, Claude Drawing, Huashu Art Motion)</a><i>2026-12-16</i></li><li><span>Video</span><a href="sources/2026-12-14_nilo-minihan_three-free-sound-effect-tools/">3 free tools that fix Claude&#x27;s sound effects (Openverse, Earshot, Real SFX)</a><i>2026-12-14</i></li><li><span>Tutorial</span><a href="tutorials/2026-12-14_nick-automates_build-mobile-app-claude-code-expo/">Build and launch a mobile app with Claude Code, React Native and Expo</a><i>2026-12-14</i></li><li><span>Video</span><a href="sources/2026-12-13_samin-yasar_improve-system-skill/">Turn Claude into a system that gets better at helping you (Improve System skill)</a><i>2026-12-13</i></li><li><span>Video</span><a href="sources/2026-12-13_ben-kimball-ai_claude-eyes-watch-videos/">This Free AI Tool Lets Claude Analyze Any Video Frame by Frame (Claude Eyes)</a><i>2026-12-13</i></li><li><span>Video</span><a href="sources/2026-12-13_duncan-rogoff_six-claude-skills-shouldnt-be-allowed/">6 Claude Skills That Feel Like They Shouldn&#x27;t Be Allowed</a><i>2026-12-13</i></li></ul></section>
 </main>
-<footer class="foot-page"><div class="container"><p>Built from the project’s library folder on 2026-12-16.</p></div></footer>
+<footer class="foot-page"><div class="container"><p>Built from the library on 2026-12-16.</p></div></footer>
 <script>
 {const bs=document.querySelectorAll('.theme-btn'),de=document.documentElement;
 const sync=()=>{const d=de.dataset.theme==='dark';bs.forEach(b=>{b.setAttribute('aria-label',d?'Switch to the light theme':'Switch to the dark theme');b.title=d?'Switch to the light theme':'Switch to the dark theme'})};
 bs.forEach(b=>b.addEventListener('click',()=>{const n=de.dataset.theme==='dark'?'light':'dark';de.dataset.theme=n;try{localStorage.setItem('pk-theme',n)}catch(_){}sync()}));
 new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:['data-theme']});sync()}
+</script>
+<script>
+(async()=>{try{if(!(window.claude&&window.claude.use))return;const d=await window.claude.use('desktop');if(!d||!d.app)return;
+ const bg='#00463c',fg='#fff',c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.fillStyle=bg;x.fillRect(0,0,256,256);
+ x.fillStyle=fg;x.strokeStyle=bg;x.lineWidth=6;x.lineJoin='round';
+ x.beginPath();x.moveTo(128,78);x.bezierCurveTo(104,60,70,58,44,66);x.lineTo(44,190);x.bezierCurveTo(70,182,104,184,128,200);x.closePath();x.fill();
+ x.beginPath();x.moveTo(128,78);x.bezierCurveTo(152,60,186,58,212,66);x.lineTo(212,190);x.bezierCurveTo(186,182,152,184,128,200);x.closePath();x.fill();
+ x.beginPath();x.moveTo(128,80);x.lineTo(128,198);x.stroke();await d.app.dock.setIcon(c.toDataURL('image/png'))}catch(_){}})();
 </script>
 </body>
 </html>
