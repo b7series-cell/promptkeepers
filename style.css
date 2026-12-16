@@ -419,3 +419,74 @@ code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:v
 @media (max-width:900px){.cardpage .doc{grid-template-columns:1fr}.related{position:static}}
 .cardbody pre code{background:none;padding:0;font-size:inherit}
 .cardhero img{display:block;width:100%;max-width:960px;height:auto;border:2px solid var(--ink);border-radius:var(--r);box-shadow:8px 8px 0 var(--ink);background:#fff}
+
+/* ===== Layout v2 (2026-12-16): one menu on every page, four library sections ===== */
+.lib2.sec-sources,.lib2.home2{--series:var(--c-sources)}.lib2.sec-prompts{--series:var(--c-prompts)}.lib2.sec-tools{--series:var(--c-tools)}.lib2.sec-habits{--series:var(--c-habits)}.lib2.sec-video{--series:var(--c-video)}
+.lib2.home2{--series:var(--c-prompts)}
+.c-sources{--tc:var(--c-sources)}.c-prompts{--tc:var(--c-prompts)}.c-tools{--tc:var(--c-tools)}.c-habits{--tc:var(--c-habits)}.c-video{--tc:var(--c-video)}.c-guide{--tc:var(--c-concepts)}
+.topbar{background:var(--paper);border-bottom:2px solid var(--ink);position:relative;z-index:5}
+.tb{display:flex;align-items:center;justify-content:space-between;gap:10px 24px;min-height:64px;flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:var(--ink)}
+.brand b{font:700 22px/1 var(--cond);text-transform:uppercase;letter-spacing:.01em}
+.brand span{font-size:14px;color:var(--muted)}
+.menu{display:flex;align-items:center;gap:2px 20px;flex-wrap:wrap}
+.menu a{display:inline-flex;align-items:center;min-height:44px;font:700 13.5px var(--font);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--ink);border-bottom:3px solid transparent}
+.menu a:hover{border-bottom-color:var(--hair)}
+.menu a[aria-current=page]{border-bottom-color:var(--series)}
+.menu .tbtheme{width:40px;height:40px;min-height:0;padding:0;border:2px solid var(--ink);border-radius:50%;background:transparent;cursor:pointer;display:grid;place-items:center}
+.menu .tbtheme::before{content:"";width:16px;height:16px;border:2px solid var(--ink);border-radius:50%;background:linear-gradient(90deg,var(--ink) 50%,transparent 50%)}
+.secnav{background:var(--paper);border-bottom:2px solid var(--ink)}
+.sn{display:flex;overflow-x:auto;scrollbar-width:none;gap:0}
+.sn::-webkit-scrollbar{display:none}
+.sn a{flex:none;display:inline-flex;align-items:baseline;gap:8px;min-height:54px;padding:13px 20px 9px;border-top:6px solid var(--tc);font:700 15px var(--font);letter-spacing:.05em;text-transform:uppercase;text-decoration:none;color:var(--ink)}
+.sn a:hover{background:color-mix(in srgb,var(--tc) 18%,var(--card))}
+.sn a[aria-current=page]{background:var(--tc)}
+.sn b{font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}.sn a[aria-current=page] b{color:var(--ink)}
+.sechead{background:var(--series);border-bottom:2px solid var(--ink);margin-top:-2px;padding-block:clamp(20px,3vw,34px)}
+.sechead h1{font:700 clamp(32px,4.2vw,52px)/.95 var(--cond);text-transform:uppercase;letter-spacing:-.005em}
+.sechead p{margin-top:10px;max-width:68ch;font-size:17px}
+.sechead a{color:inherit;text-decoration-thickness:2px}
+.controls2{display:flex;flex-wrap:wrap;align-items:end;gap:12px 14px;padding-block:22px 6px}
+.controls2 .fsel{flex:0 1 200px;max-width:260px}
+.controls2 .fsearch{flex:2 1 280px;max-width:none}
+.controls2 .search{height:44px;min-height:44px;margin:0;grid-row:auto;padding-block:0}
+.controls2 .fstar{flex:0 0 auto}
+.controls2 .staronly{min-height:44px;border:2px solid var(--ink);border-radius:var(--r);background:var(--card);font:600 15px var(--font)}
+.controls2 .fsel[hidden]{display:none}
+.count2{display:flex;gap:14px;align-items:center;padding:10px 0 12px;margin:0 0 20px;border-bottom:2px solid var(--ink);font:700 13px var(--font);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.lib2 main{padding-bottom:56px}
+.grouph{grid-column:1/-1;display:flex;align-items:baseline;gap:10px;margin:18px 0 -6px;padding-bottom:6px;border-bottom:2px solid var(--ink);font:700 24px/1.1 var(--cond);text-transform:uppercase}
+.grouph:first-child{margin-top:0}
+.grouph b{font:600 15px var(--font);color:var(--muted)}
+.grid[data-hide~=tools] [data-v=tools] .stamp,.grid[data-hide~=habits] [data-v=habits] .stamp,.grid[data-hide~=concepts] [data-v=concepts] .stamp,.grid[data-hide~=videos] [data-v=videos] .stamp,.grid[data-hide~=tutorials] [data-v=tutorials] .stamp,.grid[data-hide~=prompts] [data-v=prompts] .stamp{display:none}
+.home-main2{padding-block:28px 60px}
+.tiles2{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:20px}
+.tile2{display:block;padding:18px 20px 20px;border:2px solid var(--ink);border-top:12px solid var(--tc);border-radius:var(--r);background:var(--card);color:var(--ink);text-decoration:none;box-shadow:5px 5px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.tile2:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink);background:color-mix(in srgb,var(--tc) 12%,var(--card))}
+.tile2 h2{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font:700 26px/1 var(--cond);text-transform:uppercase}
+.tile2 h2 b{font:600 16px var(--font);color:var(--muted)}
+.tile2 p{margin-top:8px;font-size:15px}
+.home-sec2{margin-top:40px}
+.home-sec2 .hs{font:700 14px var(--font);letter-spacing:.1em;text-transform:uppercase;padding-bottom:10px;margin-bottom:16px;border-bottom:2px solid var(--ink)}
+.home-sec2 .recent{margin-top:-16px}
+/* Card, guide, notes and blog pages: the shared top menu replaces the old header buttons. */
+.docpage .mast .theme-btn{display:none}
+.cardhero svg{aspect-ratio:auto;height:clamp(80px,8vw,110px);max-width:none;box-shadow:5px 5px 0 var(--ink)}
+.cardhero img{max-height:200px;object-fit:cover;max-width:none}
+.cardhero{margin-top:22px}
+@media (max-width:640px){
+ .tb{min-height:0;padding-block:10px 4px}
+ .brand span{display:none}
+ .menu{gap:0 14px;width:100%;justify-content:space-between}
+ .menu a{font-size:12.5px;min-height:40px}
+ .sn a{min-height:48px;padding:11px 14px 7px;font-size:14px}
+ .sechead p{font-size:15.5px}
+ .controls2 .fsel{flex:1 1 140px;max-width:none}
+ .controls2 .fsearch{flex-basis:100%}
+ .cardhero{display:none}
+}
+[data-theme=dark] .topbar,[data-theme=dark] .secnav{background:var(--paper)}
+[data-theme=dark] :is(.sechead,.sn a[aria-current=page]){color:#141416}
+[data-theme=dark] .sn a[aria-current=page] b{color:#141416}
+[data-theme=dark] .menu .tbtheme::before{background:linear-gradient(90deg,transparent 50%,var(--ink) 50%)}
+.cardpage .mast h1{font-size:clamp(32px,3.8vw,52px)}
