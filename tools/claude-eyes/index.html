@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Eyes (let Claude watch videos) | Tools | Prompt Keepers</title>
+<script>(function(){var t;try{t=localStorage.getItem('pk-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
+<meta name="description" content="">
+<link rel="canonical" href="https://promptkeepers.com/tools/claude-eyes/">
+<meta property="og:title" content="Claude Eyes (let Claude watch videos)">
+<meta property="og:description" content="">
+<meta property="og:url" content="https://promptkeepers.com/tools/claude-eyes/">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="docpage cardpage sec-tools">
+<header class="mast"><div class="container">
+ <a class="back" href="../">Back to Tools</a><button class="hmb theme-btn" type="button" aria-label="Switch to the dark theme"></button>
+ <p class="kicker">Open-source command-line tool + skill</p>
+ <h1>Claude Eyes (let Claude watch videos)</h1>
+ <p class="nmeta postmeta"><span class="tag">Open-source command-line tool + skill (Claude Code, Codex, Cursor)</span><span class="tag">untried</span> <a class="btn" href="https://github.com/moritzkremb/claude-eyes" target="_blank" rel="noopener">Open</a></p>
+</div></header>
+<div class="cardhero container"><svg class="ch" viewBox="0 0 1200 300" role="img" aria-labelledby="t"><title id="t">An eye scans video frames and turns what is said and shown into timestamped text</title>
+<style>.ch text{font-family:Cabin,system-ui,sans-serif;fill:#1b1a19}.ch .k{font-size:22px;font-weight:700;letter-spacing:3px}.ch .L{font:700 44px "Cabin Condensed",Cabin,sans-serif}.ch .m{font:600 20px ui-monospace,Menlo,Consolas,monospace}.ch .s{font-size:20px;font-weight:600}
+.ch .o{fill:none;stroke:#1b1a19;stroke-width:6;stroke-linejoin:round;stroke-linecap:round}.ch .w{fill:#fff;stroke:#1b1a19;stroke-width:4}.ch .f{fill:#1b1a19}.ch *{transform-box:fill-box}
+
+.lid{transform-origin:center;animation:b 4s infinite}.pu{animation:pu 4s ease-in-out infinite}.ln{opacity:0;animation:ln 8s infinite}.l2{animation-delay:.6s}.l3{animation-delay:1.2s}.scan{animation:sc 4s linear infinite}
+@keyframes b{0%,44%,52%,100%{transform:scaleY(1)}48%{transform:scaleY(.08)}}@keyframes pu{0%,100%{transform:translateX(-14px)}50%{transform:translateX(14px)}}@keyframes ln{0%,15%{opacity:0;transform:translateX(-20px)}25%,90%{opacity:1;transform:none}100%{opacity:0}}@keyframes sc{from{transform:translateX(0)}to{transform:translateX(330px)}}
+@media (prefers-reduced-motion:reduce){.ch *{animation:none!important}}</style>
+<rect width="1200" height="300" fill="var(--series)"/>
+<text x="60" y="70" class="k">TOOL · LET CLAUDE WATCH A VIDEO</text>
+
+<g class="lid"><path d="M80 180q90-80 180 0q-90 80-180 0z" class="w"/><g class="pu"><circle cx="170" cy="180" r="26" class="f"/></g></g>
+<g transform="translate(320 105)"><rect width="110" height="70" class="w"/><rect x="120" width="110" height="70" class="w"/><rect x="240" width="110" height="70" class="w"/><rect x="0" y="85" width="110" height="70" class="w"/><rect x="120" y="85" width="110" height="70" class="w"/><rect x="240" y="85" width="110" height="70" class="w"/><rect class="scan" x="0" y="-6" width="6" height="167" fill="#c0262b"/></g>
+<g class="ln"><text x="740" y="135" class="m">0:12  "open settings"</text></g><g class="ln l2"><text x="740" y="185" class="m">0:31  ON SCREEN: /eyes</text></g><g class="ln l3"><text x="740" y="235" class="m">0:47  cut, captions on</text></g></svg>
+</div>
+<div class="doc container">
+<main class="post cardbody">
+<section class="take"><h2>Our take</h2><p>Proven here, not just promised: it watched a 2-hour, 43-repo video for this library and read every repo name off the screen. The built-in transcription was slow on a video that long, so a GPU speech-to-text tool helped. For Shorts and tutorials, it's the best way to stop guessing what was on screen.</p><p class="takenote">An opinion, written with Claude from the sources on this page.</p></section>
+<h2>What it is</h2>
+<p>A free tool that turns a video (a URL or a file) into things a coding agent can read. <code>eyes index</code> builds five tracks: labelled contact sheets of frames, cuts, words said (a local whisper.cpp transcript or captions), words shown (on-screen text) and sound and color. Then the agent can <code>search</code>, <code>crop</code> a frame at full size to read small text, <code>burst</code> a fast moment, and <code>dna</code> to measure editing style (cuts per minute, shot length, captions, loudness). <code>compare</code> checks your own edit against a reference.</p>
+<p>Install (from the README): paste "Install Eyes from <a href="https://github.com/moritzkremb/claude-eyes">https://github.com/moritzkremb/claude-eyes</a> and set it up for yourself." into Claude Code. Or: <code>uv tool install git+<a href="https://github.com/moritzkremb/claude-eyes">https://github.com/moritzkremb/claude-eyes</a></code>, then <code>eyes setup --fix</code>, <code>eyes install-skill</code>, <code>eyes setup</code>.</p>
+<h2>Why it matters</h2>
+<p>Claude can't watch a video from a link on its own. This lets it read every word said and shown, with timestamps, so it can pull exact steps from a tutorial or study a competitor's hooks and pacing. It fits this library: it could read on-screen prompts and repo names from the Shorts you save.</p>
+<h2>Watch out</h2>
+<ul><li>Runs on your computer (needs Python 3.10+, ffmpeg, whisper.cpp and a speech model). Video stays local unless you opt in to the ElevenLabs transcriber.</li><li>Downloads URLs with yt-dlp. Respect creators' terms when you analyze their videos.</li><li>Contact sheets are samples, not every frame, and it can't judge tone of voice. Slow dissolves can be missed as cuts.</li><li>MIT license, ~215 stars, created 2026-10-15 (checked 2026-12-13). Young project: read it before you install.</li></ul>
+<h2>Things to try</h2>
+<ul><li>☐ Ask Claude to read the repo's AGENTS.md and skill file and summarize what it installs.</li><li>☐ Index one saved Short and ask Claude for every on-screen command with its timestamp.</li></ul>
+<h2>Where it comes from</h2><ul><li><a href="../../sources/2026-12-13_ben-kimball-ai_claude-eyes-watch-videos/">This Free AI Tool Lets Claude Analyze Any Video Frame by Frame (Claude Eyes)</a></li></ul>
+</main>
+<aside class="related" aria-labelledby="relTitle"><h2 id="relTitle">More in Tools</h2><a class="relcard" href="../../tools/bang-motion/"><b>Bang Motion (motion graphics skill)</b><span>Community skill</span></a><a class="relcard" href="../../tools/claude-drawing/"><b>Claude Drawing (Claude paints with code)</b><span>Community skill</span></a><a class="relcard" href="../../tools/earshot/"><b>Earshot (sound effects for coding agents)</b><span>Open-source command-line tool + MCP server + Claude Code plugin and skills</span></a><a class="relcard" href="../../tools/huashu-art-motion/"><b>Huashu Art Motion (animated art in 36 styles)</b><span>Community skill</span></a></aside>
+</div>
+<footer class="foot-page"><div class="container"><p>Updated 2026-12-16. <a href="../">All Tools</a> · <a href="../../">Library home</a>.</p></div></footer>
+<script>
+document.addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;const t=document.querySelector('.cardbody pre code')?.textContent||'';let ok=false;
+ try{await navigator.clipboard.writeText(t);ok=true}catch(_){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{ok=document.execCommand('copy')}catch(_){}a.remove()}
+ b.textContent=ok?'Copied':'Select the text to copy';setTimeout(()=>{b.textContent='Copy prompt'},1800)});
+{const bs=document.querySelectorAll('.theme-btn'),de=document.documentElement;
+const sync=()=>{const d=de.dataset.theme==='dark';bs.forEach(b=>{b.setAttribute('aria-label',d?'Switch to the light theme':'Switch to the dark theme');b.title=d?'Switch to the light theme':'Switch to the dark theme'})};
+bs.forEach(b=>b.addEventListener('click',()=>{const n=de.dataset.theme==='dark'?'light':'dark';de.dataset.theme=n;try{localStorage.setItem('pk-theme',n)}catch(_){}sync()}));
+new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:['data-theme']});sync()}
+</script>
+</body>
+</html>

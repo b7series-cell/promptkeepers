@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Long sessions get worse | Concepts | Prompt Keepers</title>
+<script>(function(){var t;try{t=localStorage.getItem('pk-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
+<meta name="description" content="">
+<link rel="canonical" href="https://promptkeepers.com/concepts/context-gets-stale/">
+<meta property="og:title" content="Long sessions get worse">
+<meta property="og:description" content="">
+<meta property="og:url" content="https://promptkeepers.com/concepts/context-gets-stale/">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="docpage cardpage sec-concepts">
+<header class="mast"><div class="container">
+ <a class="back" href="../">Back to Concepts</a><button class="hmb theme-btn" type="button" aria-label="Switch to the dark theme"></button>
+ <p class="kicker">Concepts</p>
+ <h1>Long sessions get worse</h1>
+ <p class="nmeta postmeta"><span class="tag">Core concept</span><span class="tag">learning</span></p>
+</div></header>
+<div class="cardhero container"><svg class="ch" viewBox="0 0 1200 300" role="img" aria-labelledby="t"><title id="t">A context bar fills with old attempts and repeated mistakes until a reset starts it fresh</title>
+<style>.ch text{font-family:Cabin,system-ui,sans-serif;fill:#1b1a19}.ch .k{font-size:22px;font-weight:700;letter-spacing:3px}.ch .L{font:700 44px "Cabin Condensed",Cabin,sans-serif}.ch .m{font:600 20px ui-monospace,Menlo,Consolas,monospace}.ch .s{font-size:20px;font-weight:600}
+.ch .o{fill:none;stroke:#1b1a19;stroke-width:6;stroke-linejoin:round;stroke-linecap:round}.ch .w{fill:#fff;stroke:#1b1a19;stroke-width:4}.ch .f{fill:#1b1a19}.ch *{transform-box:fill-box}
+
+.fill{transform-origin:left;animation:f 8s infinite}.x{opacity:0;animation:x 8s infinite}.x2{animation-delay:.4s}.wipe{transform-origin:left;animation:w 8s infinite}.fresh{opacity:0;animation:fr 8s infinite}
+@keyframes f{0%{transform:scaleX(.05)}55%,68%{transform:scaleX(1)}72%,100%{transform:scaleX(.05)}}@keyframes x{0%,35%{opacity:0}42%,66%{opacity:1}70%,100%{opacity:0}}
+@keyframes w{0%,64%{transform:scaleX(0)}70%{transform:scaleX(1)}76%,100%{transform:scaleX(0);transform-origin:right}}@keyframes fr{0%,74%{opacity:0}80%,96%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.ch *{animation:none!important}}</style>
+<rect width="1200" height="300" fill="var(--series)"/>
+<text x="60" y="70" class="k">CONCEPT · WHY LONG CHATS GET WORSE</text>
+
+<rect x="60" y="140" width="1080" height="80" class="w"/>
+<g class="fill"><rect x="64" y="144" width="1072" height="72" fill="#9a968f"/></g>
+<g class="x"><path d="M560 160l40 40M600 160l-40 40" class="o" stroke="#fff"/></g><g class="x x2"><path d="M860 160l40 40M900 160l-40 40" class="o" stroke="#fff"/></g>
+<rect class="wipe" x="60" y="130" width="1080" height="100" fill="var(--series)"/>
+<text class="fresh s" x="80" y="260">Fresh start + handoff file</text><text x="1140" y="260" class="s" text-anchor="end">CONTEXT</text></svg>
+</div>
+<div class="doc container">
+<main class="post cardbody">
+<section class="take"><h2>Our take</h2><p>Explains most "Claude got dumber" moments. It didn't get worse; the chat filled up with its own failed attempts. Treat a repeated mistake as the signal to reset with a handoff file, not as a reason to argue harder.</p><p class="takenote">An opinion, written with Claude from the sources on this page.</p></section>
+<h2>What it is</h2>
+<p>As a session grows, its context fills with old attempts and failed ideas, and Claude starts repeating mistakes.</p>
+<h2>Why it matters</h2>
+<p>Explains why starting fresh with a good summary often beats pushing on.</p>
+<h2>Watch out</h2>
+<p>/compact shrinks the history but can keep the bad assumptions.</p>
+<h2>Things to try</h2>
+<ul><li>☐ Watch for the same mistake twice in one session; that's the signal to reset.</li></ul>
+<h2>Where it comes from</h2><ul><li><a href="../../sources/2026-12-05_david-zedan_why-claude-code-gets-dumber/">Why Claude Code Gets Dumber (And How to Fix It)</a></li></ul>
+</main>
+<aside class="related" aria-labelledby="relTitle"><h2 id="relTitle">More in Concepts</h2><a class="relcard" href="../../concepts/agent-teams/"><b>Agent teams (manager and workers)</b><span>Core concept</span></a><a class="relcard" href="../../concepts/loops/"><b>Loops (four types)</b><span>Core concept</span></a><a class="relcard" href="../../concepts/you-plan-claude-executes/"><b>You plan, Claude executes</b><span>Core concept</span></a></aside>
+</div>
+<footer class="foot-page"><div class="container"><p>Updated 2026-12-16. <a href="../">All Concepts</a> · <a href="../../">Library home</a>.</p></div></footer>
+<script>
+document.addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;const t=document.querySelector('.cardbody pre code')?.textContent||'';let ok=false;
+ try{await navigator.clipboard.writeText(t);ok=true}catch(_){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{ok=document.execCommand('copy')}catch(_){}a.remove()}
+ b.textContent=ok?'Copied':'Select the text to copy';setTimeout(()=>{b.textContent='Copy prompt'},1800)});
+{const bs=document.querySelectorAll('.theme-btn'),de=document.documentElement;
+const sync=()=>{const d=de.dataset.theme==='dark';bs.forEach(b=>{b.setAttribute('aria-label',d?'Switch to the light theme':'Switch to the dark theme');b.title=d?'Switch to the light theme':'Switch to the dark theme'})};
+bs.forEach(b=>b.addEventListener('click',()=>{const n=de.dataset.theme==='dark'?'light':'dark';de.dataset.theme=n;try{localStorage.setItem('pk-theme',n)}catch(_){}sync()}));
+new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:['data-theme']});sync()}
+</script>
+</body>
+</html>

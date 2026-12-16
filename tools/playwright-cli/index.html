@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playwright CLI | Tools | Prompt Keepers</title>
+<script>(function(){var t;try{t=localStorage.getItem('pk-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
+<meta name="description" content="">
+<link rel="canonical" href="https://promptkeepers.com/tools/playwright-cli/">
+<meta property="og:title" content="Playwright CLI">
+<meta property="og:description" content="">
+<meta property="og:url" content="https://promptkeepers.com/tools/playwright-cli/">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="docpage cardpage sec-tools">
+<header class="mast"><div class="container">
+ <a class="back" href="../">Back to Tools</a><button class="hmb theme-btn" type="button" aria-label="Switch to the dark theme"></button>
+ <p class="kicker">Official Microsoft tool</p>
+ <h1>Playwright CLI</h1>
+ <p class="nmeta postmeta"><span class="tag">Official Microsoft tool (CLI + skills)</span><span class="tag">untried</span> <a class="btn" href="https://github.com/microsoft/playwright-cli" target="_blank" rel="noopener">Open</a></p>
+</div></header>
+<div class="cardhero container"><svg class="ch" viewBox="0 0 1200 300" role="img" aria-labelledby="t"><title id="t">A pointer clicks a button in a browser, a screenshot flashes, and the test passes</title>
+<style>.ch text{font-family:Cabin,system-ui,sans-serif;fill:#1b1a19}.ch .k{font-size:22px;font-weight:700;letter-spacing:3px}.ch .L{font:700 44px "Cabin Condensed",Cabin,sans-serif}.ch .m{font:600 20px ui-monospace,Menlo,Consolas,monospace}.ch .s{font-size:20px;font-weight:600}
+.ch .o{fill:none;stroke:#1b1a19;stroke-width:6;stroke-linejoin:round;stroke-linecap:round}.ch .w{fill:#fff;stroke:#1b1a19;stroke-width:4}.ch .f{fill:#1b1a19}.ch *{transform-box:fill-box}
+
+.cur{animation:c 6s ease-in-out infinite}.fl{opacity:0;animation:f 6s infinite}.ok{opacity:0;animation:o 6s infinite}.btn{animation:bt 6s infinite}
+@keyframes c{0%{transform:translate(300px,120px)}35%,45%{transform:translate(0,0)}100%{transform:translate(300px,120px)}}@keyframes bt{0%,38%{fill:#fff}40%,48%{fill:var(--series)}52%,100%{fill:#fff}}
+@keyframes f{0%,55%{opacity:0}57%{opacity:.9}64%,100%{opacity:0}}@keyframes o{0%,62%{opacity:0;transform:scale(.6)}70%,94%{opacity:1;transform:none}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.ch *{animation:none!important}}</style>
+<rect width="1200" height="300" fill="var(--series)"/>
+<text x="60" y="70" class="k">TOOL · TEST PAGES IN A BROWSER</text>
+
+<rect x="80" y="95" width="720" height="185" class="w"/><path d="M80 125h720" class="o" stroke-width="3"/><circle cx="100" cy="110" r="5" class="f"/><circle cx="118" cy="110" r="5" class="f"/><rect x="160" y="103" width="400" height="14" fill="#eee" stroke="#1b1a19" stroke-width="2"/>
+<rect x="120" y="150" width="300" height="16" class="f"/><rect x="120" y="180" width="220" height="12" class="f"/><rect class="btn" x="120" y="215" width="170" height="44" stroke="#1b1a19" stroke-width="4"/><text x="205" y="244" class="s" text-anchor="middle">Sign up</text>
+<g class="cur"><path d="M240 238l0 40 11-11 9 20 8-4-9-19 16 0z" fill="#fff" stroke="#1b1a19" stroke-width="3"/></g>
+<rect class="fl" x="80" y="95" width="720" height="185" fill="#fff"/>
+<g class="ok"><rect x="880" y="120" width="250" height="130" class="w"/><path d="M930 185l25 25 50-55" class="o" stroke-width="10"/><text x="1005" y="238" class="s" text-anchor="middle">PASS</text></g></svg>
+</div>
+<div class="doc container">
+<main class="post cardbody">
+<section class="take"><h2>Our take</h2><p>The safest add-on in the list: it's from Microsoft, and it gives Claude eyes on your own web pages. Use it to screenshot every page at phone and desktop size before you publish. That's how pages on this site are checked.</p><p class="takenote">An opinion, written with Claude from the sources on this page.</p></section>
+<h2>What it is</h2>
+<p>Microsoft's command-line tool for Playwright browser automation, built for coding agents: open pages, click, take screenshots, record and generate test code. <code>playwright-cli install --skills</code> adds matching skills to .claude/skills. Apache-2.0, ~16K stars.</p>
+<h2>Why it matters</h2>
+<p>Lets Claude Code test and screenshot a web page cheaply. Microsoft says the CLI + skill route uses fewer tokens than the Playwright MCP server because it doesn't push whole page trees into context.</p>
+<h2>Watch out</h2>
+<p>Needs Node.js 20+ and a global npm install. Lower risk than most third-party tools since it is from Microsoft. For long exploratory browsing, Microsoft still suggests the MCP version.</p>
+<h2>Things to try</h2>
+<ul><li>☐ Install it and ask Claude Code to test one flow on a demo site with screenshots.</li></ul>
+<h2>Where it comes from</h2><ul><li>Added directly by Bryant (2026-12-06)</li></ul>
+</main>
+<aside class="related" aria-labelledby="relTitle"><h2 id="relTitle">More in Tools</h2><a class="relcard" href="../../tools/api-anything/"><b>API Anything (call websites without a browser)</b><span>Open-source plugin (skill + MCP server) for Claude Code, also Codex, Cursor, Claude Desktop, Gemini CLI, VS Code</span></a><a class="relcard" href="../../tools/earshot/"><b>Earshot (sound effects for coding agents)</b><span>Open-source command-line tool + MCP server + Claude Code plugin and skills</span></a><a class="relcard" href="../../tools/graphify/"><b>Graphify (turn a codebase into a knowledge graph)</b><span>Open-source command-line tool + skill (Claude Code, Codex, Cursor, Gemini CLI)</span></a><a class="relcard" href="../../tools/bang-motion/"><b>Bang Motion (motion graphics skill)</b><span>Community skill</span></a></aside>
+</div>
+<footer class="foot-page"><div class="container"><p>Updated 2026-12-16. <a href="../">All Tools</a> · <a href="../../">Library home</a>.</p></div></footer>
+<script>
+document.addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;const t=document.querySelector('.cardbody pre code')?.textContent||'';let ok=false;
+ try{await navigator.clipboard.writeText(t);ok=true}catch(_){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{ok=document.execCommand('copy')}catch(_){}a.remove()}
+ b.textContent=ok?'Copied':'Select the text to copy';setTimeout(()=>{b.textContent='Copy prompt'},1800)});
+{const bs=document.querySelectorAll('.theme-btn'),de=document.documentElement;
+const sync=()=>{const d=de.dataset.theme==='dark';bs.forEach(b=>{b.setAttribute('aria-label',d?'Switch to the light theme':'Switch to the dark theme');b.title=d?'Switch to the light theme':'Switch to the dark theme'})};
+bs.forEach(b=>b.addEventListener('click',()=>{const n=de.dataset.theme==='dark'?'light':'dark';de.dataset.theme=n;try{localStorage.setItem('pk-theme',n)}catch(_){}sync()}));
+new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:['data-theme']});sync()}
+</script>
+</body>
+</html>
