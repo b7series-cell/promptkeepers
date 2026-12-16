@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Handoff file: reset a long session | Prompts | Prompt Keepers</title>
+<script>(function(){var t;try{t=localStorage.getItem('pk-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
+<meta name="description" content="">
+<link rel="canonical" href="https://promptkeepers.com/prompts/handoff-file/">
+<meta property="og:title" content="Handoff file: reset a long session">
+<meta property="og:description" content="">
+<meta property="og:url" content="https://promptkeepers.com/prompts/handoff-file/">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="docpage cardpage sec-prompts">
+<header class="mast"><div class="container">
+ <a class="back" href="../">Back to Prompts</a><button class="hmb theme-btn" type="button" aria-label="Switch to the dark theme"></button>
+ <p class="kicker">Prompts</p>
+ <h1>Handoff file: reset a long session</h1>
+ <p class="nmeta postmeta"><span class="tag">claude-code</span><span class="tag">untested</span></p>
+</div></header>
+<div class="cardhero container"><svg class="ch" viewBox="0 0 1200 300" role="img" aria-labelledby="t"><title id="t">A long session fills with mistakes, Claude writes HANDOFF.md, and a fresh session starts from it</title>
+<style>.ch text{font-family:Cabin,system-ui,sans-serif;fill:#1b1a19}.ch .k{font-size:22px;font-weight:700;letter-spacing:3px}.ch .L{font:700 44px "Cabin Condensed",Cabin,sans-serif}.ch .m{font:600 20px ui-monospace,Menlo,Consolas,monospace}.ch .s{font-size:20px;font-weight:600}
+.ch .o{fill:none;stroke:#1b1a19;stroke-width:6;stroke-linejoin:round;stroke-linecap:round}.ch .w{fill:#fff;stroke:#1b1a19;stroke-width:4}.ch .f{fill:#1b1a19}.ch *{transform-box:fill-box}
+
+.x{opacity:0;animation:x 9s infinite}.x2{animation-delay:.5s}.x3{animation-delay:1s}.doc{animation:d 9s infinite}.old{animation:o 9s infinite}.new{opacity:0;animation:n 9s infinite}
+@keyframes x{0%,8%{opacity:0}12%,45%{opacity:1}52%,100%{opacity:0}}
+@keyframes d{0%,30%{transform:translate(0,0);opacity:0}38%{opacity:1;transform:translate(0,0)}60%,88%{opacity:1;transform:translate(560px,0)}96%,100%{opacity:0;transform:translate(560px,0)}}
+@keyframes o{0%,45%{opacity:1}55%,100%{opacity:.25}}@keyframes n{0%,58%{opacity:0}66%,92%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.ch *{animation:none!important}}</style>
+<rect width="1200" height="300" fill="var(--series)"/>
+<text x="60" y="70" class="k">PROMPT · RESET A LONG SESSION</text>
+
+<g class="old"><rect x="60" y="95" width="400" height="180" class="w"/><rect x="85" y="120" width="300" height="14" class="f"/><rect x="85" y="150" width="250" height="14" class="f"/><rect x="85" y="180" width="320" height="14" class="f"/><rect x="85" y="210" width="220" height="14" class="f"/>
+<g class="x"><path d="M405 112l24 24M429 112l-24 24" class="o" stroke="#c0262b"/></g><g class="x x2"><path d="M405 172l24 24M429 172l-24 24" class="o"/></g><g class="x x3"><path d="M405 222l24 24M429 222l-24 24" class="o"/></g></g>
+<g class="doc"><rect x="300" y="120" width="170" height="130" class="w"/><text x="385" y="160" class="m" text-anchor="middle">HANDOFF</text><text x="385" y="186" class="m" text-anchor="middle">.md</text><rect x="325" y="205" width="120" height="8" class="f"/><rect x="325" y="222" width="90" height="8" class="f"/></g>
+<g class="new"><rect x="700" y="95" width="440" height="180" class="w"/><text x="725" y="135" class="s">New session</text><rect x="725" y="160" width="0" height="0"/><path d="M1010 150l16 16 30-34" class="o"/></g></svg>
+</div>
+<div class="doc container">
+<main class="post cardbody">
+<section class="take"><h2>Our take</h2><p>Worth more than any trick for long Claude Code sessions. The magic is section 5, "what failed, and why": a fresh session that knows the dead ends won't walk into them again. Use it the moment you see the same mistake twice, not an hour later.</p><p class="takenote">An opinion, written with Claude from the sources on this page.</p></section>
+<h2>Prompt</h2>
+<pre><code>Before I clear this session, write a handoff file called HANDOFF.md with these 6 sections:
+1. The main goal
+2. Where things currently stand
+3. Key files involved
+4. What already changed
+5. What failed, and why
+6. Exact next steps
+Be specific: include file paths, commands and error messages.</code></pre>
+<p><button class="copy" type="button">Copy prompt</button></p>
+<h2>Use it when</h2>
+<p>A Claude Code session has run long and keeps repeating the same mistakes. Run this, then <code>/clear</code>, then tell Claude to read HANDOFF.md.</p>
+<h2>Notes</h2>
+<p>Works better than <code>/compact</code> alone, because you choose what carries over and failed ideas are marked as failed.</p>
+<h2>Where it comes from</h2><ul><li><a href="../../sources/2026-12-05_david-zedan_why-claude-code-gets-dumber/">Why Claude Code Gets Dumber (And How to Fix It)</a></li></ul>
+</main>
+<aside class="related" aria-labelledby="relTitle"><h2 id="relTitle">More in Prompts</h2><a class="relcard" href="../../prompts/goal-example/"><b>/goal: keep going until it&#x27;s done</b><span>claude-code</span></a><a class="relcard" href="../../prompts/loop-pr-watch/"><b>/loop: watch a pull request</b><span>claude-code</span></a><a class="relcard" href="../../prompts/full-job-brief/"><b>Full job brief: job, why, guardrails, done</b><span>planning</span></a><a class="relcard" href="../../prompts/gemini-builds-claude-checks/"><b>Gemini builds, Claude checks</b><span>claude-code</span></a></aside>
+</div>
+<footer class="foot-page"><div class="container"><p>Updated 2026-12-16. <a href="../">All Prompts</a> · <a href="../../">Library home</a>.</p></div></footer>
+<script>
+document.addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;const t=document.querySelector('.cardbody pre code')?.textContent||'';let ok=false;
+ try{await navigator.clipboard.writeText(t);ok=true}catch(_){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{ok=document.execCommand('copy')}catch(_){}a.remove()}
+ b.textContent=ok?'Copied':'Select the text to copy';setTimeout(()=>{b.textContent='Copy prompt'},1800)});
+{const bs=document.querySelectorAll('.theme-btn'),de=document.documentElement;
+const sync=()=>{const d=de.dataset.theme==='dark';bs.forEach(b=>{b.setAttribute('aria-label',d?'Switch to the light theme':'Switch to the dark theme');b.title=d?'Switch to the light theme':'Switch to the dark theme'})};
+bs.forEach(b=>b.addEventListener('click',()=>{const n=de.dataset.theme==='dark'?'light':'dark';de.dataset.theme=n;try{localStorage.setItem('pk-theme',n)}catch(_){}sync()}));
+new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:['data-theme']});sync()}
+</script>
+</body>
+</html>

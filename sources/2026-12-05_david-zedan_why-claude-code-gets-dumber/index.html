@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why Claude Code Gets Dumber (And How to Fix It) | Sources | Prompt Keepers</title>
+<script>(function(){var t;try{t=localStorage.getItem('pk-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
+<meta name="description" content="">
+<link rel="canonical" href="https://promptkeepers.com/sources/2026-12-05_david-zedan_why-claude-code-gets-dumber/">
+<meta property="og:title" content="Why Claude Code Gets Dumber (And How to Fix It)">
+<meta property="og:description" content="">
+<meta property="og:url" content="https://promptkeepers.com/sources/2026-12-05_david-zedan_why-claude-code-gets-dumber/">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="docpage cardpage sec-sources">
+<header class="mast"><div class="container">
+ <a class="back" href="../">Back to Sources</a><button class="hmb theme-btn" type="button" aria-label="Switch to the dark theme"></button>
+ <p class="kicker">Sources</p>
+ <h1>Why Claude Code Gets Dumber (And How to Fix It)</h1>
+ <p class="nmeta postmeta"><span class="tag">David Zedan</span><span class="tag">YouTube Short (49s)</span><span class="tag">reviewed</span><span class="tag">2026-12-05</span> <a class="btn" href="https://www.youtube.com/shorts/y8_gbUNK7nw" target="_blank" rel="noopener">Watch</a></p>
+</div></header>
+<div class="cardhero container"><svg class="ch" viewBox="0 0 1200 300" role="img" aria-label="Why Claude Code Gets Dumber (And How to Fix It)"><style>.ch .o{fill:none;stroke:#1b1a19;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}.ch .f{fill:#1b1a19}
+.ch *{transform-box:fill-box}.ch .spin{transform-origin:center;animation:sp 9s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.ch .pulse{transform-origin:center;animation:pu 2.4s ease-in-out infinite}@keyframes pu{50%{transform:scale(1.18)}}
+.ch .bar{transform-origin:left;animation:ba 6s linear infinite}@keyframes ba{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.ch .typ1{animation:t1 5s steps(12) infinite}.ch .typ2{animation:t2 5s steps(8) infinite}.ch .caret{animation:ca 5s infinite}
+@keyframes t1{0%{width:0}30%,100%{width:120px}}@keyframes t2{0%,30%{width:0}55%,100%{width:80px}}@keyframes ca{0%,30%{transform:translateX(0)}55%,100%{transform:translateX(82px)}}
+.ch .hop{animation:ho 4s ease-in-out infinite}@keyframes ho{0%,15%{transform:translate(0,0)}33%,48%{transform:translate(58px,-40px)}66%,85%{transform:translate(116px,-80px)}100%{transform:translate(0,0)}}
+.ch .tick{stroke-dasharray:90;stroke-dashoffset:90;animation:tk 4.5s infinite}.ch .t2{animation-delay:.6s}.ch .t3{animation-delay:1.2s}@keyframes tk{15%,80%{stroke-dashoffset:0}95%,100%{stroke-dashoffset:90}}
+.ch .link{stroke-dasharray:380;animation:li 5s ease-in-out infinite}@keyframes li{0%{stroke-dashoffset:380}40%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:380}}
+.ch .n1,.ch .n2,.ch .n3{transform-origin:center;animation:pu 2.5s ease-in-out infinite}.ch .n2{animation-delay:.4s}.ch .n3{animation-delay:.8s}
+.ch .drift{animation:dr 12s ease-in-out infinite alternate}@keyframes dr{to{transform:translate(-40px,14px) rotate(-4deg)}}
+@media (prefers-reduced-motion:reduce){.ch *{animation:none!important}.ch .typ1{width:120px}.ch .typ2{width:80px}.ch .tick{stroke-dashoffset:0}}</style><rect width="1200" height="300" fill="var(--series)"/><g class="drift" opacity=".18"><rect x="760" y="30" width="300" height="200" rx="8" fill="#fff" transform="rotate(8 900 130)"/><rect x="820" y="80" width="300" height="200" rx="8" fill="#fff" transform="rotate(-6 970 180)"/></g><g transform="translate(940 50)"><g class="ic"><rect x="20" y="40" width="160" height="110" rx="10" class="o"/><path d="M85 70 L125 95 L85 120Z" class="f pulse"/><rect x="20" y="165" width="160" height="10" class="o"/><rect x="20" y="165" width="160" height="10" class="f bar"/></g></g><text x="60" y="110" font-family="Cabin,system-ui,sans-serif" font-weight="700" font-size="22" letter-spacing="3" fill="#1b1a19">SOURCES</text><text x="60" y="180" font-family="Cabin Condensed,Cabin,system-ui,sans-serif" font-weight="700" font-size="56" fill="#1b1a19"></text></svg></div>
+<div class="doc container">
+<main class="post cardbody">
+
+<h2>Key takeaways</h2>
+<p>From the creator's video description (the transcript wouldn't load):</p>
+<ul><li>The longer a Claude Code session runs, the more it repeats mistakes.</li><li><code>/compact</code> alone doesn't fix it, because the summary carries bad assumptions forward.</li><li>Instead, write a <b>handoff file</b> before you <code>/clear</code> or start a fresh session, covering 6 things:<ul><li>The main goal</li><li>Where things currently stand</li><li>Key files involved</li><li>What already changed</li><li>What failed, and why</li><li>Exact next steps</li></ul></li><li>A clean context plus a record of what's already ruled out avoids debugging loops.</li></ul>
+<h2>Context worth knowing</h2>
+<p>This matches how long sessions behave: a big context full of failed attempts can steer Claude back toward them. A short handoff note is also a good habit outside Claude Code, for example when a Claude.ai chat gets long and you start a new one.</p>
+<h2>Things to try</h2>
+<ul><li>☐ Next time a Claude Code session goes in circles, ask Claude to write a handoff file with these 6 headings, then <code>/clear</code> and paste it in.</li><li>☐ Save the 6 headings as a template in <code>notes/</code>.</li></ul>
+<h2>Cards from this source</h2><ul><li><a href="../../prompts/handoff-file/">Handoff file: reset a long session</a> <span class="muted">(Prompts)</span></li><li><a href="../../habits/handoff-before-reset/">Write a handoff file, then start fresh</a> <span class="muted">(Habits)</span></li><li><a href="../../concepts/context-gets-stale/">Long sessions get worse</a> <span class="muted">(Concepts)</span></li></ul>
+</main>
+<aside class="related" aria-labelledby="relTitle"><h2 id="relTitle">More in Sources</h2><a class="relcard" href="../../sources/2026-12-13_samin-yasar_improve-system-skill/"><b>Turn Claude into a system that gets better at helping you (Improve System skill)</b><span>Samin Yasar</span></a><a class="relcard" href="../../sources/2026-12-06_charlie-hills_gemini-neon-inside-claude-code/"><b>Use Gemini 4 Neon inside Claude Code</b><span>Charlie Hills (https://www.youtube.com/channel/UCEKy74t9zeGpUkB2sIWy8cQ)</span></a><a class="relcard" href="../../sources/2026-12-12_alamin_10-github-repos-progressively-powerful/"><b>10 GitHub repos that get progressively more powerful (image post)</b><span>Alamin Hossain (YouTube @iam_chonchol, https://www.youtube.com/@iam_chonchol; Instagram @alamin.8020ai)</span></a><a class="relcard" href="../../sources/2026-12-14_nilo-minihan_three-free-sound-effect-tools/"><b>3 free tools that fix Claude&#x27;s sound effects (Openverse, Earshot, Real SFX)</b><span>Nilo Minihan</span></a></aside>
+</div>
+<footer class="foot-page"><div class="container"><p>Updated 2026-12-16. <a href="../">All Sources</a> · <a href="../../">Library home</a>.</p></div></footer>
+<script>
+document.addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;const t=document.querySelector('.cardbody pre code')?.textContent||'';let ok=false;
+ try{await navigator.clipboard.writeText(t);ok=true}catch(_){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{ok=document.execCommand('copy')}catch(_){}a.remove()}
+ b.textContent=ok?'Copied':'Select the text to copy';setTimeout(()=>{b.textContent='Copy prompt'},1800)});
+{const bs=document.querySelectorAll('.theme-btn'),de=document.documentElement;
+const sync=()=>{const d=de.dataset.theme==='dark';bs.forEach(b=>{b.setAttribute('aria-label',d?'Switch to the light theme':'Switch to the dark theme');b.title=d?'Switch to the light theme':'Switch to the dark theme'})};
+bs.forEach(b=>b.addEventListener('click',()=>{const n=de.dataset.theme==='dark'?'light':'dark';de.dataset.theme=n;try{localStorage.setItem('pk-theme',n)}catch(_){}sync()}));
+new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:['data-theme']});sync()}
+</script>
+</body>
+</html>

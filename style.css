@@ -396,3 +396,26 @@ code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:v
 .recent li a{color:var(--ink)}
 .recent li i{margin-left:auto;font-style:normal;font-size:13px;color:var(--muted);white-space:nowrap}
 .home-main{padding-block:32px 48px}
+/* Card pages (one per card, 2026-12-16) */
+.cardpage.sec-sources{--series:var(--c-sources)}.cardpage.sec-tutorials{--series:var(--c-tutorials)}.cardpage.sec-prompts{--series:var(--c-prompts)}.cardpage.sec-tools{--series:var(--c-tools)}.cardpage.sec-habits{--series:var(--c-habits)}.cardpage.sec-concepts{--series:var(--c-concepts)}
+.cardpage .kicker{margin:14px 0 4px;font:700 14px var(--font);letter-spacing:.1em;text-transform:uppercase}
+.cardpage .mast h1{max-width:28ch}
+.cardpage .postmeta .btn{margin-left:6px}
+.cardhero{margin-top:32px}
+.cardhero svg{display:block;width:100%;max-width:960px;height:auto;border:2px solid var(--ink);border-radius:var(--r);box-shadow:8px 8px 0 var(--ink);background:var(--series)}
+.cardpage .doc{display:grid;grid-template-columns:minmax(0,64ch) minmax(0,300px);gap:48px;align-items:start}
+.cardbody pre{white-space:pre-wrap;padding:16px;background:var(--series-soft);border:2px solid var(--hair);border-radius:var(--r);font-size:15px}
+.cardbody .muted{color:var(--muted);font-size:14px}
+.take{margin:0 0 8px;padding:20px 22px;border:2px solid var(--ink);border-left:12px solid var(--series);background:var(--card);box-shadow:6px 6px 0 var(--ink)}
+.post .take h2{margin:0 0 8px;padding:0;border:0;font:700 15px var(--font);letter-spacing:.1em;text-transform:uppercase}
+.take p{font-size:18px}
+.take .takenote{font-size:13px;color:var(--muted);margin-top:14px}
+.related{position:sticky;top:24px;display:flex;flex-direction:column;gap:12px}
+.related h2{font:700 14px var(--font);letter-spacing:.1em;text-transform:uppercase;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.relcard{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border:2px solid var(--ink);border-top:8px solid var(--series);background:var(--card);color:var(--ink);text-decoration:none}
+.relcard:hover{background:var(--series-soft)}
+.relcard span{font-size:13px;color:var(--muted)}
+.pagelink{font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.06em;text-decoration-color:var(--series);text-decoration-thickness:2px}
+@media (max-width:900px){.cardpage .doc{grid-template-columns:1fr}.related{position:static}}
+.cardbody pre code{background:none;padding:0;font-size:inherit}
+.cardhero img{display:block;width:100%;max-width:960px;height:auto;border:2px solid var(--ink);border-radius:var(--r);box-shadow:8px 8px 0 var(--ink);background:#fff}

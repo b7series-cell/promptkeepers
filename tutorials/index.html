@@ -101,6 +101,8 @@ const STAR='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="f
 const starBtn=f=>`<button class="star" type="button" data-star="${esc(f)}" aria-pressed="${isStar(f)}" aria-label="${isStar(f)?'Unstar':'Star'} this card" title="Star">${STAR}</button>`;
 const SHARE='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 14.5V3M7.8 7.2L12 3l4.2 4.2M8.5 10.5H6v10h12v-10h-2.5"/></svg>';
 const shareBtn=f=>`<button class="shr" type="button" data-share="${esc(f)}" aria-label="Share this card" title="Share">${SHARE}</button>`;
+const pageUrl=f=>{const [d,n]=f.split('/');return BASE+(d==='videos'||d==='articles'||d==='data'?'sources':d)+'/'+n.replace(/\.md$/,'')+'/'};
+const pageLink=f=>`<a class="pagelink" href="${esc(pageUrl(f))}">Full page</a>`;
 const ttl=(t,link)=>link?`<a href="${esc(link)}" target="_blank" rel="noopener">${esc(t)}</a>`:esc(t);
 let OPEN=new Set();
 const plain=s=>String(s??'').replace(/\[([^\]]+)\]\([^)]*\)/g,'$1').replace(/\*\*|`/g,'').replace(/^\s*\[\d+:\d{2}\]\s*/,'').replace(/\s+/g,' ').trim();
@@ -126,7 +128,7 @@ function tcard(x){
  ${o.prose?`<details><summary>Watch out</summary><p>${md(o.prose)}</p></details>`:''}
  ${c.prose?`<details><summary>Context worth knowing</summary><p>${md(c.prose)}</p></details>`:''}
  </div>
- <div class="foot">${link?`<a class="btn" href="${esc(link)}" target="_blank" rel="noopener">${yt?'Watch':'Open'}</a>`:'<span></span>'}<span class="file">${esc(x.file)}</span></div>
+ <div class="foot">${link?`<a class="btn" href="${esc(link)}" target="_blank" rel="noopener">${yt?'Watch':'Open'}</a>`:'<span></span>'}${pageLink(x.file)}</div>
  </article>`;
 }
 function gcard(x){
@@ -143,7 +145,7 @@ function gcard(x){
  ${t.todos.length?`<div class="part"><h3>Try</h3><ul class="todo">${t.todos.map(z=>`<li class="${z.done?'done':''}">${md(z.text)}</li>`).join('')}</ul></div>`:''}
  ${o.prose?`<details><summary>Watch out</summary><p>${md(o.prose)}</p></details>`:''}
  </div>
- <div class="foot">${link?`<a class="btn" href="${esc(link)}" target="_blank" rel="noopener">Open</a>`:'<span></span>'}${x.source.length?`<span class="file">From: ${x.source.map(s=>safeUrl(s.link)?`<a href="${esc(s.link)}" target="_blank" rel="noopener">${esc(s.title)}</a>`:esc(s.title)).join(', ')}</span>`:''}</div>
+ <div class="foot">${link?`<a class="btn" href="${esc(link)}" target="_blank" rel="noopener">Open</a>`:'<span></span>'}${pageLink(x.file)}${x.source.length?`<span class="file">From: ${x.source.map(s=>safeUrl(s.link)?`<a href="${esc(s.link)}" target="_blank" rel="noopener">${esc(s.title)}</a>`:esc(s.title)).join(', ')}</span>`:''}</div>
  </article>`;
 }
 function pcard(p,i){
@@ -156,7 +158,7 @@ function pcard(p,i){
  ${p.use?`<div class="part"><h3>Use it when</h3><p>${md(p.use)}</p></div>`:''}
  ${p.notes?`<details><summary>Notes</summary><p>${md(p.notes)}</p></details>`:''}
  </div>
- <div class="foot"><button class="copy" type="button" data-i="${i}">Copy prompt</button>${p.source_title?`<span class="file">From: ${src?`<a href="${esc(src)}" target="_blank" rel="noopener">${esc(p.source_title)}</a>`:esc(p.source_title)}</span>`:''}</div>
+ <div class="foot"><button class="copy" type="button" data-i="${i}">Copy prompt</button>${pageLink(p.file)}${p.source_title?`<span class="file">From: ${src?`<a href="${esc(src)}" target="_blank" rel="noopener">${esc(p.source_title)}</a>`:esc(p.source_title)}</span>`:''}</div>
  </article>`;
 }
 const sec=(e,n)=>e.sections[n]||{items:[],todos:[],prose:''};
@@ -191,7 +193,7 @@ function card(e){
  ${v.prose||v.items.length?`<div class="part"><h3>My verdict</h3><p>${md([v.prose,...v.items].filter(Boolean).join(' '))}</p></div>`:''}
  ${c.prose||c.items.length?`<details><summary>Context worth knowing</summary><p>${md(c.prose)}</p>${c.items.length?`<ul>${c.items.map(i=>`<li>${md(i)}</li>`).join('')}</ul>`:''}</details>`:''}
  </div>
- <div class="foot">${link?`<a class="btn" href="${esc(link)}" target="_blank" rel="noopener">${/article/i.test(e.format)?'Read':'Watch'}</a>`:'<span></span>'}<span class="file">${esc(e.file)}</span></div>
+ <div class="foot">${link?`<a class="btn" href="${esc(link)}" target="_blank" rel="noopener">${/article/i.test(e.format)?'Read':'Watch'}</a>`:'<span></span>'}${pageLink(e.file)}</div>
  </article>`;
 }
 let STARS=new Set();try{STARS=new Set(JSON.parse(localStorage.getItem('pk-stars')||'[]'))}catch(_){}

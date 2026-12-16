@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Full job brief: job, why, guardrails, done | Prompts | Prompt Keepers</title>
+<script>(function(){var t;try{t=localStorage.getItem('pk-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
+<meta name="description" content="">
+<link rel="canonical" href="https://promptkeepers.com/prompts/full-job-brief/">
+<meta property="og:title" content="Full job brief: job, why, guardrails, done">
+<meta property="og:description" content="">
+<meta property="og:url" content="https://promptkeepers.com/prompts/full-job-brief/">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="docpage cardpage sec-prompts">
+<header class="mast"><div class="container">
+ <a class="back" href="../">Back to Prompts</a><button class="hmb theme-btn" type="button" aria-label="Switch to the dark theme"></button>
+ <p class="kicker">Prompts</p>
+ <h1>Full job brief: job, why, guardrails, done</h1>
+ <p class="nmeta postmeta"><span class="tag">planning</span><span class="tag">untested</span></p>
+</div></header>
+<div class="cardhero container"><svg class="ch" viewBox="0 0 1200 300" role="img" aria-labelledby="t"><title id="t">A brief builds up line by line: the job, why, guardrails, and what done means, then every check ticks</title>
+<style>.ch text{font-family:Cabin,system-ui,sans-serif;fill:#1b1a19}.ch .k{font-size:22px;font-weight:700;letter-spacing:3px}.ch .L{font:700 44px "Cabin Condensed",Cabin,sans-serif}.ch .m{font:600 20px ui-monospace,Menlo,Consolas,monospace}.ch .s{font-size:20px;font-weight:600}
+.ch .o{fill:none;stroke:#1b1a19;stroke-width:6;stroke-linejoin:round;stroke-linecap:round}.ch .w{fill:#fff;stroke:#1b1a19;stroke-width:4}.ch .f{fill:#1b1a19}.ch *{transform-box:fill-box}
+
+.r{opacity:0;animation:r 9s infinite}.r2{animation-delay:.6s}.r3{animation-delay:1.2s}.r4{animation-delay:1.8s}.t{stroke-dasharray:70;stroke-dashoffset:70;animation:t 9s infinite}.t2{animation-delay:.3s}.t3{animation-delay:.6s}
+@keyframes r{0%,4%{opacity:0;transform:translateX(-24px)}10%,90%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes t{0%,45%{stroke-dashoffset:70}55%,90%{stroke-dashoffset:0}100%{stroke-dashoffset:70}}
+@media (prefers-reduced-motion:reduce){.ch *{animation:none!important}}</style>
+<rect width="1200" height="300" fill="var(--series)"/>
+<text x="60" y="70" class="k">PROMPT · THE WHOLE JOB IN ONE MESSAGE</text>
+
+<rect x="60" y="92" width="720" height="190" class="w"/>
+<g class="r"><text x="85" y="130" class="s">JOB</text><rect x="240" y="116" width="460" height="14" class="f"/></g>
+<g class="r r2"><text x="85" y="170" class="s">WHY</text><rect x="240" y="156" width="380" height="14" class="f"/></g>
+<g class="r r3"><text x="85" y="210" class="s">GUARDRAILS</text><rect x="240" y="196" width="300" height="14" class="f"/></g>
+<g class="r r4"><text x="85" y="255" class="s" font-weight="800">DONE MEANS</text><rect x="240" y="241" width="420" height="14" class="f"/></g>
+<g transform="translate(860 110)"><rect width="270" height="160" class="w"/><path d="M30 45l14 14 26-30" class="o t"/><path d="M30 95l14 14 26-30" class="o t t2"/><path d="M30 145l14 14 26-30" class="o t t3" transform="translate(0 -10)"/><rect x="95" y="40" width="140" height="12" class="f"/><rect x="95" y="90" width="120" height="12" class="f"/><rect x="95" y="130" width="150" height="12" class="f"/></g></svg>
+</div>
+<div class="doc container">
+<main class="post cardbody">
+<section class="take"><h2>Our take</h2><p>If you only keep one prompt, keep this one. Most bad results come from a missing "why" or a vague finish line, and this template forces both. Spend the extra minute on the "Done means" line: a finish line Claude can check is what stops it from quitting early.</p><p class="takenote">An opinion, written with Claude from the sources on this page.</p></section>
+<h2>Prompt</h2>
+<pre><code>The job: &lt;describe the whole thing you want, not just the first step&gt;
+
+Why: &lt;who it&#x27;s for and what it needs to achieve, so you can make small calls the way I would&gt;
+
+Guardrails: don&#x27;t touch &lt;files/data&gt;, don&#x27;t send &lt;anything&gt; to anyone, don&#x27;t change &lt;things to leave alone&gt;.
+
+Done means: &lt;a checkable finish line, e.g. every point links to a source / it fits on one page / all tests pass&gt;.
+Check your work against that before you stop, and don&#x27;t stop until every check passes.</code></pre>
+<p><button class="copy" type="button">Copy prompt</button></p>
+<h2>Use it when</h2>
+<p>Starting any real task in Claude or Claude Code, especially one with several steps.</p>
+<h2>Notes</h2>
+<p>If the result is wrong, edit this first message and run it again rather than sending follow-up fixes. The "Done means" line matters most: make it something Claude can actually check.</p>
+<h2>Where it comes from</h2><ul><li><a href="../../sources/2026-12-09_jake-austin_four-step-prompt-breakdown/">The 4 things the best Claude users do (Anthropic study)</a></li></ul>
+</main>
+<aside class="related" aria-labelledby="relTitle"><h2 id="relTitle">More in Prompts</h2><a class="relcard" href="../../prompts/scaffold/"><b>SCAFFOLD: plan before building</b><span>planning</span></a><a class="relcard" href="../../prompts/story-short-planner/"><b>Story Short planner: idea to shot list in stages</b><span>video</span></a><a class="relcard" href="../../prompts/goal-example/"><b>/goal: keep going until it&#x27;s done</b><span>claude-code</span></a><a class="relcard" href="../../prompts/loop-pr-watch/"><b>/loop: watch a pull request</b><span>claude-code</span></a></aside>
+</div>
+<footer class="foot-page"><div class="container"><p>Updated 2026-12-16. <a href="../">All Prompts</a> · <a href="../../">Library home</a>.</p></div></footer>
+<script>
+document.addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;const t=document.querySelector('.cardbody pre code')?.textContent||'';let ok=false;
+ try{await navigator.clipboard.writeText(t);ok=true}catch(_){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{ok=document.execCommand('copy')}catch(_){}a.remove()}
+ b.textContent=ok?'Copied':'Select the text to copy';setTimeout(()=>{b.textContent='Copy prompt'},1800)});
+{const bs=document.querySelectorAll('.theme-btn'),de=document.documentElement;
+const sync=()=>{const d=de.dataset.theme==='dark';bs.forEach(b=>{b.setAttribute('aria-label',d?'Switch to the light theme':'Switch to the dark theme');b.title=d?'Switch to the light theme':'Switch to the dark theme'})};
+bs.forEach(b=>b.addEventListener('click',()=>{const n=de.dataset.theme==='dark'?'light':'dark';de.dataset.theme=n;try{localStorage.setItem('pk-theme',n)}catch(_){}sync()}));
+new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:['data-theme']});sync()}
+</script>
+</body>
+</html>

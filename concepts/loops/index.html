@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loops (four types) | Concepts | Prompt Keepers</title>
+<script>(function(){var t;try{t=localStorage.getItem('pk-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
+<meta name="description" content="">
+<link rel="canonical" href="https://promptkeepers.com/concepts/loops/">
+<meta property="og:title" content="Loops (four types)">
+<meta property="og:description" content="">
+<meta property="og:url" content="https://promptkeepers.com/concepts/loops/">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="docpage cardpage sec-concepts">
+<header class="mast"><div class="container">
+ <a class="back" href="../">Back to Concepts</a><button class="hmb theme-btn" type="button" aria-label="Switch to the dark theme"></button>
+ <p class="kicker">Concepts</p>
+ <h1>Loops (four types)</h1>
+ <p class="nmeta postmeta"><span class="tag">Core concept</span><span class="tag">learning</span> <a class="btn" href="https://claude.com/resources/articles/getting-started-with-loops" target="_blank" rel="noopener">Open</a></p>
+</div></header>
+<div class="cardhero container"><svg class="ch" viewBox="0 0 1200 300" role="img" aria-labelledby="t"><title id="t">Four loops, from you prompting each turn to Claude running on its own</title>
+<style>.ch text{font-family:Cabin,system-ui,sans-serif;fill:#1b1a19}.ch .k{font-size:22px;font-weight:700;letter-spacing:3px}.ch .L{font:700 44px "Cabin Condensed",Cabin,sans-serif}.ch .m{font:600 20px ui-monospace,Menlo,Consolas,monospace}.ch .s{font-size:20px;font-weight:600}
+.ch .o{fill:none;stroke:#1b1a19;stroke-width:6;stroke-linejoin:round;stroke-linecap:round}.ch .w{fill:#fff;stroke:#1b1a19;stroke-width:4}.ch .f{fill:#1b1a19}.ch *{transform-box:fill-box}
+
+.dot{animation:sp 3s linear infinite}.d2{animation-duration:2.4s}.d3{animation-duration:2s}.d4{animation-duration:1.6s}@keyframes sp{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.ch *{animation:none!important}}</style>
+<rect width="1200" height="300" fill="var(--series)"/>
+<text x="60" y="70" class="k">CONCEPT · FOUR KINDS OF LOOP</text>
+
+<g transform="translate(150 175)"><circle r="55" class="o"/><g class="dot" style="transform-origin:0 0;transform-box:view-box"><circle cy="-55" r="12" class="f"/></g><text y="100" class="s" text-anchor="middle">YOU PROMPT</text></g>
+<g transform="translate(450 175)"><circle r="55" class="o"/><g class="dot d2" style="transform-origin:0 0;transform-box:view-box"><circle cy="-55" r="12" class="f"/></g><path d="M-14 0l10 10 20-22" class="o"/><text y="100" class="s" text-anchor="middle">/goal</text></g>
+<g transform="translate(750 175)"><circle r="55" class="o"/><g class="dot d3" style="transform-origin:0 0;transform-box:view-box"><circle cy="-55" r="12" class="f"/></g><path d="M0 -24v24l16 10" class="o"/><text y="100" class="s" text-anchor="middle">/loop  /schedule</text></g>
+<g transform="translate(1050 175)"><circle r="55" class="o"/><g class="dot d4" style="transform-origin:0 0;transform-box:view-box"><circle cy="-55" r="12" class="f"/></g><path d="M6 -28l-18 30h14l-6 26 20-32h-14z" class="f"/><text y="100" class="s" text-anchor="middle">ON ITS OWN</text></g></svg>
+</div>
+<div class="doc container">
+<main class="post cardbody">
+<section class="take"><h2>Our take</h2><p>A useful ladder for deciding how much to hand off. Most people should get good at goal loops (a checkable finish line) before they schedule anything, and keep the run going on its own until they trust what each step produces.</p><p class="takenote">An opinion, written with Claude from the sources on this page.</p></section>
+<h2>What it is</h2>
+<p>A loop is Claude repeating work until a stop condition is met. Four types, from simplest: turn-based (you prompt), goal-based (/goal), time-based (/loop, /schedule) and proactive (runs on events with no one watching).</p>
+<h2>Why it matters</h2>
+<p>Lets you hand off more of the work: first the check, then the stop condition, then the trigger, then the whole prompt.</p>
+<h2>Watch out</h2>
+<p>Not every task needs a complex loop. Bigger loops use more tokens.</p>
+<h2>Things to try</h2>
+<ul><li>☐ Find one task where you're the bottleneck and decide which loop type fits.</li></ul>
+<h2>Where it comes from</h2><ul><li><a href="../../sources/2026-12-05_anthropic_getting-started-with-loops/">Loop Engineering: Getting Started with Loops</a></li></ul>
+</main>
+<aside class="related" aria-labelledby="relTitle"><h2 id="relTitle">More in Concepts</h2><a class="relcard" href="../../concepts/agent-teams/"><b>Agent teams (manager and workers)</b><span>Core concept</span></a><a class="relcard" href="../../concepts/you-plan-claude-executes/"><b>You plan, Claude executes</b><span>Core concept</span></a><a class="relcard" href="../../concepts/context-gets-stale/"><b>Long sessions get worse</b><span>Core concept</span></a><a class="relcard" href="../../concepts/model-routing/"><b>Model routing</b><span>Core concept</span></a></aside>
+</div>
+<footer class="foot-page"><div class="container"><p>Updated 2026-12-16. <a href="../">All Concepts</a> · <a href="../../">Library home</a>.</p></div></footer>
+<script>
+document.addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;const t=document.querySelector('.cardbody pre code')?.textContent||'';let ok=false;
+ try{await navigator.clipboard.writeText(t);ok=true}catch(_){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{ok=document.execCommand('copy')}catch(_){}a.remove()}
+ b.textContent=ok?'Copied':'Select the text to copy';setTimeout(()=>{b.textContent='Copy prompt'},1800)});
+{const bs=document.querySelectorAll('.theme-btn'),de=document.documentElement;
+const sync=()=>{const d=de.dataset.theme==='dark';bs.forEach(b=>{b.setAttribute('aria-label',d?'Switch to the light theme':'Switch to the dark theme');b.title=d?'Switch to the light theme':'Switch to the dark theme'})};
+bs.forEach(b=>b.addEventListener('click',()=>{const n=de.dataset.theme==='dark'?'light':'dark';de.dataset.theme=n;try{localStorage.setItem('pk-theme',n)}catch(_){}sync()}));
+new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:['data-theme']});sync()}
+</script>
+</body>
+</html>

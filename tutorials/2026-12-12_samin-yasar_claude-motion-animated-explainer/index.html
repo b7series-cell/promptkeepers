@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turn a report into an animated explainer video with Claude Motion | Tutorials | Prompt Keepers</title>
+<script>(function(){var t;try{t=localStorage.getItem('pk-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
+<meta name="description" content="">
+<link rel="canonical" href="https://promptkeepers.com/tutorials/2026-12-12_samin-yasar_claude-motion-animated-explainer/">
+<meta property="og:title" content="Turn a report into an animated explainer video with Claude Motion">
+<meta property="og:description" content="">
+<meta property="og:url" content="https://promptkeepers.com/tutorials/2026-12-12_samin-yasar_claude-motion-animated-explainer/">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="docpage cardpage sec-tutorials">
+<header class="mast"><div class="container">
+ <a class="back" href="../">Back to Tutorials</a><button class="hmb theme-btn" type="button" aria-label="Switch to the dark theme"></button>
+ <p class="kicker">Tutorials</p>
+ <h1>Turn a report into an animated explainer video with Claude Motion</h1>
+ <p class="nmeta postmeta"><span class="tag">Video tutorial</span><span class="tag">Samin Yasar</span><span class="tag">YouTube Short (37 s), published 2026-12-11</span><span class="tag">todo</span><span class="tag">2026-12-12</span> <a class="btn" href="https://www.youtube.com/watch?v=AYlAU5RXM7M" target="_blank" rel="noopener">Watch</a></p>
+</div></header>
+<div class="cardhero container"><svg class="ch" viewBox="0 0 1200 300" role="img" aria-label="Turn a report into an animated explainer video with…"><style>.ch .o{fill:none;stroke:#1b1a19;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}.ch .f{fill:#1b1a19}
+.ch *{transform-box:fill-box}.ch .spin{transform-origin:center;animation:sp 9s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.ch .pulse{transform-origin:center;animation:pu 2.4s ease-in-out infinite}@keyframes pu{50%{transform:scale(1.18)}}
+.ch .bar{transform-origin:left;animation:ba 6s linear infinite}@keyframes ba{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.ch .typ1{animation:t1 5s steps(12) infinite}.ch .typ2{animation:t2 5s steps(8) infinite}.ch .caret{animation:ca 5s infinite}
+@keyframes t1{0%{width:0}30%,100%{width:120px}}@keyframes t2{0%,30%{width:0}55%,100%{width:80px}}@keyframes ca{0%,30%{transform:translateX(0)}55%,100%{transform:translateX(82px)}}
+.ch .hop{animation:ho 4s ease-in-out infinite}@keyframes ho{0%,15%{transform:translate(0,0)}33%,48%{transform:translate(58px,-40px)}66%,85%{transform:translate(116px,-80px)}100%{transform:translate(0,0)}}
+.ch .tick{stroke-dasharray:90;stroke-dashoffset:90;animation:tk 4.5s infinite}.ch .t2{animation-delay:.6s}.ch .t3{animation-delay:1.2s}@keyframes tk{15%,80%{stroke-dashoffset:0}95%,100%{stroke-dashoffset:90}}
+.ch .link{stroke-dasharray:380;animation:li 5s ease-in-out infinite}@keyframes li{0%{stroke-dashoffset:380}40%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:380}}
+.ch .n1,.ch .n2,.ch .n3{transform-origin:center;animation:pu 2.5s ease-in-out infinite}.ch .n2{animation-delay:.4s}.ch .n3{animation-delay:.8s}
+.ch .drift{animation:dr 12s ease-in-out infinite alternate}@keyframes dr{to{transform:translate(-40px,14px) rotate(-4deg)}}
+@media (prefers-reduced-motion:reduce){.ch *{animation:none!important}.ch .typ1{width:120px}.ch .typ2{width:80px}.ch .tick{stroke-dashoffset:0}}</style><rect width="1200" height="300" fill="var(--series)"/><g class="drift" opacity=".18"><rect x="760" y="30" width="300" height="200" rx="8" fill="#fff" transform="rotate(8 900 130)"/><rect x="820" y="80" width="300" height="200" rx="8" fill="#fff" transform="rotate(-6 970 180)"/></g><g transform="translate(940 50)"><g class="ic"><rect x="20" y="140" width="45" height="40" class="o s1"/><rect x="78" y="100" width="45" height="80" class="o s2"/><rect x="136" y="60" width="45" height="120" class="o s3"/><circle cx="42" cy="125" r="10" class="f hop"/></g></g><text x="60" y="110" font-family="Cabin,system-ui,sans-serif" font-weight="700" font-size="22" letter-spacing="3" fill="#1b1a19">TUTORIALS</text><text x="60" y="180" font-family="Cabin Condensed,Cabin,system-ui,sans-serif" font-weight="700" font-size="56" fill="#1b1a19"></text></svg></div>
+<div class="doc container">
+<main class="post cardbody">
+
+<h2>What you'll make</h2>
+<p>A short animated explainer video (for example a 30-second summary of a quarterly report for a team meeting) built from your own text, charts and images, exported as an MP4. This is a quick 37-second overview Short, not a full click-by-click walkthrough, so the steps below add the official setup from Anthropic's help page. Original title: "Go to my Instagram, DM me 'MOTION' and I'll send it over."</p>
+<h2>You need</h2>
+<ul><li>A Claude Team or Enterprise plan. Claude Motion is in beta there only (on by default for Team; on Enterprise an owner turns it on in Organization settings, Artifacts).</li><li>The file you want to explain: a report, data or images.</li></ul>
+<h2>Steps</h2>
+<ul><li>[0:04] <b>Start a Motion animation.</b> He says to type /motion. Anthropic's help page says to pick Output, then Motion in the message box, or pick a Motion template in the Artifacts tab. You can also just ask for an animation in any chat.</li><li>[0:05] <b>Attach your file</b> (report, data, images) so the animation uses your content.</li><li>[0:07] <b>Say what you want</b>, for example: "Turn this quarterly report into a 30-second explainer for our team meeting." Anthropic suggests naming the audience, where it will play and the rough length.</li><li>[0:11] <b>Let Claude build it.</b> It turns your text, charts and images into a full animated video.</li><li>[0:21] <b>Fix just one part.</b> Ask Claude to change one number or rewrite one sentence (or edit it yourself in the editor). The rest stays as it is, with no full regenerate.</li><li>[0:28] <b>Export.</b> Click Export and choose MP4, or keep editing in other tools. Animations start private; use Share to share one.</li></ul>
+<h2>Tips</h2>
+<ul><li>[0:16] It does not make fake footage or AI people. Claude builds the whole video as code, which is why small edits are cheap.</li><li>Longer or more complex animations use more of your plan's limit than a normal message.</li></ul>
+<h2>Watch out</h2>
+<ul><li>"Just dropped" is not quite right: Anthropic launched Claude Motion in beta on 2026-10-08. He says (0:31) it is still in beta and not everyone has it.</li><li>The /motion shortcut is the creator's; Anthropic's help page does not mention it (it says Output, then Motion).</li><li>Anthropic's help page lists only Team and Enterprise (checked 2026-12-12), so Free, Pro and Max users may not see it.</li><li>The Short ends with "comment MOTION and I'll send you the full setup" (a lead magnet for his Instagram); that setup was not checked.</li></ul>
+<h2>Things to try</h2>
+<ul><li>☐ Check whether Output, then Motion shows in your Claude message box (needs Team or Enterprise).</li><li>☐ Turn one short doc or chart into a 30-second explainer, then change one number and see that only that part changes.</li><li>☐ Compare with HyperFrames (open-source, also renders video from code) if you don't have Motion.</li></ul>
+<h2>Context worth knowing</h2>
+<p>Official sources: help page "Get started with Claude Motion" (<a href="https://support.claude.com/en/articles/17454997-get-started-with-claude-motion)">https://support.claude.com/en/articles/17454997-get-started-with-claude-motion)</a> and changelog "Claude Dashboards and Claude Motion" (<a href="https://claude.com/changelog/claude-dashboards-and-motion-beta).">https://claude.com/changelog/claude-dashboards-and-motion-beta).</a> Times above come from the Short's captions. Same creator as the "Make a short AI film (microdrama)" tutorial.</p>
+<h2>Cards from this source</h2><ul><li><a href="../../tools/claude-motion/">Claude Motion (animated explainers)</a> <span class="muted">(Tools)</span></li></ul>
+</main>
+<aside class="related" aria-labelledby="relTitle"><h2 id="relTitle">More in Tutorials</h2><a class="relcard" href="../../tutorials/2026-12-10_samin-yasar_ai-microdrama-film-with-claude/"><b>Make a short AI film (microdrama) with Claude, Higgsfield and HappyWan</b><span>Video tutorial</span></a></aside>
+</div>
+<footer class="foot-page"><div class="container"><p>Updated 2026-12-16. <a href="../">All Tutorials</a> · <a href="../../">Library home</a>.</p></div></footer>
+<script>
+document.addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;const t=document.querySelector('.cardbody pre code')?.textContent||'';let ok=false;
+ try{await navigator.clipboard.writeText(t);ok=true}catch(_){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{ok=document.execCommand('copy')}catch(_){}a.remove()}
+ b.textContent=ok?'Copied':'Select the text to copy';setTimeout(()=>{b.textContent='Copy prompt'},1800)});
+{const bs=document.querySelectorAll('.theme-btn'),de=document.documentElement;
+const sync=()=>{const d=de.dataset.theme==='dark';bs.forEach(b=>{b.setAttribute('aria-label',d?'Switch to the light theme':'Switch to the dark theme');b.title=d?'Switch to the light theme':'Switch to the dark theme'})};
+bs.forEach(b=>b.addEventListener('click',()=>{const n=de.dataset.theme==='dark'?'light':'dark';de.dataset.theme=n;try{localStorage.setItem('pk-theme',n)}catch(_){}sync()}));
+new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:['data-theme']});sync()}
+</script>
+</body>
+</html>

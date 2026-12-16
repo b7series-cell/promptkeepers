@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sound designer: chain Openverse, Earshot and Real SFX to add sound effects | Prompts | Prompt Keepers</title>
+<script>(function(){var t;try{t=localStorage.getItem('pk-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
+<meta name="description" content="">
+<link rel="canonical" href="https://promptkeepers.com/prompts/sound-designer/">
+<meta property="og:title" content="Sound designer: chain Openverse, Earshot and Real SFX to add sound effects">
+<meta property="og:description" content="">
+<meta property="og:url" content="https://promptkeepers.com/prompts/sound-designer/">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="docpage cardpage sec-prompts">
+<header class="mast"><div class="container">
+ <a class="back" href="../">Back to Prompts</a><button class="hmb theme-btn" type="button" aria-label="Switch to the dark theme"></button>
+ <p class="kicker">Prompts</p>
+ <h1>Sound designer: chain Openverse, Earshot and Real SFX to add sound effects</h1>
+ <p class="nmeta postmeta"><span class="tag">creative</span><span class="tag">untested</span></p>
+</div></header>
+<div class="cardhero container"><svg class="ch" viewBox="0 0 1200 300" role="img" aria-labelledby="t"><title id="t">Find, pick, place: sounds are found, the best one is picked, and it drops onto the right frame</title>
+<style>.ch text{font-family:Cabin,system-ui,sans-serif;fill:#1b1a19}.ch .k{font-size:22px;font-weight:700;letter-spacing:3px}.ch .L{font:700 44px "Cabin Condensed",Cabin,sans-serif}.ch .m{font:600 20px ui-monospace,Menlo,Consolas,monospace}.ch .s{font-size:20px;font-weight:600}
+.ch .o{fill:none;stroke:#1b1a19;stroke-width:6;stroke-linejoin:round;stroke-linecap:round}.ch .w{fill:#fff;stroke:#1b1a19;stroke-width:4}.ch .f{fill:#1b1a19}.ch *{transform-box:fill-box}
+
+.wv rect{transform-origin:bottom;animation:w 1.2s ease-in-out infinite alternate}.wv rect:nth-child(2n){animation-delay:.3s}.wv rect:nth-child(3n){animation-delay:.6s}
+.pick{animation:pk 8s infinite}.drop{animation:dp 8s infinite}.ph{opacity:0;animation:ph 8s infinite}
+@keyframes w{to{transform:scaleY(.35)}}@keyframes pk{0%,25%{opacity:.35}35%,100%{opacity:1}}
+@keyframes dp{0%,40%{transform:translate(0,0)}60%,90%{transform:translate(520px,40px)}100%{transform:translate(0,0)}}@keyframes ph{0%,58%{opacity:0}62%,90%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.ch *{animation:none!important}}</style>
+<rect width="1200" height="300" fill="var(--series)"/>
+<text x="60" y="70" class="k">PROMPT · FIND, PICK, PLACE</text>
+
+<text x="60" y="120" class="s">1 FIND</text><text x="340" y="120" class="s">2 PICK</text><text x="800" y="120" class="s">3 PLACE</text>
+<g class="wv"><rect x="60" y="150" width="14" height="60" class="f"/><rect x="82" y="150" width="14" height="60" class="f"/><rect x="104" y="150" width="14" height="60" class="f"/><rect x="60" y="225" width="14" height="40" class="f"/><rect x="82" y="225" width="14" height="40" class="f"/><rect x="104" y="225" width="14" height="40" class="f"/><rect x="160" y="150" width="14" height="60" class="f"/><rect x="182" y="150" width="14" height="60" class="f"/><rect x="204" y="150" width="14" height="60" class="f"/></g>
+<g class="drop"><g class="pick"><rect x="340" y="150" width="140" height="70" class="w"/><path d="M360 185h10l8-20 10 40 10-30 8 10h44" class="o" stroke-width="4"/></g></g>
+<rect x="800" y="230" width="340" height="40" class="w"/><path d="M820 230v40M880 230v40M940 230v40M1000 230v40M1060 230v40M1120 230v40" class="o" stroke-width="2"/><path d="M880 175v95" class="o ph" stroke="#c0262b"/></svg>
+</div>
+<div class="doc container">
+<main class="post cardbody">
+<section class="take"><h2>Our take</h2><p>A neat chain, but an advanced one: it needs Earshot (with a 1.1 GB model download) and the Real SFX skill installed first. Try it once a video is otherwise finished, because sound is the last 10% that makes AI video feel real. Start with one scene, not a whole edit.</p><p class="takenote">An opinion, written with Claude from the sources on this page.</p></section>
+<h2>Prompt</h2>
+<pre><code>You&#x27;re my sound designer. Add sound effects to this video with three free tools, in this order.
+1. Find: search the Openverse API for CC0 sounds for every moment that needs one, and download the top 5 for each.
+2. Pick: run earshot rank on each set and keep the best match. If none is a strong match, make one with earshot make.
+3. Place: add the picked sounds to Real SFX as a library, let it read my edit and place each sound on the exact frame. Keep my voice and music.</code></pre>
+<p><button class="copy" type="button">Copy prompt</button></p>
+<h2>Use it when</h2>
+<p>You have a finished video (from Claude Motion, HyperFrames or your own edit) and want real-sounding effects, in Claude Code with Earshot and the Real SFX skill installed.</p>
+<h2>Notes</h2>
+<p>Copied from the video's screen at 0:39. Earshot's <code>rank</code> needs its <code>listen</code> extra (about 1.1 GB of models).</p>
+<h2>Where it comes from</h2><ul><li><a href="../../sources/2026-12-14_nilo-minihan_three-free-sound-effect-tools/">3 free tools that fix Claude&#x27;s sound effects (Openverse, Earshot, Real SFX)</a></li></ul>
+</main>
+<aside class="related" aria-labelledby="relTitle"><h2 id="relTitle">More in Prompts</h2><a class="relcard" href="../../prompts/ai-film-storyboard/"><b>AI film storyboard and meta-prompt: plan a short AI film in three asks</b><span>creative</span></a><a class="relcard" href="../../prompts/goal-example/"><b>/goal: keep going until it&#x27;s done</b><span>claude-code</span></a><a class="relcard" href="../../prompts/loop-pr-watch/"><b>/loop: watch a pull request</b><span>claude-code</span></a><a class="relcard" href="../../prompts/full-job-brief/"><b>Full job brief: job, why, guardrails, done</b><span>planning</span></a></aside>
+</div>
+<footer class="foot-page"><div class="container"><p>Updated 2026-12-16. <a href="../">All Prompts</a> · <a href="../../">Library home</a>.</p></div></footer>
+<script>
+document.addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;const t=document.querySelector('.cardbody pre code')?.textContent||'';let ok=false;
+ try{await navigator.clipboard.writeText(t);ok=true}catch(_){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{ok=document.execCommand('copy')}catch(_){}a.remove()}
+ b.textContent=ok?'Copied':'Select the text to copy';setTimeout(()=>{b.textContent='Copy prompt'},1800)});
+{const bs=document.querySelectorAll('.theme-btn'),de=document.documentElement;
+const sync=()=>{const d=de.dataset.theme==='dark';bs.forEach(b=>{b.setAttribute('aria-label',d?'Switch to the light theme':'Switch to the dark theme');b.title=d?'Switch to the light theme':'Switch to the dark theme'})};
+bs.forEach(b=>b.addEventListener('click',()=>{const n=de.dataset.theme==='dark'?'light':'dark';de.dataset.theme=n;try{localStorage.setItem('pk-theme',n)}catch(_){}sync()}));
+new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:['data-theme']});sync()}
+</script>
+</body>
+</html>

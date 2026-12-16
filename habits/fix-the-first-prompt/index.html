@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fix the first prompt, don&#x27;t pile on follow-ups | Habits | Prompt Keepers</title>
+<script>(function(){var t;try{t=localStorage.getItem('pk-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
+<meta name="description" content="">
+<link rel="canonical" href="https://promptkeepers.com/habits/fix-the-first-prompt/">
+<meta property="og:title" content="Fix the first prompt, don&#x27;t pile on follow-ups">
+<meta property="og:description" content="">
+<meta property="og:url" content="https://promptkeepers.com/habits/fix-the-first-prompt/">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="docpage cardpage sec-habits">
+<header class="mast"><div class="container">
+ <a class="back" href="../">Back to Habits</a><button class="hmb theme-btn" type="button" aria-label="Switch to the dark theme"></button>
+ <p class="kicker">Habits</p>
+ <h1>Fix the first prompt, don&#x27;t pile on follow-ups</h1>
+ <p class="nmeta postmeta"><span class="tag">Prompting habit</span><span class="tag">untried</span> <a class="btn" href="https://promptkeepers.com/blog/edit-your-first-prompt/" target="_blank" rel="noopener">Open</a></p>
+</div></header>
+<div class="cardhero container"><img src="../../art/fix-the-first-prompt.svg" alt="Fixing a prompt"></div>
+<div class="doc container">
+<main class="post cardbody">
+<section class="take"><h2>Our take</h2><p>The habit that pays off fastest. Corrections pile up in the chat, and Claude rereads all of them, wrong turns included. Editing the first message gives it one clean brief and leaves you with a better prompt to reuse. The blog post on this site explains why.</p><p class="takenote">An opinion, written with Claude from the sources on this page.</p></section>
+<h2>What it is</h2>
+<p>When Claude gets it wrong, go back to your first message, add what was missing, and run it again, instead of sending five corrections.</p>
+<h2>Why it matters</h2>
+<p>Claude gets one clear brief instead of a trail of patches, and you end up with a better prompt you can reuse.</p>
+<h2>Watch out</h2>
+<p>In claude.ai you can edit a sent message (pencil icon) to re-run it. In Claude Code, press Esc twice to go back to an earlier message.</p>
+<h2>Things to try</h2>
+<ul><li>☐ Next time a result misses, edit the first message instead of replying.</li></ul>
+<h2>Where it comes from</h2><ul><li><a href="../../sources/2026-12-09_jake-austin_four-step-prompt-breakdown/">The 4 things the best Claude users do (Anthropic study)</a></li></ul>
+</main>
+<aside class="related" aria-labelledby="relTitle"><h2 id="relTitle">More in Habits</h2><a class="relcard" href="../../habits/one-plugin-at-a-time/"><b>Add one plugin at a time</b><span>Claude Code habit</span></a><a class="relcard" href="../../habits/second-model-checks/"><b>Have a second model check the work</b><span>Claude Code habit</span></a><a class="relcard" href="../../habits/reference-image-first/"><b>Make a reference image before any clips</b><span>AI video habit</span></a><a class="relcard" href="../../habits/plan-before-building/"><b>Plan in phases before building</b><span>Working habit</span></a></aside>
+</div>
+<footer class="foot-page"><div class="container"><p>Updated 2026-12-16. <a href="../">All Habits</a> · <a href="../../">Library home</a>.</p></div></footer>
+<script>
+document.addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;const t=document.querySelector('.cardbody pre code')?.textContent||'';let ok=false;
+ try{await navigator.clipboard.writeText(t);ok=true}catch(_){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{ok=document.execCommand('copy')}catch(_){}a.remove()}
+ b.textContent=ok?'Copied':'Select the text to copy';setTimeout(()=>{b.textContent='Copy prompt'},1800)});
+{const bs=document.querySelectorAll('.theme-btn'),de=document.documentElement;
+const sync=()=>{const d=de.dataset.theme==='dark';bs.forEach(b=>{b.setAttribute('aria-label',d?'Switch to the light theme':'Switch to the dark theme');b.title=d?'Switch to the light theme':'Switch to the dark theme'})};
+bs.forEach(b=>b.addEventListener('click',()=>{const n=de.dataset.theme==='dark'?'light':'dark';de.dataset.theme=n;try{localStorage.setItem('pk-theme',n)}catch(_){}sync()}));
+new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:['data-theme']});sync()}
+</script>
+</body>
+</html>
