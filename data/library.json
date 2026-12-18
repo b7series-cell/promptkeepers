@@ -1,6 +1,73 @@
 {
  "sources": [
   {
+   "file": "videos/2026-12-18_chase-ai_ambitious-prompting-100x.md",
+   "kind": "videos",
+   "title": "This NEW Prompting Technique Will Make You Better Than 99% of Claude Users (ambitious prompting: ask for 100x)",
+   "sections": {
+    "key takeaways": {
+     "items": [
+      "**The idea in three words: ask for more [1:26].** Instead of \"make this faster\", ask for \"100x faster\" or \"100x better\". He says your ambition, not the model, is the ceiling.",
+      "**Three people pushing it [0:35]:** Shopify CEO Tobi Lütke's \"cracked engineering friend\" prompt (see that prompt card); Lauren Tan ([@poteto](https://x.com/poteto/status/2126754224843473374)), whose post on screen says prompts \"should feel a little delusional\" (make this 100x faster, delete half the codebase without breaking anything, turn every bug into a property test, find all implicit invariants and prove them); and Felix Rieseberg (Anthropic, works on Claude Code) with his article [How to be more ambitious](https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/).",
+      "**His test [2:45]:** he asked Fable and Neon to \"make this claude edit skill 100x better and 100x faster\" (his own AI video-editing skill). Results over several sessions: HD render 30 min down to 9 to 13 min, previews 4 min down to 3 s, layout errors caught 23/68 up to 67/68, one full video 89 min down to 49. Earlier plain asks (\"how can we make this faster?\") never got this.",
+      "**Cracked engineer prompt [3:47]:** with Astra 6.3's persistent mode (on screen: \"No specific hint, check the whole workflow\") he got single image revision 14x faster, scene layout check 13.2x, cached video assembly 6.7x and repeated clip prep 315x.",
+      "**Why it works [5:20]:** a small ask gets small wins at the edges (13 min to 12 min 59 s). A 100x ask tells the model that tweaks won't do, so it rethinks from the ground up. Saying \"someone already found it\" removes the excuse to stop early; it often reports back \"couldn't find 10x, but here's 2x, 3x, 6x\".",
+      "**When \"better\" has no number [7:00]:** speed is easy to measure; \"better\" isn't. Felix's four kinds of ambition help: **speed**, **altitude** (aim at the final outcome, not the task), **depth** (ask what an expert in that field would ask) and **range** (bring in tools and ideas from other fields). The article ends with studies like George Dantzig solving \"homework\" that was really unsolved problems [8:43]. Tip: hand the article itself to the AI when you can't think of an ambitious enough prompt.",
+      "**Even vague asks work [9:23]:** he told Codex to make his sound design \"1000x better\" while admitting he didn't know what good sound design was (on screen: \"keep making this 1000x better\"). It reviewed his edits and he ended up adding 74 new sounds.",
+      "**Long runs [10:00]:** ambitious tasks take hours; he liked a persistent mode with its own check loop for this.",
+      "**Try it [10:37]:** just say \"make it 100x better / faster\", best of all with something measurable."
+     ],
+     "todos": [],
+     "prose": "From the video's transcript and frames:"
+    },
+    "context worth knowing": {
+     "items": [],
+     "todos": [],
+     "prose": "\"Fable\", \"Neon\" and \"Astra 6.3\" are the model names he says and shows on screen (Fable = Claude; he runs Astra in Codex). Persistent mode is his Codex setting, not a Claude feature. Includes a sponsor plug for his own paid course [4:36]. The 100x figures are his own results on his own tool, not a benchmark. The X links (Tobi Lütke interview, Lauren Tan post) and Felix's article are in the video description; not opened here."
+    },
+    "things to try": {
+     "items": [],
+     "todos": [
+      {
+       "done": false,
+       "text": "Pick one slow script or workflow, time it, then ask Claude to make it 100x faster and time it again."
+      },
+      {
+       "done": false,
+       "text": "Try the cracked engineer friend prompt on code you think is already tight."
+      },
+      {
+       "done": false,
+       "text": "Read Felix Rieseberg's article and try one ask each for altitude, depth and range."
+      }
+     ],
+     "prose": ""
+    },
+    "my notes / verdict": {
+     "items": [],
+     "todos": [],
+     "prose": ""
+    }
+   },
+   "link": "https://www.youtube.com/watch?v=bs5dZr_g2NU",
+   "creator": "Chase AI",
+   "creator_url": "https://www.youtube.com/@Chase-H-AI",
+   "format": "YouTube video (11m24s), posted 2026-12-17",
+   "added": "2026-12-18",
+   "status": "reviewed",
+   "label": "",
+   "level": "",
+   "cost": "",
+   "source": [],
+   "tags": [
+    "claude-code",
+    "codex",
+    "performance",
+    "prompting",
+    "workflow"
+   ]
+  },
+  {
    "file": "videos/2026-12-18_miles-deutscher_chatgpt-skydive-ai-trading.md",
    "kind": "videos",
    "title": "ChatGPT Skydive Changes AI Trading Forever (7 levels of voice-controlled AI trading)",
@@ -1449,6 +1516,23 @@
    "source_link": "https://www.youtube.com/shorts/1WZUSkHyEfE"
   },
   {
+   "file": "prompts/ask-for-100x.md",
+   "title": "Ask for 100x: push Claude past small tweaks",
+   "text": "Take a look at <skill, script or app>. Make it 100x better and 100x faster.",
+   "category": "claude-code",
+   "rating": "untested",
+   "source": "videos/2026-12-18_chase-ai_ambitious-prompting-100x.md",
+   "tags": [
+    "claude-code",
+    "performance",
+    "prompting"
+   ],
+   "use": "Something already works but feels slow or only okay, and \"can you improve this?\" keeps giving small tweaks. The big number tells Claude that edge fixes won't do, so it looks at rebuilding the slow parts.",
+   "notes": "Chase AI's wording from the video [2:51]. Best when you can measure the result (time, error count), so note the \"before\" number first. For fuzzy goals (\"better sound design\") it still helped him: he kept saying \"keep making this 1000x better\". Run it on a branch or copy and check what changed, because a 100x ask invites big rewrites. Pairs with the \"Ask for more\" habit.",
+   "source_title": "This NEW Prompting Technique Will Make You Better Than 99% of Claude Users (ambitious prompting: ask for 100x)",
+   "source_link": "https://www.youtube.com/watch?v=bs5dZr_g2NU"
+  },
+  {
    "file": "prompts/cold-email-sample-first.md",
    "title": "Cold email, sample first: lead with a free sample",
    "text": "Subject: {WHAT_THE_SAMPLE_IS} for {COMPANY_NAME}\n\nHi {FIRST_NAME},\n\n{ONE_LINE_ON_WHAT_YOU_NOTICED}\n\nSo I made this for you: {SAMPLE_LINK}\n\nIt's yours to keep either way. Here's the offer: {OUTCOME_IN_ONE_SENTENCE}\n\nWant me to {NEXT_STEP}?\n\n{MY_NAME}",
@@ -1464,6 +1548,23 @@
    "notes": "Copied from the on-screen playbook in Corey Ganim's video (about 8:00). The sample does the selling; the email stays short.",
    "source_title": "I investigated 43 open-source GitHub repos that print $$$ (43 free repos, each with a service to sell)",
    "source_link": "https://www.youtube.com/watch?v=Vp_4em-d7SE"
+  },
+  {
+   "file": "prompts/cracked-engineer-friend.md",
+   "title": "Cracked engineer friend: \"someone already found a 10x\"",
+   "text": "My really cracked engineering friend had a look at what we're doing here and told me there's a 10x improvement in runtime speed, and I just can't find it. I don't have any hints, but I know it's there. Can you help? Check the whole workflow.",
+   "category": "claude-code",
+   "rating": "untested",
+   "source": "videos/2026-12-18_chase-ai_ambitious-prompting-100x.md",
+   "tags": [
+    "claude-code",
+    "performance",
+    "prompting"
+   ],
+   "use": "You think the code is already well optimised and want Claude to dig through every corner instead of stopping at the first small win.",
+   "notes": "Shopify CEO Tobi Lütke's prompt, as Chase AI quotes it [0:39] and [3:55]; \"Check the whole workflow\" is Chase's add-on from the screen. Telling the model the answer exists keeps it searching. It often comes back with \"couldn't find 10x, but here's 2x, 3x, 6x\", which is still a win. The \"friend\" is made up, so treat the claim as a push, not a fact, and test every change. Chase got up to 315x on one step of his video editor.",
+   "source_title": "This NEW Prompting Technique Will Make You Better Than 99% of Claude Users (ambitious prompting: ask for 100x)",
+   "source_link": "https://www.youtube.com/watch?v=bs5dZr_g2NU"
   },
   {
    "file": "prompts/full-job-brief.md",
@@ -6433,6 +6534,62 @@
   }
  ],
  "habits": [
+  {
+   "file": "habits/ask-for-more.md",
+   "kind": "habits",
+   "title": "Ask for more: make your prompts a little delusional",
+   "sections": {
+    "what it is": {
+     "items": [],
+     "todos": [],
+     "prose": "Ask for far more than you think is possible: \"100x faster\", \"delete half the code without breaking anything\", \"1000x better\". When the goal is fuzzy, use Felix Rieseberg's four kinds of ambition: speed (much faster), altitude (aim at the final outcome, not the task), depth (ask what an expert in the field would ask) and range (bring in ideas from other fields)."
+    },
+    "why it matters": {
+     "items": [],
+     "todos": [],
+     "prose": "A modest ask gets modest edits. A huge ask tells Claude that small fixes won't count, so it rethinks the whole approach. Chase AI says the model is rarely the limit any more; your ask is."
+    },
+    "watch out": {
+     "items": [],
+     "todos": [],
+     "prose": "Big asks mean big changes and long runs that use a lot of your plan's usage. Measure before and after, work on a branch or a copy, and check that nothing broke. A made-up claim (\"my friend found 10x\") is a push for the model, not a fact."
+    },
+    "things to try": {
+     "items": [],
+     "todos": [
+      {
+       "done": false,
+       "text": "Next time you'd type \"can you improve this?\", type \"make this 100x better\" and compare."
+      },
+      {
+       "done": false,
+       "text": "When you don't know what \"better\" means for a task, ask Claude what an expert in that field would ask first (depth)."
+      }
+     ],
+     "prose": ""
+    }
+   },
+   "link": "https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/",
+   "creator": "",
+   "creator_url": "",
+   "format": "",
+   "added": "",
+   "status": "untried",
+   "label": "Prompting habit",
+   "level": "",
+   "cost": "",
+   "source": [
+    {
+     "title": "This NEW Prompting Technique Will Make You Better Than 99% of Claude Users (ambitious prompting: ask for 100x)",
+     "link": "https://www.youtube.com/watch?v=bs5dZr_g2NU"
+    }
+   ],
+   "tags": [
+    "claude-code",
+    "prompting",
+    "workflow"
+   ]
+  },
   {
    "file": "habits/build-the-mvp-first.md",
    "kind": "habits",
