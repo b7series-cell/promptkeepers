@@ -1,6 +1,75 @@
 {
  "sources": [
   {
+   "file": "videos/2026-12-17_richard-eve_seven-fastest-growing-skills.md",
+   "kind": "videos",
+   "title": "The seven fastest growing skills on GitHub in the last 30 days (Claude BugHunter, Last 30 Days, CLI-Anything, Anthropic's skills, Lemo-Opuscar, FFmpeg Skill, Superpowers)",
+   "sections": {
+    "key takeaways": {
+     "items": [
+      "**Claude BugHunter** ([elementalsouls/Claude-BugHunter](https://github.com/elementalsouls/Claude-BugHunter)): turns Claude into a security tester that checks your whole app for holes before someone else finds them. See the Claude BugHunter card.",
+      "**Last 30 Days** ([mvanhorn/last30days-skill](https://github.com/mvanhorn/last30days-skill)): give it a topic and it researches what people said about it on X, Reddit, YouTube, TikTok and more in the last 30 days. See the Last 30 Days card.",
+      "**CLI-Anything** ([HKUDS/CLI-Anything](https://github.com/HKUDS/CLI-Anything)): lets an AI agent drive any piece of software on your computer through the command line. See the CLI-Anything card.",
+      "**Anthropic's skills** ([anthropics/skills](https://github.com/anthropics/skills)): the Word, Excel and PowerPoint skills Claude itself uses; on screen \"+14K stars in 30 days\". He says other agents can use them to get \"that high-quality Claude look\". See the writing/video plugin row.",
+      "**Lemo-Opuscar** ([lemomo-ai/lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar), he says \"Limo Opus car\"): 99 film styles so Claude makes videos in code, no video model needed. See the Lemo-Opuscar card.",
+      "**FFmpeg Skill** ([kajisho5/ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill)): a full video editor on your computer: cuts, captions and high-quality export, no payment or API keys. See the FFmpeg Skill card.",
+      "**Superpowers** ([obra/superpowers](https://github.com/obra/superpowers)), his \"must-have\": Claude follows a proper engineering process, planning the work and writing tests first, so what it builds actually works. He says it has over 330,000 stars. See the Superpowers card.",
+      "Links are behind \"comment SEVEN\"."
+     ],
+     "todos": [],
+     "prose": "From the video's captions and frames:"
+    },
+    "context worth knowing": {
+     "items": [],
+     "todos": [],
+     "prose": "Checked 2026-12-17 on GitHub. The video shows names, not owners, so each repo was matched by name, README and what's on screen. Stars then: Superpowers ~340K (MIT), anthropics/skills ~209K, Last 30 Days ~85K (MIT), CLI-Anything ~74K, Claude BugHunter ~39K (MIT), Lemo-Opuscar ~31K (own mixed licence, read LICENSE), FFmpeg Skill ~17K (MIT). Claude BugHunter is really a bug-bounty and red-team bundle (87 skills, 681 disclosed-report patterns): only point it at apps you own or are allowed to test. Last 30 Days, CLI-Anything and Superpowers were already in the library; this video adds itself as a source."
+    },
+    "things to try": {
+     "items": [],
+     "todos": [
+      {
+       "done": false,
+       "text": "Install Superpowers and build one small feature with it (plan and tests first)."
+      },
+      {
+       "done": false,
+       "text": "Ask Claude with FFmpeg Skill to cut and caption one of your own clips."
+      },
+      {
+       "done": false,
+       "text": "Browse the Lemo-Opuscar gallery and pick a style for a promptkeepers.com intro."
+      }
+     ],
+     "prose": ""
+    },
+    "my notes / verdict": {
+     "items": [],
+     "todos": [],
+     "prose": ""
+    }
+   },
+   "link": "https://www.youtube.com/shorts/IBuAX275SLU",
+   "creator": "Richard Eve",
+   "creator_url": "https://www.youtube.com/@artofthepossibleai",
+   "format": "YouTube Short (1m18s), posted 2026-12-16",
+   "added": "2026-12-17",
+   "status": "reviewed",
+   "label": "",
+   "level": "",
+   "cost": "",
+   "source": [],
+   "tags": [
+    "claude-code",
+    "open-source",
+    "plugins",
+    "research",
+    "security",
+    "skills",
+    "tools",
+    "video"
+   ]
+  },
+  {
    "file": "videos/2026-12-16_morensaraev_ai-service-business-free-repos.md",
    "kind": "videos",
    "title": "Start an AI service business with free GitHub repos (Pipecat, Firecrawl, OpenShorts, Uptime Kuma, Invoice Ninja)",
@@ -2431,6 +2500,61 @@
    ]
   },
   {
+   "file": "tools/claude-bughunter.md",
+   "kind": "tools",
+   "title": "Claude BugHunter (security testing skills)",
+   "sections": {
+    "what it is": {
+     "items": [],
+     "todos": [],
+     "prose": "A bundle of 87 skills and 17 slash commands that makes Claude Code act like a bug hunter: it knows common web app holes, how to test for them and how to write up what it finds. Built from 681 public bug reports. MIT, ~39K stars (2026-12-17)."
+    },
+    "why it matters": {
+     "items": [],
+     "todos": [],
+     "prose": "Lets you check your own app for security holes before you ship it, in plain English (\"test the login page for weak spots\")."
+    },
+    "watch out": {
+     "items": [],
+     "todos": [],
+     "prose": "It is a red-team and bug-bounty toolkit, not a simple code checker. Only test apps you own or have written permission to test. The install asks for a HackerOne login; you can leave it blank. Plugin install: `/plugin marketplace add elementalsouls/Claude-BugHunter`."
+    },
+    "things to try": {
+     "items": [],
+     "todos": [
+      {
+       "done": false,
+       "text": "Read the README, then point it at a local copy of one of your own projects."
+      }
+     ],
+     "prose": ""
+    }
+   },
+   "link": "https://github.com/elementalsouls/Claude-BugHunter",
+   "creator": "",
+   "creator_url": "",
+   "format": "",
+   "added": "",
+   "status": "untried",
+   "label": "Community skill bundle (Claude Code plugin)",
+   "level": "",
+   "cost": "",
+   "source": [
+    {
+     "title": "The seven fastest growing skills on GitHub in the last 30 days (Claude BugHunter, Last 30 Days, CLI-Anything, Anthropic's skills, Lemo-Opuscar, FFmpeg Skill, Superpowers)",
+     "link": "https://www.youtube.com/shorts/IBuAX275SLU"
+    }
+   ],
+   "tags": [
+    "claude-code",
+    "open-source",
+    "plugins",
+    "security",
+    "skills",
+    "tools"
+   ]
+  },
+  {
    "file": "tools/claude-drawing.md",
    "kind": "tools",
    "title": "Claude Drawing (Claude paints with code)",
@@ -2650,6 +2774,10 @@
     {
      "title": "One Claude Skill Connects Almost Any App!",
      "link": "https://www.youtube.com/shorts/-rhKeNyMJ-w"
+    },
+    {
+     "title": "The seven fastest growing skills on GitHub in the last 30 days (Claude BugHunter, Last 30 Days, CLI-Anything, Anthropic's skills, Lemo-Opuscar, FFmpeg Skill, Superpowers)",
+     "link": "https://www.youtube.com/shorts/IBuAX275SLU"
     }
    ],
    "tags": [
@@ -2970,6 +3098,61 @@
     "skills",
     "sound-effects",
     "tools"
+   ]
+  },
+  {
+   "file": "tools/ffmpeg-skill.md",
+   "kind": "tools",
+   "title": "FFmpeg Skill (local video editor for Claude)",
+   "sections": {
+    "what it is": {
+     "items": [],
+     "todos": [],
+     "prose": "Gives Claude Code (or Cursor, Codex, any MCP client) 41 video tools built on FFmpeg: cuts, captions, audio levels, export. It runs on your computer and checks its own output (length, size, loudness). MIT, ~17K stars (2026-12-17)."
+    },
+    "why it matters": {
+     "items": [],
+     "todos": [],
+     "prose": "Edit your own footage by asking, with no cloud, no payment and no API keys. Pairs with the video-making skills (Lemo-Opuscar, Bang Motion) for the final cut."
+    },
+    "watch out": {
+     "items": [],
+     "todos": [],
+     "prose": "Needs FFmpeg installed. Install: `npx ffmpeg-skill setup`. Read its SECURITY.md (\"what you install and what it touches\") first."
+    },
+    "things to try": {
+     "items": [],
+     "todos": [
+      {
+       "done": false,
+       "text": "Ask Claude to cut a long clip into a captioned vertical Short."
+      }
+     ],
+     "prose": ""
+    }
+   },
+   "link": "https://github.com/kajisho5/ffmpeg-skill",
+   "creator": "",
+   "creator_url": "",
+   "format": "",
+   "added": "",
+   "status": "untried",
+   "label": "Community skill + MCP server",
+   "level": "",
+   "cost": "",
+   "source": [
+    {
+     "title": "The seven fastest growing skills on GitHub in the last 30 days (Claude BugHunter, Last 30 Days, CLI-Anything, Anthropic's skills, Lemo-Opuscar, FFmpeg Skill, Superpowers)",
+     "link": "https://www.youtube.com/shorts/IBuAX275SLU"
+    }
+   ],
+   "tags": [
+    "claude-code",
+    "mcp",
+    "open-source",
+    "skills",
+    "tools",
+    "video"
    ]
   },
   {
@@ -3874,11 +4057,71 @@
     {
      "title": "30 Top Claude Code Plugins On GitHub, Sorted By Job",
      "link": "https://www.youtube.com/shorts/k0M1zxQWLcA"
+    },
+    {
+     "title": "The seven fastest growing skills on GitHub in the last 30 days (Claude BugHunter, Last 30 Days, CLI-Anything, Anthropic's skills, Lemo-Opuscar, FFmpeg Skill, Superpowers)",
+     "link": "https://www.youtube.com/shorts/IBuAX275SLU"
     }
    ],
    "tags": [
     "research",
     "skills"
+   ]
+  },
+  {
+   "file": "tools/lemo-opuscar.md",
+   "kind": "tools",
+   "title": "Lemo-Opuscar (99 film styles in code)",
+   "sections": {
+    "what it is": {
+     "items": [],
+     "todos": [],
+     "prose": "A library of 99 film styles (watercolor, neon tubes, LiDAR survey and more), each with a demo film made fully in code. Pick a style, tell Claude your story in one sentence, and it makes the film. No video model needed. ~31K stars (2026-12-17). Gallery: https://lemomo-ai.github.io/lemo-opuscar/"
+    },
+    "why it matters": {
+     "items": [],
+     "todos": [],
+     "prose": "Gives Claude-made videos a real, consistent look instead of generic AI slides. Like Huashu Art Motion and Bang Motion, but with far more styles."
+    },
+    "watch out": {
+     "items": [],
+     "todos": [],
+     "prose": "Its own mixed licence (code, styles and bundled music/fonts differ): read LICENSE before using films commercially. Built for Claude; the README says set effort to high. The creator says \"Limo Opus car\"; the on-screen name is Lemo-Opuscar."
+    },
+    "things to try": {
+     "items": [],
+     "todos": [
+      {
+       "done": false,
+       "text": "Pick a style from the gallery and make a 30-second intro for one library card."
+      }
+     ],
+     "prose": ""
+    }
+   },
+   "link": "https://github.com/lemomo-ai/lemo-opuscar",
+   "creator": "",
+   "creator_url": "",
+   "format": "",
+   "added": "",
+   "status": "untried",
+   "label": "Community skill (Claude Code plugin)",
+   "level": "",
+   "cost": "",
+   "source": [
+    {
+     "title": "The seven fastest growing skills on GitHub in the last 30 days (Claude BugHunter, Last 30 Days, CLI-Anything, Anthropic's skills, Lemo-Opuscar, FFmpeg Skill, Superpowers)",
+     "link": "https://www.youtube.com/shorts/IBuAX275SLU"
+    }
+   ],
+   "tags": [
+    "animation",
+    "claude-code",
+    "motion",
+    "open-source",
+    "plugins",
+    "skills",
+    "video"
    ]
   },
   {
@@ -4496,7 +4739,7 @@
    "sections": {
     "what it is": {
      "items": [
-      "[obra/superpowers](https://github.com/obra/superpowers): a skills framework and development method.",
+      "[obra/superpowers](https://github.com/obra/superpowers): a skills framework and development method (own card: Superpowers).",
       "[mattpocock/skills](https://github.com/mattpocock/skills): Matt Pocock's own engineering skills.",
       "[affaan-m/ECC](https://github.com/affaan-m/ECC): skills, memory, security and research-first habits for Claude Code.",
       "[multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills): one CLAUDE.md based on Karpathy's notes on LLM coding mistakes.",
@@ -4793,6 +5036,10 @@
     {
      "title": "10 GitHub repos that get progressively more powerful (image post)",
      "link": "https://www.youtube.com/post/UgkxBtIEU6yGB3Hebn7VFCLBs3a1edvsuweg"
+    },
+    {
+     "title": "The seven fastest growing skills on GitHub in the last 30 days (Claude BugHunter, Last 30 Days, CLI-Anything, Anthropic's skills, Lemo-Opuscar, FFmpeg Skill, Superpowers)",
+     "link": "https://www.youtube.com/shorts/IBuAX275SLU"
     }
    ],
    "tags": [
@@ -5467,6 +5714,68 @@
     "agents",
     "automation",
     "claude-code"
+   ]
+  },
+  {
+   "file": "tools/superpowers.md",
+   "kind": "tools",
+   "title": "Superpowers (plan and test before building)",
+   "sections": {
+    "what it is": {
+     "items": [],
+     "todos": [],
+     "prose": "A set of skills that makes Claude follow a senior engineer's process: brainstorm, write a plan, write tests first, then build in small steps with reviews. MIT, ~340K stars (2026-12-17), the most-starred skills project on GitHub."
+    },
+    "why it matters": {
+     "items": [],
+     "todos": [],
+     "prose": "Claude stops jumping straight into code. Planning and tests up front mean what it builds actually works. Three sources in this library call it a must-have."
+    },
+    "watch out": {
+     "items": [],
+     "todos": [],
+     "prose": "Slower and uses more tokens on small jobs; best for real features or apps. Plugin marketplace: obra/superpowers-marketplace."
+    },
+    "things to try": {
+     "items": [],
+     "todos": [
+      {
+       "done": false,
+       "text": "Install it and build one small feature end to end; compare with a plain request."
+      }
+     ],
+     "prose": ""
+    }
+   },
+   "link": "https://github.com/obra/superpowers",
+   "creator": "",
+   "creator_url": "",
+   "format": "",
+   "added": "",
+   "status": "untried",
+   "label": "Community plugin (skills framework)",
+   "level": "",
+   "cost": "",
+   "source": [
+    {
+     "title": "The seven fastest growing skills on GitHub in the last 30 days (Claude BugHunter, Last 30 Days, CLI-Anything, Anthropic's skills, Lemo-Opuscar, FFmpeg Skill, Superpowers)",
+     "link": "https://www.youtube.com/shorts/IBuAX275SLU"
+    },
+    {
+     "title": "30 Top Claude Code Plugins On GitHub, Sorted By Job",
+     "link": "https://www.youtube.com/shorts/k0M1zxQWLcA"
+    },
+    {
+     "title": "10 GitHub repos that get progressively more powerful (image post)",
+     "link": "https://www.youtube.com/post/UgkxBtIEU6yGB3Hebn7VFCLBs3a1edvsuweg"
+    }
+   ],
+   "tags": [
+    "claude-code",
+    "coding",
+    "open-source",
+    "plugins",
+    "skills"
    ]
   },
   {
