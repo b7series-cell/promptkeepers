@@ -1,6 +1,73 @@
 {
  "sources": [
   {
+   "file": "videos/2026-12-18_miles-deutscher_chatgpt-skydive-ai-trading.md",
+   "kind": "videos",
+   "title": "ChatGPT Skydive Changes AI Trading Forever (7 levels of voice-controlled AI trading)",
+   "sections": {
+    "key takeaways": {
+     "items": [
+      "**Skydive** is OpenAI's new ChatGPT feature that controls your computer in real time by voice. Mac only for now: update the ChatGPT app, click Skydive (bottom left), test your voice and allow Accessibility access [1:32]. He says it's much faster than the older computer-use features in Claude and ChatGPT, fast enough that it beats clicking yourself. See the ChatGPT Skydive card.",
+      "**Level 1, voice charting [2:54]:** \"open Bitcoin on TradingView\", add RSI, volume profile, 50 and 200 day MAs, recolour them, draw daily support and resistance, switch to weekly, write a market-structure analysis, then turn it into an interactive HTML report. Also handy for fiddly comparison charts (BTC vs SOL). See the Voice chart analysis prompt.",
+      "**Level 2, custom indicators [4:34]:** open the Pine Editor and build an accumulation indicator (RSI + moving averages + volume) with historical signals and an on-screen dashboard; fix errors, explain the logic, suggest tweaks, then turn it into a strategy and run TradingView's backtest over 5 years. He notes a real backtesting engine with more data is better.",
+      "**Level 3, dashboards [6:36]:** analyse the gold chart and build a standalone HTML dashboard (key levels, indicator readings, bull and bear scenarios), restyle it in dark mode, save it in an \"AI trading\" folder.",
+      "**Level 4, analyst calls to alerts [8:26]:** read the last 7 days of an analyst's Discord channel, pull entries, targets, support, resistance and invalidations, build a TradingView watchlist, mirror the levels and set alerts. Can run as a scheduled task. (Includes a long plug for his paid Discord.)",
+      "**Level 5, research analyst [9:39]:** while scrolling, ask for earnings, financials, valuation, news and catalysts on NVIDIA, cross-check with TradingView technicals, give bull/base/bear cases and trade levels, then a PDF report with sources. See the Stock research report prompt.",
+      "**Level 6, install repos [10:53]:** Skydive opens his GitHub-repos video, finds [TauricResearch/TradingAgents](https://github.com/TauricResearch/TradingAgents) and has Claude Code install and test it, then asks Claude questions about the NVIDIA run. Skydive drives any app, Claude included. Tip: while watching a tutorial, ask it to install the repo or test the prompt on screen.",
+      "**Level 7, his own terminal [11:45]:** \"Edge Desk\", a trading terminal he built as a Claude app (an artifact on the desktop), combining TradingAgents, [ranaroussi/quantstats](https://github.com/ranaroussi/quantstats), [Jakeschincariol/day-trader-skill](https://github.com/Jakeschincariol/day-trader-skill) (the \"Time Machine\" day replay) and [shiyu-coder/Kronos](https://github.com/shiyu-coder/Kronos) (candle forecasts). Skydive compares the verdicts, moves levels to TradingView alerts and writes an HTML memo. Paper trading only on screen. See the Trading repos card.",
+      "**Side tip [5:08]:** while AI works, keep a second productive task open instead of doom-scrolling. See the Fill the wait habit.",
+      "His closing point: AI now operates the tools you already use, so you stop being \"the glue\" between apps."
+     ],
+     "todos": [],
+     "prose": "From the video's transcript, chapters and frames:"
+    },
+    "context worth knowing": {
+     "items": [],
+     "todos": [],
+     "prose": "Checked 2026-12-18. Skydive launched 2026-12-14 for ChatGPT on macOS ([MacRumors](https://macrumors.com/2026/12/14/openai-skydive-real-time-mac-control), [TestingCatalog](https://www.testingcatalog.com/openai-launches-skydive-for-real-time-computer-use-on-mac/)); it is not on Windows yet. Not a Claude feature, but levels 1 to 5 map onto Claude with the TradingView connector or Claude in Chrome, and levels 6 and 7 use Claude Code. Repos verified on GitHub: TradingAgents ~127k stars, Apache-2.0; quantstats ~8k, Apache-2.0; day-trader-skill ~12k, MIT (11 Claude skills); Kronos ~50k, MIT. The video is sponsor- and community-heavy; his full written guide sits behind his free Skool community. Not financial advice (his disclaimer too)."
+    },
+    "things to try": {
+     "items": [],
+     "todos": [
+      {
+       "done": false,
+       "text": "Try the Level 1 chart prompt with Claude and the TradingView connector, and compare speed with clicking yourself."
+      },
+      {
+       "done": false,
+       "text": "Look at day-trader-skill's skills for ideas for TheTradeMethod setups."
+      }
+     ],
+     "prose": ""
+    },
+    "my notes / verdict": {
+     "items": [],
+     "todos": [],
+     "prose": ""
+    }
+   },
+   "link": "https://www.youtube.com/watch?v=KXhQpuQssKQ",
+   "creator": "Miles Deutscher Finance",
+   "creator_url": "https://www.youtube.com/@milesdeutscher1357",
+   "format": "YouTube video (15m49s), posted 2026-12-17",
+   "added": "2026-12-18",
+   "status": "reviewed",
+   "label": "",
+   "level": "",
+   "cost": "",
+   "source": [],
+   "tags": [
+    "chatgpt",
+    "claude-code",
+    "computer-use",
+    "open-source",
+    "research",
+    "trading",
+    "tradingview",
+    "voice"
+   ]
+  },
+  {
    "file": "videos/2026-12-17_richard-eve_seven-fastest-growing-skills.md",
    "kind": "videos",
    "title": "The seven fastest growing skills on GitHub in the last 30 days (Claude BugHunter, Last 30 Days, CLI-Anything, Anthropic's skills, Lemo-Opuscar, FFmpeg Skill, Superpowers)",
@@ -1565,6 +1632,24 @@
    "source_link": "https://www.youtube.com/shorts/ULmkd2YajGY"
   },
   {
+   "file": "prompts/stock-research-report.md",
+   "title": "Stock research report: fundamentals + technicals into bull, base and bear cases",
+   "text": "[Ticker] looks interesting at this level. Analyse the latest earnings, financials, valuation, news and upcoming catalysts.\nCross-reference those findings with a technical analysis on TradingView, and give me a bull, base and bear case with actionable trade levels if I want to get long.\nThen make a professional, institutional-style PDF report with sources that I can easily read through.",
+   "category": "trading",
+   "rating": "untested",
+   "source": "videos/2026-12-18_miles-deutscher_chatgpt-skydive-ai-trading.md",
+   "tags": [
+    "research",
+    "trading",
+    "tradingview",
+    "voice"
+   ],
+   "use": "A ticker catches your eye and you want a full first-pass report while you keep researching. He also told it to cross-check with the TradingAgents repo; add that line if you have it installed.",
+   "notes": "From Level 5 [9:39] of the video, as he says it. Check every number against the sources; not financial advice.",
+   "source_title": "ChatGPT Skydive Changes AI Trading Forever (7 levels of voice-controlled AI trading)",
+   "source_link": "https://www.youtube.com/watch?v=KXhQpuQssKQ"
+  },
+  {
    "file": "prompts/story-short-planner.md",
    "title": "Story Short planner: idea to shot list in stages",
    "text": "Help me plan a short vertical (9:16) animated story video. Work in stages and ask me before moving to the next stage.\n\nSTAGE 1: LENGTH\nAsk how long the video should be (for example 30, 45 or 60 seconds).\n\nSTAGE 2: PICK YOUR STORY\nGive me 10 true story ideas that fit that length. One line each: a catchy title, then what happened.\n\nSTAGE 3: NARRATION\nFor the story I pick, write the narration to fit the length. Open with a hook in the first sentence. Give it as one clean block I can paste into a text-to-speech tool. Then ask me to upload 2 or 3 screenshots of the style I want.\n\nSTAGE 4: STYLE FROM MY SCREENSHOTS\nStudy my screenshots and give me:\n1. A STYLESHEET\n2. CHARACTER DESCRIPTIONS\n3. A REFERENCE IMAGE PROMPT (all main characters together, in the style)\n4. SHOT-BY-SHOT PROMPTS (one per shot, matched to the narration, each repeating the key style and character details)\n\nKeep every prompt in plain text.",
@@ -1614,6 +1699,24 @@
    "notes": "This one is a real Claude Code keyword: it raises the reasoning effort for that turn. It costs more time and tokens, so save it for hard problems.",
    "source_title": "Stop Getting Generic AI Answers! 🛑 (The 5 Secret Claude Codes)",
    "source_link": "https://www.youtube.com/shorts/YBg0ZlOE3ZM"
+  },
+  {
+   "file": "prompts/voice-chart-analysis.md",
+   "title": "Voice chart analysis: set up a TradingView chart and write a market-structure report",
+   "text": "Open Bitcoin on TradingView. Add the RSI, the volume profile, and the 50-day and 200-day moving averages.\nMake the indicator colours stand out against the background.\nDraw horizontal support and resistance levels from the daily time frame.\nThen switch to the weekly chart and analyse the market structure. Write a full analysis of what you see.\nFinally, turn that analysis into an interactive HTML report and open it in my browser.",
+   "category": "trading",
+   "rating": "untested",
+   "source": "videos/2026-12-18_miles-deutscher_chatgpt-skydive-ai-trading.md",
+   "tags": [
+    "computer-use",
+    "trading",
+    "tradingview",
+    "voice"
+   ],
+   "use": "You want a quick chart setup and a written read on one market, with ChatGPT Skydive, or with Claude plus the TradingView connector or Claude in Chrome. Swap in any ticker, or ask for a comparison chart (for example Bitcoin vs Solana).",
+   "notes": "Joined from what he says out loud in Level 1 [2:54] of the video (he gives it step by step by voice). Not financial advice.",
+   "source_title": "ChatGPT Skydive Changes AI Trading Forever (7 levels of voice-controlled AI trading)",
+   "source_link": "https://www.youtube.com/watch?v=KXhQpuQssKQ"
   }
  ],
  "tutorials": [
@@ -2336,6 +2439,60 @@
     "open-source",
     "screen-recording",
     "video"
+   ]
+  },
+  {
+   "file": "tools/chatgpt-skydive.md",
+   "kind": "tools",
+   "title": "ChatGPT Skydive (ChatGPT controls your Mac by voice)",
+   "sections": {
+    "what it is": {
+     "items": [],
+     "todos": [],
+     "prose": "A mode in the ChatGPT Mac app, launched 2026-12-14, that sees your screen and clicks and types for you in real time while you talk to it. It works across any app: TradingView, Discord, a browser, even the Claude app."
+    },
+    "why it matters": {
+     "items": [],
+     "todos": [],
+     "prose": "The video's case: it's fast enough to beat your own mouse, so you can chart, build Pine indicators, set alerts and run research by voice while you keep watching the market. It also drove Claude Code to install a repo, so it can sit on top of a Claude setup."
+    },
+    "watch out": {
+     "items": [],
+     "todos": [],
+     "prose": "Mac only for now (Bryant's PC is Windows). It gets Accessibility access to your whole computer, so keep it away from broker logins and order buttons. On Claude, the TradingView connector and Claude in Chrome cover much of the same ground."
+    },
+    "things to try": {
+     "items": [],
+     "todos": [
+      {
+       "done": false,
+       "text": "When it reaches Windows, time one Level 1 charting task against the same task with Claude and the TradingView connector."
+      }
+     ],
+     "prose": ""
+    }
+   },
+   "link": "https://openai.com",
+   "creator": "",
+   "creator_url": "",
+   "format": "",
+   "added": "",
+   "status": "untried",
+   "label": "Official feature (OpenAI, not Claude)",
+   "level": "",
+   "cost": "",
+   "source": [
+    {
+     "title": "ChatGPT Skydive Changes AI Trading Forever (7 levels of voice-controlled AI trading)",
+     "link": "https://www.youtube.com/watch?v=KXhQpuQssKQ"
+    }
+   ],
+   "tags": [
+    "chatgpt",
+    "computer-use",
+    "tools",
+    "trading",
+    "voice"
    ]
   },
   {
@@ -5896,6 +6053,70 @@
    ]
   },
   {
+   "file": "tools/trading-repos.md",
+   "kind": "tools",
+   "title": "Trading repos (TradingAgents, quantstats, day-trader-skill, Kronos)",
+   "sections": {
+    "what it is": {
+     "items": [
+      "[TauricResearch/TradingAgents](https://github.com/TauricResearch/TradingAgents): a team of AI agents (news, sentiment, fundamentals, technicals) that debate and give a Buy/Hold/Sell call. Apache-2.0, ~127k stars.",
+      "[ranaroussi/quantstats](https://github.com/ranaroussi/quantstats): Python portfolio and performance analytics (Sharpe, drawdowns, tear-sheet reports). Apache-2.0, ~8k stars.",
+      "[Jakeschincariol/day-trader-skill](https://github.com/Jakeschincariol/day-trader-skill): 11 Claude skills for day trading; its \"Time Machine\" plans an opening-range breakout and replays the rest of the day 10,000 times. MIT, ~12k stars.",
+      "[shiyu-coder/Kronos](https://github.com/shiyu-coder/Kronos): a foundation model trained on candlesticks that forecasts the next candles. MIT, ~50k stars."
+     ],
+     "todos": [],
+     "prose": "The four free repos Miles Deutscher wires into his own trading terminal, each with a different job:"
+    },
+    "why it matters": {
+     "items": [],
+     "todos": [],
+     "prose": "Each answers a different question before a trade (what the news says, how a strategy performed, how today's breakout tends to play out, where price may go), and Claude Code can install and run all of them."
+    },
+    "watch out": {
+     "items": [],
+     "todos": [],
+     "prose": "These are research tools, not signals: on screen his terminal said \"Wait\" because the tools disagreed, and it ran paper trading only. Kronos and Time Machine outputs are model guesses. Use check-before-installing first."
+    },
+    "things to try": {
+     "items": [],
+     "todos": [
+      {
+       "done": false,
+       "text": "Ask Claude Code to install day-trader-skill and run the Time Machine on one ticker."
+      },
+      {
+       "done": false,
+       "text": "Run quantstats on a TheTradeMethod backtest's returns for a tear sheet."
+      }
+     ],
+     "prose": ""
+    }
+   },
+   "link": "https://github.com/TauricResearch/TradingAgents",
+   "creator": "",
+   "creator_url": "",
+   "format": "",
+   "added": "",
+   "status": "untried",
+   "label": "Repo list",
+   "level": "",
+   "cost": "",
+   "source": [
+    {
+     "title": "ChatGPT Skydive Changes AI Trading Forever (7 levels of voice-controlled AI trading)",
+     "link": "https://www.youtube.com/watch?v=KXhQpuQssKQ"
+    }
+   ],
+   "tags": [
+    "agents",
+    "claude-code",
+    "open-source",
+    "research",
+    "skills",
+    "trading"
+   ]
+  },
+  {
    "file": "tools/treg.md",
    "kind": "tools",
    "title": "Treg (\"OpenRouter for agent tools\")",
@@ -6019,6 +6240,75 @@
     "open-source",
     "self-hosted",
     "websites"
+   ]
+  },
+  {
+   "file": "tools/video-to-skill.md",
+   "kind": "tools",
+   "title": "Video to Skill (turn tutorials into Agent Skills)",
+   "sections": {
+    "what it is": {
+     "items": [
+      "**Build a skill:** in Claude Code, run `/video-to-skill <YouTube URL or playlist>`. You can add a goal, for example \"focused on applying this workflow to my repo\". Then use the new skill to learn, practice, apply or look things up (for example `/react-performance-course start`).",
+      "**Learn one step fast:** `video-to-skill learn \"Blender 4.3 glass dispersion\" --hud` searches several tutorials, picks the best one and shows a card with the timed steps, shortcuts and up to three frames. Add `--save` to keep it as a skill."
+     ],
+     "todos": [],
+     "prose": "A free tool that turns a video tutorial, a playlist or a whole course into an Agent Skill that Claude can load later. It reads the captions or speech, looks at key frames and on-screen text, then writes a skill folder: a short `SKILL.md`, chapters, exercises, playbooks and a few checked screenshots, plus `sources.md` with timestamps for every claim. Long or mixed videos are split into several focused skills. It works with YouTube, Bilibili, other sites that yt-dlp supports, and local video or audio files. It has two modes: Install (from the README): `npx skills add Lum1104/video-to-skill --skill video-to-skill --global --agent claude-code --yes`, or ask Claude Code \"Install video-to-skill globally from https://github.com/Lum1104/video-to-skill and verify its private runtime.\" Start a new session after. For the MCP server: `claude mcp add video-to-skill -- video-to-skill mcp`."
+    },
+    "why it matters": {
+     "items": [],
+     "todos": [],
+     "prose": "A video teaches once and then you forget. This keeps what a tutorial taught as a skill Claude can reuse, with links back to the exact minute it came from. It fits this library well: the how-to videos on the Tutorials tab could become skills Claude follows step by step."
+    },
+    "watch out": {
+     "items": [
+      "Needs Python 3.11 to 3.13 and FFmpeg on your computer, and internet on first run. It sets up its own private Python, so no pip work. YouTube search needs Deno 2.3+ or Node.js 22+.",
+      "Free by default: it uses Claude's own vision. `--synthesize` sends one request to OpenAI and needs your own `OPENAI_API_KEY`.",
+      "Raw video, transcripts and cookies stay local and are left out of the skill. Only use videos you have the right to process and share.",
+      "Compared with [Claude Eyes](https://github.com/moritzkremb/claude-eyes) (own card): Eyes lets Claude watch and search one video; Video to Skill keeps the lesson as a skill for later.",
+      "MIT license, ~130 stars, created 2026-07-30, updated 2026-12-16 (checked 2026-12-16). Young project: read it before you install."
+     ],
+     "todos": [],
+     "prose": ""
+    },
+    "things to try": {
+     "items": [],
+     "todos": [
+      {
+       "done": false,
+       "text": "Run `/video-to-skill` on one saved tutorial from the Tutorials tab and compare its steps with our card."
+      },
+      {
+       "done": false,
+       "text": "Try `video-to-skill learn \"<app> <version> <task>\" --hud` the next time an app step blocks you."
+      }
+     ],
+     "prose": ""
+    }
+   },
+   "link": "https://github.com/Lum1104/video-to-skill",
+   "creator": "",
+   "creator_url": "",
+   "format": "",
+   "added": "",
+   "status": "untried",
+   "label": "Open-source skill + command-line tool + MCP server (Claude Code, Codex, Cursor)",
+   "level": "",
+   "cost": "",
+   "source": [
+    {
+     "title": "Added directly by Bryant (2026-12-16)",
+     "link": ""
+    }
+   ],
+   "tags": [
+    "claude-code",
+    "learning",
+    "mcp",
+    "open-source",
+    "skills",
+    "tools",
+    "video"
    ]
   },
   {
@@ -6274,6 +6564,58 @@
     "connectors",
     "safety",
     "skills"
+   ]
+  },
+  {
+   "file": "habits/fill-the-wait.md",
+   "kind": "habits",
+   "title": "Fill the wait with a second task, not your phone",
+   "sections": {
+    "what it is": {
+     "items": [],
+     "todos": [],
+     "prose": "When an AI is working for a minute or more, switch to another productive task on another screen (or another thread), then switch back. Productivity, productivity, not productivity, doom scroll."
+    },
+    "why it matters": {
+     "items": [],
+     "todos": [],
+     "prose": "Waiting on AI is the moment you lose focus. Miles Deutscher admits he drifts to his phone while it works; a second task keeps the time saved actually saved."
+    },
+    "watch out": {
+     "items": [],
+     "todos": [],
+     "prose": "Don't start a second task that needs the same files or screen the AI is using (computer-use tools click on your screen)."
+    },
+    "things to try": {
+     "items": [],
+     "todos": [
+      {
+       "done": false,
+       "text": "Next long Claude run, keep a list of small \"while it works\" tasks and pick one."
+      }
+     ],
+     "prose": ""
+    }
+   },
+   "link": "",
+   "creator": "",
+   "creator_url": "",
+   "format": "",
+   "added": "",
+   "status": "untried",
+   "label": "Focus habit",
+   "level": "",
+   "cost": "",
+   "source": [
+    {
+     "title": "ChatGPT Skydive Changes AI Trading Forever (7 levels of voice-controlled AI trading)",
+     "link": "https://www.youtube.com/watch?v=KXhQpuQssKQ"
+    }
+   ],
+   "tags": [
+    "focus",
+    "productivity",
+    "workflow"
    ]
   },
   {
