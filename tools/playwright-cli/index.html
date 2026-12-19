@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Playwright CLI | Tools | Prompt Keepers</title>
 <script>(function(){var t;try{t=localStorage.getItem('pk-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
-<meta name="description" content="">
+<meta name="description" content="Microsoft&#x27;s command-line tool for Playwright browser automation, built for coding agents: open pages, click, take screenshots, record and generate test code…">
 <link rel="canonical" href="https://promptkeepers.com/tools/playwright-cli/">
 <meta property="og:title" content="Playwright CLI">
-<meta property="og:description" content="">
+<meta property="og:description" content="Microsoft&#x27;s command-line tool for Playwright browser automation, built for coding agents: open pages, click, take screenshots, record and generate test code…">
 <meta property="og:url" content="https://promptkeepers.com/tools/playwright-cli/">
 <meta property="og:type" content="article">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,8 +23,9 @@
  <p class="kicker">Official Microsoft tool</p>
  <h1>Playwright CLI</h1>
  <p class="nmeta postmeta"><span class="tag">Official Microsoft tool (CLI + skills)</span> <a class="btn" href="https://github.com/microsoft/playwright-cli" target="_blank" rel="noopener">Open</a></p>
+<!-- pk-card-actions --><div class="card-actions"><button class="card-act card-share-btn" type="button" aria-haspopup="dialog" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 14.5V3M7.8 7.2L12 3l4.2 4.2M8.5 10.5H6v10h12v-10h-2.5"/></svg><span>Share pane</span></button><button class="card-act card-star-btn" type="button" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.4l2.65 5.37 5.93.86-4.29 4.18 1.01 5.9L12 16.92l-5.3 2.79 1.01-5.9-4.29-4.18 5.93-.86z"/></svg><span>Star</span></button></div><!-- /pk-card-actions -->
 </div></header>
-<div class="cardhero container"><svg class="ch" viewBox="0 0 1200 300" preserveAspectRatio="xMaxYMid slice" role="img" aria-labelledby="t"><title id="t">A pointer clicks a button in a browser, a screenshot flashes, and the test passes</title>
+<div class="cardhero container"><svg class="ch" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="t"><title id="t">A pointer clicks a button in a browser, a screenshot flashes, and the test passes</title>
 <style>.ch text{font-family:Cabin,system-ui,sans-serif;fill:#1b1a19}.ch .k{font-size:22px;font-weight:700;letter-spacing:3px}.ch .L{font:700 44px "Cabin Condensed",Cabin,sans-serif}.ch .m{font:600 20px ui-monospace,Menlo,Consolas,monospace}.ch .s{font-size:20px;font-weight:600}
 .ch .o{fill:none;stroke:#1b1a19;stroke-width:6;stroke-linejoin:round;stroke-linecap:round}.ch .w{fill:#fff;stroke:#1b1a19;stroke-width:4}.ch .f{fill:#1b1a19}.ch *{transform-box:fill-box}
 
@@ -66,5 +67,9 @@ const sync=()=>{const d=de.dataset.theme==='dark';bs.forEach(b=>{b.setAttribute(
 bs.forEach(b=>b.addEventListener('click',()=>{const n=de.dataset.theme==='dark'?'light':'dark';de.dataset.theme=n;try{localStorage.setItem('pk-theme',n)}catch(_){}sync()}));
 new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:['data-theme']});sync()}
 </script>
+<!-- pk-card-js -->
+<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/playwright-cli.md","kind":"tools","title":"Playwright CLI","sections":{"what it is":{"items":[],"todos":[],"prose":"Microsoft's command-line tool for Playwright browser automation, built for coding agents: open pages, click, take screenshots, record and generate test code. `playwright-cli install --skills` adds matching skills to .claude/skills. Apache-2.0, ~16K stars."},"why it matters":{"items":[],"todos":[],"prose":"Lets Claude Code test and screenshot a web page cheaply. Microsoft says the CLI + skill route uses fewer tokens than the Playwright MCP server because it doesn't push whole page trees into context."},"watch out":{"items":[],"todos":[],"prose":"Needs Node.js 20+ and a global npm install. Lower risk than most third-party tools since it is from Microsoft. For long exploratory browsing, Microsoft still suggests the MCP version."},"things to try":{"items":[],"todos":[{"done":false,"text":"Install it and ask Claude Code to test one flow on a demo site with screenshots."}],"prose":""},"my take":{"items":[],"todos":[],"prose":"The safest add-on in the list: it's from Microsoft, and it gives Claude eyes on your own web pages. Use it to screenshot every page at phone and desktop size before you publish. That's how pages on this site are checked."}},"link":"https://github.com/microsoft/playwright-cli","creator":"","creator_url":"","format":"","added":"","status":"untried","label":"Official Microsoft tool (CLI + skills)","level":"","cost":"","source":[{"title":"Added directly by Bryant (2026-12-06)","link":""}],"tags":["browser","claude-code","mcp","skills","testing"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/playwright-cli/"}</script>
+<script src="../../assets/share.js"></script>
+<!-- /pk-card-js -->
 </body>
 </html>

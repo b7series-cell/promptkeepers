@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>img2threejs | Tools | Prompt Keepers</title>
 <script>(function(){var t;try{t=localStorage.getItem('pk-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
-<meta name="description" content="">
+<meta name="description" content="An agent skill that turns a reference picture of an object into a Three.js 3D model built entirely from code (shapes and shaders, no downloaded meshes), ready…">
 <link rel="canonical" href="https://promptkeepers.com/tools/img2threejs/">
 <meta property="og:title" content="img2threejs">
-<meta property="og:description" content="">
+<meta property="og:description" content="An agent skill that turns a reference picture of an object into a Three.js 3D model built entirely from code (shapes and shaders, no downloaded meshes), ready…">
 <meta property="og:url" content="https://promptkeepers.com/tools/img2threejs/">
 <meta property="og:type" content="article">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,8 +23,9 @@
  <p class="kicker">Community skill</p>
  <h1>img2threejs</h1>
  <p class="nmeta postmeta"> <a class="btn" href="https://github.com/img2threejs/img2threejs" target="_blank" rel="noopener">Open</a></p>
+<!-- pk-card-actions --><div class="card-actions"><button class="card-act card-share-btn" type="button" aria-haspopup="dialog" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 14.5V3M7.8 7.2L12 3l4.2 4.2M8.5 10.5H6v10h12v-10h-2.5"/></svg><span>Share pane</span></button><button class="card-act card-star-btn" type="button" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.4l2.65 5.37 5.93.86-4.29 4.18 1.01 5.9L12 16.92l-5.3 2.79 1.01-5.9-4.29-4.18 5.93-.86z"/></svg><span>Star</span></button></div><!-- /pk-card-actions -->
 </div></header>
-<div class="cardhero container"><svg class="ch" viewBox="0 0 1200 300" preserveAspectRatio="xMaxYMid slice" role="img" aria-label="img2threejs"><style>.ch .o{fill:none;stroke:#1b1a19;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}.ch .f{fill:#1b1a19}
+<div class="cardhero container"><svg class="ch" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="img2threejs"><style>.ch .o{fill:none;stroke:#1b1a19;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}.ch .f{fill:#1b1a19}
 .ch *{transform-box:fill-box}.ch .spin{transform-origin:center;animation:sp 9s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
 .ch .pulse{transform-origin:center;animation:pu 2.4s ease-in-out infinite}@keyframes pu{50%{transform:scale(1.18)}}
 .ch .bar{transform-origin:left;animation:ba 6s linear infinite}@keyframes ba{from{transform:scaleX(0)}to{transform:scaleX(1)}}
@@ -61,5 +62,9 @@ const sync=()=>{const d=de.dataset.theme==='dark';bs.forEach(b=>{b.setAttribute(
 bs.forEach(b=>b.addEventListener('click',()=>{const n=de.dataset.theme==='dark'?'light':'dark';de.dataset.theme=n;try{localStorage.setItem('pk-theme',n)}catch(_){}sync()}));
 new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:['data-theme']});sync()}
 </script>
+<!-- pk-card-js -->
+<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/img2threejs.md","kind":"tools","title":"img2threejs","sections":{"what it is":{"items":[],"todos":[],"prose":"An agent skill that turns a reference picture of an object into a Three.js 3D model built entirely from code (shapes and shaders, no downloaded meshes), ready to animate. Works in Claude Code, Codex and others. Apache-2.0, ~23K stars."},"why it matters":{"items":[],"todos":[],"prose":"Gets 3D objects into a web page from a single image without 3D modeling tools."},"watch out":{"items":[],"todos":[],"prose":"Third-party skill with Python scripts; read what they do first. Results from one photo are approximate. Its \"likeness of a specific person\" mode raises consent issues, so avoid modeling real people."},"things to try":{"items":[],"todos":[{"done":false,"text":"Give it a photo of a simple object (a mug) and see what it builds."}],"prose":""}},"link":"https://github.com/img2threejs/img2threejs","creator":"","creator_url":"","format":"","added":"","status":"untried","label":"Community skill","level":"","cost":"","source":[{"title":"Added directly by Bryant (2026-12-06)","link":""}],"tags":["3d","claude-code","images","skills"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/img2threejs/"}</script>
+<script src="../../assets/share.js"></script>
+<!-- /pk-card-js -->
 </body>
 </html>

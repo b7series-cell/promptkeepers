@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Improve System (BuildPartner.ai plugin) | Tools | Prompt Keepers</title>
 <script>(function(){var t;try{t=localStorage.getItem('pk-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
-<meta name="description" content="">
+<meta name="description" content="A skill in the BuildPartner.ai plugin for Claude Code. Run /buildpartner:improve-system and it reads your past Claude Code sessions (on your computer), your…">
 <link rel="canonical" href="https://promptkeepers.com/tools/buildpartner-improve-system/">
 <meta property="og:title" content="Improve System (BuildPartner.ai plugin)">
-<meta property="og:description" content="">
+<meta property="og:description" content="A skill in the BuildPartner.ai plugin for Claude Code. Run /buildpartner:improve-system and it reads your past Claude Code sessions (on your computer), your…">
 <meta property="og:url" content="https://promptkeepers.com/tools/buildpartner-improve-system/">
 <meta property="og:type" content="article">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,8 +23,9 @@
  <p class="kicker">Plugin skill</p>
  <h1>Improve System (BuildPartner.ai plugin)</h1>
  <p class="nmeta postmeta"><span class="tag">Plugin skill (Claude Code), from a paid service with a free tier</span> <a class="btn" href="https://github.com/austinmarchese/buildpartner-plugin" target="_blank" rel="noopener">Open</a></p>
+<!-- pk-card-actions --><div class="card-actions"><button class="card-act card-share-btn" type="button" aria-haspopup="dialog" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 14.5V3M7.8 7.2L12 3l4.2 4.2M8.5 10.5H6v10h12v-10h-2.5"/></svg><span>Share pane</span></button><button class="card-act card-star-btn" type="button" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.4l2.65 5.37 5.93.86-4.29 4.18 1.01 5.9L12 16.92l-5.3 2.79 1.01-5.9-4.29-4.18 5.93-.86z"/></svg><span>Star</span></button></div><!-- /pk-card-actions -->
 </div></header>
-<div class="cardhero container"><svg class="ch" viewBox="0 0 1200 300" preserveAspectRatio="xMaxYMid slice" role="img" aria-label="Improve System (BuildPartner.ai plugin)"><style>.ch .o{fill:none;stroke:#1b1a19;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}.ch .f{fill:#1b1a19}
+<div class="cardhero container"><svg class="ch" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Improve System (BuildPartner.ai plugin)"><style>.ch .o{fill:none;stroke:#1b1a19;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}.ch .f{fill:#1b1a19}
 .ch *{transform-box:fill-box}.ch .spin{transform-origin:center;animation:sp 9s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
 .ch .pulse{transform-origin:center;animation:pu 2.4s ease-in-out infinite}@keyframes pu{50%{transform:scale(1.18)}}
 .ch .bar{transform-origin:left;animation:ba 6s linear infinite}@keyframes ba{from{transform:scaleX(0)}to{transform:scaleX(1)}}
@@ -62,5 +63,9 @@ const sync=()=>{const d=de.dataset.theme==='dark';bs.forEach(b=>{b.setAttribute(
 bs.forEach(b=>b.addEventListener('click',()=>{const n=de.dataset.theme==='dark'?'light':'dark';de.dataset.theme=n;try{localStorage.setItem('pk-theme',n)}catch(_){}sync()}));
 new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:['data-theme']});sync()}
 </script>
+<!-- pk-card-js -->
+<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/buildpartner-improve-system.md","kind":"tools","title":"Improve System (BuildPartner.ai plugin)","sections":{"what it is":{"items":[],"todos":[],"prose":"A skill in the BuildPartner.ai plugin for Claude Code. Run `/buildpartner:improve-system` and it reads your past Claude Code sessions (on your computer), your CLAUDE.md and your git log. Then it tells you what Claude keeps getting wrong, which skills to make, and which repeated tasks to automate. It can also review your setup, recap your week and find stale rules. It shows each bigger change and asks before it edits your skills or CLAUDE.md. Install (from the README): `claude plugin marketplace add austinmarchese/buildpartner-plugin` `claude plugin install buildpartner@buildpartner`"},"why it matters":{"items":[],"todos":[],"prose":"Your own history shows what to fix better than a guess. It's the \"fix the system, not the one result\" habit, done for you each week."},"watch out":{"items":["It's a whole plugin, not one skill: on first start it creates a BuildPartner.ai account, adds its MCP server and runs hooks at every session start and end (usage sync, auto-update, Monday/Friday reminders).","Free tier covers your first uses of each skill, then it's a paid plan.","The skill file says its modes stay on your computer, but the plugin itself talks to buildpartner.ai.","MIT license, ~35 stars, updated 2026-12-11 (checked 2026-12-13). Small and young: read it before you install."],"todos":[],"prose":""},"things to try":{"items":[],"todos":[{"done":false,"text":"Ask Claude to read the repo's `plugin/skills/improve-system/SKILL.md` and `plugin/.claude-plugin/plugin.json` and summarize what it can access."},{"done":false,"text":"If you install it, run `/buildpartner:improve-system` in your busiest project and only accept the changes you'd make yourself."}],"prose":""}},"link":"https://github.com/austinmarchese/buildpartner-plugin","creator":"","creator_url":"","format":"","added":"","status":"untried","label":"Plugin skill (Claude Code), from a paid service with a free tier","level":"","cost":"","source":[{"title":"Turn Claude into a system that gets better at helping you (Improve System skill)","link":"https://www.youtube.com/shorts/8SL4y1lqJPE"}],"tags":["automation","claude-code","plugins","skills","workflow"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/buildpartner-improve-system/"}</script>
+<script src="../../assets/share.js"></script>
+<!-- /pk-card-js -->
 </body>
 </html>

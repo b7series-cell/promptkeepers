@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>REA (Reverse Engineer Anything) | Tools | Prompt Keepers</title>
 <script>(function(){var t;try{t=localStorage.getItem('pk-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
-<meta name="description" content="">
+<meta name="description" content="A reverse-engineering toolkit you plug into Claude Code (the video adds it as an MCP server). Point it at a program on your computer and Claude explains how it…">
 <link rel="canonical" href="https://promptkeepers.com/tools/rea/">
 <meta property="og:title" content="REA (Reverse Engineer Anything)">
-<meta property="og:description" content="">
+<meta property="og:description" content="A reverse-engineering toolkit you plug into Claude Code (the video adds it as an MCP server). Point it at a program on your computer and Claude explains how it…">
 <meta property="og:url" content="https://promptkeepers.com/tools/rea/">
 <meta property="og:type" content="article">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,8 +23,9 @@
  <p class="kicker">Third-party tool</p>
  <h1>REA (Reverse Engineer Anything)</h1>
  <p class="nmeta postmeta"><span class="tag">Third-party tool (MCP server)</span> <a class="btn" href="https://github.com/morluto/rea" target="_blank" rel="noopener">Open</a></p>
+<!-- pk-card-actions --><div class="card-actions"><button class="card-act card-share-btn" type="button" aria-haspopup="dialog" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 14.5V3M7.8 7.2L12 3l4.2 4.2M8.5 10.5H6v10h12v-10h-2.5"/></svg><span>Share pane</span></button><button class="card-act card-star-btn" type="button" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.4l2.65 5.37 5.93.86-4.29 4.18 1.01 5.9L12 16.92l-5.3 2.79 1.01-5.9-4.29-4.18 5.93-.86z"/></svg><span>Star</span></button></div><!-- /pk-card-actions -->
 </div></header>
-<div class="cardhero container"><svg class="ch" viewBox="0 0 1200 300" preserveAspectRatio="xMaxYMid slice" role="img" aria-label="REA (Reverse Engineer Anything)"><style>.ch .o{fill:none;stroke:#1b1a19;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}.ch .f{fill:#1b1a19}
+<div class="cardhero container"><svg class="ch" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="REA (Reverse Engineer Anything)"><style>.ch .o{fill:none;stroke:#1b1a19;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}.ch .f{fill:#1b1a19}
 .ch *{transform-box:fill-box}.ch .spin{transform-origin:center;animation:sp 9s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
 .ch .pulse{transform-origin:center;animation:pu 2.4s ease-in-out infinite}@keyframes pu{50%{transform:scale(1.18)}}
 .ch .bar{transform-origin:left;animation:ba 6s linear infinite}@keyframes ba{from{transform:scaleX(0)}to{transform:scaleX(1)}}
@@ -61,5 +62,9 @@ const sync=()=>{const d=de.dataset.theme==='dark';bs.forEach(b=>{b.setAttribute(
 bs.forEach(b=>b.addEventListener('click',()=>{const n=de.dataset.theme==='dark'?'light':'dark';de.dataset.theme=n;try{localStorage.setItem('pk-theme',n)}catch(_){}sync()}));
 new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:['data-theme']});sync()}
 </script>
+<!-- pk-card-js -->
+<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/rea.md","kind":"tools","title":"REA (Reverse Engineer Anything)","sections":{"what it is":{"items":[],"todos":[],"prose":"A reverse-engineering toolkit you plug into Claude Code (the video adds it as an MCP server). Point it at a program on your computer and Claude explains how it was built, from app behavior down to native binaries. MIT license, ~494K stars (2026-12-09). Site: rea.tools."},"why it matters":{"items":[],"todos":[],"prose":"Lets you learn how an app works without reading its code yourself."},"watch out":{"items":[],"todos":[],"prose":"It runs low-level tools on your machine, and the star count is unusually high for an 8-month-old repo. Read what it can access first. Only reverse engineer software you are allowed to (check the license)."},"things to try":{"items":[],"todos":[{"done":false,"text":"Ask Claude to review the README and MCP server code and summarize what it can access."}],"prose":""}},"link":"https://github.com/morluto/rea","creator":"","creator_url":"","format":"","added":"","status":"untried","label":"Third-party tool (MCP server)","level":"","cost":"","source":[{"title":"30 Top Claude Code Plugins On GitHub, Sorted By Job","link":"https://www.youtube.com/shorts/k0M1zxQWLcA"},{"title":"4 free GitHub repos replacing paid apps (HyperFrames, Hallmark, REA, VoiceStudio)","link":"https://www.youtube.com/shorts/OzaPbZOYOX0"}],"tags":["claude-code","mcp","open-source","research"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/rea/"}</script>
+<script src="../../assets/share.js"></script>
+<!-- /pk-card-js -->
 </body>
 </html>

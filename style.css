@@ -319,7 +319,10 @@ code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:v
 .fbar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end}
 .fsel{display:grid;gap:4px;flex:0 1 220px}
 .fsel span{font:700 12.5px var(--font);letter-spacing:.08em;text-transform:uppercase}
-.fsel select{min-height:44px;width:100%;padding:0 34px 0 12px;border:2px solid var(--ink);border-radius:var(--r);background:var(--card) no-repeat right 12px center/12px 8px;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(-45deg,transparent 50%,var(--ink) 50%);background-size:6px 6px,6px 6px;background-position:right 18px center,right 12px center;appearance:none;font-size:15px;font-weight:600;cursor:pointer}
+.fsel select{height:44px;min-height:44px;width:100%;padding:0 36px 0 12px;border:2px solid var(--ink);border-radius:var(--r);background-color:var(--card);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1.5 1.5L6 6L10.5 1.5' stroke='%231b1a19' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:12px 8px;-webkit-appearance:none;-moz-appearance:none;appearance:none;font-size:15px;font-weight:600;line-height:40px;cursor:pointer}
+.fsel select::picker-icon{display:none;content:""}
+[data-theme=dark] .fsel select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1.5 1.5L6 6L10.5 1.5' stroke='%23ecebe7' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.fsel select::-ms-expand{display:none}
 .fsel.set select{background-color:var(--series-soft);box-shadow:inset 0 -4px 0 var(--series)}
 .fsel select:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 
@@ -447,8 +450,10 @@ code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:v
 .sechead p{margin-top:10px;max-width:68ch;font-size:17px}
 .sechead a{color:inherit;text-decoration-thickness:2px}
 .controls2{display:flex;flex-wrap:wrap;align-items:end;gap:12px 14px;padding-block:22px 6px}
-.controls2 .fsel{flex:0 1 200px;max-width:260px}
-.controls2 .fsearch{flex:2 1 280px;max-width:none}
+.fsearch-row,.filter-drawer{display:contents}
+.ftoggle{display:none}
+.controls2 .fsel{flex:0 1 168px;max-width:240px}
+.controls2 .fsearch{flex:1 1 220px;max-width:none}
 .controls2 .search{height:44px;min-height:44px;margin:0;grid-row:auto;padding-block:0}
 .controls2 .fstar{flex:0 0 auto}
 .controls2 .staronly{min-height:44px;border:2px solid var(--ink);border-radius:var(--r);background:var(--card);font:600 15px var(--font)}
@@ -460,7 +465,7 @@ code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:v
 .grouph b{font:600 15px var(--font);color:var(--muted)}
 .grid[data-hide~=tools] [data-v=tools] .stamp,.grid[data-hide~=habits] [data-v=habits] .stamp,.grid[data-hide~=concepts] [data-v=concepts] .stamp,.grid[data-hide~=videos] [data-v=videos] .stamp,.grid[data-hide~=tutorials] [data-v=tutorials] .stamp,.grid[data-hide~=prompts] [data-v=prompts] .stamp{display:none}
 .home-main2{padding-block:28px 60px}
-.tiles2{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:20px}
+.tiles2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .tile2{display:block;padding:18px 20px 20px;border:2px solid var(--ink);border-top:12px solid var(--tc);border-radius:var(--r);background:var(--card);color:var(--ink);text-decoration:none;box-shadow:5px 5px 0 var(--ink);transition:transform .15s,box-shadow .15s}
 .tile2:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink);background:color-mix(in srgb,var(--tc) 12%,var(--card))}
 .tile2 h2{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font:700 26px/1 var(--cond);text-transform:uppercase}
@@ -471,18 +476,52 @@ code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:v
 .home-sec2 .recent{margin-top:-16px}
 /* Card, guide, notes and blog pages: the shared top menu replaces the old header buttons. */
 .docpage .mast .theme-btn{display:none}
-.cardhero svg{aspect-ratio:auto;height:clamp(80px,8vw,110px);max-width:none;box-shadow:5px 5px 0 var(--ink)}
+.cardhero svg{aspect-ratio:auto;width:100%;height:clamp(100px,11vw,148px);max-width:none;background:var(--series);box-shadow:5px 5px 0 var(--ink)}
 .cardhero img{max-height:200px;object-fit:cover;max-width:none}
 .cardhero{margin-top:22px}
+/* Standalone card page action bar */
+.card-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.card-act{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 14px;border:2px solid var(--ink);border-radius:var(--r);background:var(--card);color:var(--ink);font:700 13.5px var(--font);letter-spacing:.05em;text-transform:uppercase;cursor:pointer;transition:background .15s,color .15s}
+.card-act .ico{width:18px;height:18px;stroke-width:2}
+.card-act:hover{background:var(--ink);color:var(--on-ink)}
+.card-star-btn[aria-pressed=true]{background:var(--ink);color:var(--on-ink)}
+.card-star-btn[aria-pressed=true] .ico{fill:currentColor}
+/* Shared pane Share popover (mounted directly on body for clean light/dark tokens) */
+.share-pop{position:fixed;z-index:120;width:min(290px,calc(100vw - 24px));padding:6px;background:var(--card);color:var(--ink);border:2px solid var(--ink);border-radius:var(--r);box-shadow:6px 6px 0 var(--ink);display:grid;gap:2px}
+.share-pop-head{padding:6px 10px 8px;border-bottom:1.5px solid var(--hair);font:700 12px var(--font);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.share-opt{display:grid;grid-template-columns:20px minmax(0,1fr);align-items:center;gap:10px;width:100%;padding:9px 10px;border:0;border-radius:var(--r);background:transparent;color:var(--ink);text-align:left;cursor:pointer}
+.share-opt .ico{width:18px;height:18px;stroke-width:2}
+.share-opt span{display:grid;gap:1px}
+.share-opt b{font:700 14px/1.2 var(--font)}
+.share-opt small{font:500 12.5px/1.25 var(--font);color:var(--muted)}
+.share-opt:hover,.share-opt:focus-visible{background:var(--paper-2);outline:none}
+.share-opt:focus-visible{box-shadow:inset 0 0 0 2px var(--ink)}
+.share-pop-sep{height:1px;background:var(--hair);margin:4px 6px}
 @media (max-width:640px){
  .tb{min-height:0;padding-block:10px 4px}
  .brand span{display:none}
  .menu{gap:0 14px;width:100%;justify-content:space-between}
  .menu a{font-size:12.5px;min-height:40px}
- .sn a{min-height:48px;padding:11px 14px 7px;font-size:14px}
+ .sn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible}
+ .sn a{min-height:44px;padding:10px 12px 8px;font-size:13px;justify-content:space-between;white-space:nowrap;border-top-width:5px}
+ .sn a:nth-child(odd){border-right:1px solid var(--hair)}
+ .sn a:nth-child(-n+2){border-bottom:1px solid var(--hair)}
  .sechead p{font-size:15.5px}
- .controls2 .fsel{flex:1 1 140px;max-width:none}
- .controls2 .fsearch{flex-basis:100%}
+ .tiles2{grid-template-columns:minmax(0,1fr)}
+ .controls2{gap:10px;padding-block:16px 4px}
+ .fsearch-row{display:flex;align-items:flex-end;gap:10px;width:100%}
+ .controls2 .fsearch{flex:1 1 auto;min-width:0}
+ .ftoggle{display:inline-flex;align-items:center;justify-content:center;flex:none;height:44px;padding:0 14px;border:2px solid var(--ink);border-radius:var(--r);background:var(--card);color:var(--ink);font:700 13.5px var(--font);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;cursor:pointer}
+ .ftoggle[aria-expanded=true],.ftoggle.has-active{background:var(--ink);color:var(--on-ink)}
+ .filter-drawer{display:none}
+ .filter-drawer.open{display:flex;flex-wrap:wrap;align-items:end;gap:10px 12px;width:100%;padding-top:4px}
+ .controls2 .fsel{flex:1 1 140px;max-width:none;min-width:0}
+ .controls2 .fstar{flex:1 1 100%}
+ .controls2 .fstar>span{display:none}
+ .controls2 .staronly{width:100%;justify-content:center}
+ .card .head{gap:8px;padding:12px 12px 12px}
+ .card h2{font-size:20px}
+ .hr{flex-wrap:wrap;justify-content:flex-end;align-content:flex-start}
  .cardhero{display:none}
 }
 [data-theme=dark] .topbar,[data-theme=dark] .secnav{background:var(--paper)}

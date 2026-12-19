@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ponytail (write only the code you need) | Tools | Prompt Keepers</title>
 <script>(function(){var t;try{t=localStorage.getItem('pk-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
-<meta name="description" content="">
+<meta name="description" content="A real skill: one prompt (skills/ponytail/SKILL.md) that makes Claude act like a &quot;lazy senior dev&quot;. Before it writes code, it climbs a ladder and stops at the…">
 <link rel="canonical" href="https://promptkeepers.com/tools/ponytail/">
 <meta property="og:title" content="Ponytail (write only the code you need)">
-<meta property="og:description" content="">
+<meta property="og:description" content="A real skill: one prompt (skills/ponytail/SKILL.md) that makes Claude act like a &quot;lazy senior dev&quot;. Before it writes code, it climbs a ladder and stops at the…">
 <meta property="og:url" content="https://promptkeepers.com/tools/ponytail/">
 <meta property="og:type" content="article">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,8 +23,9 @@
  <p class="kicker">Community skill / Claude Code plugin</p>
  <h1>Ponytail (write only the code you need)</h1>
  <p class="nmeta postmeta"> <a class="btn" href="https://github.com/DietrichGebert/ponytail" target="_blank" rel="noopener">Open</a></p>
+<!-- pk-card-actions --><div class="card-actions"><button class="card-act card-share-btn" type="button" aria-haspopup="dialog" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 14.5V3M7.8 7.2L12 3l4.2 4.2M8.5 10.5H6v10h12v-10h-2.5"/></svg><span>Share pane</span></button><button class="card-act card-star-btn" type="button" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.4l2.65 5.37 5.93.86-4.29 4.18 1.01 5.9L12 16.92l-5.3 2.79 1.01-5.9-4.29-4.18 5.93-.86z"/></svg><span>Star</span></button></div><!-- /pk-card-actions -->
 </div></header>
-<div class="cardhero container"><svg class="ch" viewBox="0 0 1200 300" preserveAspectRatio="xMaxYMid slice" role="img" aria-label="Ponytail (write only the code you need)"><style>.ch .o{fill:none;stroke:#1b1a19;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}.ch .f{fill:#1b1a19}
+<div class="cardhero container"><svg class="ch" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Ponytail (write only the code you need)"><style>.ch .o{fill:none;stroke:#1b1a19;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}.ch .f{fill:#1b1a19}
 .ch *{transform-box:fill-box}.ch .spin{transform-origin:center;animation:sp 9s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
 .ch .pulse{transform-origin:center;animation:pu 2.4s ease-in-out infinite}@keyframes pu{50%{transform:scale(1.18)}}
 .ch .bar{transform-origin:left;animation:ba 6s linear infinite}@keyframes ba{from{transform:scaleX(0)}to{transform:scaleX(1)}}
@@ -63,5 +64,9 @@ const sync=()=>{const d=de.dataset.theme==='dark';bs.forEach(b=>{b.setAttribute(
 bs.forEach(b=>b.addEventListener('click',()=>{const n=de.dataset.theme==='dark'?'light':'dark';de.dataset.theme=n;try{localStorage.setItem('pk-theme',n)}catch(_){}sync()}));
 new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:['data-theme']});sync()}
 </script>
+<!-- pk-card-js -->
+<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/ponytail.md","kind":"tools","title":"Ponytail (write only the code you need)","sections":{"what it is":{"items":[],"todos":[],"prose":"A real skill: one prompt ([skills/ponytail/SKILL.md](https://github.com/DietrichGebert/ponytail/blob/main/skills/ponytail/SKILL.md)) that makes Claude act like a \"lazy senior dev\". Before it writes code, it climbs a ladder and stops at the first step that works: does this need to exist, is it already in the codebase, does the standard library or the platform do it, is a dependency already installed, can it be one line. Only then does it write the minimum, plus one small test if there is logic. Install in Claude Code (two separate prompts): `/plugin marketplace add DietrichGebert/ponytail`, then `/plugin install ponytail@ponytail`. Other agents: copy its AGENTS.md into the project. Commands: `/ponytail lite|full|ultra|off` (strength), `/ponytail-review` (reviews your change and the code it touches), `/ponytail-audit` (whole repo, most important first), `/ponytail-debt`, `/ponytail-task-to-pr` (task to a reviewed PR, never merges), `/ponytail-help`. In Claude Code it also shows a \"band\" above the prompt with the task's cost, tokens and test status (`/ponytail band` hides it)."},"why it matters":{"items":[],"todos":[],"prose":"Claude often writes far more code than a job needs. The author's benchmark (Claude Code, 39 tasks) claims about half the code, 41% less time and 26% less cost, with more risky logic covered by tests. It says it never cuts validation, error handling, security or accessibility."},"watch out":{"items":["The numbers are the author's own benchmark. Try it on your own work before you trust them.","It is on in every session once installed. Use `/ponytail off` when you want Claude to build something big on purpose.","Only install from DietrichGebert/ponytail on GitHub or @dietrichgebert/ponytail on npm (the README warns about copies).","MIT license, about 213k stars, created 2026-06-12 (checked 2026-12-14)."],"todos":[],"prose":""},"things to try":{"items":[],"todos":[{"done":false,"text":"Ask for the same small feature with and without Ponytail and compare the line count."},{"done":false,"text":"Run `/ponytail-review` on an open change."}],"prose":""}},"link":"https://github.com/DietrichGebert/ponytail","creator":"","creator_url":"","format":"","added":"","status":"untried","label":"Community skill / Claude Code plugin","level":"","cost":"","source":[{"title":"Added directly by Bryant (2026-12-14)","link":""}],"tags":["claude-code","coding","open-source","plugins","skills","tokens"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/ponytail/"}</script>
+<script src="../../assets/share.js"></script>
+<!-- /pk-card-js -->
 </body>
 </html>

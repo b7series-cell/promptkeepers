@@ -21,7 +21,7 @@ const ttl=(t,link)=>link?`<a href="${esc(link)}" target="_blank" rel="noopener">
 const STAR='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.4l2.65 5.37 5.93.86-4.29 4.18 1.01 5.9L12 16.92l-5.3 2.79 1.01-5.9-4.29-4.18 5.93-.86z"/></svg>';
 const starBtn=f=>`<button class="star" type="button" data-star="${esc(f)}" aria-pressed="${isStar(f)}" aria-label="${isStar(f)?'Unstar':'Star'} this card" title="Star">${STAR}</button>`;
 const SHARE='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 14.5V3M7.8 7.2L12 3l4.2 4.2M8.5 10.5H6v10h12v-10h-2.5"/></svg>';
-const shareBtn=f=>`<button class="shr" type="button" data-share="${esc(f)}" aria-label="Share this card" title="Share">${SHARE}</button>`;
+const shareBtn=f=>`<button class="shr" type="button" data-share="${esc(f)}" aria-haspopup="dialog" aria-expanded="false" aria-label="Share this card" title="Share">${SHARE}</button>`;
 let OPEN=new Set();
 const plain=s=>String(s??'').replace(/\[([^\]]+)\]\([^)]*\)/g,'$1').replace(/\*\*|`/g,'').replace(/^\s*\[\d+:\d{2}\]\s*/,'').replace(/\s+/g,' ').trim();
 const clip=(s,n=170)=>{if(s.length<=n)return s;const c=s.slice(0,n);return c.slice(0,Math.max(c.lastIndexOf(' '),60)).replace(/[\s,.;:(\-]+$/,'')+'…'};
@@ -163,10 +163,14 @@ function render(){
  $('count').textContent=`Showing ${list.length} of ${ITEMS.length}`;
  $('clear').hidden=!(S.q||S.type||S.topic||S.rate||S.star);
  $('staronly').setAttribute('aria-pressed',S.star);
+ const ft=$('filterToggle'),fd=$('filterDrawer');
+ const activeFilters=(S.type?1:0)+(S.topic?1:0)+(S.rate?1:0)+(S.star?1:0)+(S.sort&&S.sort!==SORTS[0][0]?1:0);
+ if(ft){ft.textContent=activeFilters?`Filters (${activeFilters})`:'Filters';ft.classList.toggle('has-active',activeFilters>0);if(fd)ft.setAttribute('aria-expanded',String(fd.classList.contains('open')))}
  document.querySelectorAll('.fsel select').forEach(s=>s.closest('.fsel').classList.toggle('set',!!s.value&&s.id!=='sortsel'));
 }
 const setHash=()=>{const h=S.topic?'#topic='+S.topic:S.type?'#type='+encodeURIComponent(S.type):'';try{history.replaceState(null,'',h||location.pathname)}catch(_){}};
 const on=(id,ev,fn)=>{const el=$(id);if(el)el.addEventListener(ev,fn)};
+on('filterToggle','click',()=>{const fd=$('filterDrawer'),ft=$('filterToggle');if(!fd||!ft)return;const o=fd.classList.toggle('open');ft.setAttribute('aria-expanded',String(o))});
 on('fType','change',e=>{S.type=e.target.value;setHash();render()});
 on('fTopic','change',e=>{S.topic=e.target.value;setHash();render()});
 on('fRating','change',e=>{S.rate=e.target.value;render()});
@@ -181,65 +185,14 @@ grid.addEventListener('click',ev=>{const m=ev.target.closest('.more');if(m){togg
  const c=ev.target.closest('.card');if(!c||c.classList.contains('open'))return;if(ev.target.closest('a,button,input,select,summary,label'))return;if(String(getSelection()))return;toggleCard(c,true)});
 grid.addEventListener('click',async ev=>{const b=ev.target.closest('.copy');if(!b)return;const ok=await copyText(ITEMS[+b.dataset.i].x.text);
  b.textContent=ok?'Copied':'Select the text to copy';b.classList.toggle('ok',ok);setTimeout(()=>{b.textContent='Copy prompt';b.classList.remove('ok')},1800)});
-const SITE='https://promptkeepers.com/';
 const findCard=f=>{const z=ITEMS.find(z=>z.x.file===f);return z?{v:z.v,x:z.x}:null};
-const cardUrl=f=>SITE+dirOf(f)+'/'+f.split('/').pop().replace(/\.md$/,'')+'/';
-const hexRgb=h=>{h=h.replace('#','');if(h.length===3)h=h.replace(/./g,'$&$&');const n=parseInt(h,16);return[n>>16&255,n>>8&255,n&255]};
-const mixHex=(a,b,t)=>{const A=hexRgb(a),B=hexRgb(b);return'rgb('+A.map((v,i)=>Math.round(v*t+B[i]*(1-t))).join(',')+')'};
-function wrapText(x,t,w,max){const out=[];for(const para of String(t||'').split('\n')){let line='';for(let word of para.split(/\s+/)){if(!word)continue;
-  while(x.measureText(word).width>w&&word.length>1){let k=word.length-1;while(k>1&&x.measureText((line?line+' ':'')+word.slice(0,k)).width>w)k--;if(line&&x.measureText(line+' '+word.slice(0,k)).width>w){out.push(line);line='';continue}out.push((line?line+' ':'')+word.slice(0,k));line='';word=word.slice(k)}
-  const tl=line?line+' '+word:word;if(x.measureText(tl).width<=w||!line)line=tl;else{out.push(line);line=word}}out.push(line)}
- while(out.length>1&&!out[out.length-1])out.pop();
- if(max&&out.length>max){out.length=max;let l=out[max-1];while(l&&x.measureText(l+'…').width>w)l=l.slice(0,-1);out[max-1]=l.replace(/[\s,.;:]+$/,'')+'…'}return out}
-const pl=s=>plain(s).replace(/^\d+[.)]\s+/,'').replace(/\*([^*\s][^*]*)\*/g,'$1').replace(/(^|\s)_([^_]+)_(?=\s|$|[.,;:])/g,'$1$2');
-function cardImage({v,x}){
- const cs=getComputedStyle(document.documentElement),col=(cs.getPropertyValue('--c-'+VC[v]).trim()||'#4d97d6');
- const W=1080,M=48,PAD=44,CW=W-2*M,IW=CW-2*PAD,ink='#1b1a19',hair='#dcdad5',soft=mixHex(col,'#ffffff',.16);
- const COND='"Cabin Condensed","Cabin",system-ui,sans-serif',SANS='"Cabin",system-ui,sans-serif',MONO='ui-monospace,Menlo,Consolas,monospace';
- let kind='',stamp='',bl=[];const pr=s=>pl(s.prose||s.items.join(' '));
- if(v==='prompts'){kind=x.category;stamp=RL[x.rating];bl.push({mono:x.text});if(x.use)bl.push({h:'Use it when',p:pl(x.use)})}
- else if(v==='videos'){kind=[x.creator,x.format].filter(Boolean).join(' · ');stamp=SL[x.status];const t=sec(x,'key takeaways');if(t.items.length)bl.push({h:'Key takeaways',ol:t.items.slice(0,3).map(pl)});else if(t.prose)bl.push({p:pl(t.prose)})}
- else{kind=x.label;stamp=GS[x.status]||x.status;const w=pr(sec(x,v==='tutorials'?"what you'll make":'what it is')),y=pr(sec(x,'why it matters'));if(w)bl.push({p:w});if(y)bl.push({h:'Why it matters',p:y})}
- const sp=(c,n)=>{if('letterSpacing' in c)c.letterSpacing=n+'px'};
- const run=(c,draw)=>{
-  let y=M;const T=(s,X,Y,font,color)=>{if(!draw)return;c.font=font;c.fillStyle=color;c.fillText(s,X,Y)};
-  c.textBaseline='alphabetic';
-  if(draw){c.fillStyle='#f2f1ee';c.fillRect(0,0,W,c.canvas.height);c.fillStyle='rgba(0,0,0,.08)';c.fillRect(M+6,M+10,CW,c.canvas.height-2*M)}
-  const top=y;y+=20;
-  c.font='700 24px '+SANS;sp(c,1.5);const sw=stamp?c.measureText(stamp.toUpperCase()).width+34:0;sp(c,0);
-  c.font='700 60px '+COND;const tl=wrapText(c,x.title,IW-(sw?sw+28:0),4);
-  c.font='700 24px '+SANS;sp(c,1.5);const kl=kind?wrapText(c,kind.toUpperCase(),IW-(sw?sw+28:0),2):[];sp(c,0);
-  const hh=PAD+tl.length*64+(kl.length?14+kl.length*32:0)+PAD-8;
-  if(draw){c.fillStyle='#fff';c.fillRect(M,top,CW,c.canvas.height-2*M);c.fillStyle=col;c.fillRect(M,top,CW,20);c.fillStyle=soft;c.fillRect(M,y,CW,hh);c.fillStyle=ink;c.fillRect(M,y+hh,CW,4)}
-  let hy=y+PAD+48;tl.forEach(l=>{T(l,M+PAD,hy,'700 60px '+COND,ink);hy+=64});
-  if(kl.length){hy+=6;kl.forEach(l=>{c.font='700 24px '+SANS;sp(c,1.5);T(l,M+PAD,hy,'700 24px '+SANS,ink);sp(c,0);hy+=32})}
-  if(sw&&draw){const sx=M+CW-PAD-sw,sy=y+PAD;c.fillStyle='#fff';c.fillRect(sx,sy,sw,48);c.strokeStyle=ink;c.lineWidth=3;c.strokeRect(sx+1.5,sy+1.5,sw-3,45);c.font='700 24px '+SANS;sp(c,1.5);c.fillStyle=ink;c.fillText(stamp.toUpperCase(),sx+17,sy+33);sp(c,0)}
-  y+=hh+4+PAD;
-  bl.forEach((b,i)=>{if(i)y+=34;
-   if(b.h){c.font='700 24px '+SANS;sp(c,1.5);T(b.h.toUpperCase(),M+PAD,y+22,c.font,ink);sp(c,0);y+=44}
-   if(b.mono!=null){c.font='400 30px '+MONO;const ml=wrapText(c,b.mono,IW-56,14),bh=ml.length*44+52;if(draw){c.fillStyle=soft;c.fillRect(M+PAD,y,IW,bh);c.strokeStyle=hair;c.lineWidth=2;c.strokeRect(M+PAD+1,y+1,IW-2,bh-2)}let my=y+26+32;ml.forEach(l=>{T(l,M+PAD+28,my,'400 30px '+MONO,ink);my+=44});y+=bh}
-   if(b.p){c.font='400 34px '+SANS;const pl=wrapText(c,b.p,IW,8);pl.forEach(l=>{T(l,M+PAD,y+34,'400 34px '+SANS,ink);y+=48})}
-   if(b.ol){b.ol.forEach((it,k)=>{if(k)y+=14;c.font='400 32px '+SANS;const il=wrapText(c,it,IW-52,4);T((k+1)+'.',M+PAD,y+32,'700 32px '+SANS,col);il.forEach(l=>{T(l,M+PAD+52,y+32,'400 32px '+SANS,ink);y+=46})})}
-  });
-  y+=PAD;const fh=96;
-  if(draw){c.fillStyle=ink;c.fillRect(M,y,CW,fh);c.font='700 26px '+SANS;sp(c,2);c.fillStyle='#fff';c.fillText('PROMPT KEEPERS',M+PAD,y+58);sp(c,0);c.font='700 30px '+SANS;c.textAlign='right';c.fillStyle=col;c.fillText('promptkeepers.com',M+CW-PAD,y+59);c.textAlign='left';
-   c.strokeStyle=ink;c.lineWidth=4;c.strokeRect(M+2,top+2,CW-4,y+fh-top-4)}
-  return y+fh+M};
- const cv=document.createElement('canvas');cv.width=W;cv.height=10;const H=run(cv.getContext('2d'),false);cv.height=H;run(cv.getContext('2d'),true);return cv}
-const pngFile=(cv,name)=>{const u=cv.toDataURL('image/png'),s=atob(u.slice(u.indexOf(',')+1)),a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return new File([a],name,{type:'image/png'})};
-let toastT;const toast=m=>{let t=document.getElementById('pktoast');if(!t){t=document.createElement('div');t.id='pktoast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),3200)};
-const copyText=async t=>{try{await navigator.clipboard.writeText(t);return true}catch(_){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}a.remove();return ok}};
-grid.addEventListener('click',async ev=>{const b=ev.target.closest('.shr');if(!b)return;const c=findCard(b.dataset.share);if(!c)return;
- const url=cardUrl(c.x.file),title=c.x.title,text=title+'\n'+url,name=c.x.file.replace(/^.*\//,'').replace(/\.md$/,'')+'.png';
- let file=null;try{file=pngFile(cardImage(c),name)}catch(_){}
- try{
-  if(file&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text});return}
-  if(navigator.share&&!file){await navigator.share({title,text:title,url});return}
- }catch(e){if(e&&e.name==='AbortError')return}
- const ok=await copyText(text);
- if(file){const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
- toast(ok?(file?'Link copied and card image saved. Paste the link and attach the image.':'Link copied.'):'Could not share here. Link: '+url)});
-if(document.fonts&&document.fonts.load){['700 60px "Cabin Condensed"','700 24px "Cabin"','400 34px "Cabin"'].forEach(f=>document.fonts.load(f).catch(()=>{}))}
+const cardUrl=f=>window.PKShare?window.PKShare.cardUrl(f):'https://promptkeepers.com/'+dirOf(f)+'/'+f.split('/').pop().replace(/\.md$/,'')+'/';
+const toast=m=>{if(window.PKShare){window.PKShare.toast(m);return}};
+const copyText=async t=>{if(window.PKShare)return window.PKShare.copyText(t);try{await navigator.clipboard.writeText(t);return true}catch(_){return false}};
+grid.addEventListener('click',ev=>{const b=ev.target.closest('.shr');if(!b)return;const c=findCard(b.dataset.share);if(!c)return;
+ if(window.PKShare){window.PKShare.open(b,c,{url:cardUrl(c.x.file)});return}
+ copyText(cardUrl(c.x.file))});
+window.addEventListener('storage',ev=>{if(ev.key!=='pk-stars')return;try{STARS=new Set(JSON.parse(localStorage.getItem('pk-stars')||'[]'))}catch(_){STARS=new Set()}render()});
 
 /* ---- Links into the page: #card=<file>, #topic=<tag>, #type=<name>, ?type=<name>, or an old #<tag> ---- */
 function fromLink(){

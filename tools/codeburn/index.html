@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CodeBurn (see where your tokens and money go) | Tools | Prompt Keepers</title>
 <script>(function(){var t;try{t=localStorage.getItem('pk-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
-<meta name="description" content="">
+<meta name="description" content="Not a skill, mainly an app. It reads the session files that Claude Code, Codex, Cursor and many other agents already save on your computer, prices every token…">
 <link rel="canonical" href="https://promptkeepers.com/tools/codeburn/">
 <meta property="og:title" content="CodeBurn (see where your tokens and money go)">
-<meta property="og:description" content="">
+<meta property="og:description" content="Not a skill, mainly an app. It reads the session files that Claude Code, Codex, Cursor and many other agents already save on your computer, prices every token…">
 <meta property="og:url" content="https://promptkeepers.com/tools/codeburn/">
 <meta property="og:type" content="article">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,8 +23,9 @@
  <p class="kicker">Open-source tracker: command-line tool + desktop app, also a Claude Code plugin and MCP server</p>
  <h1>CodeBurn (see where your tokens and money go)</h1>
  <p class="nmeta postmeta"> <a class="btn" href="https://github.com/getagentseal/codeburn" target="_blank" rel="noopener">Open</a></p>
+<!-- pk-card-actions --><div class="card-actions"><button class="card-act card-share-btn" type="button" aria-haspopup="dialog" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 14.5V3M7.8 7.2L12 3l4.2 4.2M8.5 10.5H6v10h12v-10h-2.5"/></svg><span>Share pane</span></button><button class="card-act card-star-btn" type="button" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.4l2.65 5.37 5.93.86-4.29 4.18 1.01 5.9L12 16.92l-5.3 2.79 1.01-5.9-4.29-4.18 5.93-.86z"/></svg><span>Star</span></button></div><!-- /pk-card-actions -->
 </div></header>
-<div class="cardhero container"><svg class="ch" viewBox="0 0 1200 300" preserveAspectRatio="xMaxYMid slice" role="img" aria-label="CodeBurn (see where your tokens and money go)"><style>.ch .o{fill:none;stroke:#1b1a19;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}.ch .f{fill:#1b1a19}
+<div class="cardhero container"><svg class="ch" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="CodeBurn (see where your tokens and money go)"><style>.ch .o{fill:none;stroke:#1b1a19;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}.ch .f{fill:#1b1a19}
 .ch *{transform-box:fill-box}.ch .spin{transform-origin:center;animation:sp 9s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
 .ch .pulse{transform-origin:center;animation:pu 2.4s ease-in-out infinite}@keyframes pu{50%{transform:scale(1.18)}}
 .ch .bar{transform-origin:left;animation:ba 6s linear infinite}@keyframes ba{from{transform:scaleX(0)}to{transform:scaleX(1)}}
@@ -63,5 +64,9 @@ const sync=()=>{const d=de.dataset.theme==='dark';bs.forEach(b=>{b.setAttribute(
 bs.forEach(b=>b.addEventListener('click',()=>{const n=de.dataset.theme==='dark'?'light':'dark';de.dataset.theme=n;try{localStorage.setItem('pk-theme',n)}catch(_){}sync()}));
 new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:['data-theme']});sync()}
 </script>
+<!-- pk-card-js -->
+<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/codeburn.md","kind":"tools","title":"CodeBurn (see where your tokens and money go)","sections":{"what it is":{"items":[],"todos":[],"prose":"Not a skill, mainly an app. It reads the session files that Claude Code, Codex, Cursor and many other agents already save on your computer, prices every token, and breaks your spend down by tool, model, project, git branch and task (coding, debugging, planning). Run it with `npx codeburn` (no account). There is also a desktop app (Mac; Windows from the Microsoft Store), a menu bar or tray readout, and `codeburn web` for a browser view. In Claude Code: `/plugin install codeburn --marketplace getagentseal/codeburn` adds the MCP server and `/codeburn:cost`. Or `claude mcp add codeburn -- npx -y codeburn mcp`. Useful commands: `codeburn optimize` lists what wastes tokens (files re-read every turn, MCP servers you never call, a long CLAUDE.md), and `--apply` fixes them with an undo. `codeburn plan set claude-max` + `codeburn quota` show how much of your plan is left. `codeburn guard install` adds hooks that warn at $5 and stop a session at $15 (you can change the limits)."},"why it matters":{"items":[],"todos":[],"prose":"Your bill shows one monthly total. This shows which project, model or habit costs the most, and whether a change you made actually saved anything."},"watch out":{"items":["`optimize --apply` and `guard install` change your Claude config. It backs files up first, but read the change before you say yes.","Reads data on your disk. Prompts, code and file names are not sent anywhere (per its README); it fetches model prices once a day.","If you are on a flat plan (Pro or Max), \"cost\" is what the tokens would cost at API prices.","MIT license, about 12k stars, created 2026-04-13 (checked 2026-12-14)."],"todos":[],"prose":""},"things to try":{"items":[],"todos":[{"done":false,"text":"Run `npx codeburn` and see which project used the most this week."},{"done":false,"text":"Run `codeburn optimize` (without --apply) and read the list."}],"prose":""}},"link":"https://github.com/getagentseal/codeburn","creator":"","creator_url":"","format":"","added":"","status":"untried","label":"Open-source tracker: command-line tool + desktop app, also a Claude Code plugin and MCP server","level":"","cost":"","source":[{"title":"Added directly by Bryant (2026-12-14)","link":""}],"tags":["claude-code","cost","mcp","open-source","plugins","tokens","tools"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/codeburn/"}</script>
+<script src="../../assets/share.js"></script>
+<!-- /pk-card-js -->
 </body>
 </html>

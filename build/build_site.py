@@ -57,6 +57,48 @@ APP_ICON_JS = """<script>
 MANIFEST = '<script type="application/json" id="claude-artifacts-manifest">{"permissions": ["full-access"]}</script>'
 E = lambda s: html.escape(str(s or ''), quote=True)
 TOPBAR_START, TOPBAR_END = '<!-- pk-topbar -->', '<!-- /pk-topbar -->'
+ACT_START, ACT_END = '<!-- pk-card-actions -->', '<!-- /pk-card-actions -->'
+JS_START, JS_END = '<!-- pk-card-js -->', '<!-- /pk-card-js -->'
+STAR_SVG = ('<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
+            '<path d="M12 3.4l2.65 5.37 5.93.86-4.29 4.18 1.01 5.9L12 16.92l-5.3 2.79 1.01-5.9-4.29-4.18 5.93-.86z"/></svg>')
+SHARE_SVG = ('<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
+             '<path d="M12 14.5V3M7.8 7.2L12 3l4.2 4.2M8.5 10.5H6v10h12v-10h-2.5"/></svg>')
+
+
+def plain_text(s):
+    s = re.sub(r'\[([^\]]+)\]\([^)]*\)', r'\1', str(s or ''))
+    s = re.sub(r'\*\*|`', '', s)
+    s = re.sub(r'^\s*\[\d+:\d{2}\]\s*', '', s)
+    return re.sub(r'\s+', ' ', s).strip()
+
+
+def clip_text(s, limit=160):
+    s = plain_text(s)
+    if len(s) <= limit:
+        return s
+    cut = s[:limit]
+    sp = cut.rfind(' ')
+    if sp > 60:
+        cut = cut[:sp]
+    return cut.rstrip(' ,.;:(-') + '…'
+
+
+def card_desc(item):
+    v, x = item['v'], item['x']
+    secs = x.get('sections') or {}
+    if v == 'prompts':
+        raw = x.get('use') or x.get('text') or ''
+    elif v == 'videos':
+        kt = secs.get('key takeaways') or {}
+        raw = (kt.get('items') or [''])[0] or kt.get('prose') or ''
+    elif v == 'tutorials':
+        wy = secs.get("what you'll make") or {}
+        raw = wy.get('prose') or ((secs.get('steps') or {}).get('items') or [''])[0] or ''
+    else:
+        wi = secs.get('what it is') or {}
+        ym = secs.get('why it matters') or {}
+        raw = wi.get('prose') or ym.get('prose') or ''
+    return clip_text(raw, 160)
 
 
 def topbar(base, current=''):
@@ -105,17 +147,23 @@ def section_page(lib, counts, sid, title, desc, items, current):
             f'<body class="lib2 sec-{sid}">\n{topbar(base)}\n{secnav(base, counts, current)}\n'
             f'<header class="sechead"><div class="container"><h1>{E(title)}</h1><p>{E(desc)}</p></div></header>\n'
             '<div class="container controls2">\n'
-            ' <label class="fsel fsearch"><span>Search</span><input id="q" class="search" type="search" placeholder="Search this section…" autocomplete="off"></label>\n'
-            ' <label class="fsel"><span>Type</span><select id="fType"></select></label>\n'
-            ' <label class="fsel"><span>Topic</span><select id="fTopic"></select></label>\n'
-            ' <label class="fsel"><span>Rating</span><select id="fRating"></select></label>\n'
-            ' <label class="fsel fsort"><span>Sort</span><select id="sortsel"></select></label>\n'
-            f' <div class="fsel fstar"><span aria-hidden="true">&nbsp;</span><button class="staronly" id="staronly" type="button" aria-pressed="false">{star}Starred only</button></div>\n'
+            ' <div class="fsearch-row">\n'
+            '  <label class="fsel fsearch"><span>Search</span><input id="q" class="search" type="search" placeholder="Search this section…" autocomplete="off"></label>\n'
+            '  <button class="ftoggle" id="filterToggle" type="button" aria-expanded="false" aria-controls="filterDrawer">Filters</button>\n'
+            ' </div>\n'
+            ' <div class="filter-drawer" id="filterDrawer">\n'
+            '  <label class="fsel"><span>Type</span><select id="fType"></select></label>\n'
+            '  <label class="fsel"><span>Topic</span><select id="fTopic"></select></label>\n'
+            '  <label class="fsel"><span>Rating</span><select id="fRating"></select></label>\n'
+            '  <label class="fsel fsort"><span>Sort</span><select id="sortsel"></select></label>\n'
+            f'  <div class="fsel fstar"><span aria-hidden="true">&nbsp;</span><button class="staronly" id="staronly" type="button" aria-pressed="false">{star}Starred only</button></div>\n'
+            ' </div>\n'
             '</div>\n'
             '<main class="container">\n <p class="count2"><span id="count"></span> <button class="clear" id="clear" type="button" hidden>Clear filters</button></p>\n'
             ' <div class="grid" id="grid"></div>\n</main>\n'
             f'<footer class="foot-page"><div class="container"><p>Built from the library on {TODAY}. Each card also has its own page: select Full page.</p></div></footer>\n'
             f'<script id="lib" type="application/json">{json_block({"section": sid, "base": base, "items": items})}</script>\n'
+            f'<script src="{base}assets/share.js"></script>\n'
             f'<script src="{base}assets/library.js"></script>\n{THEME_JS}\n{APP_ICON_JS}\n</body>\n</html>\n')
 
 
@@ -172,8 +220,8 @@ SECTION_OF_DIR = {'sources': ('sources', 'Watch and read'), 'tutorials': ('sourc
                   'habits': ('habits', 'Habits and ideas'), 'concepts': ('habits', 'Habits and ideas')}
 
 
-def patch_other_page(path, rel_base, current):
-    """Put the shared top menu on a page this script does not build."""
+def patch_other_page(path, rel_base, current, card_item=None):
+    """Put the shared top menu on a page this script does not build, plus card-page actions."""
     s = open(path, encoding='utf-8').read()
     o = s
     s = re.sub(re.escape(TOPBAR_START) + '.*?' + re.escape(TOPBAR_END) + r'\n*', '', s, flags=re.S)
@@ -184,10 +232,10 @@ def patch_other_page(path, rel_base, current):
     s = s.replace('<a class="back" href="../">Back to the library</a>', '')
     if '/cardpage' in path or 'cardpage' in s[:3000]:
         d = os.path.relpath(path, ROOT).split(os.sep)[0]
-        if d in SECTION_OF_DIR:
-            sid, name = SECTION_OF_DIR[d]
+        sid, name = SECTION_OF_DIR.get(d, ('', ''))
+        if sid:
             s = re.sub(r'<a class="back" href="[^"]*">Back to [^<]*</a>',
-                       f'<a class="back" href="../../{sid}/">Back to {name}</a>', s, count=1)
+                       lambda _: f'<a class="back" href="../../{sid}/">Back to {name}</a>', s, count=1)
         # Drop label tags that repeat the line above the title, and the "untried" status that every card has.
         km = re.search(r'<p class="kicker">([^<]*)</p>', s)
         kicker = km.group(1).strip() if km else None
@@ -196,9 +244,43 @@ def patch_other_page(path, rel_base, current):
             return '' if t == 'untried' or t == kicker else m.group(0)
         s = re.sub(r'(?<=<p class="nmeta postmeta">)((?:<span class="tag">[^<]*</span>)+)',
                    lambda m: re.sub(r'<span class="tag">([^<]*)</span>', drop, m.group(1)), s, count=1)
-        # Banner becomes a short strip so the text starts on the first screen.
-        s = re.sub(r'<svg class="ch" viewBox="0 0 1200 300"(?! preserveAspectRatio)',
-                   '<svg class="ch" viewBox="0 0 1200 300" preserveAspectRatio="xMaxYMid slice"', s)
+        # Banner scales proportionally inside the strip so text and icon are never sliced.
+        s = re.sub(r'<svg class="ch" viewBox="0 0 1200 300"(?: preserveAspectRatio="[^"]*")?',
+                   lambda _: '<svg class="ch" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid meet"', s)
+        # Remove previous injected blocks for idempotency.
+        s = re.sub(re.escape(ACT_START) + '.*?' + re.escape(ACT_END) + r'\n*', '', s, flags=re.S)
+        s = re.sub(re.escape(JS_START) + '.*?' + re.escape(JS_END) + r'\n*', '', s, flags=re.S)
+        if card_item is not None:
+            desc = card_desc(card_item)
+            if desc:
+                ed = E(desc)
+                s = re.sub(r'<meta name="description" content="[^"]*">',
+                           lambda _: f'<meta name="description" content="{ed}">', s, count=1)
+                s = re.sub(r'<meta property="og:description" content="[^"]*">',
+                           lambda _: f'<meta property="og:description" content="{ed}">', s, count=1)
+            rel_url = page_url(card_item['x']['file'])
+            actions = (
+                f'{ACT_START}<div class="card-actions">'
+                f'<button class="card-act card-share-btn" type="button" aria-haspopup="dialog" aria-expanded="false">{SHARE_SVG}<span>Share pane</span></button>'
+                f'<button class="card-act card-star-btn" type="button" aria-pressed="false">{STAR_SVG}<span>Star</span></button>'
+                f'</div>{ACT_END}'
+            )
+            s = re.sub(r'(<header class="mast">.*?)(</div></header>)',
+                       lambda m: m.group(1) + actions + '\n' + m.group(2), s, count=1, flags=re.S)
+            payload = {
+                'v': card_item['v'],
+                'x': card_item['x'],
+                'section': sid,
+                'sectionName': name,
+                'url': f'https://promptkeepers.com/{rel_url}',
+            }
+            js_block = (
+                f'{JS_START}\n'
+                f'<script id="pk-card-data" type="application/json">{json_block(payload)}</script>\n'
+                f'<script src="{rel_base}assets/share.js"></script>\n'
+                f'{JS_END}\n'
+            )
+            s = re.sub(r'</body>', lambda _: js_block + '</body>', s, count=1)
     if s != o:
         open(path, 'w', encoding='utf-8').write(s)
         return True
@@ -217,9 +299,11 @@ def main():
     for sid, title, lists, desc in SECTIONS:
         write(f'{sid}/index.html', section_page(lib, counts, sid, title, desc, items_for(lib, lists), sid))
     all_lists = [k for _, _, lists, _ in SECTIONS for k in lists]
+    all_items = items_for(lib, all_lists)
+    by_rel_url = {page_url(z['x']['file']): z for z in all_items}
     video_count = 0
     for cid, title, tag, desc in COLLECTIONS:
-        items = [z for z in items_for(lib, all_lists) if tag in (z['x'].get('tags') or [])]
+        items = [z for z in all_items if tag in (z['x'].get('tags') or [])]
         video_count = len(items)
         write(f'{cid}/index.html', section_page(lib, counts, cid, title, desc, items, ''))
     write('tutorials/index.html', forward_page('../sources/?type=tutorials', 'Watch and read'))
@@ -228,6 +312,7 @@ def main():
     write('how-it-works/index.html', forward_page('../guide/', 'the Guide'))
     write('index.html', home_page(lib, counts, video_count))
     patched = 0
+    unmatched_cards = []
     built = {f'{s[0]}/index.html' for s in SECTIONS} | {f'{c[0]}/index.html' for c in COLLECTIONS} | {
         'index.html', 'tutorials/index.html', 'concepts/index.html', 'help-mode/index.html', 'how-it-works/index.html'}
     for dirpath, dirs, files in os.walk(ROOT):
@@ -242,8 +327,14 @@ def main():
             depth = rel.count('/')
             top = rel.split('/')[0]
             current = top + '/' if top in ('guide', 'blog', 'notes', 'about') else ''
-            patched += patch_other_page(p, '../' * depth, current)
-    print(f'Built {len(built)} pages, updated the menu on {patched} other pages.')
+            rel_dir = rel[:-len('index.html')]
+            card_item = by_rel_url.get(rel_dir)
+            if card_item is None and top in SECTION_OF_DIR:
+                unmatched_cards.append(rel_dir)
+            patched += patch_other_page(p, '../' * depth, current, card_item=card_item)
+    print(f'Built {len(built)} pages, updated {patched} other pages ({len(by_rel_url)} cards indexed).')
+    if unmatched_cards:
+        print('Unmatched card pages:', unmatched_cards)
 
 
 if __name__ == '__main__':

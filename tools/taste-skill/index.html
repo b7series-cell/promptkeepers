@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Taste Skill | Tools | Prompt Keepers</title>
 <script>(function(){var t;try{t=localStorage.getItem('pk-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
-<meta name="description" content="">
+<meta name="description" content="An agent skill that makes Claude Code build polished company websites instead of generic AI landing pages: one design system, real photos and icons, restrained…">
 <link rel="canonical" href="https://promptkeepers.com/tools/taste-skill/">
 <meta property="og:title" content="Taste Skill">
-<meta property="og:description" content="">
+<meta property="og:description" content="An agent skill that makes Claude Code build polished company websites instead of generic AI landing pages: one design system, real photos and icons, restrained…">
 <meta property="og:url" content="https://promptkeepers.com/tools/taste-skill/">
 <meta property="og:type" content="article">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,8 +23,9 @@
  <p class="kicker">Community skill / Claude Code plugin</p>
  <h1>Taste Skill</h1>
  <p class="nmeta postmeta"> <a class="btn" href="https://github.com/Leonxlnx/taste-skill" target="_blank" rel="noopener">Open</a></p>
+<!-- pk-card-actions --><div class="card-actions"><button class="card-act card-share-btn" type="button" aria-haspopup="dialog" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 14.5V3M7.8 7.2L12 3l4.2 4.2M8.5 10.5H6v10h12v-10h-2.5"/></svg><span>Share pane</span></button><button class="card-act card-star-btn" type="button" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.4l2.65 5.37 5.93.86-4.29 4.18 1.01 5.9L12 16.92l-5.3 2.79 1.01-5.9-4.29-4.18 5.93-.86z"/></svg><span>Star</span></button></div><!-- /pk-card-actions -->
 </div></header>
-<div class="cardhero container"><svg class="ch" viewBox="0 0 1200 300" preserveAspectRatio="xMaxYMid slice" role="img" aria-labelledby="t"><title id="t">A plain, generic landing page becomes a designed one with real type, images and spacing</title>
+<div class="cardhero container"><svg class="ch" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="t"><title id="t">A plain, generic landing page becomes a designed one with real type, images and spacing</title>
 <style>.ch text{font-family:Cabin,system-ui,sans-serif;fill:#1b1a19}.ch .k{font-size:22px;font-weight:700;letter-spacing:3px}.ch .L{font:700 44px "Cabin Condensed",Cabin,sans-serif}.ch .m{font:600 20px ui-monospace,Menlo,Consolas,monospace}.ch .s{font-size:20px;font-weight:600}
 .ch .o{fill:none;stroke:#1b1a19;stroke-width:6;stroke-linejoin:round;stroke-linecap:round}.ch .w{fill:#fff;stroke:#1b1a19;stroke-width:4}.ch .f{fill:#1b1a19}.ch *{transform-box:fill-box}
 
@@ -63,5 +64,9 @@ const sync=()=>{const d=de.dataset.theme==='dark';bs.forEach(b=>{b.setAttribute(
 bs.forEach(b=>b.addEventListener('click',()=>{const n=de.dataset.theme==='dark'?'light':'dark';de.dataset.theme=n;try{localStorage.setItem('pk-theme',n)}catch(_){}sync()}));
 new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:['data-theme']});sync()}
 </script>
+<!-- pk-card-js -->
+<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/taste-skill.md","kind":"tools","title":"Taste Skill","sections":{"what it is":{"items":[],"todos":[],"prose":"An agent skill that makes Claude Code build polished company websites instead of generic AI landing pages: one design system, real photos and icons, restrained animation, and a browser checker that verifies the page before handing it over. MIT license, ~126K stars."},"why it matters":{"items":[],"todos":[],"prose":"Fixes the \"every AI site looks the same\" problem. Install inside Claude Code with `/plugin marketplace add Leonxlnx/taste-skill` then `/plugin install taste-skill@taste-skill`."},"watch out":{"items":[],"todos":[],"prose":"Third-party skill that runs scripts on your machine (needs Node 22+ and Chrome/Edge/Chromium). It is aimed at company/marketing sites, so it may fight a page with its own look (like promptkeepers.com). Read the SKILL.md first."},"things to try":{"items":[],"todos":[{"done":false,"text":"Ask Claude to review its SKILL.md and scripts and summarize what they can access."},{"done":false,"text":"Try it on a throwaway landing page and compare with a plain prompt."}],"prose":""},"my take":{"items":[],"todos":[],"prose":"Good for a fresh company or landing page that shouldn't look like every other AI site. Skip it for a site that already has its own look: it brings its own design system and will fight yours. Pair it with a browser test, like the Playwright CLI."}},"link":"https://github.com/Leonxlnx/taste-skill","creator":"","creator_url":"","format":"","added":"","status":"untried","label":"Community skill / Claude Code plugin","level":"","cost":"","source":[{"title":"Added directly by Bryant (2026-12-06)","link":""},{"title":"30 Top Claude Code Plugins On GitHub, Sorted By Job","link":"https://www.youtube.com/shorts/k0M1zxQWLcA"}],"tags":["claude-code","design","skills","websites"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/taste-skill/"}</script>
+<script src="../../assets/share.js"></script>
+<!-- /pk-card-js -->
 </body>
 </html>

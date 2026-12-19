@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lead Finder (find customers on social media) | Tools | Prompt Keepers</title>
 <script>(function(){var t;try{t=localStorage.getItem('pk-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
-<meta name="description" content="">
+<meta name="description" content="A Claude Code skill. Type /lead-finder yourwebsite.com and Claude reads your site to work out what you sell and who buys it. Then it scrolls TikTok, YouTube…">
 <link rel="canonical" href="https://promptkeepers.com/tools/lead-finder/">
 <meta property="og:title" content="Lead Finder (find customers on social media)">
-<meta property="og:description" content="">
+<meta property="og:description" content="A Claude Code skill. Type /lead-finder yourwebsite.com and Claude reads your site to work out what you sell and who buys it. Then it scrolls TikTok, YouTube…">
 <meta property="og:url" content="https://promptkeepers.com/tools/lead-finder/">
 <meta property="og:type" content="article">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,8 +23,9 @@
  <p class="kicker">Community skill</p>
  <h1>Lead Finder (find customers on social media)</h1>
  <p class="nmeta postmeta"><span class="tag">Community skill (Claude Code)</span> <a class="btn" href="https://github.com/maverickmaltin/lead-finder" target="_blank" rel="noopener">Open</a></p>
+<!-- pk-card-actions --><div class="card-actions"><button class="card-act card-share-btn" type="button" aria-haspopup="dialog" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 14.5V3M7.8 7.2L12 3l4.2 4.2M8.5 10.5H6v10h12v-10h-2.5"/></svg><span>Share pane</span></button><button class="card-act card-star-btn" type="button" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.4l2.65 5.37 5.93.86-4.29 4.18 1.01 5.9L12 16.92l-5.3 2.79 1.01-5.9-4.29-4.18 5.93-.86z"/></svg><span>Star</span></button></div><!-- /pk-card-actions -->
 </div></header>
-<div class="cardhero container"><svg class="ch" viewBox="0 0 1200 300" preserveAspectRatio="xMaxYMid slice" role="img" aria-label="Lead Finder (find customers on social media)"><style>.ch .o{fill:none;stroke:#1b1a19;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}.ch .f{fill:#1b1a19}
+<div class="cardhero container"><svg class="ch" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Lead Finder (find customers on social media)"><style>.ch .o{fill:none;stroke:#1b1a19;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}.ch .f{fill:#1b1a19}
 .ch *{transform-box:fill-box}.ch .spin{transform-origin:center;animation:sp 9s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
 .ch .pulse{transform-origin:center;animation:pu 2.4s ease-in-out infinite}@keyframes pu{50%{transform:scale(1.18)}}
 .ch .bar{transform-origin:left;animation:ba 6s linear infinite}@keyframes ba{from{transform:scaleX(0)}to{transform:scaleX(1)}}
@@ -63,5 +64,9 @@ const sync=()=>{const d=de.dataset.theme==='dark';bs.forEach(b=>{b.setAttribute(
 bs.forEach(b=>b.addEventListener('click',()=>{const n=de.dataset.theme==='dark'?'light':'dark';de.dataset.theme=n;try{localStorage.setItem('pk-theme',n)}catch(_){}sync()}));
 new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:['data-theme']});sync()}
 </script>
+<!-- pk-card-js -->
+<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/lead-finder.md","kind":"tools","title":"Lead Finder (find customers on social media)","sections":{"what it is":{"items":[],"todos":[],"prose":"A Claude Code skill. Type `/lead-finder yourwebsite.com` and Claude reads your site to work out what you sell and who buys it. Then it scrolls TikTok, YouTube, Instagram and Facebook in your own browser (Claude in Chrome or the desktop app's built-in browser) for public posts and comments where people say they need something like it. For each person you get their biggest problem, what they wish they had and what stops them buying, quoted word for word with a link to the post, plus a personal message written from their own words. You get a list page (`lead-list.html`, with \"Open their post\" and \"Copy message\" buttons) and a spreadsheet (`lead-list.csv`), saved in a `lead-finder` folder. A Python script checks every quote against the page text before the list is made. To install, open the Code tab in the Claude desktop app and paste: `Install the lead-finder skill from https://github.com/maverickmaltin/lead-finder`. It ends up in `~/.claude/skills/lead-finder/`."},"why it matters":{"items":[],"todos":[],"prose":"It's free market research and a lead list in one run: no API keys, no extra accounts. It only reads. It never likes, follows, comments or sends, and you send each message yourself. That keeps you clear of spam rules and account bans. It's a good example of a skill that drives the browser step by step with hard rules written into `SKILL.md`."},"watch out":{"items":["Instagram and Facebook search need you logged in to them in that browser. TikTok and YouTube work either way. Reddit is not included (it blocks Claude's tools).","Needs the Code tab (Claude Pro and up) and Python 3 for the list page; without Python you get a plain table.","Cold messages in bulk can break spam laws. Reply where people posted when you can, and check group rules on promotion.","Same idea as [Reddit Buyer Hunter](https://github.com/newan2001/delta-engage) (Reddit and LinkedIn, own card).","MIT license, about 6 stars, created and last updated 2026-11-18 (checked 2026-12-19). Solo builder (Maverick Maltin, @mavgpt)."],"todos":[],"prose":""},"things to try":{"items":[],"todos":[{"done":false,"text":"Install it and run `/lead-finder thetrademethod.com`."},{"done":false,"text":"Read `SKILL.md` to see how it keeps Claude read-only in the browser."},{"done":false,"text":"Compare its list with a Reddit Buyer Hunter run for the same site."}],"prose":""}},"link":"https://github.com/maverickmaltin/lead-finder","creator":"","creator_url":"","format":"","added":"","status":"untried","label":"Community skill (Claude Code)","level":"","cost":"","source":[{"title":"Added directly by Bryant (2026-12-19)","link":""}],"tags":["browser","claude-code","marketing","open-source","skills"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/lead-finder/"}</script>
+<script src="../../assets/share.js"></script>
+<!-- /pk-card-js -->
 </body>
 </html>

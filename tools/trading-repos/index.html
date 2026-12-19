@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Trading repos (TradingAgents, quantstats, day-trader-skill, Kronos) | Tools | Prompt Keepers</title>
 <script>(function(){var t;try{t=localStorage.getItem('pk-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
-<meta name="description" content="">
+<meta name="description" content="The four free repos Miles Deutscher wires into his own trading terminal, each with a different job:">
 <link rel="canonical" href="https://promptkeepers.com/tools/trading-repos/">
 <meta property="og:title" content="Trading repos (TradingAgents, quantstats, day-trader-skill, Kronos)">
-<meta property="og:description" content="">
+<meta property="og:description" content="The four free repos Miles Deutscher wires into his own trading terminal, each with a different job:">
 <meta property="og:url" content="https://promptkeepers.com/tools/trading-repos/">
 <meta property="og:type" content="article">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,8 +23,9 @@
  <p class="kicker">Repo list</p>
  <h1>Trading repos (TradingAgents, quantstats, day-trader-skill, Kronos)</h1>
  <p class="nmeta postmeta"> <a class="btn" href="https://github.com/TauricResearch/TradingAgents" target="_blank" rel="noopener">Open</a></p>
+<!-- pk-card-actions --><div class="card-actions"><button class="card-act card-share-btn" type="button" aria-haspopup="dialog" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 14.5V3M7.8 7.2L12 3l4.2 4.2M8.5 10.5H6v10h12v-10h-2.5"/></svg><span>Share pane</span></button><button class="card-act card-star-btn" type="button" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.4l2.65 5.37 5.93.86-4.29 4.18 1.01 5.9L12 16.92l-5.3 2.79 1.01-5.9-4.29-4.18 5.93-.86z"/></svg><span>Star</span></button></div><!-- /pk-card-actions -->
 </div></header>
-<div class="cardhero container"><svg class="ch" viewBox="0 0 1200 300" preserveAspectRatio="xMaxYMid slice" role="img" aria-label="Trading repos (TradingAgents, quantstats,…"><style>.ch .o{fill:none;stroke:#1b1a19;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}.ch .f{fill:#1b1a19}
+<div class="cardhero container"><svg class="ch" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Trading repos (TradingAgents, quantstats,…"><style>.ch .o{fill:none;stroke:#1b1a19;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}.ch .f{fill:#1b1a19}
 .ch *{transform-box:fill-box}.ch .spin{transform-origin:center;animation:sp 9s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
 .ch .pulse{transform-origin:center;animation:pu 2.4s ease-in-out infinite}@keyframes pu{50%{transform:scale(1.18)}}
 .ch .bar{transform-origin:left;animation:ba 6s linear infinite}@keyframes ba{from{transform:scaleX(0)}to{transform:scaleX(1)}}
@@ -62,5 +63,9 @@ const sync=()=>{const d=de.dataset.theme==='dark';bs.forEach(b=>{b.setAttribute(
 bs.forEach(b=>b.addEventListener('click',()=>{const n=de.dataset.theme==='dark'?'light':'dark';de.dataset.theme=n;try{localStorage.setItem('pk-theme',n)}catch(_){}sync()}));
 new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:['data-theme']});sync()}
 </script>
+<!-- pk-card-js -->
+<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/trading-repos.md","kind":"tools","title":"Trading repos (TradingAgents, quantstats, day-trader-skill, Kronos)","sections":{"what it is":{"items":["[TauricResearch/TradingAgents](https://github.com/TauricResearch/TradingAgents): a team of AI agents (news, sentiment, fundamentals, technicals) that debate and give a Buy/Hold/Sell call. Apache-2.0, ~127k stars.","[ranaroussi/quantstats](https://github.com/ranaroussi/quantstats): Python portfolio and performance analytics (Sharpe, drawdowns, tear-sheet reports). Apache-2.0, ~8k stars.","[Jakeschincariol/day-trader-skill](https://github.com/Jakeschincariol/day-trader-skill): 11 Claude skills for day trading; its \"Time Machine\" plans an opening-range breakout and replays the rest of the day 10,000 times. MIT, ~12k stars.","[shiyu-coder/Kronos](https://github.com/shiyu-coder/Kronos): a foundation model trained on candlesticks that forecasts the next candles. MIT, ~50k stars."],"todos":[],"prose":"The four free repos Miles Deutscher wires into his own trading terminal, each with a different job:"},"why it matters":{"items":[],"todos":[],"prose":"Each answers a different question before a trade (what the news says, how a strategy performed, how today's breakout tends to play out, where price may go), and Claude Code can install and run all of them."},"watch out":{"items":[],"todos":[],"prose":"These are research tools, not signals: on screen his terminal said \"Wait\" because the tools disagreed, and it ran paper trading only. Kronos and Time Machine outputs are model guesses. Use check-before-installing first."},"things to try":{"items":[],"todos":[{"done":false,"text":"Ask Claude Code to install day-trader-skill and run the Time Machine on one ticker."},{"done":false,"text":"Run quantstats on a TheTradeMethod backtest's returns for a tear sheet."}],"prose":""}},"link":"https://github.com/TauricResearch/TradingAgents","creator":"","creator_url":"","format":"","added":"","status":"untried","label":"Repo list","level":"","cost":"","source":[{"title":"ChatGPT Skydive Changes AI Trading Forever (7 levels of voice-controlled AI trading)","link":"https://www.youtube.com/watch?v=KXhQpuQssKQ"}],"tags":["agents","claude-code","open-source","research","skills","trading"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/trading-repos/"}</script>
+<script src="../../assets/share.js"></script>
+<!-- /pk-card-js -->
 </body>
 </html>

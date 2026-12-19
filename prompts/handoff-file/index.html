@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Handoff file: reset a long session | Prompts | Prompt Keepers</title>
 <script>(function(){var t;try{t=localStorage.getItem('pk-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
-<meta name="description" content="">
+<meta name="description" content="A Claude Code session has run long and keeps repeating the same mistakes. Run this, then /clear, then tell Claude to read HANDOFF.md.">
 <link rel="canonical" href="https://promptkeepers.com/prompts/handoff-file/">
 <meta property="og:title" content="Handoff file: reset a long session">
-<meta property="og:description" content="">
+<meta property="og:description" content="A Claude Code session has run long and keeps repeating the same mistakes. Run this, then /clear, then tell Claude to read HANDOFF.md.">
 <meta property="og:url" content="https://promptkeepers.com/prompts/handoff-file/">
 <meta property="og:type" content="article">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,8 +23,9 @@
  <p class="kicker">Prompts</p>
  <h1>Handoff file: reset a long session</h1>
  <p class="nmeta postmeta"><span class="tag">claude-code</span><span class="tag">untested</span></p>
+<!-- pk-card-actions --><div class="card-actions"><button class="card-act card-share-btn" type="button" aria-haspopup="dialog" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 14.5V3M7.8 7.2L12 3l4.2 4.2M8.5 10.5H6v10h12v-10h-2.5"/></svg><span>Share pane</span></button><button class="card-act card-star-btn" type="button" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.4l2.65 5.37 5.93.86-4.29 4.18 1.01 5.9L12 16.92l-5.3 2.79 1.01-5.9-4.29-4.18 5.93-.86z"/></svg><span>Star</span></button></div><!-- /pk-card-actions -->
 </div></header>
-<div class="cardhero container"><svg class="ch" viewBox="0 0 1200 300" preserveAspectRatio="xMaxYMid slice" role="img" aria-labelledby="t"><title id="t">A long session fills with mistakes, Claude writes HANDOFF.md, and a fresh session starts from it</title>
+<div class="cardhero container"><svg class="ch" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="t"><title id="t">A long session fills with mistakes, Claude writes HANDOFF.md, and a fresh session starts from it</title>
 <style>.ch text{font-family:Cabin,system-ui,sans-serif;fill:#1b1a19}.ch .k{font-size:22px;font-weight:700;letter-spacing:3px}.ch .L{font:700 44px "Cabin Condensed",Cabin,sans-serif}.ch .m{font:600 20px ui-monospace,Menlo,Consolas,monospace}.ch .s{font-size:20px;font-weight:600}
 .ch .o{fill:none;stroke:#1b1a19;stroke-width:6;stroke-linejoin:round;stroke-linecap:round}.ch .w{fill:#fff;stroke:#1b1a19;stroke-width:4}.ch .f{fill:#1b1a19}.ch *{transform-box:fill-box}
 
@@ -72,5 +73,9 @@ const sync=()=>{const d=de.dataset.theme==='dark';bs.forEach(b=>{b.setAttribute(
 bs.forEach(b=>b.addEventListener('click',()=>{const n=de.dataset.theme==='dark'?'light':'dark';de.dataset.theme=n;try{localStorage.setItem('pk-theme',n)}catch(_){}sync()}));
 new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:['data-theme']});sync()}
 </script>
+<!-- pk-card-js -->
+<script id="pk-card-data" type="application/json">{"v":"prompts","x":{"file":"prompts/handoff-file.md","title":"Handoff file: reset a long session","text":"Before I clear this session, write a handoff file called HANDOFF.md with these 6 sections:\n1. The main goal\n2. Where things currently stand\n3. Key files involved\n4. What already changed\n5. What failed, and why\n6. Exact next steps\nBe specific: include file paths, commands and error messages.","category":"claude-code","rating":"untested","source":"videos/2026-12-05_david-zedan_why-claude-code-gets-dumber.md","tags":["claude-code","memory","workflow"],"use":"A Claude Code session has run long and keeps repeating the same mistakes. Run this, then `/clear`, then tell Claude to read HANDOFF.md.","notes":"Works better than `/compact` alone, because you choose what carries over and failed ideas are marked as failed.","source_title":"Why Claude Code Gets Dumber (And How to Fix It)","source_link":"https://www.youtube.com/shorts/y8_gbUNK7nw"},"section":"prompts","sectionName":"Prompts","url":"https://promptkeepers.com/prompts/handoff-file/"}</script>
+<script src="../../assets/share.js"></script>
+<!-- /pk-card-js -->
 </body>
 </html>

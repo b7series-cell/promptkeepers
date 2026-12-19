@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>API Anything (call websites without a browser) | Tools | Prompt Keepers</title>
 <script>(function(){var t;try{t=localStorage.getItem('pk-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
-<meta name="description" content="">
+<meta name="description" content="A tool that learns the hidden request a website&#x27;s own page makes to get its data, then calls that request directly over plain HTTP. Claude gets a short JSON…">
 <link rel="canonical" href="https://promptkeepers.com/tools/api-anything/">
 <meta property="og:title" content="API Anything (call websites without a browser)">
-<meta property="og:description" content="">
+<meta property="og:description" content="A tool that learns the hidden request a website&#x27;s own page makes to get its data, then calls that request directly over plain HTTP. Claude gets a short JSON…">
 <meta property="og:url" content="https://promptkeepers.com/tools/api-anything/">
 <meta property="og:type" content="article">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,8 +23,9 @@
  <p class="kicker">Open-source plugin</p>
  <h1>API Anything (call websites without a browser)</h1>
  <p class="nmeta postmeta"><span class="tag">Open-source plugin (skill + MCP server) for Claude Code, also Codex, Cursor, Claude Desktop, Gemini CLI, VS Code</span> <a class="btn" href="https://github.com/goodnight000/api-anything" target="_blank" rel="noopener">Open</a></p>
+<!-- pk-card-actions --><div class="card-actions"><button class="card-act card-share-btn" type="button" aria-haspopup="dialog" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 14.5V3M7.8 7.2L12 3l4.2 4.2M8.5 10.5H6v10h12v-10h-2.5"/></svg><span>Share pane</span></button><button class="card-act card-star-btn" type="button" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.4l2.65 5.37 5.93.86-4.29 4.18 1.01 5.9L12 16.92l-5.3 2.79 1.01-5.9-4.29-4.18 5.93-.86z"/></svg><span>Star</span></button></div><!-- /pk-card-actions -->
 </div></header>
-<div class="cardhero container"><svg class="ch" viewBox="0 0 1200 300" preserveAspectRatio="xMaxYMid slice" role="img" aria-label="API Anything (call websites without a browser)"><style>.ch .o{fill:none;stroke:#1b1a19;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}.ch .f{fill:#1b1a19}
+<div class="cardhero container"><svg class="ch" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="API Anything (call websites without a browser)"><style>.ch .o{fill:none;stroke:#1b1a19;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}.ch .f{fill:#1b1a19}
 .ch *{transform-box:fill-box}.ch .spin{transform-origin:center;animation:sp 9s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
 .ch .pulse{transform-origin:center;animation:pu 2.4s ease-in-out infinite}@keyframes pu{50%{transform:scale(1.18)}}
 .ch .bar{transform-origin:left;animation:ba 6s linear infinite}@keyframes ba{from{transform:scaleX(0)}to{transform:scaleX(1)}}
@@ -62,5 +63,9 @@ const sync=()=>{const d=de.dataset.theme==='dark';bs.forEach(b=>{b.setAttribute(
 bs.forEach(b=>b.addEventListener('click',()=>{const n=de.dataset.theme==='dark'?'light':'dark';de.dataset.theme=n;try{localStorage.setItem('pk-theme',n)}catch(_){}sync()}));
 new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:['data-theme']});sync()}
 </script>
+<!-- pk-card-js -->
+<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/api-anything.md","kind":"tools","title":"API Anything (call websites without a browser)","sections":{"what it is":{"items":[],"todos":[],"prose":"A tool that learns the hidden request a website's own page makes to get its data, then calls that request directly over plain HTTP. Claude gets a short JSON answer back instead of clicking through a browser. It ships with 122 sites and 373 read operations already learned (Hacker News, Goodreads, Google Flights and more). A shared online catalog holds operations other people taught it. When a site changes, it can re-learn and repair the operation. Install: `npx -y api-anything setup` and pick Claude Code. Or in Claude Code: `/plugin marketplace add goodnight000/api-anything`, then `/plugin install api-anything@api-anything`. Needs Node 22.13 or newer. Try it first with no setup: `npx -y api-anything call hacker-news search query=sqlite --fields title,url --max-tier 1`."},"why it matters":{"items":[],"todos":[],"prose":"Faster and cheaper than a browser agent for reads it already knows. The README's race shows Google Flights, 5 dates, at about 21 s against about 42 s for an agent driving a browser. `--fields` keeps only the fields you ask for, so answers use fewer tokens. It is the website cousin of [CLI-Anything](https://github.com/HKUDS/CLI-Anything), which does the same job for desktop apps."},"watch out":{"items":["It only knows operations someone has taught it. A new site needs a Chromium browser to learn it first.","Signed-in sites: `api-anything login <site>` copies that site's cookies from your browser into a local file. Only do this for sites you trust it with.","Sharing to the catalog is opt-in. Use `--local-only` to keep everything on your machine.","Writes (posting, buying) are off unless you allow them. No CAPTCHA solving. Read each site's terms: you're responsible for how you use it.","MIT license, about 4.5k stars, created 2026-09-27, updated daily (checked 2026-12-16)."],"todos":[],"prose":""},"things to try":{"items":[],"todos":[{"done":false,"text":"Run the Hacker News call above (no setup needed)."},{"done":false,"text":"Install the plugin and ask Claude \"What does Goodreads rate Piranesi?\""}],"prose":""}},"link":"https://github.com/goodnight000/api-anything","creator":"","creator_url":"","format":"","added":"","status":"untried","label":"Open-source plugin (skill + MCP server) for Claude Code, also Codex, Cursor, Claude Desktop, Gemini CLI, VS Code","level":"","cost":"","source":[{"title":"Added directly by Bryant (2026-12-16)","link":""}],"tags":["automation","browser","claude-code","mcp","open-source","plugins","tokens"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/api-anything/"}</script>
+<script src="../../assets/share.js"></script>
+<!-- /pk-card-js -->
 </body>
 </html>

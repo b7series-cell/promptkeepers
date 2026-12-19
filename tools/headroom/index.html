@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Headroom (shrink what Claude reads) | Tools | Prompt Keepers</title>
 <script>(function(){var t;try{t=localStorage.getItem('pk-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
-<meta name="description" content="">
+<meta name="description" content="A compressor that sits between your agent and the model. It shrinks tool outputs, logs, JSON, files and old conversation before they reach Claude, and keeps…">
 <link rel="canonical" href="https://promptkeepers.com/tools/headroom/">
 <meta property="og:title" content="Headroom (shrink what Claude reads)">
-<meta property="og:description" content="">
+<meta property="og:description" content="A compressor that sits between your agent and the model. It shrinks tool outputs, logs, JSON, files and old conversation before they reach Claude, and keeps…">
 <meta property="og:url" content="https://promptkeepers.com/tools/headroom/">
 <meta property="og:type" content="article">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,8 +23,9 @@
  <p class="kicker">Open-source token saver: proxy, command-line tool, MCP server and library</p>
  <h1>Headroom (shrink what Claude reads)</h1>
  <p class="nmeta postmeta"><span class="tag">Open-source token saver: proxy, command-line tool, MCP server and library (not a skill)</span> <a class="btn" href="https://github.com/headroomlabs-ai/headroom" target="_blank" rel="noopener">Open</a></p>
+<!-- pk-card-actions --><div class="card-actions"><button class="card-act card-share-btn" type="button" aria-haspopup="dialog" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 14.5V3M7.8 7.2L12 3l4.2 4.2M8.5 10.5H6v10h12v-10h-2.5"/></svg><span>Share pane</span></button><button class="card-act card-star-btn" type="button" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.4l2.65 5.37 5.93.86-4.29 4.18 1.01 5.9L12 16.92l-5.3 2.79 1.01-5.9-4.29-4.18 5.93-.86z"/></svg><span>Star</span></button></div><!-- /pk-card-actions -->
 </div></header>
-<div class="cardhero container"><svg class="ch" viewBox="0 0 1200 300" preserveAspectRatio="xMaxYMid slice" role="img" aria-label="Headroom (shrink what Claude reads)"><style>.ch .o{fill:none;stroke:#1b1a19;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}.ch .f{fill:#1b1a19}
+<div class="cardhero container"><svg class="ch" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Headroom (shrink what Claude reads)"><style>.ch .o{fill:none;stroke:#1b1a19;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}.ch .f{fill:#1b1a19}
 .ch *{transform-box:fill-box}.ch .spin{transform-origin:center;animation:sp 9s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
 .ch .pulse{transform-origin:center;animation:pu 2.4s ease-in-out infinite}@keyframes pu{50%{transform:scale(1.18)}}
 .ch .bar{transform-origin:left;animation:ba 6s linear infinite}@keyframes ba{from{transform:scaleX(0)}to{transform:scaleX(1)}}
@@ -62,5 +63,9 @@ const sync=()=>{const d=de.dataset.theme==='dark';bs.forEach(b=>{b.setAttribute(
 bs.forEach(b=>b.addEventListener('click',()=>{const n=de.dataset.theme==='dark'?'light':'dark';de.dataset.theme=n;try{localStorage.setItem('pk-theme',n)}catch(_){}sync()}));
 new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:['data-theme']});sync()}
 </script>
+<!-- pk-card-js -->
+<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/headroom.md","kind":"tools","title":"Headroom (shrink what Claude reads)","sections":{"what it is":{"items":[],"todos":[],"prose":"A compressor that sits between your agent and the model. It shrinks tool outputs, logs, JSON, files and old conversation before they reach Claude, and keeps the originals on your computer so Claude can fetch the full text if it needs it. For Claude Code: `uv tool install --python 3.13 \"headroom-ai[all]\"`, then `headroom wrap claude` (undo with `headroom unwrap claude`). Check it with `headroom doctor`; `headroom dashboard` shows live savings. Also works as `headroom proxy --port 8787`, as an MCP server, or as a Python/TypeScript library in your own app."},"why it matters":{"items":[],"todos":[],"prose":"Big logs and JSON eat the context window fast. The README measured 21 to 57% fewer input tokens on agent tasks and 90%+ on repeated JSON and log lines, with little gain on plain prose. It was also in the token-saving row of AI Boost Lab's 30 plugins."},"watch out":{"items":["All your Claude traffic goes through it. Compression runs locally (per its README), but read how it handles your data first.","If an answer looks wrong after compression, try once without it to rule it out.","Extra features (`headroom learn` writes to CLAUDE.local.md, cross-agent memory) change files: turn them on only when you want them.","Apache-2.0 license, about 82k stars, created 2026-01-07 (checked 2026-12-14)."],"todos":[],"prose":""},"things to try":{"items":[],"todos":[{"done":false,"text":"Wrap Claude Code for one long session and check `headroom dashboard`."},{"done":false,"text":"Pair it with CodeBurn to see if the savings show up in your spend."}],"prose":""}},"link":"https://github.com/headroomlabs-ai/headroom","creator":"","creator_url":"","format":"","added":"","status":"untried","label":"Open-source token saver: proxy, command-line tool, MCP server and library (not a skill)","level":"","cost":"","source":[{"title":"Added directly by Bryant (2026-12-14)","link":""},{"title":"30 Top Claude Code Plugins On GitHub, Sorted By Job","link":"https://www.youtube.com/shorts/k0M1zxQWLcA"}],"tags":["claude-code","mcp","open-source","tokens","tools"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/headroom/"}</script>
+<script src="../../assets/share.js"></script>
+<!-- /pk-card-js -->
 </body>
 </html>

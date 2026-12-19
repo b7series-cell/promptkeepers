@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Real SFX (put sound effects on the exact frame) | Tools | Prompt Keepers</title>
 <script>(function(){var t;try{t=localStorage.getItem('pk-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
-<meta name="description" content="">
+<meta name="description" content="A free Claude skill from the video-editing company Clipwing (Clipwing/skills). Claude finds the moments in your video that need a sound (from a cue list, a…">
 <link rel="canonical" href="https://promptkeepers.com/tools/real-sfx/">
 <meta property="og:title" content="Real SFX (put sound effects on the exact frame)">
-<meta property="og:description" content="">
+<meta property="og:description" content="A free Claude skill from the video-editing company Clipwing (Clipwing/skills). Claude finds the moments in your video that need a sound (from a cue list, a…">
 <meta property="og:url" content="https://promptkeepers.com/tools/real-sfx/">
 <meta property="og:type" content="article">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,8 +23,9 @@
  <p class="kicker">Community skill</p>
  <h1>Real SFX (put sound effects on the exact frame)</h1>
  <p class="nmeta postmeta"><span class="tag">Community skill (Clipwing), Claude Code</span> <a class="btn" href="https://clipwing.pro/skills/real-sfx" target="_blank" rel="noopener">Open</a></p>
+<!-- pk-card-actions --><div class="card-actions"><button class="card-act card-share-btn" type="button" aria-haspopup="dialog" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 14.5V3M7.8 7.2L12 3l4.2 4.2M8.5 10.5H6v10h12v-10h-2.5"/></svg><span>Share pane</span></button><button class="card-act card-star-btn" type="button" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.4l2.65 5.37 5.93.86-4.29 4.18 1.01 5.9L12 16.92l-5.3 2.79 1.01-5.9-4.29-4.18 5.93-.86z"/></svg><span>Star</span></button></div><!-- /pk-card-actions -->
 </div></header>
-<div class="cardhero container"><svg class="ch" viewBox="0 0 1200 300" preserveAspectRatio="xMaxYMid slice" role="img" aria-label="Real SFX (put sound effects on the exact frame)"><style>.ch .o{fill:none;stroke:#1b1a19;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}.ch .f{fill:#1b1a19}
+<div class="cardhero container"><svg class="ch" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Real SFX (put sound effects on the exact frame)"><style>.ch .o{fill:none;stroke:#1b1a19;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}.ch .f{fill:#1b1a19}
 .ch *{transform-box:fill-box}.ch .spin{transform-origin:center;animation:sp 9s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
 .ch .pulse{transform-origin:center;animation:pu 2.4s ease-in-out infinite}@keyframes pu{50%{transform:scale(1.18)}}
 .ch .bar{transform-origin:left;animation:ba 6s linear infinite}@keyframes ba{from{transform:scaleX(0)}to{transform:scaleX(1)}}
@@ -62,5 +63,9 @@ const sync=()=>{const d=de.dataset.theme==='dark';bs.forEach(b=>{b.setAttribute(
 bs.forEach(b=>b.addEventListener('click',()=>{const n=de.dataset.theme==='dark'?'light':'dark';de.dataset.theme=n;try{localStorage.setItem('pk-theme',n)}catch(_){}sync()}));
 new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:['data-theme']});sync()}
 </script>
+<!-- pk-card-js -->
+<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/real-sfx.md","kind":"tools","title":"Real SFX (put sound effects on the exact frame)","sections":{"what it is":{"items":[],"todos":[],"prose":"A free Claude skill from the video-editing company Clipwing ([Clipwing/skills](https://github.com/Clipwing/skills)). Claude finds the moments in your video that need a sound (from a cue list, a HyperFrames timeline or the picture itself), picks real recordings from your sound library and places each one on its frame. Your music and voice stay. You get a new MP4, a separate SFX track as WAV, and a short report. Install: copy the `real-sfx` folder to `~/.claude/skills/real-sfx` (Windows: `%USERPROFILE%\\.claude\\skills\\real-sfx`), or download the `.skill` package and add it in the Claude app with Save skill. Then ask: \"Add sound design to this render.\""},"why it matters":{"items":[],"todos":[],"prose":"Layer 3 of the sound-effects stack: it solves timing, the part that makes AI sound design feel off. Works with HyperFrames and Claude Motion style videos."},"watch out":{"items":["Needs Python 3.9+ and FFmpeg in PATH (macOS: ffmpeg-full from Homebrew).","No sound library included, only 78 free CC0 UI sounds. Bring your own sounds (or fill a folder from Openverse) and check each license.","It can run scripts on your computer: read the source first. The repo lists no license file (checked 2026-12-14)."],"todos":[],"prose":""},"things to try":{"items":[],"todos":[{"done":false,"text":"Install it with the 78 UI sounds and sound-design one short screen recording."}],"prose":""}},"link":"https://clipwing.pro/skills/real-sfx","creator":"","creator_url":"","format":"","added":"","status":"untried","label":"Community skill (Clipwing), Claude Code","level":"","cost":"","source":[{"title":"3 free tools that fix Claude's sound effects (Openverse, Earshot, Real SFX)","link":"https://www.youtube.com/shorts/ULmkd2YajGY"}],"tags":["audio","claude-code","hyperframes","skills","sound-effects","video"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/real-sfx/"}</script>
+<script src="../../assets/share.js"></script>
+<!-- /pk-card-js -->
 </body>
 </html>

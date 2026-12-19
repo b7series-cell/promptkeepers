@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hidden Text Scrubber (watermarks-remover) | Tools | Prompt Keepers</title>
 <script>(function(){var t;try{t=localStorage.getItem('pk-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
-<meta name="description" content="">
+<meta name="description" content="A skill plus a small local service that strips AI &quot;provenance marks&quot; from text and files you own: invisible Unicode characters and odd spaces, statistical text…">
 <link rel="canonical" href="https://promptkeepers.com/tools/hidden-text-scrubber/">
 <meta property="og:title" content="Hidden Text Scrubber (watermarks-remover)">
-<meta property="og:description" content="">
+<meta property="og:description" content="A skill plus a small local service that strips AI &quot;provenance marks&quot; from text and files you own: invisible Unicode characters and odd spaces, statistical text…">
 <meta property="og:url" content="https://promptkeepers.com/tools/hidden-text-scrubber/">
 <meta property="og:type" content="article">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,8 +23,9 @@
  <p class="kicker">Community skill / Claude Code plugin</p>
  <h1>Hidden Text Scrubber (watermarks-remover)</h1>
  <p class="nmeta postmeta"><span class="tag">Community skill / Claude Code plugin (+ local Python service)</span> <a class="btn" href="https://github.com/guillaumemeyer/watermarks-remover" target="_blank" rel="noopener">Open</a></p>
+<!-- pk-card-actions --><div class="card-actions"><button class="card-act card-share-btn" type="button" aria-haspopup="dialog" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 14.5V3M7.8 7.2L12 3l4.2 4.2M8.5 10.5H6v10h12v-10h-2.5"/></svg><span>Share pane</span></button><button class="card-act card-star-btn" type="button" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.4l2.65 5.37 5.93.86-4.29 4.18 1.01 5.9L12 16.92l-5.3 2.79 1.01-5.9-4.29-4.18 5.93-.86z"/></svg><span>Star</span></button></div><!-- /pk-card-actions -->
 </div></header>
-<div class="cardhero container"><svg class="ch" viewBox="0 0 1200 300" preserveAspectRatio="xMaxYMid slice" role="img" aria-label="Hidden Text Scrubber (watermarks-remover)"><style>.ch .o{fill:none;stroke:#1b1a19;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}.ch .f{fill:#1b1a19}
+<div class="cardhero container"><svg class="ch" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Hidden Text Scrubber (watermarks-remover)"><style>.ch .o{fill:none;stroke:#1b1a19;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}.ch .f{fill:#1b1a19}
 .ch *{transform-box:fill-box}.ch .spin{transform-origin:center;animation:sp 9s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
 .ch .pulse{transform-origin:center;animation:pu 2.4s ease-in-out infinite}@keyframes pu{50%{transform:scale(1.18)}}
 .ch .bar{transform-origin:left;animation:ba 6s linear infinite}@keyframes ba{from{transform:scaleX(0)}to{transform:scaleX(1)}}
@@ -61,5 +62,9 @@ const sync=()=>{const d=de.dataset.theme==='dark';bs.forEach(b=>{b.setAttribute(
 bs.forEach(b=>b.addEventListener('click',()=>{const n=de.dataset.theme==='dark'?'light':'dark';de.dataset.theme=n;try{localStorage.setItem('pk-theme',n)}catch(_){}sync()}));
 new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:['data-theme']});sync()}
 </script>
+<!-- pk-card-js -->
+<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/hidden-text-scrubber.md","kind":"tools","title":"Hidden Text Scrubber (watermarks-remover)","sections":{"what it is":{"items":[],"todos":[],"prose":"A skill plus a small local service that strips AI \"provenance marks\" from text and files you own: invisible Unicode characters and odd spaces, statistical text watermarks (by rewriting), and file metadata (C2PA, EXIF, document properties). Install in Claude Code with `/plugin marketplace add guillaumemeyer/watermarks-remover` then `/plugin install watermarks-remover@watermarks-remover`; the service must run locally. MIT license, ~30K stars (2026-12-13)."},"why it matters":{"items":[],"todos":[],"prose":"Stray hidden characters from AI tools can break code, forms and formatting. This cleans them."},"watch out":{"items":[],"todos":[],"prose":"Removing AI marks to pass text off as human can break school rules, platform terms or client agreements. The creator's guide also notes these tools may not reliably remove everything they claim. Use it for clean-up, not to hide AI use from someone who has a right to know."},"things to try":{"items":[],"todos":[{"done":false,"text":"Paste some AI text into it and check what hidden characters it finds."}],"prose":""}},"link":"https://github.com/guillaumemeyer/watermarks-remover","creator":"","creator_url":"","format":"","added":"","status":"untried","label":"Community skill / Claude Code plugin (+ local Python service)","level":"","cost":"","source":[{"title":"6 Claude Skills That Feel Like They Shouldn't Be Allowed","link":"https://www.youtube.com/shorts/PejX0K9-N0Y"}],"tags":["claude-code","open-source","plugins","privacy","skills","writing"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/hidden-text-scrubber/"}</script>
+<script src="../../assets/share.js"></script>
+<!-- /pk-card-js -->
 </body>
 </html>
