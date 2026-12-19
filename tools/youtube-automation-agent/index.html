@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YouTube Automation Agent (run a YouTube channel from one dashboard) | Tools | Prompt Keepers</title>
+<script>(function(){var t;try{t=localStorage.getItem('pk-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
+<meta name="description" content="">
+<link rel="canonical" href="https://promptkeepers.com/tools/youtube-automation-agent/">
+<meta property="og:title" content="YouTube Automation Agent (run a YouTube channel from one dashboard)">
+<meta property="og:description" content="">
+<meta property="og:url" content="https://promptkeepers.com/tools/youtube-automation-agent/">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="docpage cardpage sec-tools">
+<!-- pk-topbar --><div class="topbar"><div class="container tb"><a class="brand" href="../../"><b>Prompt Keepers</b><span>Claude learning library</span></a><nav class="menu" aria-label="Site"><a href="../../" aria-current=page>Library</a><a href="../../guide/">Guide</a><a href="../../blog/">Blog</a><a href="../../notes/">Notes</a><a href="../../about/">About</a><button class="theme-btn tbtheme" type="button" aria-label="Switch to the dark theme"></button></nav></div></div><!-- /pk-topbar -->
+<header class="mast"><div class="container">
+ <a class="back" href="../../tools/">Back to Tools</a>
+ <p class="kicker">Open-source app</p>
+ <h1>YouTube Automation Agent (run a YouTube channel from one dashboard)</h1>
+ <p class="nmeta postmeta"><span class="tag">Open-source app (self-hosted dashboard, also a CLI, an MCP server and an agent skill for Claude Code)</span> <a class="btn" href="https://github.com/darkzOGx/youtube-automation-agent" target="_blank" rel="noopener">Open</a></p>
+</div></header>
+<div class="cardhero container"><svg class="ch" viewBox="0 0 1200 300" preserveAspectRatio="xMaxYMid slice" role="img" aria-label="YouTube Automation Agent (run a YouTube channel from one…"><style>.ch .o{fill:none;stroke:#1b1a19;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}.ch .f{fill:#1b1a19}
+.ch *{transform-box:fill-box}.ch .spin{transform-origin:center;animation:sp 9s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.ch .pulse{transform-origin:center;animation:pu 2.4s ease-in-out infinite}@keyframes pu{50%{transform:scale(1.18)}}
+.ch .bar{transform-origin:left;animation:ba 6s linear infinite}@keyframes ba{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.ch .typ1{animation:t1 5s steps(12) infinite}.ch .typ2{animation:t2 5s steps(8) infinite}.ch .caret{animation:ca 5s infinite}
+@keyframes t1{0%{width:0}30%,100%{width:120px}}@keyframes t2{0%,30%{width:0}55%,100%{width:80px}}@keyframes ca{0%,30%{transform:translateX(0)}55%,100%{transform:translateX(82px)}}
+.ch .hop{animation:ho 4s ease-in-out infinite}@keyframes ho{0%,15%{transform:translate(0,0)}33%,48%{transform:translate(58px,-40px)}66%,85%{transform:translate(116px,-80px)}100%{transform:translate(0,0)}}
+.ch .tick{stroke-dasharray:90;stroke-dashoffset:90;animation:tk 4.5s infinite}.ch .t2{animation-delay:.6s}.ch .t3{animation-delay:1.2s}@keyframes tk{15%,80%{stroke-dashoffset:0}95%,100%{stroke-dashoffset:90}}
+.ch .link{stroke-dasharray:380;animation:li 5s ease-in-out infinite}@keyframes li{0%{stroke-dashoffset:380}40%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:380}}
+.ch .n1,.ch .n2,.ch .n3{transform-origin:center;animation:pu 2.5s ease-in-out infinite}.ch .n2{animation-delay:.4s}.ch .n3{animation-delay:.8s}
+.ch .drift{animation:dr 12s ease-in-out infinite alternate}@keyframes dr{to{transform:translate(-40px,14px) rotate(-4deg)}}
+@media (prefers-reduced-motion:reduce){.ch *{animation:none!important}.ch .typ1{width:120px}.ch .typ2{width:80px}.ch .tick{stroke-dashoffset:0}}</style><rect width="1200" height="300" fill="var(--series)"/><g class="drift" opacity=".18"><rect x="760" y="30" width="300" height="200" rx="8" fill="#fff" transform="rotate(8 900 130)"/><rect x="820" y="80" width="300" height="200" rx="8" fill="#fff" transform="rotate(-6 970 180)"/></g><g transform="translate(940 50)"><g class="ic"><g class="spin"><circle cx="100" cy="100" r="42" class="o"/><path d="M100 40v-20M100 180v-20M40 100h-20M180 100h-20M58 58l-14-14M156 156l-14-14M58 142l-14 14M156 44l-14 14" class="o"/></g><circle cx="100" cy="100" r="14" class="f"/></g></g><text x="60" y="110" font-family="Cabin,system-ui,sans-serif" font-weight="700" font-size="22" letter-spacing="3" fill="#1b1a19">TOOLS</text><text x="60" y="180" font-family="Cabin Condensed,Cabin,system-ui,sans-serif" font-weight="700" font-size="56" fill="#1b1a19"></text></svg></div>
+<div class="doc container">
+<main class="post cardbody">
+
+<h2>What it is</h2>
+<p>A self-hosted app that turns a topic, an article or a GitHub repo into a narrated YouTube video. It writes the hook, script, title, description, tags and thumbnail, adds narration, captions, music and visuals (generated images, Pexels or Pixabay stock, or AI video clips), and renders the MP4 with Chromium and FFmpeg. You review each cut scene by scene in a "Review studio", then approve and schedule it. It can also cut up to three Shorts from a video, dub it into 10 languages, and make export packs for TikTok, Reels, X and LinkedIn (you post those yourself).</p>
+<p>After release it reads your YouTube analytics, maps drop-offs to the script, groups comments by theme and suggests lessons for the next plan. An "Outlier radar" flags competitor videos with 2.5x their channel's usual views. You can run several channels, each with its own settings and schedule.</p>
+<p>Try the demo first (Node 20+, no API keys, no YouTube account): <code>git clone <a href="https://github.com/darkzOGx/youtube-automation-agent.git">https://github.com/darkzOGx/youtube-automation-agent.git</a></code>, <code>cd youtube-automation-agent</code>, <code>npm ci</code>, <code>npm run demo</code>, then open localhost:3456. For Claude Code, point an MCP client at <code>mcp/server.js</code> in your checkout, or use the agent skill in <code>skills/youtube-automation-agent/</code>.</p>
+<h2>Why it matters</h2>
+<p>It's the whole faceless-channel pipeline in one place, with a human approval step built in: manual approval is on by default and nothing publishes until you approve it. Many AI providers plug in: Gemini, OpenAI, Claude through OpenRouter, DeepSeek and others, or local models with Ollama plus Kokoro or Piper for voice. A Gemini key alone can cover both script and voice.</p>
+<h2>Watch out</h2>
+<ul><li>Cloud providers charge for text, narration, images and video clips, even when you render locally. Use <b>Pause automation</b> if you only want to make videos by hand.</li><li>Publishing needs a Google Cloud project with the YouTube Data and Analytics APIs and an OAuth client. The scheduler runs on server time.</li><li>AI-made videos need the synthetic media disclosure on YouTube. The app has a field for it; follow YouTube's rules.</li><li>OpenAI's <code>gpt-4o-mini-tts</code> voice retires on 2027-01-06 (per the README); pick another narration provider.</li><li>MIT license, about 5.7k stars, created 2025-08-14, last updated 2026-12-11 (checked 2026-12-19). Solo builder (darkzOGx).</li></ul>
+<h2>Things to try</h2>
+<ul><li>☐ Run <code>npm run demo</code> and click through the Review studio.</li><li>☐ Make one MP4 with a Gemini key via <code>npm run walkthrough</code> (skip YouTube).</li><li>☐ Hook the MCP server to Claude Code and ask it to list the channel recipes.</li></ul>
+<h2>Where it comes from</h2><ul><li>Added directly by Bryant (2026-12-19)</li></ul>
+</main>
+<aside class="related" aria-labelledby="relTitle"><h2 id="relTitle">More in Tools</h2><a class="relcard" href="../../tools/api-anything/"><b>API Anything (call websites without a browser)</b><span>Open-source plugin (skill + MCP server) for Claude Code, also Codex, Cursor, Claude Desktop, Gemini CLI, VS Code</span></a><a class="relcard" href="../../tools/ffmpeg-skill/"><b>FFmpeg Skill (local video editor for Claude)</b><span>Community skill + MCP server</span></a><a class="relcard" href="../../tools/video-to-skill/"><b>Video to Skill (turn tutorials into Agent Skills)</b><span>Open-source skill + command-line tool + MCP server (Claude Code, Codex, Cursor)</span></a><a class="relcard" href="../../tools/bang-motion/"><b>Bang Motion (motion graphics skill)</b><span>Community skill</span></a></aside>
+</div>
+<footer class="foot-page"><div class="container"><p>Updated 2026-12-19. <a href="../">All Tools</a> · <a href="../../">Library home</a>.</p></div></footer>
+<script>
+document.addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;const t=document.querySelector('.cardbody pre code')?.textContent||'';let ok=false;
+ try{await navigator.clipboard.writeText(t);ok=true}catch(_){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{ok=document.execCommand('copy')}catch(_){}a.remove()}
+ b.textContent=ok?'Copied':'Select the text to copy';setTimeout(()=>{b.textContent='Copy prompt'},1800)});
+{const bs=document.querySelectorAll('.theme-btn'),de=document.documentElement;
+const sync=()=>{const d=de.dataset.theme==='dark';bs.forEach(b=>{b.setAttribute('aria-label',d?'Switch to the light theme':'Switch to the dark theme');b.title=d?'Switch to the light theme':'Switch to the dark theme'})};
+bs.forEach(b=>b.addEventListener('click',()=>{const n=de.dataset.theme==='dark'?'light':'dark';de.dataset.theme=n;try{localStorage.setItem('pk-theme',n)}catch(_){}sync()}));
+new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:['data-theme']});sync()}
+</script>
+</body>
+</html>
