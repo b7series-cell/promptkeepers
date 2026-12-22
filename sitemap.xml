@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
  <url><loc>https://promptkeepers.com/</loc><lastmod>2026-12-16</lastmod></url>
+ <url><loc>https://promptkeepers.com/sources/2026-12-22_matt-penny_20-repos-ai-motion-graphics/</loc><lastmod>2026-12-22</lastmod></url>
  <url><loc>https://promptkeepers.com/sources/</loc><lastmod>2026-12-16</lastmod></url>
  <url><loc>https://promptkeepers.com/prompts/</loc><lastmod>2026-12-16</lastmod></url>
  <url><loc>https://promptkeepers.com/tools/</loc><lastmod>2026-12-16</lastmod></url>
@@ -42,6 +43,7 @@
  <url><loc>https://promptkeepers.com/prompts/handoff-file/</loc><lastmod>2026-12-16</lastmod></url>
  <url><loc>https://promptkeepers.com/prompts/l99/</loc><lastmod>2026-12-16</lastmod></url>
  <url><loc>https://promptkeepers.com/prompts/loop-pr-watch/</loc><lastmod>2026-12-16</lastmod></url>
+ <url><loc>https://promptkeepers.com/prompts/motion-graphic-from-repo/</loc><lastmod>2026-12-22</lastmod></url>
  <url><loc>https://promptkeepers.com/prompts/ooda/</loc><lastmod>2026-12-16</lastmod></url>
  <url><loc>https://promptkeepers.com/prompts/scaffold/</loc><lastmod>2026-12-16</lastmod></url>
  <url><loc>https://promptkeepers.com/prompts/sound-designer/</loc><lastmod>2026-12-16</lastmod></url>
@@ -111,6 +113,10 @@
  <url><loc>https://promptkeepers.com/tools/lemo-opuscar/</loc><lastmod>2026-12-18</lastmod></url>
  <url><loc>https://promptkeepers.com/tools/loop-and-schedule/</loc><lastmod>2026-12-16</lastmod></url>
  <url><loc>https://promptkeepers.com/tools/marketing-psychology/</loc><lastmod>2026-12-16</lastmod></url>
+ <url><loc>https://promptkeepers.com/tools/motion-repos-3d/</loc><lastmod>2026-12-22</lastmod></url>
+ <url><loc>https://promptkeepers.com/tools/motion-repos-explainers/</loc><lastmod>2026-12-22</lastmod></url>
+ <url><loc>https://promptkeepers.com/tools/motion-repos-launch-films/</loc><lastmod>2026-12-22</lastmod></url>
+ <url><loc>https://promptkeepers.com/tools/motion-repos-polish/</loc><lastmod>2026-12-22</lastmod></url>
  <url><loc>https://promptkeepers.com/tools/ollama/</loc><lastmod>2026-12-16</lastmod></url>
  <url><loc>https://promptkeepers.com/tools/open-generative-ai/</loc><lastmod>2026-12-16</lastmod></url>
  <url><loc>https://promptkeepers.com/tools/openproject/</loc><lastmod>2026-12-16</lastmod></url>
