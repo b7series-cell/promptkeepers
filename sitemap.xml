@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
  <url><loc>https://promptkeepers.com/</loc><lastmod>2026-12-16</lastmod></url>
+ <url><loc>https://promptkeepers.com/sources/2026-12-22_chinese-ai-master_change-one-word-github-link/</loc><lastmod>2026-12-22</lastmod></url>
  <url><loc>https://promptkeepers.com/sources/2026-12-22_brevin-kd_deepseek-harness-builds-websites/</loc><lastmod>2026-12-22</lastmod></url>
  <url><loc>https://promptkeepers.com/sources/2026-12-22_matt-penny_20-repos-ai-motion-graphics/</loc><lastmod>2026-12-22</lastmod></url>
  <url><loc>https://promptkeepers.com/sources/</loc><lastmod>2026-12-16</lastmod></url>
@@ -99,6 +100,8 @@
  <url><loc>https://promptkeepers.com/tools/firecrawl/</loc><lastmod>2026-12-16</lastmod></url>
  <url><loc>https://promptkeepers.com/tools/footprint-eraser/</loc><lastmod>2026-12-16</lastmod></url>
  <url><loc>https://promptkeepers.com/tools/gemini-cli/</loc><lastmod>2026-12-16</lastmod></url>
+ <url><loc>https://promptkeepers.com/tools/gitdiagram/</loc><lastmod>2026-12-22</lastmod></url>
+ <url><loc>https://promptkeepers.com/tools/gitingest/</loc><lastmod>2026-12-22</lastmod></url>
  <url><loc>https://promptkeepers.com/tools/goal/</loc><lastmod>2026-12-16</lastmod></url>
  <url><loc>https://promptkeepers.com/tools/google-flow/</loc><lastmod>2026-12-16</lastmod></url>
  <url><loc>https://promptkeepers.com/tools/graphify/</loc><lastmod>2026-12-16</lastmod></url>

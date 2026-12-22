@@ -1,6 +1,68 @@
 {
  "sources": [
   {
+   "file": "videos/2026-12-22_chinese-ai-master_change-one-word-github-link.md",
+   "kind": "videos",
+   "title": "Change one word in a GitHub link and the project draws itself (GitDiagram and Gitingest)",
+   "sections": {
+    "key takeaways": {
+     "items": [
+      "**The idea:** open any public GitHub project, change one word in the address bar and press Enter. His example is `github.com/karpathy/nanoGPT`.",
+      "**Trick 1, \"hub\" becomes \"diagram\" [0:08]:** `gitdiagram.com/karpathy/nanoGPT` draws a map of the main parts of the code and how they fit together. Click a box and the file behind it opens. See the GitDiagram card.",
+      "**Trick 2, \"hub\" becomes \"ingest\" [0:16]:** `gitingest.com/karpathy/nanoGPT` puts a summary, the folder list and the code on one page. Select Copy all, then paste it into Claude or ChatGPT. See the Gitingest card.",
+      "**Why do it [0:25]:** the AI sees the whole project \"instead of one lonely file\". On screen, all 21 of 21 files are read.",
+      "**Limits he gives in the description:** both work on public projects, very large projects won't fit in one chat, and files over 50 kB are skipped by default.",
+      "He offers the two links if you comment on his Instagram. You don't need to: they are the two addresses above."
+     ],
+     "todos": [],
+     "prose": "From the video's captions, frames and description:"
+    },
+    "context worth knowing": {
+     "items": [
+      "**Both tricks work.** We opened both addresses for nanoGPT. The diagram loaded, and Gitingest listed the same 21 files, about 21,000 tokens.",
+      "**The two do different jobs.** GitDiagram is a picture for you, drawn by AI. Gitingest is plain text for your AI, copied from the files.",
+      "**Private projects** also work on both sites, but you must give the site a GitHub token, which is a key to your code. The video covers public projects only.",
+      "**Claude Code doesn't need Gitingest** for a project already on your computer, because it can read the folder. Gitingest helps most in a normal chat."
+     ],
+     "todos": [],
+     "prose": "Checked 2026-12-22."
+    },
+    "things to try": {
+     "items": [],
+     "todos": [
+      {
+       "done": false,
+       "text": "Pick a repo from the Tools page, open its diagram, then paste its Gitingest text into Claude and ask what it does and what to watch out for."
+      }
+     ],
+     "prose": ""
+    },
+    "my notes / verdict": {
+     "items": [],
+     "todos": [],
+     "prose": ""
+    }
+   },
+   "link": "https://www.youtube.com/shorts/jCLRlRqxy7I",
+   "creator": "Chinese AI Master",
+   "creator_url": "https://www.youtube.com/@ChineseAIMaster",
+   "format": "YouTube Short (32s), posted 2026-12-21",
+   "added": "2026-12-22",
+   "status": "reviewed",
+   "label": "",
+   "level": "",
+   "cost": "",
+   "source": [],
+   "tags": [
+    "coding",
+    "diagrams",
+    "github",
+    "learning",
+    "open-source",
+    "tools"
+   ]
+  },
+  {
    "file": "videos/2026-12-22_brevin-kd_deepseek-harness-builds-websites.md",
    "kind": "videos",
    "title": "This FREE AI Tool Can Build Entire Websites for You (DeepSeek Harness)",
@@ -3797,6 +3859,136 @@
     "agents",
     "claude-code",
     "gemini"
+   ]
+  },
+  {
+   "file": "tools/gitdiagram.md",
+   "kind": "tools",
+   "title": "GitDiagram (turn a GitHub project into a map)",
+   "sections": {
+    "what it is": {
+     "items": [],
+     "todos": [],
+     "prose": "A website that draws a map of a GitHub project: its main parts and how they connect. Open a project on GitHub, change `github.com` to `gitdiagram.com` in the address bar and press Enter. Click a part to open its file. You can save the map as a PNG picture. The code is at [ahmedkhaleel2004/gitdiagram](https://github.com/ahmedkhaleel2004/gitdiagram). Claude can use it too. Add `https://gitdiagram.com/mcp` as a custom connector (no key or sign-in), then ask \"How is fastapi/fastapi structured?\" In Claude Code, run `claude mcp add --transport http gitdiagram https://gitdiagram.com/mcp`."
+    },
+    "why it matters": {
+     "items": [],
+     "todos": [],
+     "prose": "You can see what a project is made of before you read any code or install it. There is nothing to install for the website."
+    },
+    "watch out": {
+     "items": [
+      "AI draws the map, so it can miss or simplify things. Treat it as a first look, then open the files.",
+      "Private projects need a GitHub token. Don't give one for work or client code unless you are allowed to, and use a token that can only read that one project.",
+      "Maps of public projects are saved and can be found by other visitors under Browse.",
+      "To explain your own idea or process, use the Diagram Design card. To ask questions about a folder on your computer, see Graphify.",
+      "MIT license, about 20,500 stars, created 2024-12-15 (checked 2026-12-22)."
+     ],
+     "todos": [],
+     "prose": ""
+    },
+    "things to try": {
+     "items": [],
+     "todos": [
+      {
+       "done": false,
+       "text": "Open the map for a tool you plan to install and find where it starts."
+      },
+      {
+       "done": false,
+       "text": "Add the connector and ask Claude how a public project is structured."
+      }
+     ],
+     "prose": ""
+    }
+   },
+   "link": "https://gitdiagram.com",
+   "creator": "",
+   "creator_url": "",
+   "format": "",
+   "added": "",
+   "status": "untried",
+   "label": "Free website (open source), also a connector and Claude Code plugin",
+   "level": "",
+   "cost": "",
+   "source": [
+    {
+     "title": "Change one word in a GitHub link and the project draws itself (GitDiagram and Gitingest)",
+     "link": "https://www.youtube.com/shorts/jCLRlRqxy7I"
+    }
+   ],
+   "tags": [
+    "coding",
+    "connectors",
+    "diagrams",
+    "github",
+    "learning",
+    "mcp",
+    "open-source",
+    "plugins",
+    "tools"
+   ]
+  },
+  {
+   "file": "tools/gitingest.md",
+   "kind": "tools",
+   "title": "Gitingest (turn a GitHub project into text for Claude)",
+   "sections": {
+    "what it is": {
+     "items": [],
+     "todos": [],
+     "prose": "A website that puts a whole GitHub project on one page as plain text: a summary, the folder list and the contents of the files. Open a project on GitHub, change `github.com` to `gitingest.com` in the address bar and press Enter. Then select Copy all or Download, and give the text to Claude. The code is at [coderamp-labs/gitingest](https://github.com/coderamp-labs/gitingest). To use it on a folder on your own computer, install it with `pipx install gitingest`, then run `gitingest /path/to/folder`. It writes a file named digest.txt."
+    },
+    "why it matters": {
+     "items": [],
+     "todos": [],
+     "prose": "In a normal chat, Claude sees only the files you paste. This gives it the full project in one step, so you can ask questions in plain English."
+    },
+    "watch out": {
+     "items": [
+      "Look at \"Estimated tokens\" in the summary first. A big project can fill the chat or use up your limit. Use Include and Exclude to keep only the folders you need.",
+      "The website skips files over 50 kB unless you move the slider. If an answer seems incomplete, check that the file is in the list.",
+      "Private projects need a GitHub token. Don't give one for work or client code unless you are allowed to. The command-line version is safer, because it runs on your computer.",
+      "The text comes from a stranger's project and can contain instructions aimed at AI. Tell Claude to treat it as reference only.",
+      "Claude Code can already read a folder on your computer, so you don't need this there.",
+      "MIT license, about 16,400 stars, created 2024-11-29 (checked 2026-12-22)."
+     ],
+     "todos": [],
+     "prose": ""
+    },
+    "things to try": {
+     "items": [],
+     "todos": [
+      {
+       "done": false,
+       "text": "Paste a small project into Claude and ask: \"What does this do, how do I install it, and what should I watch out for?\""
+      }
+     ],
+     "prose": ""
+    }
+   },
+   "link": "https://gitingest.com",
+   "creator": "",
+   "creator_url": "",
+   "format": "",
+   "added": "",
+   "status": "untried",
+   "label": "Free website (open source), also a browser extension and command-line tool",
+   "level": "",
+   "cost": "",
+   "source": [
+    {
+     "title": "Change one word in a GitHub link and the project draws itself (GitDiagram and Gitingest)",
+     "link": "https://www.youtube.com/shorts/jCLRlRqxy7I"
+    }
+   ],
+   "tags": [
+    "coding",
+    "github",
+    "learning",
+    "open-source",
+    "tokens",
+    "tools"
    ]
   },
   {
