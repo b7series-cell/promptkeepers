@@ -6251,6 +6251,96 @@
    ]
   },
   {
+   "file": "tools/openui.md",
+   "kind": "tools",
+   "title": "OpenUI (AI answers you can click, not only read)",
+   "sections": {
+    "what it is": {
+     "items": [],
+     "todos": [],
+     "prose": "A free toolkit that lets an AI answer with a working screen: charts, tables, forms, sliders and buttons. The AI writes a few short lines of code, and OpenUI draws the screen while the lines arrive. You choose the parts that the AI can use, so it can't put anything else on the screen. OpenUI works in websites, phone apps, email, and chat apps such as Slack and Telegram."
+    },
+    "how to start": {
+     "items": [
+      "Add the skill: `npx skills add thesysdev/skills --skill openui`. Then tell Claude Code what you want to build.",
+      "Or start a new chat app: `npx @openuidev/cli@latest create --name my-app`",
+      "To only look around, use the [online playground](https://www.openui.com/playground)."
+     ],
+     "todos": [],
+     "prose": "You need an app or website to put it in. Claude Code can build that for you."
+    },
+    "what happened when we tried it": {
+     "items": [
+      "The longest example is 26 lines of code. Claude didn't write any HTML or CSS for the screens.",
+      "Two boxes side by side got too narrow on a phone. We added one line of CSS to fix it.",
+      "Pictures need a web address. OpenUI doesn't make pictures.",
+      "The parts are heavy: about 1 to 3 MB for each example before compression. This page loads each one only when you scroll to it."
+     ],
+     "todos": [],
+     "prose": "We made six examples with OpenUI's own parts, and they are live on this page. Claude read OpenUI's instructions and wrote the code for each one."
+    },
+    "why it matters": {
+     "items": [],
+     "todos": [],
+     "prose": "A long text answer is hard to use. With OpenUI, a question about your ads can come back as a report with filters, and a question about a trade can come back as a calculator. The project says its code uses up to 67% fewer tokens than JSON, so answers arrive faster and cost less."
+    },
+    "watch out": {
+     "items": [
+      "**It doesn't make videos.** It can show a storyboard, a shot list or a form for a video, but another tool must make the video.",
+      "**It isn't for normal web pages.** If the page never changes, ask Claude to build the page directly.",
+      "**You don't have to use the paid service.** The guides point to the company's own gateway, which needs an API key. You can connect a model yourself instead, with more setup.",
+      "**The setup tool sends usage data.** Add `--no-telemetry` to turn this off. The project says it never sends your code or prompts.",
+      "**Check the numbers.** A neat chart can still show a wrong number.",
+      "MIT license, about 25,000 stars (checked 2026-12-23)."
+     ],
+     "todos": [],
+     "prose": "OpenUI is free, but a live app needs an AI model behind it, and you pay for that model."
+    },
+    "things to try": {
+     "items": [],
+     "todos": [
+      {
+       "done": false,
+       "text": "Paste one of the requests from this page into the playground and compare the result."
+      },
+      {
+       "done": false,
+       "text": "Ask Claude Code to use the OpenUI skill to turn one of your spreadsheets into a dashboard."
+      },
+      {
+       "done": false,
+       "text": "Pick a question you ask Claude every week. Decide which would help more: text, a chart or a form."
+      }
+     ],
+     "prose": ""
+    }
+   },
+   "link": "https://github.com/thesysdev/openui",
+   "creator": "",
+   "creator_url": "",
+   "format": "",
+   "added": "",
+   "status": "tried",
+   "label": "Open-source framework (with a Claude Code skill)",
+   "level": "",
+   "cost": "",
+   "source": [
+    {
+     "title": "Added directly by Bryant (2026-12-23)",
+     "link": ""
+    }
+   ],
+   "tags": [
+    "claude-code",
+    "coding",
+    "dashboards",
+    "design",
+    "open-source",
+    "skills",
+    "tools"
+   ]
+  },
+  {
    "file": "tools/openverse.md",
    "kind": "tools",
    "title": "Openverse (free sound and image search)",
