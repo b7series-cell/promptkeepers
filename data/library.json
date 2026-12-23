@@ -1,6 +1,266 @@
 {
  "sources": [
   {
+   "file": "videos/2026-12-23_sansser_seven-most-starred-claude-skills.md",
+   "kind": "videos",
+   "title": "7 Claude skills that gained the most GitHub stars in 30 days (Security Audit, Matt Pocock's skills, Ponytail, Impeccable, ECC, Anatomy, Hallmark)",
+   "sections": {
+    "key takeaways": {
+     "items": [
+      "**1. Security Audit, +40.4K [0:07]** ([cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill)): checks your whole codebase for security holes, then double-checks every finding. See the Security Audit card.",
+      "**2. Matt Pocock's skills, +34.4K [0:11]** ([mattpocock/skills](https://github.com/mattpocock/skills)): a pack of small skills \"for real engineers\". See the Matt Pocock's skills card.",
+      "**3. Ponytail, +27.7K [0:14]** ([DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail)): Claude writes a lot less code. See the Ponytail card.",
+      "**4. Impeccable, +27.4K [0:16]** ([pbakaus/impeccable](https://github.com/pbakaus/impeccable)): your site looks \"way less AI-made\". See the Impeccable card.",
+      "**5. Everything Claude Code, +24.4K [0:19]** ([affaan-m/ECC](https://github.com/affaan-m/ECC)): a full Claude Code setup in one install. The project is now called ECC. See the ECC card.",
+      "**6. Anatomy, +22.8K [0:22]** ([wheresryan22/anatomy](https://github.com/wheresryan22/anatomy)): draws an idea as a small working machine. See the Anatomy card.",
+      "**7. Hallmark, +22.5K [0:25]** ([Nutlope/hallmark](https://github.com/Nutlope/hallmark)): runs your page through dozens of \"AI slop\" tests. See the Hallmark card.",
+      "**You don't need to comment \"RANK\".** The video's description already lists all seven links and install commands."
+     ],
+     "todos": [],
+     "prose": "A ranking by stars gained in 30 days. The numbers are the ones shown on screen:"
+    },
+    "context worth knowing": {
+     "items": [
+      "**All seven repos are real and free.** Six use the MIT license. Impeccable uses Apache 2.0.",
+      "**Total stars now:** Matt Pocock's skills ~356K, ECC ~327K, Ponytail ~218K, Impeccable ~130K, Security Audit ~90K, Hallmark ~72K, Anatomy ~33K.",
+      "**We couldn't confirm the 30-day ranking.** GitHub shows total stars, not stars gained. Hallmark went from about 69K to 72K between December 9 and 23, so most of its +22.5K would have to come from before that.",
+      "**Stars show interest, not quality.** They don't tell you that a skill is safe or that it helps.",
+      "**Free to install isn't free to run.** Every skill uses your Claude plan or API credits. Cloudflare measured $17 to $51 for a full audit.",
+      "**Some overlap.** Impeccable and Hallmark both fix AI-looking design. ECC and Matt Pocock's skills both change how Claude works on code. Pick one from each pair."
+     ],
+     "todos": [],
+     "prose": "Checked 2026-12-23 on GitHub. We did not install any of the seven."
+    },
+    "things to try": {
+     "items": [],
+     "todos": [
+      {
+       "done": false,
+       "text": "Pick the one that fits a job you have this week. Install only that one."
+      },
+      {
+       "done": false,
+       "text": "Run Impeccable's critique on one section of a website you already have."
+      }
+     ],
+     "prose": ""
+    },
+    "my notes / verdict": {
+     "items": [],
+     "todos": [],
+     "prose": ""
+    }
+   },
+   "link": "https://www.youtube.com/shorts/Pu0aY6GgaIA",
+   "creator": "Sansser | AI Studio",
+   "creator_url": "https://www.youtube.com/@Sansser",
+   "format": "YouTube Short (33s), posted 2026-12-20",
+   "added": "2026-12-23",
+   "status": "reviewed",
+   "label": "",
+   "level": "",
+   "cost": "",
+   "source": [],
+   "tags": [
+    "claude-code",
+    "coding",
+    "design",
+    "open-source",
+    "plugins",
+    "security",
+    "skills",
+    "tools"
+   ]
+  },
+  {
+   "file": "videos/2026-12-23_esha-ai_sellbird-finds-customers.md",
+   "kind": "videos",
+   "title": "I let an AI agent find customers for my startup (Sellbird)",
+   "sections": {
+    "key takeaways": {
+     "items": [
+      "**The idea [0:00]:** a Claude agent whose only job is to get you new customers.",
+      "**The tool [0:04]:** Sellbird, a free and open-source project. The screen shows the repo: [ethanplusai/sellbird](https://github.com/ethanplusai/sellbird). You don't need to comment for the link.",
+      "**What you tell it [0:10]:** what you sell, and who your ideal customer is.",
+      "**The test [0:13]:** a new startup idea, a marketing agency for local plumbers.",
+      "**The setup [0:16]:** open the repo in Claude Code and type \"set up Sellbird for me\". The screen says it runs on a Claude Max plan with no API key.",
+      "**What you get [0:20]:** a dashboard that tracks everything. After a few minutes it shows 4 emails waiting for an OK.",
+      "**The emails [0:24]:** Claude writes a personal cold email to each person it finds. The one on screen mentions the plumber's Google ranking and review count.",
+      "**The verdict so far [0:28]:** good structure and fairly personal, but it sounds \"a little bit like AI writing\". The box ticked at the end is \"Inconclusive\". Updates are promised after three days and one week."
+     ],
+     "todos": [],
+     "prose": "From the video's captions and frames:"
+    },
+    "context worth knowing": {
+     "items": [
+      "**It got no customers in this video.** The video ends before any reply, so it shows the setup, not a result.",
+      "**\"Completely free\" is only partly right.** The code is free. You also need a paid Claude or ChatGPT plan, a mailbox to send from, and an address checker (one has a free tier).",
+      "**Nothing sends by itself at first.** Each email waits for your approval until you turn on autopilot.",
+      "**You are the sender.** Cold email laws apply to you, not to the tool. The rules change by country."
+     ],
+     "todos": [],
+     "prose": "Checked 2026-12-23 against Sellbird's own documentation. We did not run it ourselves."
+    },
+    "things to try": {
+     "items": [],
+     "todos": [
+      {
+       "done": false,
+       "text": "Watch for the three-day and one-week updates on the channel, to see if anyone replied."
+      }
+     ],
+     "prose": ""
+    },
+    "my notes / verdict": {
+     "items": [],
+     "todos": [],
+     "prose": ""
+    }
+   },
+   "link": "https://www.youtube.com/shorts/KlB63IjyuYY",
+   "creator": "ESHA | AI",
+   "creator_url": "https://www.youtube.com/@LaEshaAI",
+   "format": "YouTube Short (39s), posted 2026-12-21",
+   "added": "2026-12-23",
+   "status": "reviewed",
+   "label": "",
+   "level": "",
+   "cost": "",
+   "source": [],
+   "tags": [
+    "agents",
+    "automation",
+    "claude-code",
+    "email",
+    "marketing",
+    "open-source"
+   ]
+  },
+  {
+   "file": "videos/2026-12-23_samin-yasar_claude-virality-predictor.md",
+   "kind": "videos",
+   "title": "Claude can now predict how viral your reel may go (Higgsfield Virality Predictor)",
+   "sections": {
+    "key takeaways": {
+     "items": [
+      "**The idea [0:00]:** get a score for your reel before you post it, not after.",
+      "**The tool [0:06]:** the Virality Predictor from Higgsfield, connected to Claude Code. YouTube's automatic captions say \"HeyGen\", but the screen shows Higgsfield.",
+      "**What you give it [0:08]:** about 15 seconds of footage. It estimates how people may react, second by second.",
+      "**How to use it [0:20]:** make five to seven versions of your hook (the opening seconds). Run them all and get a score from 0 to 100 for each.",
+      "**His favorite part [0:26]:** a predicted retention graph, which shows where viewers may stop watching.",
+      "**The setup file isn't in the video.** He sends it if you message him the word \"SCORE\" on Instagram. You don't need it: the setup steps are on our tool card."
+     ],
+     "todos": [],
+     "prose": "From the video's captions and frames:"
+    },
+    "context worth knowing": {
+     "items": [
+      "**\"Completely free\" is only partly right.** Higgsfield's page says the predictor uses no credits, but you need a paid plan. There is also a daily limit. Older posts from its launch call it free.",
+      "**The brain scan claim isn't confirmed.** He says \"apparently\" it was trained on over a thousand hours of brain scans. Higgsfield's page doesn't say what it was trained on.",
+      "**No public accuracy test.** We found no published results that compare its scores with real views. Higgsfield calls it a beta and says the scores don't guarantee views.",
+      "**The GitHub page on screen [0:04] is a different tool.** It shows [123angmish/ai-virality-predictor](https://github.com/123angmish/ai-virality-predictor), a small open-source project. It isn't made by Higgsfield.",
+      "**The scores on screen are an animation.** The list of seven hooks isn't a recording of real results."
+     ],
+     "todos": [],
+     "prose": "Checked 2026-12-23. We did not run the tool ourselves."
+    },
+    "things to try": {
+     "items": [],
+     "todos": [
+      {
+       "done": false,
+       "text": "Score three reels you already posted. See if the order of the scores matches the order of their real views."
+      }
+     ],
+     "prose": ""
+    },
+    "my notes / verdict": {
+     "items": [],
+     "todos": [],
+     "prose": ""
+    }
+   },
+   "link": "https://www.youtube.com/shorts/bhTTTUDXY7k",
+   "creator": "Samin Yasar",
+   "creator_url": "https://www.youtube.com/@SaminYasar_",
+   "format": "YouTube Short (38s), posted 2026-12-20",
+   "added": "2026-12-23",
+   "status": "reviewed",
+   "label": "",
+   "level": "",
+   "cost": "",
+   "source": [],
+   "tags": [
+    "claude-code",
+    "connectors",
+    "higgsfield",
+    "marketing",
+    "mcp",
+    "video"
+   ]
+  },
+  {
+   "file": "videos/2026-12-23_chinese-ai-master_four-chatgpt-photo-words.md",
+   "kind": "videos",
+   "title": "Drop any photo in ChatGPT, then type one of these 4 words (photo editing shorthands)",
+   "sections": {
+    "key takeaways": {
+     "items": [
+      "**The idea:** add a photo to ChatGPT, type one short word, then compare the before and after. This one is for ChatGPT, not Claude.",
+      "**/identitylock [0:02]:** fixes the photo \"without changing a single feature\".",
+      "**/studioquality [0:15]:** studio light and crisp details, so a selfie looks like a photographer took it.",
+      "**/upscale [0:21]:** more clarity and detail, so an old blurry picture looks sharp again.",
+      "**/cleanup [0:30]:** \"wipes out the mess behind you\", so only you are left. He calls it the best one.",
+      "**He says it plainly [0:08]:** \"It's a shorthand, not a hidden command.\" ChatGPT reads the word as a short instruction.",
+      "**When the word misses:** his description gives a full sentence for each one. Those sentences are in our Prompts section."
+     ],
+     "todos": [],
+     "prose": "From the video's on-screen captions, frames and description:"
+    },
+    "context worth knowing": {
+     "items": [
+      "**None of the four is in OpenAI's list of slash commands.** That fits what he says. The full sentences are the safer choice, because they say what must not change.",
+      "**The faces in the video are cartoons.** The before and after pictures are drawings, so the video doesn't show how well a real face is kept.",
+      "**Your face can still shift.** His description says ChatGPT redraws the whole picture. OpenAI also warns that edits can reach past the area you select.",
+      "**Claude isn't a swap-in here.** Claude can look at your photo and suggest fixes, but Anthropic says it doesn't generate photos the way image tools do.",
+      "**A sharpened old photo is partly a guess.** Detail that was never in the photo has to be made up. Keep the original."
+     ],
+     "todos": [],
+     "prose": "Checked 2026-12-23. We did not run the four words ourselves."
+    },
+    "things to try": {
+     "items": [],
+     "todos": [
+      {
+       "done": false,
+       "text": "Use one photo twice: first with `/identitylock`, then with the full sentence. Put both next to the original and compare the eyes, nose and mouth."
+      }
+     ],
+     "prose": ""
+    },
+    "my notes / verdict": {
+     "items": [],
+     "todos": [],
+     "prose": ""
+    }
+   },
+   "link": "https://www.youtube.com/shorts/sNMKxn_8TsI",
+   "creator": "Chinese AI Master",
+   "creator_url": "https://www.youtube.com/@ChineseAIMaster",
+   "format": "YouTube Short (39s), posted 2026-12-21",
+   "added": "2026-12-23",
+   "status": "reviewed",
+   "label": "",
+   "level": "",
+   "cost": "",
+   "source": [],
+   "tags": [
+    "chatgpt",
+    "photo-editing",
+    "prompting"
+   ]
+  },
+  {
    "file": "videos/2026-12-22_esha-ai_floor-plan-to-3d-house.md",
    "kind": "videos",
    "title": "Claude turned my floor plan into a 3D house (SketchUp and Higgsfield connectors)",
@@ -1812,6 +2072,25 @@
    "source_link": "https://www.youtube.com/watch?v=Vp_4em-d7SE"
   },
   {
+   "file": "prompts/compare-video-hooks.md",
+   "title": "Compare video hooks: score each opening before you post",
+   "text": "Here are several versions of the opening of the same short video:\n<file path or link for each version>\n\nRun each one through the Higgsfield Virality Predictor. Then:\n1. Make a table with the virality score, hook score and hold rate for each version.\n2. For each version, tell me where attention is predicted to drop, and what is on screen at that moment.\n3. Tell me which version to post, and one change to test next.\n\nUse only the numbers the tool gives you. If a clip fails or a number is missing, say so. If the scores are close, tell me it's a tie.",
+   "category": "video",
+   "rating": "untested",
+   "source": "videos/2026-12-23_samin-yasar_claude-virality-predictor.md",
+   "tags": [
+    "connectors",
+    "higgsfield",
+    "marketing",
+    "prompting",
+    "video"
+   ],
+   "use": "You have made a few openings for one Short, Reel or TikTok and can't decide which to post. Higgsfield must be connected to Claude first (paid plan). Keep each clip to 15 seconds or less.",
+   "notes": "The video describes this method but doesn't show a prompt, so this one was written for this library. He suggests five to seven versions. Start with two or three, because the tool has a daily limit. Change only the opening between versions. If you change everything, you can't tell what made the score move.",
+   "source_title": "Claude can now predict how viral your reel may go (Higgsfield Virality Predictor)",
+   "source_link": "https://www.youtube.com/shorts/bhTTTUDXY7k"
+  },
+  {
    "file": "prompts/cracked-engineer-friend.md",
    "title": "Cracked engineer friend: \"someone already found a 10x\"",
    "text": "My really cracked engineering friend had a look at what we're doing here and told me there's a 10x improvement in runtime speed, and I just can't find it. I don't have any hints, but I know it's there. Can you help? Check the whole workflow.",
@@ -1996,6 +2275,23 @@
    "notes": "OODA is a real military decision model, so Claude knows the structure. Shorthand, not a built-in command.",
    "source_title": "Stop Getting Generic AI Answers! 🛑 (The 5 Secret Claude Codes)",
    "source_link": "https://www.youtube.com/shorts/YBg0ZlOE3ZM"
+  },
+  {
+   "file": "prompts/photo-fix-keep-face.md",
+   "title": "Photo fixes in ChatGPT: retouch, relight, sharpen or clean up",
+   "text": "Edit the photo I attached. Do only this one job:\n\n<keep ONE line and delete the other three>\nFix the light and the skin. Keep my face shape, eyes, nose, mouth, hair and expression exactly as they are.\nRelight this like a studio portrait: soft light from both sides, plain backdrop, crisp detail.\nMake this old blurry photo sharp and clean. Don't change who is in it.\nRemove everything behind me and leave a plain background.",
+   "category": "images",
+   "rating": "untested",
+   "source": "videos/2026-12-23_chinese-ai-master_four-chatgpt-photo-words.md",
+   "tags": [
+    "chatgpt",
+    "photo-editing",
+    "prompting"
+   ],
+   "use": "You want a better profile photo, or want to rescue an old blurry one, and you use ChatGPT. Attach the photo to the message first.",
+   "notes": "The four job lines are the creator's own, from the video description. The opening line and the \"keep one\" instruction were added for this library. The short versions from the video are, in the same order: `/identitylock`, `/studioquality`, `/upscale` and `/cleanup`. They are shorthand, not built-in commands, so the full sentence is clearer. ChatGPT may redraw the whole picture. Compare the face with the original before you use it, and add \"Keep my face exactly as it is\" to any line if it drifts.",
+   "source_title": "Drop any photo in ChatGPT, then type one of these 4 words (photo editing shorthands)",
+   "source_link": "https://www.youtube.com/shorts/sNMKxn_8TsI"
   },
   {
    "file": "prompts/scaffold.md",
@@ -2400,35 +2696,43 @@
   {
    "file": "tools/anatomy.md",
    "kind": "tools",
-   "title": "Anatomy skill",
+   "title": "Anatomy (explain an idea as a working machine)",
    "sections": {
     "what it is": {
      "items": [],
      "todos": [],
-     "prose": "Ask about anything technical and Claude builds an interactive model you can play with, instead of text."
+     "prose": "Ask Claude to explain a technical idea, and it draws a small machine that works the same way. You can move the parts with your mouse or keyboard. For example, a cache key becomes a lock that turns only when every pin matches. The result is a web page or an SVG picture. Install: `npx skills add wheresryan22/anatomy -g -a claude-code`. Then ask: `/anatomy explain how a token bucket rate limiter works, interactive`. No API key. MIT license, ~33K stars (2026-12-23)."
     },
     "why it matters": {
      "items": [],
      "todos": [],
-     "prose": "Makes hard technical ideas easier to understand by exploring them."
+     "prose": "Some ideas are easier to understand when you can move the parts than when you read about them."
     },
     "watch out": {
-     "items": [],
+     "items": [
+      "The first video that mentioned Anatomy didn't say where to get it. This is the repo shown in the second video. It fits the description, but we can't be sure that both videos mean the same one.",
+      "Needs Node.js 20.10 or newer.",
+      "The 3D mode is a beta."
+     ],
      "todos": [],
-     "prose": "Not built into Claude, and the video doesn't say where to get it. Several versions with this name exist from different authors. Read the SKILL.md before installing."
+     "prose": "A nice picture can still explain something wrongly. Check the idea itself in another source."
     },
     "things to try": {
      "items": [],
      "todos": [
       {
        "done": false,
-       "text": "Find a trusted version and read its instructions."
+       "text": "Open one of the finished pages in the repo's `examples` folder before you install anything."
+      },
+      {
+       "done": false,
+       "text": "Ask it to explain one Claude idea from this library, such as the context window."
       }
      ],
      "prose": ""
     }
    },
-   "link": "",
+   "link": "https://github.com/wheresryan22/anatomy",
    "creator": "",
    "creator_url": "",
    "format": "",
@@ -2439,13 +2743,21 @@
    "cost": "",
    "source": [
     {
+     "title": "7 Claude skills that gained the most GitHub stars in 30 days (Security Audit, Matt Pocock's skills, Ponytail, Impeccable, ECC, Anatomy, Hallmark)",
+     "link": "https://www.youtube.com/shorts/Pu0aY6GgaIA"
+    },
+    {
      "title": "Claude Skills Spotlight: Five Lesser-Known AI Tools",
      "link": "https://www.youtube.com/shorts/7kBE9YUsnnU"
     }
    ],
    "tags": [
+    "claude-code",
+    "diagrams",
     "learning",
-    "skills"
+    "open-source",
+    "skills",
+    "tools"
    ]
   },
   {
@@ -3724,6 +4036,73 @@
    ]
   },
   {
+   "file": "tools/ecc.md",
+   "kind": "tools",
+   "title": "ECC, or Everything Claude Code (a full setup in one install)",
+   "sections": {
+    "what it is": {
+     "items": [],
+     "todos": [],
+     "prose": "One large plugin that changes how Claude Code works: plan, test, build, review, check, remember. The README lists 72 agents and 329 skills, plus rules, memory between sessions and a scanner for unsafe settings. It was called Everything Claude Code, and the old link still works. MIT license, ~327K stars (2026-12-23). Install: `npx ecc-universal@2.2.3 setup`. On Windows PowerShell, use `npx.cmd` instead of `npx`. The setup asks where to install it and how strict it should be."
+    },
+    "why it matters": {
+     "items": [],
+     "todos": [],
+     "prose": "You get a complete way of working without building it yourself. It is also a good place to see how agents, skills and hooks fit together."
+    },
+    "watch out": {
+     "items": [
+      "It adds a lot to every session, and it is hard to tell which part helped.",
+      "For a lighter version without hooks: `npx ecc-universal@2.2.3 install --profile minimal --target claude`.",
+      "Install it only from affaan-m/ECC or the npm package `ecc-universal`. The README warns you to use official sources only.",
+      "The plugin is free. ECC Pro, for private repos on GitHub, starts at $19 per person a month.",
+      "Don't add it on top of Superpowers or Matt Pocock's skills. They all tell Claude how to work."
+     ],
+     "todos": [],
+     "prose": "It is very big and its hooks run by themselves. If you are new to Claude Code, start with one small skill."
+    },
+    "things to try": {
+     "items": [],
+     "todos": [
+      {
+       "done": false,
+       "text": "Read the list of skills on GitHub and write down three you would really use. If you can't find three, skip it."
+      }
+     ],
+     "prose": ""
+    }
+   },
+   "link": "https://github.com/affaan-m/ECC",
+   "creator": "",
+   "creator_url": "",
+   "format": "",
+   "added": "",
+   "status": "untried",
+   "label": "Community plugin bundle for Claude Code (skills, agents, hooks and memory)",
+   "level": "",
+   "cost": "",
+   "source": [
+    {
+     "title": "7 Claude skills that gained the most GitHub stars in 30 days (Security Audit, Matt Pocock's skills, Ponytail, Impeccable, ECC, Anatomy, Hallmark)",
+     "link": "https://www.youtube.com/shorts/Pu0aY6GgaIA"
+    },
+    {
+     "title": "30 Top Claude Code Plugins On GitHub, Sorted By Job",
+     "link": "https://www.youtube.com/shorts/k0M1zxQWLcA"
+    }
+   ],
+   "tags": [
+    "agents",
+    "claude-code",
+    "coding",
+    "memory",
+    "open-source",
+    "plugins",
+    "skills",
+    "tools"
+   ]
+  },
+  {
    "file": "tools/ffmpeg-skill.md",
    "kind": "tools",
    "title": "FFmpeg Skill (local video editor for Claude)",
@@ -4248,12 +4627,12 @@
     "what it is": {
      "items": [],
      "todos": [],
-     "prose": "A design skill for Claude Code, Codex, Cursor and OpenCode, made by Together AI, that tries to stop pages looking AI-generated. It picks from 50 themes, builds the page around what the visitor came to do, then lints it in a real browser for AI \"tells\" (an eyebrow label above every heading, one coloured word in a headline, invented facts). A fresh-context reviewer checks it last. Also `/hallmark redesign <path>` and `/hallmark audit <path>`. MIT license, ~69K stars (2026-12-09)."
+     "prose": "A design skill for Claude Code, Codex, Cursor and OpenCode, made by Together AI, that tries to stop pages looking AI-generated. It picks from 50 themes, builds the page around what the visitor came to do, then lints it in a real browser for AI \"tells\" (an eyebrow label above every heading, one coloured word in a headline, invented facts). A fresh-context reviewer checks it last. Also `/hallmark redesign <path>` and `/hallmark audit <path>`. MIT license, ~72K stars (2026-12-23)."
     },
     "why it matters": {
      "items": [],
      "todos": [],
-     "prose": "Same goal as Taste Skill: websites that look designer-made. Its \"Floor\" rules (contrast, focus, reduced motion, no invented facts, working phone layout) are a good checklist even without the skill."
+     "prose": "Same goal as Taste Skill and Impeccable: websites that look designer-made. Its \"Floor\" rules (contrast, focus, reduced motion, no invented facts, working phone layout) are a good checklist even without the skill."
     },
     "watch out": {
      "items": [],
@@ -4288,6 +4667,10 @@
     {
      "title": "4 free GitHub repos replacing paid apps (HyperFrames, Hallmark, REA, VoiceStudio)",
      "link": "https://www.youtube.com/shorts/OzaPbZOYOX0"
+    },
+    {
+     "title": "7 Claude skills that gained the most GitHub stars in 30 days (Security Audit, Matt Pocock's skills, Ponytail, Impeccable, ECC, Anatomy, Hallmark)",
+     "link": "https://www.youtube.com/shorts/Pu0aY6GgaIA"
     }
    ],
    "tags": [
@@ -4479,6 +4862,70 @@
    ]
   },
   {
+   "file": "tools/higgsfield-virality-predictor.md",
+   "kind": "tools",
+   "title": "Higgsfield Virality Predictor (score a short video before you post)",
+   "sections": {
+    "what it is": {
+     "items": [],
+     "todos": [],
+     "prose": "You give it a clip of up to 15 seconds. It gives back a virality score out of 100, a hook score (how strongly the opening gets attention), a hold rate (how well it keeps attention) and a brain heatmap. You can use it on the Higgsfield site or from Claude. To connect it in the Claude app, go to Customize, then Connectors, add a custom connector with the address `https://mcp.higgsfield.ai/mcp`, and sign in to Higgsfield. In Claude Code, run `claude mcp add --transport http higgsfield https://mcp.higgsfield.ai/mcp`, then type `/mcp` to sign in."
+    },
+    "why it matters": {
+     "items": [],
+     "todos": [],
+     "prose": "You can compare several openings of the same video before you post one. Normally you only learn that a hook was weak after people have scrolled past it."
+    },
+    "watch out": {
+     "items": [
+      "You need a paid Higgsfield plan. The predictor itself uses no credits, but it has a daily limit, and a bigger plan doesn't raise it.",
+      "Clips can be up to 15 seconds and 200 MB. Trim longer videos first.",
+      "The score is a guess from a model. Higgsfield calls it a beta and doesn't promise views. We found no public accuracy test.",
+      "The heatmap is a prediction too. Nobody's brain was scanned while watching your clip.",
+      "You upload your video to Higgsfield. Read its terms before you send a client's unreleased work.",
+      "The GitHub project shown in the video, [123angmish/ai-virality-predictor](https://github.com/123angmish/ai-virality-predictor), is a different tool. It is open source (MIT license) and scores motion, cuts and sound. We haven't tested it.",
+      "Plan and limit details are from Higgsfield's page (checked 2026-12-23)."
+     ],
+     "todos": [],
+     "prose": ""
+    },
+    "things to try": {
+     "items": [],
+     "todos": [
+      {
+       "done": false,
+       "text": "Score three reels you already posted and compare the scores with their real views. If they don't match, don't trust it for new ones."
+      }
+     ],
+     "prose": ""
+    }
+   },
+   "link": "https://higgsfield.ai/apps/virality-predictor",
+   "creator": "",
+   "creator_url": "",
+   "format": "",
+   "added": "",
+   "status": "untried",
+   "label": "Feature of a paid web platform, works through the Higgsfield connector (MCP). Not a Claude skill",
+   "level": "",
+   "cost": "",
+   "source": [
+    {
+     "title": "Claude can now predict how viral your reel may go (Higgsfield Virality Predictor)",
+     "link": "https://www.youtube.com/shorts/bhTTTUDXY7k"
+    }
+   ],
+   "tags": [
+    "claude-code",
+    "connectors",
+    "higgsfield",
+    "marketing",
+    "mcp",
+    "tools",
+    "video"
+   ]
+  },
+  {
    "file": "tools/higgsfield.md",
    "kind": "tools",
    "title": "Higgsfield (AI video and image models, connects to Claude)",
@@ -4496,7 +4943,7 @@
     "watch out": {
      "items": [],
      "todos": [],
-     "prose": "You need a paid Higgsfield plan to connect it to Claude, and every picture or video uses credits (checked 2026-12-22). Video uses a lot of them. Pictures of a real place can be wrong: in the floor plan video, the render shows stairs that aren't in the plan. The \"HappyWan Director\" and \"credit-saving\" skills in the tutorial are the creator's own files from his description link, not Higgsfield or Anthropic. For a free, self-hosted alternative, see Open Generative AI (also in the library)."
+     "prose": "You need a paid Higgsfield plan to connect it to Claude, and every picture or video uses credits (checked 2026-12-22). Video uses a lot of them. Pictures of a real place can be wrong: in the floor plan video, the render shows stairs that aren't in the plan. The \"HappyWan Director\" and \"credit-saving\" skills in the tutorial are the creator's own files from his description link, not Higgsfield or Anthropic. For a free, self-hosted alternative, see Open Generative AI (also in the library). To score a short video before you post it, see the Higgsfield Virality Predictor card."
     },
     "things to try": {
      "items": [],
@@ -4716,6 +5163,78 @@
     "images",
     "skills",
     "video"
+   ]
+  },
+  {
+   "file": "tools/impeccable.md",
+   "kind": "tools",
+   "title": "Impeccable (make a website look less AI-made)",
+   "sections": {
+    "what it is": {
+     "items": [],
+     "todos": [],
+     "prose": "A design skill with commands for one change at a time. `/impeccable critique` scores a design and says what to fix first. `/impeccable audit` checks accessibility, speed and phone layout. `bolder`, `quieter`, `typeset`, `layout` and `polish` each make one kind of change. It also has a checker with 63 fixed rules that finds signs of AI design, such as purple gradients and cards inside cards. The checker uses no AI and no API key. Install: run `npx impeccable install` in your project folder. Restart Claude Code, then run `/impeccable init`. Apache 2.0 license, ~130K stars (2026-12-23)."
+    },
+    "why it matters": {
+     "items": [],
+     "todos": [],
+     "prose": "\"Make it look better\" leaves Claude to guess. A command like `/impeccable quieter the landing page` names the change and the place. The README says it works best on pages that already exist."
+    },
+    "watch out": {
+     "items": [
+      "The installer offers a \"design hook\". It checks every page file Claude edits, in every session. Say no if you only want the commands.",
+      "Small targets work better. Ask for one section, not the whole site.",
+      "If your site already has its own look, run `/impeccable document` first so that changes keep to it."
+     ],
+     "todos": [],
+     "prose": "It does the same job as Hallmark and Taste Skill. Use one at a time, or their rules can conflict."
+    },
+    "things to try": {
+     "items": [],
+     "todos": [
+      {
+       "done": false,
+       "text": "Run `/impeccable critique` on one section of promptkeepers.com. Read the list before you let it change anything."
+      },
+      {
+       "done": false,
+       "text": "Try the checker alone: `npx impeccable detect https://promptkeepers.com`."
+      }
+     ],
+     "prose": ""
+    }
+   },
+   "link": "https://github.com/pbakaus/impeccable",
+   "creator": "",
+   "creator_url": "",
+   "format": "",
+   "added": "",
+   "status": "untried",
+   "label": "Community skill / Claude Code plugin",
+   "level": "",
+   "cost": "",
+   "source": [
+    {
+     "title": "7 Claude skills that gained the most GitHub stars in 30 days (Security Audit, Matt Pocock's skills, Ponytail, Impeccable, ECC, Anatomy, Hallmark)",
+     "link": "https://www.youtube.com/shorts/Pu0aY6GgaIA"
+    },
+    {
+     "title": "30 Top Claude Code Plugins On GitHub, Sorted By Job",
+     "link": "https://www.youtube.com/shorts/k0M1zxQWLcA"
+    },
+    {
+     "title": "I investigated 43 open-source GitHub repos that print $$$ (43 free repos, each with a service to sell)",
+     "link": "https://www.youtube.com/watch?v=Vp_4em-d7SE"
+    }
+   ],
+   "tags": [
+    "claude-code",
+    "design",
+    "open-source",
+    "plugins",
+    "skills",
+    "tools",
+    "websites"
    ]
   },
   {
@@ -5060,6 +5579,75 @@
    "tags": [
     "marketing",
     "skills"
+   ]
+  },
+  {
+   "file": "tools/matt-pocock-skills.md",
+   "kind": "tools",
+   "title": "Matt Pocock's skills (small skills for careful coding)",
+   "sections": {
+    "what it is": {
+     "items": [
+      "`/grill-me`: Claude asks you detailed questions about your plan before it starts. This one works for things that aren't code too.",
+      "`/grill-with-docs`: the same, and it also writes down the project's terms and decisions.",
+      "`/tdd`: Claude writes a failing test first, then the code that passes it.",
+      "`/diagnosing-bugs`: a step-by-step way to find a bug.",
+      "`/improve-codebase-architecture`: looks for parts of the code to clean up."
+     ],
+     "todos": [],
+     "prose": "The skills that developer Matt Pocock uses every day. Each one is small and does one job: Install in Claude Code: `claude plugin install mattpocock-skills@claude-plugins-official`. Then run `/setup-matt-pocock-skills` once in each project. MIT license, ~356K stars (2026-12-23)."
+    },
+    "why it matters": {
+     "items": [],
+     "todos": [],
+     "prose": "He says the most common failure is that the agent builds something you didn't mean. Questions first are a cheap way to catch that."
+    },
+    "watch out": {
+     "items": [
+      "Install it as a plugin or with `npx skills`, not both. Both together give you every skill twice.",
+      "It overlaps with Superpowers and ECC. Use one of them at a time."
+     ],
+     "todos": [],
+     "prose": "Most of the pack is for people who write code. If you don't, try `/grill-me` only."
+    },
+    "things to try": {
+     "items": [],
+     "todos": [
+      {
+       "done": false,
+       "text": "Run `/grill-me` on a plan you already have, and see which questions you can't answer."
+      }
+     ],
+     "prose": ""
+    }
+   },
+   "link": "https://github.com/mattpocock/skills",
+   "creator": "",
+   "creator_url": "",
+   "format": "",
+   "added": "",
+   "status": "untried",
+   "label": "Community skill pack / Claude Code plugin",
+   "level": "",
+   "cost": "",
+   "source": [
+    {
+     "title": "7 Claude skills that gained the most GitHub stars in 30 days (Security Audit, Matt Pocock's skills, Ponytail, Impeccable, ECC, Anatomy, Hallmark)",
+     "link": "https://www.youtube.com/shorts/Pu0aY6GgaIA"
+    },
+    {
+     "title": "30 Top Claude Code Plugins On GitHub, Sorted By Job",
+     "link": "https://www.youtube.com/shorts/k0M1zxQWLcA"
+    }
+   ],
+   "tags": [
+    "claude-code",
+    "coding",
+    "open-source",
+    "planning",
+    "plugins",
+    "skills",
+    "tools"
    ]
   },
   {
@@ -5855,8 +6443,8 @@
     "what it is": {
      "items": [
       "[obra/superpowers](https://github.com/obra/superpowers): a skills framework and development method (own card: Superpowers).",
-      "[mattpocock/skills](https://github.com/mattpocock/skills): Matt Pocock's own engineering skills.",
-      "[affaan-m/ECC](https://github.com/affaan-m/ECC): skills, memory, security and research-first habits for Claude Code.",
+      "[mattpocock/skills](https://github.com/mattpocock/skills): Matt Pocock's own engineering skills (own card: Matt Pocock's skills).",
+      "[affaan-m/ECC](https://github.com/affaan-m/ECC): skills, memory, security and research-first habits for Claude Code (own card: ECC).",
       "[multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills): one CLAUDE.md based on Karpathy's notes on LLM coding mistakes.",
       "[DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail): makes the agent write less code (own card: Ponytail).",
       "[addyosmani/agent-skills](https://github.com/addyosmani/agent-skills): production engineering skills."
@@ -5921,7 +6509,7 @@
       "[nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill): UI/UX design guidance.",
       "[Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill): less generic AI web pages (own card: Taste Skill).",
       "[tt-a1i/archify](https://github.com/tt-a1i/archify): turns an idea or codebase into an interactive diagram.",
-      "[pbakaus/impeccable](https://github.com/pbakaus/impeccable): design vocabulary plus critique and audit commands.",
+      "[pbakaus/impeccable](https://github.com/pbakaus/impeccable): design vocabulary plus critique and audit commands (own card: Impeccable).",
       "[hugohe3/ppt-master](https://github.com/hugohe3/ppt-master): real, editable PowerPoint decks.",
       "[cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design): editorial-style diagrams as HTML (own card: Diagram Design)."
      ],
@@ -6186,7 +6774,7 @@
       "The numbers are the author's own benchmark. Try it on your own work before you trust them.",
       "It is on in every session once installed. Use `/ponytail off` when you want Claude to build something big on purpose.",
       "Only install from DietrichGebert/ponytail on GitHub or @dietrichgebert/ponytail on npm (the README warns about copies).",
-      "MIT license, about 213k stars, created 2026-06-12 (checked 2026-12-14)."
+      "MIT license, about 218k stars, created 2026-06-12 (checked 2026-12-23)."
      ],
      "todos": [],
      "prose": ""
@@ -6219,6 +6807,10 @@
     {
      "title": "Added directly by Bryant (2026-12-14)",
      "link": ""
+    },
+    {
+     "title": "7 Claude skills that gained the most GitHub stars in 30 days (Security Audit, Matt Pocock's skills, Ponytail, Impeccable, ECC, Anatomy, Hallmark)",
+     "link": "https://www.youtube.com/shorts/Pu0aY6GgaIA"
     }
    ],
    "tags": [
@@ -6724,8 +7316,8 @@
    "sections": {
     "what it is": {
      "items": [
-      "[cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill): turns Claude Code into a security auditor. Audits for AI-built apps, $1,500 per audit + $300/mo.",
-      "[pbakaus/impeccable](https://github.com/pbakaus/impeccable): design skill for coding agents. 48-hour website makeover, $1,500 once (also in Bryant's Websites note).",
+      "[cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill): turns Claude Code into a security auditor. Audits for AI-built apps, $1,500 per audit + $300/mo (own card: Security Audit).",
+      "[pbakaus/impeccable](https://github.com/pbakaus/impeccable): design skill for coding agents. 48-hour website makeover, $1,500 once (own card: Impeccable; also in Bryant's Websites note).",
       "[louislam/uptime-kuma](https://github.com/louislam/uptime-kuma): website monitoring. $99/mo direct, or $300/mo to an agency for 50 sites (own card: Uptime Kuma).",
       "[ActivityWatch/activitywatch](https://github.com/ActivityWatch/activitywatch): time tracker that logs which apps and sites are used. Time-leak assessment, $999.",
       "[blakeblackshear/frigate](https://github.com/blakeblackshear/frigate): camera recorder with AI detection. After-hours alerts, $1,000 to $2,000 + $150/mo.",
@@ -6829,6 +7421,144 @@
     "agents",
     "automation",
     "claude-code"
+   ]
+  },
+  {
+   "file": "tools/security-audit-skill.md",
+   "kind": "tools",
+   "title": "Security Audit (Cloudflare's code security checker)",
+   "sections": {
+    "what it is": {
+     "items": [],
+     "todos": [],
+     "prose": "A skill that makes Claude Code read a whole project and look for security holes. Several agents each review a part of the code. Then a second, independent check goes over every finding. You get a report with the way in, the impact and a fix for each problem. It can also review one change at a time. MIT license, ~90K stars (2026-12-23). To install it, download the repo and copy `skills/security-audit` into `~/.claude/skills/`. The README has the exact commands. Then ask Claude: \"security audit this codebase\"."
+    },
+    "why it matters": {
+     "items": [],
+     "todos": [],
+     "prose": "Apps built with AI can have holes that nobody looked for. This gives you a list to work through before other people use your app."
+    },
+    "watch out": {
+     "items": [
+      "A full audit of a medium project takes 1 to 2.5 hours. It shows an estimate and asks before it starts.",
+      "The normal audit reads the code but doesn't run it. Confirm each one before you act.",
+      "One run finds about half of what repeated runs find, so a clean report doesn't mean the app is safe.",
+      "Cloudflare says to run it in a container, and to start Claude outside the project you check.",
+      "Needs Node.js 18 or newer, and git.",
+      "Keep the report private. It lists holes that aren't fixed yet."
+     ],
+     "todos": [],
+     "prose": "A full audit takes a lot of usage ($17 to $51 for a medium project, measured by Cloudflare), and the findings are leads, not proof."
+    },
+    "things to try": {
+     "items": [],
+     "todos": [
+      {
+       "done": false,
+       "text": "Audit one small project of your own first. Cloudflare says a small one takes 20 to 40 minutes."
+      }
+     ],
+     "prose": ""
+    }
+   },
+   "link": "https://github.com/cloudflare/security-audit-skill",
+   "creator": "",
+   "creator_url": "",
+   "format": "",
+   "added": "",
+   "status": "untried",
+   "label": "Community skill from Cloudflare (Claude Code and other coding agents)",
+   "level": "",
+   "cost": "",
+   "source": [
+    {
+     "title": "7 Claude skills that gained the most GitHub stars in 30 days (Security Audit, Matt Pocock's skills, Ponytail, Impeccable, ECC, Anatomy, Hallmark)",
+     "link": "https://www.youtube.com/shorts/Pu0aY6GgaIA"
+    },
+    {
+     "title": "I investigated 43 open-source GitHub repos that print $$$ (43 free repos, each with a service to sell)",
+     "link": "https://www.youtube.com/watch?v=Vp_4em-d7SE"
+    }
+   ],
+   "tags": [
+    "claude-code",
+    "coding",
+    "open-source",
+    "security",
+    "skills",
+    "tools"
+   ]
+  },
+  {
+   "file": "tools/sellbird.md",
+   "kind": "tools",
+   "title": "Sellbird (AI agent that finds customers and writes cold email)",
+   "sections": {
+    "what it is": {
+     "items": [],
+     "todos": [],
+     "prose": "An app that runs on your own computer and does the steps of cold email. It finds businesses that fit your customer, reads their websites, finds the person who decides, checks the email address, writes a short personal email and drafts answers to replies. It was called Harvey before. It isn't a skill. It's a separate Python program that uses your Claude plan (through Claude Code) or your ChatGPT plan (through Codex) to think. You watch it in a dashboard in your browser. To set it up, run these lines in a terminal: `git clone https://github.com/ethanplusai/sellbird.git` `cd sellbird` `claude` Then type: `set up Sellbird for me`. Claude installs what is missing and asks about your product."
+    },
+    "why it matters": {
+     "items": [],
+     "todos": [],
+     "prose": "It covers the whole job, from an empty list to a reply, with no separate AI bill. By default, each email waits for your approval and shows why that person was picked. You can also stop early and export only the list of businesses."
+    },
+    "watch out": {
+     "items": [
+      "**The app is free, but the setup isn't.** You need Claude Pro or Max (or a ChatGPT plan with Codex) and a mailbox. The project estimates about $7 a month for Google Workspace.",
+      "**You need an address checker.** Without one, the addresses it finds are guesses and it never sends to them. The project suggests Reoon, which has a free tier.",
+      "**Use a separate sending domain and warm up the mailbox first.** The project recommends both. Its TrulyInbox warmup links are affiliate links.",
+      "**You are the legal sender.** US law needs a postal address and a way to opt out. Some countries, such as Germany, want consent first, even for business email.",
+      "**Check each claim before you approve.** Its own docs warn that an automated read of a website can be wrong, for example about missing online booking.",
+      "**Leave autopilot off until you trust it.** Autopilot sends emails without asking you.",
+      "To find people who already posted about a problem, see [Lead Finder](https://github.com/maverickmaltin/lead-finder) (own card). It only reads, and you send each message yourself.",
+      "Needs Python 3.11 or newer. AGPL-3.0 license, about 12,200 stars, updated 2026-12-21 (checked 2026-12-23)."
+     ],
+     "todos": [],
+     "prose": ""
+    },
+    "things to try": {
+     "items": [],
+     "todos": [
+      {
+       "done": false,
+       "text": "Set it up for one small product and stop at the list. Check ten businesses by hand before you write to anyone."
+      },
+      {
+       "done": false,
+       "text": "Ask Claude Code to review the waiting drafts and check each claim against the business's website."
+      },
+      {
+       "done": false,
+       "text": "Rewrite one draft in your own words, then compare it with the original."
+      }
+     ],
+     "prose": ""
+    }
+   },
+   "link": "https://github.com/ethanplusai/sellbird",
+   "creator": "",
+   "creator_url": "",
+   "format": "",
+   "added": "",
+   "status": "untried",
+   "label": "Open-source app (runs through Claude Code)",
+   "level": "",
+   "cost": "",
+   "source": [
+    {
+     "title": "I let an AI agent find customers for my startup (Sellbird)",
+     "link": "https://www.youtube.com/shorts/KlB63IjyuYY"
+    }
+   ],
+   "tags": [
+    "agents",
+    "automation",
+    "claude-code",
+    "email",
+    "marketing",
+    "open-source"
    ]
   },
   {
@@ -8486,7 +9216,7 @@
     "what it is": {
      "items": [],
      "todos": [],
-     "prose": "Some \"codes\" are real features (ultrathink in Claude Code). Most (L99, GHOST, SCAFFOLD) are shorthand Claude interprets from context. Named standards (ASD-STE100, OODA) work because Claude already knows them."
+     "prose": "Some \"codes\" are real features (ultrathink in Claude Code). Most (L99, GHOST, SCAFFOLD) are shorthand Claude interprets from context. Named standards (ASD-STE100, OODA) work because Claude already knows them. ChatGPT works the same way: photo words like /identitylock and /cleanup are shorthand, not commands."
     },
     "why it matters": {
      "items": [],
@@ -8526,6 +9256,10 @@
     {
      "title": "Make Your AI Explain Things Simply (ASD-STE100 prompt trick)",
      "link": "https://www.youtube.com/shorts/1WZUSkHyEfE"
+    },
+    {
+     "title": "Drop any photo in ChatGPT, then type one of these 4 words (photo editing shorthands)",
+     "link": "https://www.youtube.com/shorts/sNMKxn_8TsI"
     }
    ],
    "tags": [
