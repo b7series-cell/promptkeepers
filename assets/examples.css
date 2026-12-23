@@ -21,7 +21,8 @@
 .exwait{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:var(--muted);background:var(--card)}
 .exbar:empty{display:none}
 .exbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.exbar button{min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:var(--r);background:transparent;color:var(--ink);font:600 15px var(--font);cursor:pointer}
-.exbar button:hover{background:var(--series-soft)}
+.exbar button,.ideas button{min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:var(--r);background:transparent;color:var(--ink);font:600 15px var(--font);cursor:pointer}
+.exbar button:hover,.ideas button:hover{background:var(--series-soft)}
 .excode{margin-top:12px;max-height:380px;overflow:auto;padding:16px;border:2px solid var(--hair);border-radius:var(--r);background:var(--paper-2);font:13px/1.55 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
 .ex .exnote{margin-top:10px;font-size:15px;color:var(--muted)}
+.ideas li{display:flex;flex-direction:column;align-items:flex-start}.ideas button{margin-top:auto}.ideas .idea{margin-bottom:14px}

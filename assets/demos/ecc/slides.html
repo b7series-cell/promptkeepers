@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Four slides for a town meeting</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&display=swap");
+#deck{aspect-ratio:16/9;container-type:inline-size;overflow:hidden;border-radius:4px;font-family:"Bricolage Grotesque",Cabin,sans-serif;font-weight:500}
+.s{height:100%;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:4cqw;padding:5cqw;background:#f6e7c1;color:#26323a;font-size:max(13px,2.5cqw);line-height:1.35;animation:in .45s cubic-bezier(.2,.8,.2,1)}
+.s>*{grid-column:auto}.s .wide{grid-column:1/-1}.s h2{font:800 8cqw/.95 "Bricolage Grotesque",Cabin,sans-serif;letter-spacing:-.02em}.s p{margin-top:2.4cqw;max-width:34em}.s svg{width:100%}
+.s1{background:#26323a;color:#f6e7c1}.s1 h2,.s2 h2,.s3 h2{font-size:6.6cqw}.shelf{list-style:none;padding:0;margin:3cqw 0 0;display:flex;flex-wrap:wrap;gap:1.2cqw}.shelf li{margin:0;padding:1cqw 2.2cqw;background:#f6e7c1;color:#26323a;font-weight:800}
+.s2{background:#e4572e;color:#fff}.s2 h2{color:#fff}.s2 ol{list-style:none;padding:0;margin:3cqw 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:3cqw}.s2 li{margin:0;padding-top:1.6cqw;border-top:3px solid #fff;color:#fff}.s2 b{display:block;font-size:1.5em;line-height:1.1}
+.s3{background:#8fc0a9}@keyframes in{from{transform:translateX(5%);opacity:0}}
+#n{color:var(--muted)}@media(max-width:560px){.s{font-size:12px}}</style>
+</head>
+<body>
+<main>
+<div id="deck" tabindex="0" aria-roledescription="slides"><section class="s s0" aria-label="Slide 1 of 4"><div class="a"><h2>A library of things</h2><p>Borrow a drill. Keep the space.</p></div><svg viewBox="0 0 300 220" aria-hidden="true"><path d="M40 60h130a34 34 0 0 1 34 34v8a14 14 0 0 1-14 14H40z" fill="#e4572e"/><path d="M204 78h40v18h-40zM244 84h46v6h-46z" fill="#26323a"/><path d="M70 116h50l-10 62H60z" fill="#26323a"/><path d="M46 178h80v24H46z" fill="#e4572e"/></svg></section><section class="s s1" hidden aria-label="Slide 2 of 4"><div class="wide"><h2>Most tools sleep in a drawer</h2><ul class="shelf"><li>Drill</li><li>Tent</li><li>Ladder</li><li>Cake tins</li><li>Projector</li><li>Carpet cleaner</li></ul><p>Everyone on our street owns the same six things, and uses them twice a year.</p></div></section><section class="s s2" hidden aria-label="Slide 3 of 4"><div class="wide"><h2>How it works</h2><ol><li><b>Choose</b> a thing on your phone.</li><li><b>Pick it up</b> on Saturday, from 9 to 12.</li><li><b>Bring it back</b> in a week, clean.</li></ol></div></section><section class="s s3" hidden aria-label="Slide 4 of 4"><div class="wide end"><h2>We need one room and ten people</h2><p>The old ticket office is empty. Bring one thing you never use on Saturday.</p></div></section></div>
+<div class="bar" style="margin:14px 0 0;align-items:center"><button id="back">Back</button><button id="go">Next</button><span id="n" role="status"></span></div>
+</main>
+<script>
+const slides = [...document.querySelectorAll(".s")];
+let at = 0;
+const show = (i) => {
+  at = Math.max(0, Math.min(slides.length - 1, i));
+  slides.forEach((s, k) => (s.hidden = k !== at));
+  document.getElementById("n").textContent = `Slide ${at + 1} of ${slides.length}`;
+  document.getElementById("back").disabled = at === 0;
+  document.getElementById("go").disabled = at === slides.length - 1;
+};
+document.getElementById("back").addEventListener("click", () => show(at - 1));
+document.getElementById("go").addEventListener("click", () => show(at + 1));
+document.getElementById("deck").addEventListener("keydown", (e) => {
+  if (e.key === "ArrowRight") show(at + 1);
+  if (e.key === "ArrowLeft") show(at - 1);
+});
+show(0);
+</script>
+</body>
+</html>

@@ -8,6 +8,7 @@ const EXAMPLES = {
   "contractor-report": () => import("./dashboard.jsx"),
   "setup-tests": () => import("./dashboard.jsx"),
   "trade-size": () => import("./ui.jsx"),
+  "dinner-party": () => import("./ui.jsx"),
   "repair-quote": () => import("./ui.jsx"),
   "film-storyboard": () => import("./ui.jsx"),
   "morning-email": () => import("./email.jsx"),

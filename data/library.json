@@ -3846,6 +3846,7 @@
     "what to use it for": {
      "items": [
       "**Websites: yes.** One-page sites, and changes to a site you have.",
+      "**Games and toys: yes.** Small things for the browser that are fun to make and easy to share.",
       "**Apps and scripts: yes.** It reads and changes files and runs commands, like Claude Code.",
       "**Reports: yes, if you ask for a page or a file.** It can turn numbers in a file into a page. We haven't tried it.",
       "**Videos: not by itself.** It writes code and text. Another tool must make the video.",
@@ -4060,6 +4061,7 @@
      "items": [
       "**Apps and scripts: yes, this is its main job.** Plan, build, test and review.",
       "**Websites: yes.** Skills for search, access for everyone, and safety.",
+      "**Slides: yes.** A deck that runs in the browser, for a class, a pitch or a meeting.",
       "**Reports and dashboards: yes.** Skills for dashboards, and for two reports that don't agree.",
       "**Email: yes, not tried here.** It can sort your mail and draft answers.",
       "**Videos: yes, not tried here.** Skills for video from code, for cutting, and for posting."
@@ -4357,6 +4359,7 @@
      "items": [
       "**Apps and code: yes.** See the main parts, then open the right file.",
       "**Websites: yes, for how one works inside.** It draws the parts behind a site, not the design of the page.",
+      "**Gadgets and home projects: yes, if the code is on GitHub.** See how sensors, lights or a small robot work together.",
       "**Videos: only about a project.** It can also make a narrated video of about a minute about a GitHub project. New ones are in early access. We haven't tried it.",
       "**Reports and teaching: yes.** Save the map as a picture for a guide or a slide.",
       "**Your own ideas: no.** It needs a project on GitHub. To draw a plan or a process, use Diagram Design."
@@ -4449,7 +4452,7 @@
       "If a `GITHUB_TOKEN` is set on your computer in a form it doesn't know, it stops with an error, even for a local folder. Remove the setting for that one command."
      ],
      "todos": [],
-     "prose": "We ran the command-line version on two projects. We didn't test the website."
+     "prose": "We ran the command-line version on three folders. We didn't test the website."
     },
     "why it matters": {
      "items": [],
@@ -5250,13 +5253,13 @@
     },
     "what happened when we tried it": {
      "items": [
-      "It found 16 problems on a typical AI page, and none on the page we made after it.",
+      "It found 16 problems on a typical AI page. It found none on the page we made after it, and none on the three museum pages.",
       "It ran in a few seconds and needed no account.",
       "It found real reading problems too: white text on pink that is too faint.",
       "No problems found doesn't mean a good page. The checker doesn't judge whether the words are true or useful."
      ],
      "todos": [],
-     "prose": "We ran the free checker on two pages. We didn't install the full skill."
+     "prose": "We ran the free checker on five pages. We didn't install the full skill."
     },
     "why it matters": {
      "items": [],
@@ -5677,6 +5680,7 @@
     "what to use it for": {
      "items": [
       "**Any plan: yes.** A website, a video, a trip or a price change. The questions work for anything.",
+      "**Learning something new: yes.** Cooking, a language, music, the night sky. It remembers where you stopped.",
       "**Websites and apps: yes.** Go from an idea to small tasks, then to tested code.",
       "**Reports and email: yes, to make the text clear.** Ask for the same answer in simple words.",
       "**Videos: only for the plan.** Let it question your idea first. Another tool must make the video."
@@ -6382,7 +6386,7 @@
       "The parts are heavy: about 1 to 3 MB for each example before compression. This page loads each one only when you scroll to it."
      ],
      "todos": [],
-     "prose": "We made six examples with OpenUI's own parts, and they are live on this page. Claude read OpenUI's instructions and wrote the code for each one."
+     "prose": "We made seven examples with OpenUI's own parts, and they are live on this page. Claude read OpenUI's instructions and wrote the code for each one."
     },
     "why it matters": {
      "items": [],
@@ -7712,6 +7716,7 @@
      "items": [
       "**Apps with sign-in: yes, this is its main job.** Customer pages, job boards and booking systems, where one person must not see another's data.",
       "**Websites: only if they have code behind them.** Forms, payments and sign-in. A plain page with text has little to check.",
+      "**Chat helpers and AI apps: yes.** Anything where an AI reads messages from strangers and can also do things.",
       "**Scripts and tools: yes.** Anything that reads files or takes text from other people.",
       "**Videos, reports and email: no.** It reads code. It doesn't check documents or make anything."
      ],
@@ -7807,11 +7812,11 @@
     "what happened when we tried it": {
      "items": [
       "It stopped the typical AI email for 3 reasons and named 6 writing problems.",
-      "It passed a 48-word email with one question and no links.",
+      "It passed the other four. They have 43 to 50 words, one question and no links.",
       "The first email said \"supercharging\", and the check missed it because it only knows \"supercharge\". Read each email yourself."
      ],
      "todos": [],
-     "prose": "We ran only its email checks, on two example emails. We didn't set up the app or send anything."
+     "prose": "We ran only its email checks, on five example emails. We didn't set up the app or send anything."
     },
     "why it matters": {
      "items": [],
@@ -7889,6 +7894,7 @@
      "items": [
       "**Houses and rooms: yes.** Turn a floor plan or a sketch into a model you can open in SketchUp.",
       "**Furniture and shop fittings: yes.** Give exact sizes, then hand the file to the person who builds it.",
+      "**Gardens and play: yes.** A tree house, a deck, raised beds or a shed.",
       "**Videos: only the first step.** Use the model as the start for realistic pictures in another tool.",
       "**Websites: not directly.** It makes a SketchUp file and a still picture, not something visitors can turn.",
       "**Reports and email: no.** It makes 3D models only."

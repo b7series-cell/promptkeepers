@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Four openings for any video</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}.phone{border-radius:14px;overflow:hidden;border:2px solid var(--ink)}.phone svg{display:block;width:100%}.cards section>div+div{margin-top:14px}
+@media(max-width:760px){.cards{grid-template-columns:1fr}.cards section{display:grid;grid-template-columns:118px 1fr;gap:16px}.cards section>div+div{margin:0}}
+.hl{animation:l .7s .5s cubic-bezier(.3,1.4,.5,1) both}.hr{animation:r .7s .5s cubic-bezier(.3,1.4,.5,1) both}@keyframes l{to{transform:translate(-14px,3px) rotate(-3deg)}}@keyframes r{to{transform:translate(14px,-5px) rotate(4deg)}}
+.rain{animation:rain .8s linear 4}@keyframes rain{to{transform:translateY(80px);opacity:0}}.cross{stroke-dasharray:290;animation:cross .35s 1.3s both}@keyframes cross{from{stroke-dashoffset:290}}
+.dot{offset-path:path("M30 330C80 200 150 260 200 70");animation:go 2.6s ease-in-out both}@keyframes go{from{offset-distance:0%}to{offset-distance:92%}}
+.n3{animation:o 1s both}.n2{animation:o2 1s 1s both}.n1{animation:o3 .3s 2s both}@keyframes o{99%{opacity:1}to{opacity:0}}@keyframes o2{0%{opacity:0}1%,99%{opacity:1}to{opacity:0}}@keyframes o3{from{opacity:0}}</style>
+</head>
+<body>
+<main>
+<div class="bar"><button id="again">Play them again</button></div><div class="cards"><section><div class="phone"><svg viewBox="0 0 240 427" role="img" aria-label="A cake that splits in two"><rect width="240" height="427" fill="#5b3a4a"/><ellipse cx="120" cy="330" rx="100" ry="16" fill="#e9d3ae"/><g class="hl"><path d="M46 230h73v92H46z" fill="#8a4a2b"/><path d="M46 252h73v12H46zM46 288h73v12H46z" fill="#fbe9d0"/><path d="M40 214q40-16 79 0v24q-10 14-20 0-10 14-20 0-10 14-20 0-10 14-19 0z" fill="#f4a6b5"/></g><g class="hr"><path d="M121 230h73v92h-73z" fill="#8a4a2b"/><path d="M121 252h73v12h-73zM121 288h73v12h-73z" fill="#fbe9d0"/><path d="M121 214q40-16 79 0v24q-10 14-20 0-10 14-20 0-10 14-20 0-10 14-19 0z" fill="#f4a6b5"/></g></svg></div><div><h2>Show the end first</h2><p class="muted">A baker</p><p>The finished cake falls into two halves in the first second. Then: “Here is how.”</p></div></section><section><div class="phone"><svg viewBox="0 0 240 427" role="img" aria-label="A plant that is watered from above, crossed out"><rect width="240" height="427" fill="#21382c"/><path d="M70 330h100l-14 76H84z" fill="#c8683b"/><g fill="#5f9e55"><path d="M120 330q-6-90 0-130" stroke="#5f9e55" stroke-width="8" fill="none"/><path d="M120 260q-70-10-74-60 60-6 74 60zM120 232q66-14 70-64-60 0-70 64z"/></g><g class="rain" stroke="#bfe3f5" stroke-width="5" stroke-linecap="round"><path d="M70 60v18M110 40v18M150 66v18M90 100v18M134 112v18M176 96v18"/></g><path class="cross" d="M36 100 204 330" stroke="#ff5a4a" stroke-width="16" stroke-linecap="round" fill="none"/></svg></div><div><h2>Stop a mistake</h2><p class="muted">A gardener</p><p>A hand waters the leaves, and a red line goes through it. Everyone wants to know what they do wrong.</p></div></section><section><div class="phone"><svg viewBox="0 0 240 427" role="img" aria-label="A map with a moving dot and a question"><rect width="240" height="427" fill="#7fc0c9"/><path d="M-10 300q60-60 120-20t140-40v200H-10zM-10 90q50-50 110-20t150-30V-10H-10z" fill="#e8dcb8"/><path d="M30 330C80 200 150 260 200 70" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="3 10"/><circle class="dot" r="11" fill="#ff7a2f"/><text x="120" y="196" text-anchor="middle" font-size="28" font-weight="700" fill="#12343f">Which town</text><text x="120" y="228" text-anchor="middle" font-size="28" font-weight="700" fill="#12343f">has no cars?</text></svg></div><div><h2>Ask, then wait</h2><p class="muted">A travel channel</p><p>One question on a map, and a dot that moves. People stay for the answer.</p></div></section><section><div class="phone"><svg viewBox="0 0 240 427" role="img" aria-label="A sum with a countdown"><rect width="240" height="427" fill="#f7d25b"/><text x="120" y="170" text-anchor="middle" font-size="30" font-weight="700" fill="#1d2433">7 + 7 × 0 = ?</text><g class="n3"><text x="120" y="300" text-anchor="middle" font-size="110" font-weight="700" fill="#c2361f">3</text></g><g class="n2"><text x="120" y="300" text-anchor="middle" font-size="110" font-weight="700" fill="#c2361f">2</text></g><g class="n1"><text x="120" y="300" text-anchor="middle" font-size="110" font-weight="700" fill="#c2361f">1</text></g></svg></div><div><h2>Count down</h2><p class="muted">A maths teacher</p><p>Three seconds to solve it. The viewer plays along, so the viewer stays.</p></div></section></div>
+</main>
+<script>
+document.getElementById("again").addEventListener("click", () => {
+  for (const p of document.querySelectorAll(".phone")) p.replaceChildren(p.firstElementChild.cloneNode(true));
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>A lesson: find north with seven stars</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>.l{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center}#sky{display:block;width:100%;border-radius:4px}.star{cursor:pointer;outline-offset:-4px}.star:hover .d{fill:#ffd75e}.star.on .d{fill:#ffd75e;r:8px}@media(max-width:700px){.l{grid-template-columns:minmax(0,1fr)}}</style>
+</head>
+<body>
+<main>
+<div class="l"><svg viewBox="0 0 399 443" id="sky"><rect width="399" height="443" fill="#101b2b"/><circle cx="128" cy="163" r="0.8" fill="#8fa3b8"/><circle cx="377" cy="210" r="1" fill="#8fa3b8"/><circle cx="87" cy="54" r="0.8" fill="#8fa3b8"/><circle cx="18" cy="213" r="1.3" fill="#8fa3b8"/><circle cx="156" cy="417" r="0.8" fill="#8fa3b8"/><circle cx="121" cy="274" r="1.3" fill="#8fa3b8"/><circle cx="192" cy="149" r="0.8" fill="#8fa3b8"/><circle cx="62" cy="142" r="0.8" fill="#8fa3b8"/><circle cx="21" cy="432" r="1.3" fill="#8fa3b8"/><circle cx="141" cy="417" r="1" fill="#8fa3b8"/><circle cx="107" cy="92" r="1" fill="#8fa3b8"/><circle cx="156" cy="329" r="1.3" fill="#8fa3b8"/><circle cx="198" cy="52" r="1.3" fill="#8fa3b8"/><circle cx="180" cy="351" r="1" fill="#8fa3b8"/><circle cx="267" cy="135" r="0.8" fill="#8fa3b8"/><circle cx="134" cy="250" r="1" fill="#8fa3b8"/><circle cx="53" cy="426" r="1.3" fill="#8fa3b8"/><circle cx="161" cy="11" r="1" fill="#8fa3b8"/><circle cx="301" cy="368" r="1" fill="#8fa3b8"/><circle cx="268" cy="107" r="1" fill="#8fa3b8"/><circle cx="224" cy="314" r="1" fill="#8fa3b8"/><circle cx="228" cy="239" r="0.8" fill="#8fa3b8"/><circle cx="127" cy="164" r="1" fill="#8fa3b8"/><circle cx="30" cy="49" r="0.8" fill="#8fa3b8"/><circle cx="244" cy="328" r="1" fill="#8fa3b8"/><circle cx="273" cy="281" r="1.3" fill="#8fa3b8"/><circle cx="249" cy="366" r="1" fill="#8fa3b8"/><circle cx="82" cy="352" r="0.8" fill="#8fa3b8"/><circle cx="42" cy="219" r="0.8" fill="#8fa3b8"/><circle cx="333" cy="331" r="1" fill="#8fa3b8"/><circle cx="149" cy="102" r="1" fill="#8fa3b8"/><circle cx="231" cy="390" r="1.3" fill="#8fa3b8"/><circle cx="172" cy="332" r="1.3" fill="#8fa3b8"/><circle cx="109" cy="173" r="0.8" fill="#8fa3b8"/><circle cx="39" cy="370" r="0.8" fill="#8fa3b8"/><circle cx="150" cy="399" r="1.3" fill="#8fa3b8"/><circle cx="323" cy="129" r="0.8" fill="#8fa3b8"/><circle cx="177" cy="98" r="1" fill="#8fa3b8"/><circle cx="243" cy="21" r="0.8" fill="#8fa3b8"/><circle cx="190" cy="365" r="0.8" fill="#8fa3b8"/><circle cx="154" cy="384" r="1.3" fill="#8fa3b8"/><circle cx="175" cy="17" r="1" fill="#8fa3b8"/><circle cx="155" cy="172" r="0.8" fill="#8fa3b8"/><circle cx="341" cy="218" r="1.3" fill="#8fa3b8"/><circle cx="356" cy="426" r="0.8" fill="#8fa3b8"/><circle cx="158" cy="324" r="0.8" fill="#8fa3b8"/><circle cx="235" cy="157" r="0.8" fill="#8fa3b8"/><circle cx="136" cy="203" r="1.3" fill="#8fa3b8"/><circle cx="89" cy="177" r="1.3" fill="#8fa3b8"/><circle cx="12" cy="194" r="0.8" fill="#8fa3b8"/><circle cx="240" cy="94" r="1" fill="#8fa3b8"/><circle cx="193" cy="156" r="1.3" fill="#8fa3b8"/><circle cx="57" cy="232" r="0.8" fill="#8fa3b8"/><circle cx="225" cy="114" r="0.8" fill="#8fa3b8"/><circle cx="38" cy="39" r="0.8" fill="#8fa3b8"/><circle cx="385" cy="94" r="1.3" fill="#8fa3b8"/><circle cx="354" cy="84" r="1.3" fill="#8fa3b8"/><circle cx="28" cy="287" r="1" fill="#8fa3b8"/><circle cx="306" cy="135" r="1" fill="#8fa3b8"/><circle cx="26" cy="70" r="1.3" fill="#8fa3b8"/><circle cx="157" cy="404" r="1" fill="#8fa3b8"/><circle cx="341" cy="110" r="1" fill="#8fa3b8"/><circle cx="111" cy="131" r="1" fill="#8fa3b8"/><circle cx="218" cy="259" r="0.8" fill="#8fa3b8"/><circle cx="120" cy="223" r="1" fill="#8fa3b8"/><circle cx="135" cy="339" r="1" fill="#8fa3b8"/><circle cx="118" cy="263" r="0.8" fill="#8fa3b8"/><circle cx="24" cy="26" r="1" fill="#8fa3b8"/><circle cx="137" cy="132" r="1.3" fill="#8fa3b8"/><circle cx="114" cy="403" r="0.8" fill="#8fa3b8"/><polyline id="dip" points="60.0,345.8 119.3,325.0 160.2,337.1 212.1,346.2 304.4,314.1 308.7,363.4 234.4,382.9 212.1,346.2" fill="none" stroke="#6f8aa8" stroke-width="2"/><path id="way" d="M308.7 363.4L300.2 50.0" stroke="#ffd75e" stroke-width="2.5" stroke-dasharray="7 6" hidden/><g class="star" tabindex="0" role="button" aria-label="Star 1" data-k="Dubhe" transform="translate(304.4 314.1)"><circle r="24" fill="transparent"/><circle class="d" r="5.5" fill="#fff"/></g><g class="star" tabindex="0" role="button" aria-label="Star 2" data-k="Merak" transform="translate(308.7 363.4)"><circle r="24" fill="transparent"/><circle class="d" r="5.5" fill="#fff"/></g><g class="star" tabindex="0" role="button" aria-label="Star 3" data-k="Phecda" transform="translate(234.4 382.9)"><circle r="24" fill="transparent"/><circle class="d" r="5.5" fill="#fff"/></g><g class="star" tabindex="0" role="button" aria-label="Star 4" data-k="Megrez" transform="translate(212.1 346.2)"><circle r="24" fill="transparent"/><circle class="d" r="5.5" fill="#fff"/></g><g class="star" tabindex="0" role="button" aria-label="Star 5" data-k="Alioth" transform="translate(160.2 337.1)"><circle r="24" fill="transparent"/><circle class="d" r="5.5" fill="#fff"/></g><g class="star" tabindex="0" role="button" aria-label="Star 6" data-k="Mizar" transform="translate(119.3 325.0)"><circle r="24" fill="transparent"/><circle class="d" r="5.5" fill="#fff"/></g><g class="star" tabindex="0" role="button" aria-label="Star 7" data-k="Alkaid" transform="translate(60.0 345.8)"><circle r="24" fill="transparent"/><circle class="d" r="5.5" fill="#fff"/></g><g class="star" tabindex="0" role="button" aria-label="Star 8" data-k="Polaris" transform="translate(300.2 50.0)"><circle r="24" fill="transparent"/><circle class="d" r="5" fill="#fff"/></g><text id="lab" fill="#ffd75e" font-size="17" hidden x="314.2" y="56.0">North Star</text></svg>
+<div><p class="muted">Lesson 1. Three minutes.</p><h2 id="h" style="margin-top:8px"></h2><p id="t"></p><p id="r" class="say" role="status" style="margin-top:16px" hidden></p><div class="bar" style="margin:18px 0 0"><button id="next"></button></div></div></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const stars = [...document.querySelectorAll(".star")];
+const mark = (...names) => stars.forEach((s) => s.classList.toggle("on", names.includes(s.dataset.k)));
+const steps = [
+  { h: "Find the Big Dipper", t: "Seven bright stars make a pan with a long handle. In most of the northern half of the world you can see it all year.", next: "I see it" },
+  { h: "Now you try", t: "Two stars at the front edge of the pan point to north. They are the side that is farthest from the handle. Select both.", find: ["Dubhe", "Merak"], yes: "Yes. They are Dubhe and Merak, and people call them the pointers.", no: "Not that one. Look at the side of the pan that is away from the handle." },
+  { h: "Follow the line", t: "Go from the bottom pointer to the top one, and keep going. The next bright star is about five times as far away. Select it.", find: ["Polaris"], yes: "That is the North Star. Face it, and you face north.", no: "That star is part of the Dipper. Go on past the pan." },
+  { h: "Check your memory", t: "The lines are gone. Select the two pointers again, without looking back.", find: ["Dubhe", "Merak"], hide: true, yes: "Good. Try it outside on the next clear night. Lesson 2 is about how high the North Star is.", no: "Not that one. Think of the edge that is away from the handle." },
+];
+let step = 0;
+let found = [];
+const draw = () => {
+  const s = steps[step];
+  found = [];
+  mark();
+  $("h").textContent = s.h;
+  $("t").textContent = s.t;
+  $("r").hidden = true;
+  $("dip").toggleAttribute("hidden", !!s.hide);
+  $("dip").style.display = s.hide ? "none" : "";
+  for (const id of ["way", "lab"]) $(id).setAttribute("hidden", "");
+  $("next").hidden = !!s.find;
+  $("next").textContent = s.next || "";
+};
+const say = (text) => {
+  $("r").hidden = false;
+  $("r").textContent = text;
+};
+const pick = (k) => {
+  const s = steps[step];
+  if (!s.find || found.length === s.find.length) return;
+  if (!s.find.includes(k)) return say(s.no);
+  if (!found.includes(k)) found.push(k);
+  mark(...found);
+  if (found.length < s.find.length) return say("That is one. Now the other.");
+  say(s.yes);
+  if (s.find[0] === "Polaris") for (const id of ["way", "lab"]) $(id).removeAttribute("hidden");
+  $("next").hidden = false;
+  $("next").textContent = step === steps.length - 1 ? "Start again" : "Next";
+};
+for (const s of stars) {
+  s.addEventListener("click", () => pick(s.dataset.k));
+  s.addEventListener("keydown", (e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), pick(s.dataset.k)));
+}
+$("next").addEventListener("click", () => {
+  step = (step + 1) % steps.length;
+  draw();
+});
+draw();
+</script>
+</body>
+</html>

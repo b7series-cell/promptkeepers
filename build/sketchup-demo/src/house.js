@@ -1,7 +1,7 @@
-// The 3D examples in assets/demos/sketchup-connector/: house.html (feet) and counter.html (inches).
+// The 3D examples in assets/demos/sketchup-connector/: house.html, treehouse.html (feet) and counter.html (inches).
 import {
-  AmbientLight, BoxGeometry, BufferGeometry, Color, DirectionalLight, EdgesGeometry, Float32BufferAttribute, Group,
-  LineBasicMaterial, LineSegments, Mesh, MeshLambertMaterial, OrthographicCamera, Scene, WebGLRenderer,
+  AmbientLight, BoxGeometry, BufferGeometry, CylinderGeometry, DirectionalLight, EdgesGeometry, Float32BufferAttribute,
+  Group, IcosahedronGeometry, LineBasicMaterial, LineSegments, Mesh, MeshLambertMaterial, OrthographicCamera, Scene, WebGLRenderer,
 } from "three";
 
 const stage = document.getElementById("stage");
@@ -89,6 +89,39 @@ function counter(length, height) {
   return all;
 }
 
+function treehouse(up) {
+  const all = new Group();
+  const wood = "#c09462";
+  const dark = "#8a6440";
+  const add = (geometry, color, x, y, z) => {
+    const g = new Mesh(geometry, new MeshLambertMaterial({ color, flatShading: true }));
+    g.position.set(x, y, z);
+    all.add(g);
+  };
+  all.add(box(-11, -0.4, -11, 22, 0.4, 22, "#a9bf8f"));
+  const top = up + 13;
+  add(new CylinderGeometry(0.9, 1.6, top, 9), "#7a5a40", 0, top / 2, 0);
+  for (const [x, y, z, r] of [[0, 3, 0, 5.2], [-4.6, 1, 1.5, 3.8], [4.4, 1.2, -2, 4], [0.5, 1.4, -4.8, 3.6], [-1, 6, 1, 3.6]]) {
+    add(new IcosahedronGeometry(r, 1), y > 2 ? "#6f9a5b" : "#5f8a4e", x, top + y, z);
+  }
+  // Floor on four posts, a house on the back half, a rail around the front
+  all.add(box(-6, up, -5, 12, 0.5, 12, wood));
+  for (const x of [-5.6, 5]) for (const z of [-4.6, 6]) all.add(box(x, 0, z, 0.6, up, 0.6, dark));
+  const y = up + 0.5;
+  all.add(box(-5.5, y, -4.6, 0.3, 6, 6.6, wood), box(5.2, y, -4.6, 0.3, 6, 6.6, wood), box(-5.2, y, -4.6, 10.4, 6, 0.3, wood));
+  all.add(box(-5.2, y, 1.7, 3.6, 6, 0.3, wood), box(1, y, 1.7, 1.2, 6, 0.3, wood), box(4, y, 1.7, 1.2, 6, 0.3, wood));
+  all.add(box(2.2, y, 1.7, 1.8, 2.4, 0.3, wood), box(2.2, y + 4.6, 1.7, 1.8, 1.4, 0.3, wood), box(-1.6, y + 5, 1.7, 2.6, 1, 0.3, wood));
+  all.add(box(-6.3, y + 6, -5.4, 12.6, 0.4, 8.6, "#a35a44"));
+  for (let x = -5.8; x <= 5.6; x += 1.27) if (x < 2 || x > 4.6) all.add(box(x, y, 6.6, 0.2, 3, 0.2, dark));
+  for (const x of [-5.9, 5.7]) for (let z = 2.6; z < 6.6; z += 1.2) all.add(box(x, y, z, 0.2, 3, 0.2, dark));
+  all.add(box(-5.9, y + 3, 6.55, 7.9, 0.25, 0.35, dark), box(4.7, y + 3, 6.55, 1.2, 0.25, 0.35, dark));
+  for (const x of [-5.95, 5.65]) all.add(box(x, y + 3, 2, 0.35, 0.25, 4.9, dark));
+  for (const x of [2.2, 4.2]) all.add(box(x, 0, 7.1, 0.25, up + 3.4, 0.25, dark));
+  for (let h = 1; h <= up; h++) all.add(box(2.2, h - 0.1, 7.1, 2.25, 0.2, 0.25, dark));
+  all.position.y = -(up + 21) / 2 + 1;
+  return all;
+}
+
 const inches = (n) => (Number.isInteger(n) ? n : n.toFixed(2).replace(/0$/, "")) + " in";
 
 function start() {
@@ -105,23 +138,22 @@ function start() {
   sun.position.set(-30, 60, 45);
   scene.add(sun);
   const camera = new OrthographicCamera();
-  const isHouse = !$("len");
+  const isHouse = !$("len") && !$("up");
   let turn = 0.6;
-  let tilt = isHouse ? 0.75 : 0.42;
+  let tilt = isHouse ? 0.75 : $("up") ? 0.3 : 0.42;
   let size = isHouse ? 27 : 60;
 
   const draw = () => {
     const w = stage.clientWidth;
     const h = stage.clientHeight;
     renderer.setSize(w, h);
-    const half = Math.max(size, (size * 1.05 * h) / w) ;
+    const half = Math.max(size, (size * 1.05 * h) / w);
     const wide = (half * w) / h;
     Object.assign(camera, { left: -wide, right: wide, top: half, bottom: -half, near: 0.1, far: 500 });
     camera.position.set(Math.sin(turn) * Math.cos(tilt), Math.sin(tilt), Math.cos(turn) * Math.cos(tilt)).multiplyScalar(200);
     camera.up.set(0, 1, 0);
     camera.lookAt(0, isHouse ? 3 : 0, 0);
     camera.updateProjectionMatrix();
-    edge.color = new Color("#3a3833");
     renderer.render(scene, camera);
   };
 
@@ -141,6 +173,20 @@ function start() {
     };
     for (const b of buttons) b.addEventListener("click", () => show(b.dataset.view));
     show("open");
+  } else if ($("up")) {
+    let model;
+    const build = () => {
+      const up = +$("up").value;
+      if (model) scene.remove(model);
+      scene.add((model = treehouse(up)));
+      size = 17.5;
+      $("uo").textContent = `${up} feet`;
+      $("steps").textContent = `The ladder needs ${up} steps, one every foot. The rail is 3 feet high.`;
+      canvas.setAttribute("aria-label", `A tree house with its floor ${up} feet above the ground`);
+      draw();
+    };
+    $("up").addEventListener("input", build);
+    build();
   } else {
     let model;
     const build = () => {

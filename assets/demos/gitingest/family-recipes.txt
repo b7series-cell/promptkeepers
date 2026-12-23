@@ -1,0 +1,65 @@
+Directory structure:
+└── family-recipes/
+    ├── baking/
+    │   ├── banana-bread.md
+    │   └── flat-bread.md
+    └── dinner/
+        ├── lemon-chicken-rice.md
+        ├── red-lentil-soup.md
+        └── sunday-fried-rice.md
+
+================================================
+FILE: baking/banana-bread.md
+================================================
+# Banana bread
+Time: 70 minutes. One loaf.
+- 3 very ripe bananas, 1.5 cups flour, 1 egg
+- 1/3 cup butter, 1/2 cup sugar, 1 tsp baking soda
+Bake at 350 F for 55 minutes. Good with walnuts.
+
+
+
+================================================
+FILE: baking/flat-bread.md
+================================================
+# Pan flat bread
+Time: 25 minutes. Makes 6. Good with the lentil soup.
+- 2 cups flour, 1 cup yogurt, 2 tsp baking powder, salt
+Mix, rest 10 minutes, roll, hot dry pan, 2 minutes each side.
+
+
+
+================================================
+FILE: dinner/lemon-chicken-rice.md
+================================================
+# Lemon chicken and rice (one pan)
+Time: 45 minutes. Feeds 4.
+- 6 chicken thighs
+- 1.5 cups rice, 3 cups stock
+- 1 lemon, 4 cloves garlic, thyme
+Brown the chicken for 8 minutes. Fry garlic and rice for 1 minute. Add stock, lemon and chicken.
+Cover, low heat, 25 minutes. Rest 5 minutes.
+Note from Mum: don't lift the lid!
+
+
+
+================================================
+FILE: dinner/red-lentil-soup.md
+================================================
+# Red lentil soup
+Time: 30 minutes. Feeds 4. No meat, no milk.
+- 1.5 cups red lentils, 1 onion, 2 carrots
+- 1 tin tomatoes, 5 cups stock, cumin, half a lemon
+Fry onion, carrot and cumin. Add the rest, 20 minutes. Lemon at the end.
+
+
+
+================================================
+FILE: dinner/sunday-fried-rice.md
+================================================
+# Sunday fried rice
+Time: 15 minutes. Feeds 2. Needs COLD rice from the day before.
+- 3 cups cooked rice, 2 eggs, peas, spring onion, soy sauce
+Eggs first, then out. Rice in a very hot pan, don't stir too much. Eggs back in.
+
+

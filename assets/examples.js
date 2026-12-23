@@ -87,4 +87,20 @@
     { rootMargin: "500px" },
   );
   document.querySelectorAll(".ex").forEach((ex) => near.observe(ex));
+
+  // "More ideas to try": a copy button for each request.
+  for (const idea of document.querySelectorAll(".idea")) {
+    const b = button("Copy", async () => {
+      try {
+        await navigator.clipboard.writeText(idea.textContent);
+        b.textContent = "Copied";
+      } catch (_) {
+        getSelection().selectAllChildren(idea);
+        b.textContent = "Selected. Now copy it";
+      }
+      setTimeout(() => (b.textContent = "Copy"), 2500);
+    });
+    b.setAttribute("aria-label", "Copy: " + idea.previousElementSibling.textContent);
+    idea.after(b);
+  }
 }
