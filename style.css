@@ -130,8 +130,8 @@ svg.ico{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-wi
 ol,ul{margin:0;padding-left:1.3em}li{margin:3px 0}
 .take li::marker{font-weight:700}
 .todo{list-style:none;padding:0}
-.todo li{display:grid;grid-template-columns:22px 1fr;gap:8px}
-.todo li::before{content:"";width:14px;height:14px;margin-top:5px;border:2px solid var(--ink);border-radius:2px}
+.todo li{position:relative;padding-left:30px}
+.todo li::before{content:"";position:absolute;left:0;top:0;width:14px;height:14px;margin-top:5px;border:2px solid var(--ink);border-radius:2px}
 .todo li.done::before{background:var(--series)}
 .todo li.done{color:var(--muted)}
 .steps li{margin:6px 0}

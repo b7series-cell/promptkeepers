@@ -141,8 +141,6 @@ def head(title, desc, base, canonical):
 
 def section_page(lib, counts, sid, title, desc, items, current):
     base = '../'
-    star = ('<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.4l2.65 5.37 5.93.86-4.29 4.18 '
-            '1.01 5.9L12 16.92l-5.3 2.79 1.01-5.9-4.29-4.18 5.93-.86z"/></svg>')
     return (head(f'{title} · Prompt Keepers', desc, base, f'{sid}/') +
             f'<body class="lib2 sec-{sid}">\n{topbar(base)}\n{secnav(base, counts, current)}\n'
             f'<header class="sechead"><div class="container"><h1>{E(title)}</h1><p>{E(desc)}</p></div></header>\n'
@@ -156,7 +154,7 @@ def section_page(lib, counts, sid, title, desc, items, current):
             '  <label class="fsel"><span>Topic</span><select id="fTopic"></select></label>\n'
             '  <label class="fsel"><span>Rating</span><select id="fRating"></select></label>\n'
             '  <label class="fsel fsort"><span>Sort</span><select id="sortsel"></select></label>\n'
-            f'  <div class="fsel fstar"><span aria-hidden="true">&nbsp;</span><button class="staronly" id="staronly" type="button" aria-pressed="false">{star}Starred only</button></div>\n'
+            f'  <div class="fsel fstar"><span aria-hidden="true">&nbsp;</span><button class="staronly" id="staronly" type="button" aria-pressed="false">{STAR_SVG}Starred only</button></div>\n'
             ' </div>\n'
             '</div>\n'
             '<main class="container">\n <p class="count2"><span id="count"></span> <button class="clear" id="clear" type="button" hidden>Clear filters</button></p>\n'
@@ -169,9 +167,10 @@ def section_page(lib, counts, sid, title, desc, items, current):
 
 def forward_page(target, title):
     # Keeps old links working: copies the #part and ?query to the new address.
+    amp = '.replace("?","&")' if '?' in target else ''
     return (f'<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<title>{E(title)}</title>\n'
             f'<meta name="robots" content="noindex">\n<link rel="canonical" href="https://promptkeepers.com/{target.lstrip("./")}">\n'
-            f'<script>location.replace({json.dumps(target)}+(location.search||"")+(location.hash||""))</script>\n'
+            f'<script>location.replace({json.dumps(target)}+location.search{amp}+location.hash)</script>\n'
             f'<meta http-equiv="refresh" content="0; url={E(target)}">\n</head>\n'
             f'<body><p>This page moved. <a href="{E(target)}">Open {E(title)}</a>.</p></body>\n</html>\n')
 

@@ -5587,28 +5587,56 @@
    "title": "Matt Pocock's skills (small skills for careful coding)",
    "sections": {
     "what it is": {
+     "items": [],
+     "todos": [],
+     "prose": "A pack of 27 small skills that developer Matt Pocock uses every day. Each one does one job. Most are for code, but five work for anything. Not sure which one to use? Type `/ask-matt` and describe your situation. Install in Claude Code: `claude plugin install mattpocock-skills@claude-plugins-official`. For the code skills, also run `/setup-matt-pocock-skills` once in each project. MIT license, ~356K stars, version 1.3.2 (2026-12-23)."
+    },
+    "skills for anything, not only code": {
      "items": [
-      "`/grill-me`: Claude asks you detailed questions about your plan before it starts. This one works for things that aren't code too.",
-      "`/grill-with-docs`: the same, and it also writes down the project's terms and decisions.",
-      "`/tdd`: Claude writes a failing test first, then the code that passes it.",
-      "`/diagnosing-bugs`: a step-by-step way to find a bug.",
-      "`/improve-codebase-architecture`: looks for parts of the code to clean up."
+      "`/grill-me`: Claude interviews you about a plan before any work starts. It asks numbered questions in rounds and gives its own answer to each, so you can just say yes. It doesn't act until you confirm.",
+      "`/wait-what`: type it when a reply makes no sense. Claude explains again in ASD-STE100 simple English, with the context you missed.",
+      "`/handoff`: writes a summary of the chat so a new session can continue.",
+      "`/teach`: Claude becomes a tutor. It saves short lessons, cheat sheets and your progress in a folder.",
+      "`/to-questionnaire`: writes questions for the one person who knows what you don't."
      ],
      "todos": [],
-     "prose": "The skills that developer Matt Pocock uses every day. Each one is small and does one job: Install in Claude Code: `claude plugin install mattpocock-skills@claude-plugins-official`. Then run `/setup-matt-pocock-skills` once in each project. MIT license, ~356K stars (2026-12-23)."
+     "prose": ""
+    },
+    "skills to build with code, in this order": {
+     "items": [
+      "`/grill-with-docs`: the same interview, and it also writes down the project's terms and decisions.",
+      "`/to-spec`: turns the chat into a written plan.",
+      "`/to-tickets`: splits a big plan into small tasks. For a small job, skip the plan and the tasks.",
+      "`/implement`: builds it with tests, commits it, then reviews the work and commits any fixes."
+     ],
+     "todos": [],
+     "prose": ""
+    },
+    "skills to fix or tidy code": {
+     "items": [
+      "`/diagnosing-bugs`: finds a way to make the bug show up every time, then fixes it.",
+      "`/code-review`: checks the changes against your code rules and against the plan.",
+      "`/improve-codebase-architecture`: shows which parts of the code to clean up."
+     ],
+     "todos": [],
+     "prose": ""
     },
     "why it matters": {
      "items": [],
      "todos": [],
-     "prose": "He says the most common failure is that the agent builds something you didn't mean. Questions first are a cheap way to catch that."
+     "prose": "He says the most common failure is that the agent builds something you didn't mean. Questions first are a cheap way to catch that. The skills are also short, so you can read one before you use it and change it to suit you."
     },
     "watch out": {
      "items": [
       "Install it as a plugin or with `npx skills`, not both. Both together give you every skill twice.",
-      "It overlaps with Superpowers and ECC. Use one of them at a time."
+      "`/to-spec` and `/to-tickets` post to your issue tracker, which is GitHub by default. Setup lets you choose local files instead.",
+      "`/handoff` saves to your computer's temporary folder. Move the file if you want to keep it.",
+      "`/implement-spec` runs several agents at once, so it can use a lot of your plan.",
+      "It overlaps with Superpowers and ECC. Use one of them at a time.",
+      "We read the instructions on GitHub. We didn't install the pack."
      ],
      "todos": [],
-     "prose": "Most of the pack is for people who write code. If you don't, try `/grill-me` only."
+     "prose": "You have to type most of these yourself. Claude starts only 11 of the 27 on its own, such as the bug and code review skills."
     },
     "things to try": {
      "items": [],
@@ -5616,6 +5644,14 @@
       {
        "done": false,
        "text": "Run `/grill-me` on a plan you already have, and see which questions you can't answer."
+      },
+      {
+       "done": false,
+       "text": "Type `/wait-what` the next time a reply loses you."
+      },
+      {
+       "done": false,
+       "text": "Run `/teach` in an empty folder on one Claude topic from this library."
       }
      ],
      "prose": ""
@@ -5638,16 +5674,22 @@
     {
      "title": "30 Top Claude Code Plugins On GitHub, Sorted By Job",
      "link": "https://www.youtube.com/shorts/k0M1zxQWLcA"
+    },
+    {
+     "title": "Added directly by Bryant (2026-12-23)",
+     "link": ""
     }
    ],
    "tags": [
     "claude-code",
     "coding",
+    "learning",
     "open-source",
     "planning",
     "plugins",
     "skills",
-    "tools"
+    "tools",
+    "writing"
    ]
   },
   {
@@ -6762,33 +6804,71 @@
     "what it is": {
      "items": [],
      "todos": [],
-     "prose": "A real skill: one prompt ([skills/ponytail/SKILL.md](https://github.com/DietrichGebert/ponytail/blob/main/skills/ponytail/SKILL.md)) that makes Claude act like a \"lazy senior dev\". Before it writes code, it climbs a ladder and stops at the first step that works: does this need to exist, is it already in the codebase, does the standard library or the platform do it, is a dependency already installed, can it be one line. Only then does it write the minimum, plus one small test if there is logic. Install in Claude Code (two separate prompts): `/plugin marketplace add DietrichGebert/ponytail`, then `/plugin install ponytail@ponytail`. Other agents: copy its AGENTS.md into the project. Commands: `/ponytail lite|full|ultra|off` (strength), `/ponytail-review` (reviews your change and the code it touches), `/ponytail-audit` (whole repo, most important first), `/ponytail-debt`, `/ponytail-task-to-pr` (task to a reviewed PR, never merges), `/ponytail-help`. In Claude Code it also shows a \"band\" above the prompt with the task's cost, tokens and test status (`/ponytail band` hides it)."
+     "prose": "A set of instructions that makes Claude act like a \"lazy senior dev\": it solves the whole problem with the least new code. The main part is one short file, [SKILL.md](https://github.com/DietrichGebert/ponytail/blob/main/skills/ponytail/SKILL.md), so you can read it before you install it. Install in Claude Code, as two separate messages: `/plugin marketplace add DietrichGebert/ponytail`, then `/plugin install ponytail@ponytail`. You need Node.js on your computer. To remove it: `/plugin remove ponytail`. MIT license, ~218K stars, version 5.4.0 (2026-12-23)."
+    },
+    "how it decides": {
+     "items": [
+      "Does this need to exist at all?",
+      "Is it already in the project?",
+      "Can the language or the browser already do it?",
+      "Can something already installed do it?",
+      "Can it be one clear line?",
+      "If not, write the minimum, plus one small test when there is real logic."
+     ],
+     "todos": [],
+     "prose": "Claude reads the code first. Then it takes the first answer that fully works: The repo's example is a date picker. Without Ponytail, Claude wrote 335 lines. With it, 10 lines, because browsers already have a date picker."
+    },
+    "commands": {
+     "items": [
+      "`/ponytail lite`, `full`, `ultra` or `off`: how strict it is. Full is the default. Ultra also questions your request.",
+      "`/ponytail-review`: checks your latest change for bugs, security, missing tests and code to cut.",
+      "`/ponytail-audit`: the same check on the whole project, most important first. It changes nothing.",
+      "`/ponytail-task-to-pr`: takes a task to a reviewed pull request. It never merges.",
+      "`/ponytail-debt`: lists the shortcuts Claude left in the code for later.",
+      "`/ponytail band`: hides or shows the strip above the prompt with cost, tokens and test results."
+     ],
+     "todos": [],
+     "prose": ""
+    },
+    "what happened when we tried it": {
+     "items": [
+      "Bug 1: old Tutorials and Concepts links lost their filter when an app such as Facebook added its tracking code to the link.",
+      "Bug 2: a link with a stray `%` after the `#` showed an empty page.",
+      "The report was easy to read: what it is, the problem, the fix, and what happens if you skip it.",
+      "We used the instructions by hand, without installing the plugin. We didn't measure the savings in code or cost."
+     ],
+     "todos": [],
+     "prose": "We followed the audit instructions on this website's own code. They led to two real bugs with links, and each fix took two lines. They also found a copied icon to remove."
     },
     "why it matters": {
      "items": [],
      "todos": [],
-     "prose": "Claude often writes far more code than a job needs. The author's benchmark (Claude Code, 39 tasks) claims about half the code, 41% less time and 26% less cost, with more risky logic covered by tests. It says it never cuts validation, error handling, security or accessibility."
+     "prose": "Claude often writes more code than a job needs, and you have to read and fix all of it later. In the author's test (39 tasks, Opus 5.5), Ponytail wrote 53% less code, took 41% less time and cost 26% less. Its code passed the hidden checks about as often as code written without it (87 of 90, against 86 of 90)."
     },
     "watch out": {
      "items": [
-      "The numbers are the author's own benchmark. Try it on your own work before you trust them.",
-      "It is on in every session once installed. Use `/ponytail off` when you want Claude to build something big on purpose.",
-      "Only install from DietrichGebert/ponytail on GitHub or @dietrichgebert/ponytail on npm (the README warns about copies).",
-      "MIT license, about 218k stars, created 2026-06-12 (checked 2026-12-23)."
+      "The numbers come from the author's own test. The savings were large when Claude was free to overbuild. On some small fixes it saved nothing or cost a little more.",
+      "It keeps a record of cost and tokens for each session on your computer. You can turn off \"Task board\" in the plugin settings. Nothing is sent out unless you add a webhook address.",
+      "The strip above the prompt doesn't show in cloud sessions or in the VS Code chat panel.",
+      "Install only from DietrichGebert/ponytail on GitHub or @dietrichgebert/ponytail on npm. The author warns about copies."
      ],
      "todos": [],
-     "prose": ""
+     "prose": "Once installed, it is on in every session. Type `/ponytail off` when you want Claude to build something big on purpose."
     },
     "things to try": {
      "items": [],
      "todos": [
       {
        "done": false,
-       "text": "Ask for the same small feature with and without Ponytail and compare the line count."
+       "text": "Run `/ponytail-audit` on a project you already have, and fix only finding 1."
       },
       {
        "done": false,
-       "text": "Run `/ponytail-review` on an open change."
+       "text": "Ask for the same small feature with Ponytail on and off, and compare the line count."
+      },
+      {
+       "done": false,
+       "text": "Run `/ponytail-review` before you merge a change."
       }
      ],
      "prose": ""
@@ -6805,7 +6885,7 @@
    "cost": "",
    "source": [
     {
-     "title": "Added directly by Bryant (2026-12-14)",
+     "title": "Added directly by Bryant (2026-12-14 and 2026-12-23)",
      "link": ""
     },
     {
@@ -7770,20 +7850,20 @@
     "watch out": {
      "items": [],
      "todos": [],
-     "prose": "Not built into Claude, and the video doesn't say where to get it. Several versions with this name exist from different authors. Read the SKILL.md before installing."
+     "prose": "Not built into Claude, and the video doesn't say where to get it. The link goes to Matt Pocock's version, which does the same job, but we can't confirm it's the one in the video. It comes with his skill pack (own card: Matt Pocock's skills)."
     },
     "things to try": {
      "items": [],
      "todos": [
       {
        "done": false,
-       "text": "Find a trusted version and read its instructions."
+       "text": "Read the instructions at the link, then run `/teach` in an empty folder on one Claude topic."
       }
      ],
      "prose": ""
     }
    },
-   "link": "",
+   "link": "https://github.com/mattpocock/skills/tree/main/skills/productivity/teach",
    "creator": "",
    "creator_url": "",
    "format": "",

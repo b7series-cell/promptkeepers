@@ -196,7 +196,8 @@ window.addEventListener('storage',ev=>{if(ev.key!=='pk-stars')return;try{STARS=n
 
 /* ---- Links into the page: #card=<file>, #topic=<tag>, #type=<name>, ?type=<name>, or an old #<tag> ---- */
 function fromLink(){
- const h=decodeURIComponent(location.hash.slice(1)),qs=new URLSearchParams(location.search);
+ let h=location.hash.slice(1);try{h=decodeURIComponent(h)}catch(_){}
+ const qs=new URLSearchParams(location.search);
  const m=h.match(/^card=(.+)$/);
  if(m){const f=m[1].replace(/\.md$/,'')+'.md';const z=ITEMS.find(z=>z.x.file===f);if(z){S.q=q.value='';S.type=S.topic=S.rate='';S.star=false;OPEN.add(f);render();
   const el=grid.querySelector(`.more[data-open="${CSS.escape(f)}"]`)?.closest('.card');
