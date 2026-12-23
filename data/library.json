@@ -1,6 +1,68 @@
 {
  "sources": [
   {
+   "file": "videos/2026-12-22_esha-ai_floor-plan-to-3d-house.md",
+   "kind": "videos",
+   "title": "Claude turned my floor plan into a 3D house (SketchUp and Higgsfield connectors)",
+   "sections": {
+    "key takeaways": {
+     "items": [
+      "**Step 1, a house you can walk through [0:11]:** add a photo of a floor plan to Claude and ask for \"an interactive 3D model of the house that I can walk through with furniture in every room\". Claude makes it as an artifact. No connector is needed.",
+      "**Step 2, a file you can edit [0:22]:** go to Customize, then Connectors, and connect Trimble SketchUp. Then ask Claude to \"turn this floor plan into a SketchUp model I can open and edit\". See the SketchUp card.",
+      "**Step 3, realistic pictures [0:31]:** connect Higgsfield, then ask for \"a photorealistic render of the living room and a video walking through the whole house\". See the Higgsfield card.",
+      "**Her result [0:39]:** the walkthrough has Walk and Overview buttons and shows the same size and room count as her plan. Her verdict is that she's \"not an architect, but that looks pretty\" good.",
+      "She offers the prompts if you comment \"house\". You don't need to: all three are readable on screen and are in our Prompts section."
+     ],
+     "todos": [],
+     "prose": "From the video's captions and frames. She plays another creator's clip and tries each step on her own plan (2 bed, 1 bath, 1,507 sq ft)."
+    },
+    "context worth knowing": {
+     "items": [
+      "**The realistic render doesn't match her plan.** It shows a staircase going up, but her plan has one floor and no stairs. Treat this kind of picture as a mood image, not as a view of the real house.",
+      "**The SketchUp file is never shown.** You see \"Creating 2-Bed House.skp\", but not the finished model.",
+      "**It doesn't replace an architect.** The video opens with \"Claude just killed architects\". Nothing in it checks structure, building codes or measurements.",
+      "**Cost:** step 1 needs only Claude. SketchUp's free access covers up to 30 models. Higgsfield needs a paid plan, and each picture or video uses credits."
+     ],
+     "todos": [],
+     "prose": "Checked 2026-12-22. We did not run the steps ourselves."
+    },
+    "things to try": {
+     "items": [],
+     "todos": [
+      {
+       "done": false,
+       "text": "Draw a simple plan of one room with its measurements, and run step 1 only. Then compare the 3D room with your drawing."
+      }
+     ],
+     "prose": ""
+    },
+    "my notes / verdict": {
+     "items": [],
+     "todos": [],
+     "prose": ""
+    }
+   },
+   "link": "https://www.youtube.com/shorts/8ZFhKDqAoc0",
+   "creator": "ESHA | AI",
+   "creator_url": "https://www.youtube.com/@LaEshaAI",
+   "format": "YouTube Short (42s), posted 2026-12-21",
+   "added": "2026-12-22",
+   "status": "reviewed",
+   "label": "",
+   "level": "",
+   "cost": "",
+   "source": [],
+   "tags": [
+    "3d",
+    "artifacts",
+    "connectors",
+    "design",
+    "higgsfield",
+    "prompting",
+    "sketchup"
+   ]
+  },
+  {
    "file": "videos/2026-12-22_chinese-ai-master_change-one-word-github-link.md",
    "kind": "videos",
    "title": "Change one word in a GitHub link and the project draws itself (GitDiagram and Gitingest)",
@@ -1765,6 +1827,25 @@
    "notes": "Shopify CEO Tobi Lütke's prompt, as Chase AI quotes it [0:39] and [3:55]; \"Check the whole workflow\" is Chase's add-on from the screen. Telling the model the answer exists keeps it searching. It often comes back with \"couldn't find 10x, but here's 2x, 3x, 6x\", which is still a win. The \"friend\" is made up, so treat the claim as a push, not a fact, and test every change. Chase got up to 315x on one step of his video editor.",
    "source_title": "This NEW Prompting Technique Will Make You Better Than 99% of Claude Users (ambitious prompting: ask for 100x)",
    "source_link": "https://www.youtube.com/watch?v=bs5dZr_g2NU"
+  },
+  {
+   "file": "prompts/floor-plan-to-3d-house.md",
+   "title": "Floor plan to 3D house: walk through a plan from a photo",
+   "text": "Turn this into an interactive 3D model of the house that I can walk through with furniture in every room.\n\nUse the measurements written on the plan. Before you build, list the rooms and sizes you read, and tell me about anything you had to guess.",
+   "category": "design",
+   "rating": "untested",
+   "source": "videos/2026-12-22_esha-ai_floor-plan-to-3d-house.md",
+   "tags": [
+    "3d",
+    "artifacts",
+    "connectors",
+    "design",
+    "prompting"
+   ],
+   "use": "You have a floor plan, even a hand sketch, and want to see how the rooms feel. Attach a photo of the plan to the message first.",
+   "notes": "The first sentence is the prompt shown in the video [0:15]. The measurement lines were added for this library, because a wrong size is easy to miss in 3D. Two follow-up prompts from the video need connectors. With SketchUp connected: \"Now turn this floor plan into a SketchUp model I can open and edit\". With Higgsfield connected (paid): \"Now make a photorealistic render of the living room and a video walking through the whole house\". Check the render against your plan: the one in the video shows stairs that aren't in the plan.",
+   "source_title": "Claude turned my floor plan into a 3D house (SketchUp and Higgsfield connectors)",
+   "source_link": "https://www.youtube.com/shorts/8ZFhKDqAoc0"
   },
   {
    "file": "prompts/full-job-brief.md",
@@ -4415,7 +4496,7 @@
     "watch out": {
      "items": [],
      "todos": [],
-     "prose": "Credits cost money and video uses a lot of them. The \"HappyWan Director\" and \"credit-saving\" skills in the tutorial are the creator's own files from his description link, not Higgsfield or Anthropic. For a free, self-hosted alternative, see Open Generative AI (also in the library)."
+     "prose": "You need a paid Higgsfield plan to connect it to Claude, and every picture or video uses credits (checked 2026-12-22). Video uses a lot of them. Pictures of a real place can be wrong: in the floor plan video, the render shows stairs that aren't in the plan. The \"HappyWan Director\" and \"credit-saving\" skills in the tutorial are the creator's own files from his description link, not Higgsfield or Anthropic. For a free, self-hosted alternative, see Open Generative AI (also in the library)."
     },
     "things to try": {
      "items": [],
@@ -4441,6 +4522,10 @@
     {
      "title": "Make a short AI film (microdrama) with Claude, Higgsfield and HappyWan",
      "link": "https://www.youtube.com/watch?v=pVsfXKKm5xk"
+    },
+    {
+     "title": "Claude turned my floor plan into a 3D house (SketchUp and Higgsfield connectors)",
+     "link": "https://www.youtube.com/shorts/8ZFhKDqAoc0"
     }
    ],
    "tags": [
@@ -6744,6 +6829,69 @@
     "agents",
     "automation",
     "claude-code"
+   ]
+  },
+  {
+   "file": "tools/sketchup-connector.md",
+   "kind": "tools",
+   "title": "SketchUp connector (make 3D models you can edit)",
+   "sections": {
+    "what it is": {
+     "items": [],
+     "todos": [],
+     "prose": "A connector that lets Claude build a 3D model and give it to you as a SketchUp file (.skp). SketchUp is a 3D design app for buildings, rooms and furniture. You describe what you want, or attach a sketch, photo or floor plan. To set it up, go to Customize, then Connectors, find SketchUp, and select Connect. You need a free Trimble ID. Setup help: https://help.sketchup.com/en/sketchup-claude-connector"
+    },
+    "why it matters": {
+     "items": [],
+     "todos": [],
+     "prose": "A 3D model made as a Claude artifact is for looking at. This gives you a file you can open in SketchUp and change by hand, or pass to someone who works in SketchUp."
+    },
+    "watch out": {
+     "items": [
+      "Download each model before you finish. Models aren't kept between sessions.",
+      "Free access covers up to 30 models. After that you need a paid SketchUp plan.",
+      "It makes new files only. It can't open or change a SketchUp file you already have.",
+      "The preview in Claude is a still picture. Open the file in SketchUp to look around.",
+      "It makes shapes, not realistic pictures. The video uses Higgsfield for those.",
+      "Give exact measurements. Claude uses inches unless you ask for metric.",
+      "Details are from SketchUp's help page (checked 2026-12-22)."
+     ],
+     "todos": [],
+     "prose": ""
+    },
+    "things to try": {
+     "items": [],
+     "todos": [
+      {
+       "done": false,
+       "text": "Ask for one simple piece of furniture with exact measurements, then open the file in SketchUp and measure it."
+      }
+     ],
+     "prose": ""
+    }
+   },
+   "link": "https://claude.com/connectors/sketchup",
+   "creator": "",
+   "creator_url": "",
+   "format": "",
+   "added": "",
+   "status": "untried",
+   "label": "Official Claude connector (by Trimble SketchUp)",
+   "level": "",
+   "cost": "",
+   "source": [
+    {
+     "title": "Claude turned my floor plan into a 3D house (SketchUp and Higgsfield connectors)",
+     "link": "https://www.youtube.com/shorts/8ZFhKDqAoc0"
+    }
+   ],
+   "tags": [
+    "3d",
+    "connectors",
+    "design",
+    "mcp",
+    "sketchup",
+    "tools"
    ]
   },
   {
