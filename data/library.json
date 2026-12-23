@@ -10,7 +10,7 @@
       "**Step 1, a house you can walk through [0:11]:** add a photo of a floor plan to Claude and ask for \"an interactive 3D model of the house that I can walk through with furniture in every room\". Claude makes it as an artifact. No connector is needed.",
       "**Step 2, a file you can edit [0:22]:** go to Customize, then Connectors, and connect Trimble SketchUp. Then ask Claude to \"turn this floor plan into a SketchUp model I can open and edit\". See the SketchUp card.",
       "**Step 3, realistic pictures [0:31]:** connect Higgsfield, then ask for \"a photorealistic render of the living room and a video walking through the whole house\". See the Higgsfield card.",
-      "**Her result [0:39]:** the walkthrough has Walk and Overview buttons and shows the same size and room count as her plan. Her verdict is that she's \"not an architect, but that looks pretty\" good.",
+      "**Her result [0:39]:** the walkthrough has Walk and Overview buttons and shows the same size and room count as her plan. Her reaction as the video ends: \"I'm not an architect, but that looks pretty…\"",
       "She offers the prompts if you comment \"house\". You don't need to: all three are readable on screen and are in our Prompts section."
      ],
      "todos": [],
