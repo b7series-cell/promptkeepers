@@ -5587,28 +5587,56 @@
    "title": "Matt Pocock's skills (small skills for careful coding)",
    "sections": {
     "what it is": {
+     "items": [],
+     "todos": [],
+     "prose": "A pack of 27 small skills that developer Matt Pocock uses every day. Each one does one job. Most are for code, but five work for anything. Not sure which one to use? Type `/ask-matt` and describe your situation. Install in Claude Code: `claude plugin install mattpocock-skills@claude-plugins-official`. For the code skills, also run `/setup-matt-pocock-skills` once in each project. MIT license, ~356K stars, version 1.3.2 (2026-12-23)."
+    },
+    "skills for anything, not only code": {
      "items": [
-      "`/grill-me`: Claude asks you detailed questions about your plan before it starts. This one works for things that aren't code too.",
-      "`/grill-with-docs`: the same, and it also writes down the project's terms and decisions.",
-      "`/tdd`: Claude writes a failing test first, then the code that passes it.",
-      "`/diagnosing-bugs`: a step-by-step way to find a bug.",
-      "`/improve-codebase-architecture`: looks for parts of the code to clean up."
+      "`/grill-me`: Claude interviews you about a plan before any work starts. It asks numbered questions in rounds and gives its own answer to each, so you can just say yes. It doesn't act until you confirm.",
+      "`/wait-what`: type it when a reply makes no sense. Claude explains again in ASD-STE100 simple English, with the context you missed.",
+      "`/handoff`: writes a summary of the chat so a new session can continue.",
+      "`/teach`: Claude becomes a tutor. It saves short lessons, cheat sheets and your progress in a folder.",
+      "`/to-questionnaire`: writes questions for the one person who knows what you don't."
      ],
      "todos": [],
-     "prose": "The skills that developer Matt Pocock uses every day. Each one is small and does one job: Install in Claude Code: `claude plugin install mattpocock-skills@claude-plugins-official`. Then run `/setup-matt-pocock-skills` once in each project. MIT license, ~356K stars (2026-12-23)."
+     "prose": ""
+    },
+    "skills to build with code, in this order": {
+     "items": [
+      "`/grill-with-docs`: the same interview, and it also writes down the project's terms and decisions.",
+      "`/to-spec`: turns the chat into a written plan.",
+      "`/to-tickets`: splits a big plan into small tasks. For a small job, skip the plan and the tasks.",
+      "`/implement`: builds it with tests, commits it, then reviews the work and commits any fixes."
+     ],
+     "todos": [],
+     "prose": ""
+    },
+    "skills to fix or tidy code": {
+     "items": [
+      "`/diagnosing-bugs`: finds a way to make the bug show up every time, then fixes it.",
+      "`/code-review`: checks the changes against your code rules and against the plan.",
+      "`/improve-codebase-architecture`: shows which parts of the code to clean up."
+     ],
+     "todos": [],
+     "prose": ""
     },
     "why it matters": {
      "items": [],
      "todos": [],
-     "prose": "He says the most common failure is that the agent builds something you didn't mean. Questions first are a cheap way to catch that."
+     "prose": "He says the most common failure is that the agent builds something you didn't mean. Questions first are a cheap way to catch that. The skills are also short, so you can read one before you use it and change it to suit you."
     },
     "watch out": {
      "items": [
       "Install it as a plugin or with `npx skills`, not both. Both together give you every skill twice.",
-      "It overlaps with Superpowers and ECC. Use one of them at a time."
+      "`/to-spec` and `/to-tickets` post to your issue tracker, which is GitHub by default. Setup lets you choose local files instead.",
+      "`/handoff` saves to your computer's temporary folder. Move the file if you want to keep it.",
+      "`/implement-spec` runs several agents at once, so it can use a lot of your plan.",
+      "It overlaps with Superpowers and ECC. Use one of them at a time.",
+      "We read the instructions on GitHub. We didn't install the pack."
      ],
      "todos": [],
-     "prose": "Most of the pack is for people who write code. If you don't, try `/grill-me` only."
+     "prose": "You have to type most of these yourself. Claude starts only 11 of the 27 on its own, such as the bug and code review skills."
     },
     "things to try": {
      "items": [],
@@ -5616,6 +5644,14 @@
       {
        "done": false,
        "text": "Run `/grill-me` on a plan you already have, and see which questions you can't answer."
+      },
+      {
+       "done": false,
+       "text": "Type `/wait-what` the next time a reply loses you."
+      },
+      {
+       "done": false,
+       "text": "Run `/teach` in an empty folder on one Claude topic from this library."
       }
      ],
      "prose": ""
@@ -5638,16 +5674,22 @@
     {
      "title": "30 Top Claude Code Plugins On GitHub, Sorted By Job",
      "link": "https://www.youtube.com/shorts/k0M1zxQWLcA"
+    },
+    {
+     "title": "Added directly by Bryant (2026-12-23)",
+     "link": ""
     }
    ],
    "tags": [
     "claude-code",
     "coding",
+    "learning",
     "open-source",
     "planning",
     "plugins",
     "skills",
-    "tools"
+    "tools",
+    "writing"
    ]
   },
   {
@@ -7770,20 +7812,20 @@
     "watch out": {
      "items": [],
      "todos": [],
-     "prose": "Not built into Claude, and the video doesn't say where to get it. Several versions with this name exist from different authors. Read the SKILL.md before installing."
+     "prose": "Not built into Claude, and the video doesn't say where to get it. The link goes to Matt Pocock's version, which does the same job, but we can't confirm it's the one in the video. It comes with his skill pack (own card: Matt Pocock's skills)."
     },
     "things to try": {
      "items": [],
      "todos": [
       {
        "done": false,
-       "text": "Find a trusted version and read its instructions."
+       "text": "Read the instructions at the link, then run `/teach` in an empty folder on one Claude topic."
       }
      ],
      "prose": ""
     }
    },
-   "link": "",
+   "link": "https://github.com/mattpocock/skills/tree/main/skills/productivity/teach",
    "creator": "",
    "creator_url": "",
    "format": "",
