@@ -1,6 +1,69 @@
 {
  "sources": [
   {
+   "file": "videos/2026-12-23_samin-yasar_claude-virality-predictor.md",
+   "kind": "videos",
+   "title": "Claude can now predict how viral your reel may go (Higgsfield Virality Predictor)",
+   "sections": {
+    "key takeaways": {
+     "items": [
+      "**The idea [0:00]:** get a score for your reel before you post it, not after.",
+      "**The tool [0:06]:** the Virality Predictor from Higgsfield, connected to Claude Code. YouTube's automatic captions say \"HeyGen\", but the screen shows Higgsfield.",
+      "**What you give it [0:08]:** about 15 seconds of footage. It estimates how people may react, second by second.",
+      "**How to use it [0:20]:** make five to seven versions of your hook (the opening seconds). Run them all and get a score from 0 to 100 for each.",
+      "**His favorite part [0:26]:** a predicted retention graph, which shows where viewers may stop watching.",
+      "**The setup file isn't in the video.** He sends it if you message him the word \"SCORE\" on Instagram. You don't need it: the setup steps are on our tool card."
+     ],
+     "todos": [],
+     "prose": "From the video's captions and frames:"
+    },
+    "context worth knowing": {
+     "items": [
+      "**\"Completely free\" is only partly right.** Higgsfield's page says the predictor uses no credits, but you need a paid plan. There is also a daily limit. Older posts from its launch call it free.",
+      "**The brain scan claim isn't confirmed.** He says \"apparently\" it was trained on over a thousand hours of brain scans. Higgsfield's page doesn't say what it was trained on.",
+      "**No public accuracy test.** We found no published results that compare its scores with real views. Higgsfield calls it a beta and says the scores don't guarantee views.",
+      "**The GitHub page on screen [0:04] is a different tool.** It shows [123angmish/ai-virality-predictor](https://github.com/123angmish/ai-virality-predictor), a small open-source project. It isn't made by Higgsfield.",
+      "**The scores on screen are an animation.** The list of seven hooks isn't a recording of real results."
+     ],
+     "todos": [],
+     "prose": "Checked 2026-12-23. We did not run the tool ourselves."
+    },
+    "things to try": {
+     "items": [],
+     "todos": [
+      {
+       "done": false,
+       "text": "Score three reels you already posted. See if the order of the scores matches the order of their real views."
+      }
+     ],
+     "prose": ""
+    },
+    "my notes / verdict": {
+     "items": [],
+     "todos": [],
+     "prose": ""
+    }
+   },
+   "link": "https://www.youtube.com/shorts/bhTTTUDXY7k",
+   "creator": "Samin Yasar",
+   "creator_url": "https://www.youtube.com/@SaminYasar_",
+   "format": "YouTube Short (38s), posted 2026-12-20",
+   "added": "2026-12-23",
+   "status": "reviewed",
+   "label": "",
+   "level": "",
+   "cost": "",
+   "source": [],
+   "tags": [
+    "claude-code",
+    "connectors",
+    "higgsfield",
+    "marketing",
+    "mcp",
+    "video"
+   ]
+  },
+  {
    "file": "videos/2026-12-23_chinese-ai-master_four-chatgpt-photo-words.md",
    "kind": "videos",
    "title": "Drop any photo in ChatGPT, then type one of these 4 words (photo editing shorthands)",
@@ -1871,6 +1934,25 @@
    "notes": "Copied from the on-screen playbook in Corey Ganim's video (about 8:00). The sample does the selling; the email stays short.",
    "source_title": "I investigated 43 open-source GitHub repos that print $$$ (43 free repos, each with a service to sell)",
    "source_link": "https://www.youtube.com/watch?v=Vp_4em-d7SE"
+  },
+  {
+   "file": "prompts/compare-video-hooks.md",
+   "title": "Compare video hooks: score each opening before you post",
+   "text": "Here are several versions of the opening of the same short video:\n<file path or link for each version>\n\nRun each one through the Higgsfield Virality Predictor. Then:\n1. Make a table with the virality score, hook score and hold rate for each version.\n2. For each version, tell me where attention is predicted to drop, and what is on screen at that moment.\n3. Tell me which version to post, and one change to test next.\n\nUse only the numbers the tool gives you. If a clip fails or a number is missing, say so. If the scores are close, tell me it's a tie.",
+   "category": "video",
+   "rating": "untested",
+   "source": "videos/2026-12-23_samin-yasar_claude-virality-predictor.md",
+   "tags": [
+    "connectors",
+    "higgsfield",
+    "marketing",
+    "prompting",
+    "video"
+   ],
+   "use": "You have made a few openings for one Short, Reel or TikTok and can't decide which to post. Higgsfield must be connected to Claude first (paid plan). Keep each clip to 15 seconds or less.",
+   "notes": "The video describes this method but doesn't show a prompt, so this one was written for this library. He suggests five to seven versions. Start with two or three, because the tool has a daily limit. Change only the opening between versions. If you change everything, you can't tell what made the score move.",
+   "source_title": "Claude can now predict how viral your reel may go (Higgsfield Virality Predictor)",
+   "source_link": "https://www.youtube.com/shorts/bhTTTUDXY7k"
   },
   {
    "file": "prompts/cracked-engineer-friend.md",
@@ -4557,6 +4639,70 @@
    ]
   },
   {
+   "file": "tools/higgsfield-virality-predictor.md",
+   "kind": "tools",
+   "title": "Higgsfield Virality Predictor (score a short video before you post)",
+   "sections": {
+    "what it is": {
+     "items": [],
+     "todos": [],
+     "prose": "You give it a clip of up to 15 seconds. It gives back a virality score out of 100, a hook score (how strongly the opening gets attention), a hold rate (how well it keeps attention) and a brain heatmap. You can use it on the Higgsfield site or from Claude. To connect it in the Claude app, go to Customize, then Connectors, add a custom connector with the address `https://mcp.higgsfield.ai/mcp`, and sign in to Higgsfield. In Claude Code, run `claude mcp add --transport http higgsfield https://mcp.higgsfield.ai/mcp`, then type `/mcp` to sign in."
+    },
+    "why it matters": {
+     "items": [],
+     "todos": [],
+     "prose": "You can compare several openings of the same video before you post one. Normally you only learn that a hook was weak after people have scrolled past it."
+    },
+    "watch out": {
+     "items": [
+      "You need a paid Higgsfield plan. The predictor itself uses no credits, but it has a daily limit, and a bigger plan doesn't raise it.",
+      "Clips can be up to 15 seconds and 200 MB. Trim longer videos first.",
+      "The score is a guess from a model. Higgsfield calls it a beta and doesn't promise views. We found no public accuracy test.",
+      "The heatmap is a prediction too. Nobody's brain was scanned while watching your clip.",
+      "You upload your video to Higgsfield. Read its terms before you send a client's unreleased work.",
+      "The GitHub project shown in the video, [123angmish/ai-virality-predictor](https://github.com/123angmish/ai-virality-predictor), is a different tool. It is open source (MIT license) and scores motion, cuts and sound. We haven't tested it.",
+      "Plan and limit details are from Higgsfield's page (checked 2026-12-23)."
+     ],
+     "todos": [],
+     "prose": ""
+    },
+    "things to try": {
+     "items": [],
+     "todos": [
+      {
+       "done": false,
+       "text": "Score three reels you already posted and compare the scores with their real views. If they don't match, don't trust it for new ones."
+      }
+     ],
+     "prose": ""
+    }
+   },
+   "link": "https://higgsfield.ai/apps/virality-predictor",
+   "creator": "",
+   "creator_url": "",
+   "format": "",
+   "added": "",
+   "status": "untried",
+   "label": "Feature of a paid web platform, works through the Higgsfield connector (MCP). Not a Claude skill",
+   "level": "",
+   "cost": "",
+   "source": [
+    {
+     "title": "Claude can now predict how viral your reel may go (Higgsfield Virality Predictor)",
+     "link": "https://www.youtube.com/shorts/bhTTTUDXY7k"
+    }
+   ],
+   "tags": [
+    "claude-code",
+    "connectors",
+    "higgsfield",
+    "marketing",
+    "mcp",
+    "tools",
+    "video"
+   ]
+  },
+  {
    "file": "tools/higgsfield.md",
    "kind": "tools",
    "title": "Higgsfield (AI video and image models, connects to Claude)",
@@ -4574,7 +4720,7 @@
     "watch out": {
      "items": [],
      "todos": [],
-     "prose": "You need a paid Higgsfield plan to connect it to Claude, and every picture or video uses credits (checked 2026-12-22). Video uses a lot of them. Pictures of a real place can be wrong: in the floor plan video, the render shows stairs that aren't in the plan. The \"HappyWan Director\" and \"credit-saving\" skills in the tutorial are the creator's own files from his description link, not Higgsfield or Anthropic. For a free, self-hosted alternative, see Open Generative AI (also in the library)."
+     "prose": "You need a paid Higgsfield plan to connect it to Claude, and every picture or video uses credits (checked 2026-12-22). Video uses a lot of them. Pictures of a real place can be wrong: in the floor plan video, the render shows stairs that aren't in the plan. The \"HappyWan Director\" and \"credit-saving\" skills in the tutorial are the creator's own files from his description link, not Higgsfield or Anthropic. For a free, self-hosted alternative, see Open Generative AI (also in the library). To score a short video before you post it, see the Higgsfield Virality Predictor card."
     },
     "things to try": {
      "items": [],
