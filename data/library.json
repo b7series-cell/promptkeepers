@@ -1,6 +1,70 @@
 {
  "sources": [
   {
+   "file": "videos/2026-12-23_esha-ai_sellbird-finds-customers.md",
+   "kind": "videos",
+   "title": "I let an AI agent find customers for my startup (Sellbird)",
+   "sections": {
+    "key takeaways": {
+     "items": [
+      "**The idea [0:00]:** a Claude agent whose only job is to get you new customers.",
+      "**The tool [0:04]:** Sellbird, a free and open-source project. The screen shows the repo: [ethanplusai/sellbird](https://github.com/ethanplusai/sellbird). You don't need to comment for the link.",
+      "**What you tell it [0:10]:** what you sell, and who your ideal customer is.",
+      "**The test [0:13]:** a new startup idea, a marketing agency for local plumbers.",
+      "**The setup [0:16]:** open the repo in Claude Code and type \"set up Sellbird for me\". The screen says it runs on a Claude Max plan with no API key.",
+      "**What you get [0:20]:** a dashboard that tracks everything. After a few minutes it shows 4 emails waiting for an OK.",
+      "**The emails [0:24]:** Claude writes a personal cold email to each person it finds. The one on screen mentions the plumber's Google ranking and review count.",
+      "**The verdict so far [0:28]:** good structure and fairly personal, but it sounds \"a little bit like AI writing\". The box ticked at the end is \"Inconclusive\". Updates are promised after three days and one week."
+     ],
+     "todos": [],
+     "prose": "From the video's captions and frames:"
+    },
+    "context worth knowing": {
+     "items": [
+      "**It got no customers in this video.** The video ends before any reply, so it shows the setup, not a result.",
+      "**\"Completely free\" is only partly right.** The code is free. You also need a paid Claude or ChatGPT plan, a mailbox to send from, and an address checker (one has a free tier).",
+      "**Nothing sends by itself at first.** Each email waits for your approval until you turn on autopilot.",
+      "**You are the sender.** Cold email laws apply to you, not to the tool. The rules change by country."
+     ],
+     "todos": [],
+     "prose": "Checked 2026-12-23 against Sellbird's own documentation. We did not run it ourselves."
+    },
+    "things to try": {
+     "items": [],
+     "todos": [
+      {
+       "done": false,
+       "text": "Watch for the three-day and one-week updates on the channel, to see if anyone replied."
+      }
+     ],
+     "prose": ""
+    },
+    "my notes / verdict": {
+     "items": [],
+     "todos": [],
+     "prose": ""
+    }
+   },
+   "link": "https://www.youtube.com/shorts/KlB63IjyuYY",
+   "creator": "ESHA | AI",
+   "creator_url": "https://www.youtube.com/@LaEshaAI",
+   "format": "YouTube Short (39s), posted 2026-12-21",
+   "added": "2026-12-23",
+   "status": "reviewed",
+   "label": "",
+   "level": "",
+   "cost": "",
+   "source": [],
+   "tags": [
+    "agents",
+    "automation",
+    "claude-code",
+    "email",
+    "marketing",
+    "open-source"
+   ]
+  },
+  {
    "file": "videos/2026-12-23_samin-yasar_claude-virality-predictor.md",
    "kind": "videos",
    "title": "Claude can now predict how viral your reel may go (Higgsfield Virality Predictor)",
@@ -7053,6 +7117,78 @@
     "agents",
     "automation",
     "claude-code"
+   ]
+  },
+  {
+   "file": "tools/sellbird.md",
+   "kind": "tools",
+   "title": "Sellbird (AI agent that finds customers and writes cold email)",
+   "sections": {
+    "what it is": {
+     "items": [],
+     "todos": [],
+     "prose": "An app that runs on your own computer and does the steps of cold email. It finds businesses that fit your customer, reads their websites, finds the person who decides, checks the email address, writes a short personal email and drafts answers to replies. It was called Harvey before. It isn't a skill. It's a separate Python program that uses your Claude plan (through Claude Code) or your ChatGPT plan (through Codex) to think. You watch it in a dashboard in your browser. To set it up, run these lines in a terminal: `git clone https://github.com/ethanplusai/sellbird.git` `cd sellbird` `claude` Then type: `set up Sellbird for me`. Claude installs what is missing and asks about your product."
+    },
+    "why it matters": {
+     "items": [],
+     "todos": [],
+     "prose": "It covers the whole job, from an empty list to a reply, with no separate AI bill. By default, each email waits for your approval and shows why that person was picked. You can also stop early and export only the list of businesses."
+    },
+    "watch out": {
+     "items": [
+      "**The app is free, but the setup isn't.** You need Claude Pro or Max (or a ChatGPT plan with Codex) and a mailbox. The project estimates about $7 a month for Google Workspace.",
+      "**You need an address checker.** Without one, the addresses it finds are guesses and it never sends to them. The project suggests Reoon, which has a free tier.",
+      "**Use a separate sending domain and warm up the mailbox first.** The project recommends both. Its TrulyInbox warmup links are affiliate links.",
+      "**You are the legal sender.** US law needs a postal address and a way to opt out. Some countries, such as Germany, want consent first, even for business email.",
+      "**Check each claim before you approve.** Its own docs warn that an automated read of a website can be wrong, for example about missing online booking.",
+      "**Leave autopilot off until you trust it.** Autopilot sends emails without asking you.",
+      "To find people who already posted about a problem, see [Lead Finder](https://github.com/maverickmaltin/lead-finder) (own card). It only reads, and you send each message yourself.",
+      "Needs Python 3.11 or newer. AGPL-3.0 license, about 12,200 stars, updated 2026-12-21 (checked 2026-12-23)."
+     ],
+     "todos": [],
+     "prose": ""
+    },
+    "things to try": {
+     "items": [],
+     "todos": [
+      {
+       "done": false,
+       "text": "Set it up for one small product and stop at the list. Check ten businesses by hand before you write to anyone."
+      },
+      {
+       "done": false,
+       "text": "Ask Claude Code to review the waiting drafts and check each claim against the business's website."
+      },
+      {
+       "done": false,
+       "text": "Rewrite one draft in your own words, then compare it with the original."
+      }
+     ],
+     "prose": ""
+    }
+   },
+   "link": "https://github.com/ethanplusai/sellbird",
+   "creator": "",
+   "creator_url": "",
+   "format": "",
+   "added": "",
+   "status": "untried",
+   "label": "Open-source app (runs through Claude Code)",
+   "level": "",
+   "cost": "",
+   "source": [
+    {
+     "title": "I let an AI agent find customers for my startup (Sellbird)",
+     "link": "https://www.youtube.com/shorts/KlB63IjyuYY"
+    }
+   ],
+   "tags": [
+    "agents",
+    "automation",
+    "claude-code",
+    "email",
+    "marketing",
+    "open-source"
    ]
   },
   {
