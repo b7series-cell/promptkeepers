@@ -1,0 +1,1 @@
+import{a}from"./chunk-Y2FU5BX7.js";import{c as s}from"./chunk-5TBO732O.js";var r=s(a(),1),i=({children:t,customStyle:e})=>(0,r.jsx)("pre",{style:{whiteSpace:"pre-wrap",margin:0,padding:16,...e},children:t});i.registerLanguage=()=>{};var g={},n={};export{i as a,g as b,n as c};

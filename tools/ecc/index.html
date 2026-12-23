@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../assets/examples.css">
 </head>
 <body class="docpage cardpage sec-tools">
 <!-- pk-topbar --><div class="topbar"><div class="container tb"><a class="brand" href="../../"><b>Prompt Keepers</b><span>Claude learning library</span></a><nav class="menu" aria-label="Site"><a href="../../" aria-current=page>Library</a><a href="../../guide/">Guide</a><a href="../../blog/">Blog</a><a href="../../notes/">Notes</a><a href="../../about/">About</a><button class="theme-btn tbtheme" type="button" aria-label="Switch to the dark theme"></button></nav></div></div><!-- /pk-topbar -->
@@ -25,18 +26,56 @@
  <p class="nmeta postmeta"><span class="tag">Community plugin bundle for Claude Code (skills, agents, hooks and memory)</span> <a class="btn" href="https://github.com/affaan-m/ECC" target="_blank" rel="noopener">Open</a></p>
 <!-- pk-card-actions --><div class="card-actions"><button class="card-act card-share-btn" type="button" aria-haspopup="dialog" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 14.5V3M7.8 7.2L12 3l4.2 4.2M8.5 10.5H6v10h12v-10h-2.5"/></svg><span>Share pane</span></button><button class="card-act card-star-btn" type="button" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.4l2.65 5.37 5.93.86-4.29 4.18 1.01 5.9L12 16.92l-5.3 2.79 1.01-5.9-4.29-4.18 5.93-.86z"/></svg><span>Star</span></button></div><!-- /pk-card-actions -->
 </div></header>
-<div class="cardhero container"><svg class="ch" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="ECC, or Everything Claude Code (a full setup in one…"><style>.ch .o{fill:none;stroke:#1b1a19;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}.ch .f{fill:#1b1a19}
-.ch *{transform-box:fill-box}.ch .spin{transform-origin:center;animation:sp 9s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
-.ch .pulse{transform-origin:center;animation:pu 2.4s ease-in-out infinite}@keyframes pu{50%{transform:scale(1.18)}}
-.ch .bar{transform-origin:left;animation:ba 6s linear infinite}@keyframes ba{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.ch .typ1{animation:t1 5s steps(12) infinite}.ch .typ2{animation:t2 5s steps(8) infinite}.ch .caret{animation:ca 5s infinite}
-@keyframes t1{0%{width:0}30%,100%{width:120px}}@keyframes t2{0%,30%{width:0}55%,100%{width:80px}}@keyframes ca{0%,30%{transform:translateX(0)}55%,100%{transform:translateX(82px)}}
-.ch .hop{animation:ho 4s ease-in-out infinite}@keyframes ho{0%,15%{transform:translate(0,0)}33%,48%{transform:translate(58px,-40px)}66%,85%{transform:translate(116px,-80px)}100%{transform:translate(0,0)}}
-.ch .tick{stroke-dasharray:90;stroke-dashoffset:90;animation:tk 4.5s infinite}.ch .t2{animation-delay:.6s}.ch .t3{animation-delay:1.2s}@keyframes tk{15%,80%{stroke-dashoffset:0}95%,100%{stroke-dashoffset:90}}
-.ch .link{stroke-dasharray:380;animation:li 5s ease-in-out infinite}@keyframes li{0%{stroke-dashoffset:380}40%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:380}}
-.ch .n1,.ch .n2,.ch .n3{transform-origin:center;animation:pu 2.5s ease-in-out infinite}.ch .n2{animation-delay:.4s}.ch .n3{animation-delay:.8s}
-.ch .drift{animation:dr 12s ease-in-out infinite alternate}@keyframes dr{to{transform:translate(-40px,14px) rotate(-4deg)}}
-@media (prefers-reduced-motion:reduce){.ch *{animation:none!important}.ch .typ1{width:120px}.ch .typ2{width:80px}.ch .tick{stroke-dashoffset:0}}</style><rect width="1200" height="300" fill="var(--series)"/><g class="drift" opacity=".18"><rect x="760" y="30" width="300" height="200" rx="8" fill="#fff" transform="rotate(8 900 130)"/><rect x="820" y="80" width="300" height="200" rx="8" fill="#fff" transform="rotate(-6 970 180)"/></g><g transform="translate(940 50)"><g class="ic"><g class="spin"><circle cx="100" cy="100" r="42" class="o"/><path d="M100 40v-20M100 180v-20M40 100h-20M180 100h-20M58 58l-14-14M156 156l-14-14M58 142l-14 14M156 44l-14 14" class="o"/></g><circle cx="100" cy="100" r="14" class="f"/></g></g><text x="60" y="110" font-family="Cabin,system-ui,sans-serif" font-weight="700" font-size="22" letter-spacing="3" fill="#1b1a19">TOOLS</text><text x="60" y="180" font-family="Cabin Condensed,Cabin,system-ui,sans-serif" font-weight="700" font-size="56" fill="#1b1a19"></text></svg></div>
+<section class="exs container" aria-labelledby="useTitle">
+<h2 id="useTitle">What to use it for</h2>
+<p>Use it when you build software with Claude often and want the same steps each time.</p>
+<ul class="uses"><li><h3>Apps and scripts</h3><b>Yes, this is its main job</b><p>Plan, build, test and review.</p><a href="#plan">A plan that waits for your yes</a><a href="#review">A second look at new code</a></li><li><h3>Websites</h3><b>Yes</b><p>Skills for search, access for everyone, and safety.</p><a href="#pick-skills">Three skills for each kind of work</a></li><li><h3>Slides</h3><b>Yes</b><p>A deck that runs in the browser, for a class, a pitch or a meeting.</p><a href="#slides">Four slides for a town meeting</a></li><li><h3>Reports and dashboards</h3><b>Yes</b><p>Skills for dashboards, and for two reports that don’t agree.</p><a href="#plan">A plan that waits for your yes</a><a href="#pick-skills">Three skills for each kind of work</a></li><li><h3>Email</h3><b>Yes, not tried here</b><p>It can sort your mail and draft answers.</p><a href="#pick-skills">Three skills for each kind of work</a></li><li><h3>Videos</h3><b>Yes, not tried here</b><p>Skills for video from code, for cutting, and for posting.</p><a href="#pick-skills">Three skills for each kind of work</a></li></ul>
+</section>
+<section class="exs container" aria-labelledby="exsTitle">
+<h2 id="exsTitle">See what it can do</h2>
+<p>Two steps from its way of working, a slide deck, and a way to choose from its long list.</p>
+<section class="ex" id="plan" data-frame="../../assets/demos/ecc/plan.html">
+<p class="exfor">Apps and scripts</p>
+<h3>A plan that waits for your yes</h3>
+<p>A weekly email for Brightwire Electric, the made-up electrician. It says what it understood, the steps and the risks. It writes no code until you agree.</p>
+<p class="ask"><b>What you could ask</b>/plan Send my client a short email every Monday with last week’s calls, booked jobs and ad cost.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude wrote this plan, using the instructions of the /plan command. We didn’t install ECC.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="review" data-frame="../../assets/demos/ecc/review.html">
+<p class="exfor">Apps and scripts</p>
+<h3>A second look at new code</h3>
+<p>The email works in a normal week. The review asks what happens in a week with no jobs.</p>
+<p class="ask"><b>What you could ask</b>/code-review Check the weekly email before I turn it on.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude wrote this review, using the rules of ECC’s reviewer. We ran the two lines of code, and they do print $NaN and $Infinity.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="pick-skills" data-frame="../../assets/demos/ecc/pick-skills.html">
+<p class="exfor">Websites</p>
+<h3>Three skills for each kind of work</h3>
+<p>329 skills is a lot. Choose the kind of work you do and start with three.</p>
+<p class="ask"><b>What you could ask</b>Which three ECC skills fit the work I do? Tell me what each one is for.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">The skills are real. We chose them from ECC’s list and wrote the descriptions in simpler words.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="slides" data-frame="../../assets/demos/ecc/slides.html">
+<p class="exfor">Slides</p>
+<h3>Four slides for a town meeting</h3>
+<p>A neighborhood wants to share tools. The deck is one web page, so it opens in any browser.</p>
+<p class="ask"><b>What you could ask</b>Use frontend-slides to make 4 slides for a town meeting. We want to start a library where people borrow tools. Make it warm and easy to read from the back of the room.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this deck, using the rules of ECC’s frontend-slides skill.</p>
+<div class="exbar"></div>
+</section>
+</section>
+<section class="exs container" aria-labelledby="ideasTitle">
+<h2 id="ideasTitle">More ideas to try</h2>
+<p>Copy one, change the details, and see what you get.</p>
+<ul class="uses ideas"><li><h3>A name day or birthday app</h3><p class="idea">/plan An app that reminds me of birthdays a week early and suggests a gift under $30.</p></li><li><h3>Explain maths with a film</h3><p class="idea">Use manim-video to show why the angles of a triangle always add up to 180 degrees.</p></li><li><h3>Make a page everyone can use</h3><p class="idea">Use accessibility to check our library’s opening hours page with only the keyboard.</p></li><li><h3>Compare what others do</h3><p class="idea">Use market-research to compare five language schools in one city: prices, class size and free trials.</p></li><li><h3>Give a talk</h3><p class="idea">Use frontend-slides to turn my notes about beekeeping into 8 slides for beginners.</p></li></ul>
+</section>
 <div class="doc container">
 <main class="post cardbody">
 
@@ -64,8 +103,9 @@ const sync=()=>{const d=de.dataset.theme==='dark';bs.forEach(b=>{b.setAttribute(
 bs.forEach(b=>b.addEventListener('click',()=>{const n=de.dataset.theme==='dark'?'light':'dark';de.dataset.theme=n;try{localStorage.setItem('pk-theme',n)}catch(_){}sync()}));
 new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:['data-theme']});sync()}
 </script>
+<script src="../../assets/examples.js"></script>
 <!-- pk-card-js -->
-<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/ecc.md","kind":"tools","title":"ECC, or Everything Claude Code (a full setup in one install)","sections":{"what it is":{"items":[],"todos":[],"prose":"One large plugin that changes how Claude Code works: plan, test, build, review, check, remember. The README lists 72 agents and 329 skills, plus rules, memory between sessions and a scanner for unsafe settings. It was called Everything Claude Code, and the old link still works. MIT license, ~327K stars (2026-12-23). Install: `npx ecc-universal@2.2.3 setup`. On Windows PowerShell, use `npx.cmd` instead of `npx`. The setup asks where to install it and how strict it should be."},"why it matters":{"items":[],"todos":[],"prose":"You get a complete way of working without building it yourself. It is also a good place to see how agents, skills and hooks fit together."},"watch out":{"items":["It adds a lot to every session, and it is hard to tell which part helped.","For a lighter version without hooks: `npx ecc-universal@2.2.3 install --profile minimal --target claude`.","Install it only from affaan-m/ECC or the npm package `ecc-universal`. The README warns you to use official sources only.","The plugin is free. ECC Pro, for private repos on GitHub, starts at $19 per person a month.","Don't add it on top of Superpowers or Matt Pocock's skills. They all tell Claude how to work."],"todos":[],"prose":"It is very big and its hooks run by themselves. If you are new to Claude Code, start with one small skill."},"things to try":{"items":[],"todos":[{"done":false,"text":"Read the list of skills on GitHub and write down three you would really use. If you can't find three, skip it."}],"prose":""}},"link":"https://github.com/affaan-m/ECC","creator":"","creator_url":"","format":"","added":"","status":"untried","label":"Community plugin bundle for Claude Code (skills, agents, hooks and memory)","level":"","cost":"","source":[{"title":"7 Claude skills that gained the most GitHub stars in 30 days (Security Audit, Matt Pocock's skills, Ponytail, Impeccable, ECC, Anatomy, Hallmark)","link":"https://www.youtube.com/shorts/Pu0aY6GgaIA"},{"title":"30 Top Claude Code Plugins On GitHub, Sorted By Job","link":"https://www.youtube.com/shorts/k0M1zxQWLcA"}],"tags":["agents","claude-code","coding","memory","open-source","plugins","skills","tools"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/ecc/"}</script>
+<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/ecc.md","kind":"tools","title":"ECC, or Everything Claude Code (a full setup in one install)","sections":{"what it is":{"items":[],"todos":[],"prose":"One large plugin that changes how Claude Code works: plan, test, build, review, check, remember. The README lists 72 agents and 329 skills, plus rules, memory between sessions and a scanner for unsafe settings. It was called Everything Claude Code, and the old link still works. MIT license, ~327K stars (2026-12-23). Install: `npx ecc-universal@2.2.3 setup`. On Windows PowerShell, use `npx.cmd` instead of `npx`. The setup asks where to install it and how strict it should be."},"what to use it for":{"items":["**Apps and scripts: yes, this is its main job.** Plan, build, test and review.","**Websites: yes.** Skills for search, access for everyone, and safety.","**Slides: yes.** A deck that runs in the browser, for a class, a pitch or a meeting.","**Reports and dashboards: yes.** Skills for dashboards, and for two reports that don't agree.","**Email: yes, not tried here.** It can sort your mail and draft answers.","**Videos: yes, not tried here.** Skills for video from code, for cutting, and for posting."],"todos":[],"prose":"Use it when you build software with Claude often and want the same steps each time."},"why it matters":{"items":[],"todos":[],"prose":"You get a complete way of working without building it yourself. It is also a good place to see how agents, skills and hooks fit together."},"watch out":{"items":["It adds a lot to every session, and it is hard to tell which part helped.","For a lighter version without hooks: `npx ecc-universal@2.2.3 install --profile minimal --target claude`.","Install it only from affaan-m/ECC or the npm package `ecc-universal`. The README warns you to use official sources only.","The plugin is free. ECC Pro, for private repos on GitHub, starts at $19 per person a month.","Don't add it on top of Superpowers or Matt Pocock's skills. They all tell Claude how to work."],"todos":[],"prose":"It is very big and its hooks run by themselves. If you are new to Claude Code, start with one small skill."},"things to try":{"items":[],"todos":[{"done":false,"text":"Read the list of skills on GitHub and write down three you would really use. If you can't find three, skip it."}],"prose":""}},"link":"https://github.com/affaan-m/ECC","creator":"","creator_url":"","format":"","added":"","status":"untried","label":"Community plugin bundle for Claude Code (skills, agents, hooks and memory)","level":"","cost":"","source":[{"title":"7 Claude skills that gained the most GitHub stars in 30 days (Security Audit, Matt Pocock's skills, Ponytail, Impeccable, ECC, Anatomy, Hallmark)","link":"https://www.youtube.com/shorts/Pu0aY6GgaIA"},{"title":"30 Top Claude Code Plugins On GitHub, Sorted By Job","link":"https://www.youtube.com/shorts/k0M1zxQWLcA"}],"tags":["agents","claude-code","coding","memory","open-source","plugins","skills","tools"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/ecc/"}</script>
 <script src="../../assets/share.js"></script>
 <!-- /pk-card-js -->
 </body>

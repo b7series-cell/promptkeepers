@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>A tree house for two children</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>#stage{height:460px;border-radius:4px;overflow:hidden;background:var(--soft)}#stage canvas{display:block;cursor:grab}@media(max-width:560px){#stage{height:340px}}label{display:block;font-weight:600;margin-top:12px}output{float:right;font-weight:400}input{display:block;width:100%;height:44px;margin:0;accent-color:var(--blue)}</style>
+</head>
+<body>
+<main>
+<div id="stage"></div><div class="bar" style="margin:12px 0 0"><button id="left">Turn left</button><button id="right">Turn right</button></div>
+<div class="two" style="margin-top:8px"><label>Height of the floor<output id="uo"></output><input type="range" id="up" min="3" max="9" step="1" value="6"></label><p id="steps" class="say" role="status" style="align-self:center"></p></div>
+<script type="module" src="house.js"></script>
+</main>
+</body>
+</html>

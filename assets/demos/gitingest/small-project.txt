@@ -1,0 +1,136 @@
+Directory structure:
+└── pocketfix-prices/
+    ├── README.md
+    ├── package.json
+    ├── data/
+    │   └── prices.json
+    ├── public/
+    │   ├── app.js
+    │   └── index.html
+    ├── src/
+    │   ├── price.js
+    │   └── server.js
+    └── test/
+        └── price.test.js
+
+================================================
+FILE: README.md
+================================================
+# Pocket Fix prices
+
+The price finder on the Pocket Fix website. A customer picks a phone and a
+problem, and sees the price and the repair time.
+
+## Start it
+
+    npm install
+    npm start
+
+Then open http://localhost:3000.
+
+## Change a price
+
+Edit `data/prices.json`, then restart the app.
+
+
+
+================================================
+FILE: package.json
+================================================
+{
+  "name": "pocketfix-prices",
+  "private": true,
+  "type": "module",
+  "scripts": { "start": "node src/server.js", "test": "node --test" },
+  "dependencies": { "express": "^4.19.2" }
+}
+
+
+
+================================================
+FILE: data/prices.json
+================================================
+{
+  "Phone 14": { "screen": [149, 60], "battery": [79, 40] },
+  "Phone 15": { "screen": [189, 60], "battery": [89, 40] },
+  "Galaxy 24": { "screen": [209, 90], "battery": [85, 45] }
+}
+
+
+
+================================================
+FILE: public/app.js
+================================================
+const get = (id) => document.getElementById(id);
+
+async function show() {
+  const q = new URLSearchParams({ phone: get("phone").value, problem: get("problem").value });
+  const res = await fetch("/api/price?" + q);
+  const p = await res.json();
+  get("answer").textContent = res.ok ? `$${p.dollars}, about ${p.minutes} minutes` : p.error;
+}
+
+get("phone").onchange = get("problem").onchange = show;
+show();
+
+
+
+================================================
+FILE: public/index.html
+================================================
+<!doctype html>
+<title>Repair prices | Pocket Fix</title>
+<h1>What does it cost?</h1>
+<select id="phone"><option>Phone 14</option><option>Phone 15</option><option>Galaxy 24</option></select>
+<select id="problem"><option value="screen">Broken screen</option><option value="battery">Weak battery</option></select>
+<p id="answer"></p>
+<script type="module" src="app.js"></script>
+
+
+
+================================================
+FILE: src/price.js
+================================================
+import { readFileSync } from "node:fs";
+
+const prices = JSON.parse(readFileSync(new URL("../data/prices.json", import.meta.url)));
+
+export function findPrice(phone, problem) {
+  const row = prices[phone]?.[problem];
+  if (!row) return null;
+  const [dollars, minutes] = row;
+  return { phone, problem, dollars, minutes };
+}
+
+
+
+================================================
+FILE: src/server.js
+================================================
+import express from "express";
+import { findPrice } from "./price.js";
+
+const app = express();
+app.use(express.static("public"));
+
+app.get("/api/price", (req, res) => {
+  const price = findPrice(req.query.phone, req.query.problem);
+  if (!price) return res.status(404).json({ error: "Call us for a price." });
+  res.json(price);
+});
+
+app.listen(3000);
+
+
+
+================================================
+FILE: test/price.test.js
+================================================
+import test from "node:test";
+import assert from "node:assert/strict";
+import { findPrice } from "../src/price.js";
+
+test("finds a price", () => assert.equal(findPrice("Phone 15", "battery").dollars, 89));
+test("says nothing for a phone we do not fix", () => assert.equal(findPrice("Phone 3", "screen"), null));
+
+

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>An email that has to pass a check</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>article{padding:18px 20px;border:1px solid var(--line);border-radius:4px}article p{margin-top:10px}article h3{margin-top:4px}</style>
+</head>
+<body>
+<main>
+<div class="bar" data-tabs><button data-show="bad">A typical AI email</button><button data-show="good">A Sellbird email</button></div>
+<div id="bad" class="two"><article><p class="muted">To: dana@example.com</p><h3>Quick question about supercharging Maple Dental's growth!</h3><p>Hi Dana,</p><p>I hope this finds you well! I'm reaching out because we help businesses like yours unlock next-level growth — with seamless, cutting-edge electrical solutions.</p><p>Would you be open to a quick chat? Are you the right person to talk to? You can book here: https://example.com/a or see our work: https://example.com/b</p><p>Best,<br>{{first_name}}</p></article>
+<div><p><span class="tag stop">Stopped. It can’t be sent.</span></p><h3 style="margin-top:16px">It must not go out</h3><ul style="margin-top:8px"><li>The name was never filled in: <code>{{first_name}}</code></li><li>It says “I hope this finds you well”, a phrase that spam filters know.</li><li>It has 2 links. The limit is 1.</li></ul><h3 style="margin-top:16px">It must be written again</h3><ul style="margin-top:8px"><li>A dash between words, and an exclamation mark.</li><li>It sounds like AI: “reaching out because”, “quick question”.</li><li>It asks two questions. Keep one.</li><li>It opens with “I”. Open with them.</li><li>The subject has 7 words. Keep it to 2 to 5.</li></ul></div></div>
+<div id="good" hidden class="two"><article><p class="muted">To: dana@example.com</p><h3>parking lot lights</h3><p>Hi Dana,</p><p>Your site asks patients to park in front after dusk, because the back lot has no lights. You close at 6, so in winter half of your parking is gone every evening.</p><p>We fix outdoor lights for clinics. Want a free price for yours this week?</p></article>
+<div><p><span class="tag go">Passed every check</span></p><ul style="margin-top:16px"><li>48 words. The limit is 60.</li><li>It opens with something true about them.</li><li>One question, and it is easy to answer.</li><li>No links.</li></ul><p style="margin-top:16px">It still waits for you. Nothing goes out until you approve it. Sellbird also adds your address and a way to say no.</p></div></div>
+</main>
+</body>
+</html>

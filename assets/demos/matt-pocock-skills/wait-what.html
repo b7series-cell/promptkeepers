@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The same answer, in plain words</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+</head>
+<body>
+<main>
+<div class="two"><div><h2>The first answer</h2><p style="margin-top:12px">The webhook handler isn’t idempotent, so when the provider retries on a 5xx you get duplicate inserts downstream. I’d add a dedupe key on the event ID and make the upsert transactional, then backfill the affected rows once the constraint is live.</p></div>
+<div><h2>After /wait-what</h2><div style="margin-top:12px" class="stack"><p><b>Where we are.</b> We are looking for the reason some calls show twice in the Brightwire report.</p><p><b>The problem.</b> The phone company tells our app about each call. If our app is slow, the phone company sends the same call again. Our app then saves it two times.</p><p><b>The fix.</b> Each call has a number. The app will check that number first. If the call is already saved, the app will skip it.</p><p><b>What happens next.</b> I add the check. Then I remove the calls that are in the report twice.</p></div></div></div>
+</main>
+</body>
+</html>

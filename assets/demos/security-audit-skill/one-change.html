@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Check one change before it goes live</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>.sum{padding:16px 18px;margin-bottom:22px;border-radius:4px;background:var(--stop-soft)}
+.f+.f{margin-top:24px;padding-top:22px;border-top:1px solid var(--line)}.f h3{margin-top:8px;font-size:20px}
+dl{margin:12px 0 0}dt{font-weight:700}dd{margin:0 0 10px}
+.code{align-self:start;white-space:pre;font-size:13px;padding:14px 0}.code .l{display:block;padding-right:14px;width:max-content;min-width:100%}.code i{display:inline-block;width:40px;padding-right:12px;text-align:right;color:var(--muted);font-style:normal}.l.f1,.l.f2{background:var(--stop-soft);font-weight:700}
+.two>*{min-width:0}</style>
+</head>
+<body>
+<main>
+<div class="sum"><h2>2 problems. Don’t put this live yet.</h2><p>The change adds a job page, photos and a search. The search is safe.</p></div>
+<div class="two">
+<div><section class="f" id="f1"><p><span class="tag stop">High</span> <span class="muted">src/photos.js, line 14</span></p><h3>Any signed-in customer can open any file on the server</h3><dl><dt>Who can do it</dt><dd>A signed-in customer.</dd><dt>How</dt><dd>They change the file name in the web address to <code>../../etc/hostname</code>. The app leaves the photo folder and sends the file.</dd><dt>What they get</dt><dd>Settings, passwords, and photos of other people’s homes.</dd><dt>The fix</dt><dd>Look up the photo by its number and by the customer. Then send it with <code>root: "/data/photos"</code>, so the app can’t leave that folder.</dd></dl></section>
+<section class="f" id="f2"><p><span class="tag stop">High</span> <span class="muted">src/photos.js, line 7</span></p><h3>A customer can read another customer’s job</h3><dl><dt>Who can do it</dt><dd>A signed-in customer.</dd><dt>How</dt><dd>They change the job number in the web address. The app looks for the number only.</dd><dt>What they get</dt><dd>Names, addresses and job details of other customers.</dd><dt>The fix</dt><dd>Add <code>and customer_id = $2</code> to the question the app asks the database. The job list already does this.</dd></dl></section></div>
+<pre class="code" tabindex="0"><span class="l"><i>1</i>import path from "node:path";</span><span class="l"><i>2</i>import { app } from "./app.js";</span><span class="l"><i>3</i>import { db } from "./db.js";</span><span class="l"><i>4</i> </span><span class="l"><i>5</i>// One job with its address and its photos</span><span class="l"><i>6</i>app.get("/jobs/:id", async (req, res) =&gt; {</span><span class="l f2"><i>7</i>  const { rows } = await db.query("select * from jobs where id = $1", [req.params.id]);</span><span class="l"><i>8</i>  if (!rows[0]) return res.sendStatus(404);</span><span class="l"><i>9</i>  res.json(rows[0]);</span><span class="l"><i>10</i>});</span><span class="l"><i>11</i> </span><span class="l"><i>12</i>// Open one photo</span><span class="l"><i>13</i>app.get("/photos", (req, res) =&gt; {</span><span class="l f1"><i>14</i>  res.sendFile(path.join("/data/photos", req.query.file));</span><span class="l"><i>15</i>});</span><span class="l"><i>16</i> </span><span class="l"><i>17</i>// Find a job by street name</span><span class="l"><i>18</i>app.get("/search", async (req, res) =&gt; {</span><span class="l"><i>19</i>  const { rows } = await db.query(</span><span class="l"><i>20</i>    "select * from jobs where customer_id = $1 and street ilike $2 limit 50",</span><span class="l"><i>21</i>    [req.user.id, `%${req.query.street}%`]</span><span class="l"><i>22</i>  );</span><span class="l"><i>23</i>  res.json(rows);</span><span class="l"><i>24</i>});</span></pre></div>
+</main>
+</body>
+</html>

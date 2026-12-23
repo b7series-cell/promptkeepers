@@ -1,0 +1,72 @@
+Bundled license information:
+
+lucide-react/dist/esm/shared/src/utils.js:
+lucide-react/dist/esm/defaultAttributes.js:
+lucide-react/dist/esm/Icon.js:
+lucide-react/dist/esm/createLucideIcon.js:
+lucide-react/dist/esm/icons/arrow-left.js:
+lucide-react/dist/esm/icons/arrow-up.js:
+lucide-react/dist/esm/icons/boxes.js:
+lucide-react/dist/esm/icons/calendar-days.js:
+lucide-react/dist/esm/icons/check-check.js:
+lucide-react/dist/esm/icons/check.js:
+lucide-react/dist/esm/icons/chevron-down.js:
+lucide-react/dist/esm/icons/chevron-left.js:
+lucide-react/dist/esm/icons/chevron-right.js:
+lucide-react/dist/esm/icons/chevron-up.js:
+lucide-react/dist/esm/icons/circle-alert.js:
+lucide-react/dist/esm/icons/clock.js:
+lucide-react/dist/esm/icons/copy.js:
+lucide-react/dist/esm/icons/ellipsis.js:
+lucide-react/dist/esm/icons/globe.js:
+lucide-react/dist/esm/icons/info.js:
+lucide-react/dist/esm/icons/lightbulb.js:
+lucide-react/dist/esm/icons/link.js:
+lucide-react/dist/esm/icons/list.js:
+lucide-react/dist/esm/icons/loader-circle.js:
+lucide-react/dist/esm/icons/message-circle.js:
+lucide-react/dist/esm/icons/message-square.js:
+lucide-react/dist/esm/icons/moon.js:
+lucide-react/dist/esm/icons/panel-left.js:
+lucide-react/dist/esm/icons/pencil.js:
+lucide-react/dist/esm/icons/rocket.js:
+lucide-react/dist/esm/icons/rotate-ccw.js:
+lucide-react/dist/esm/icons/search.js:
+lucide-react/dist/esm/icons/share-2.js:
+lucide-react/dist/esm/icons/square-pen.js:
+lucide-react/dist/esm/icons/square.js:
+lucide-react/dist/esm/icons/sun.js:
+lucide-react/dist/esm/icons/trash-2.js:
+lucide-react/dist/esm/icons/type.js:
+lucide-react/dist/esm/icons/x.js:
+lucide-react/dist/esm/lucide-react.js:
+  /**
+   * @license lucide-react v0.562.0 - ISC
+   *
+   * This source code is licensed under the ISC license.
+   * See the LICENSE file in the root directory of this source tree.
+   */
+
+@tanstack/table-core/build/lib/index.mjs:
+  /**
+     * table-core
+     *
+     * Copyright (c) TanStack
+     *
+     * This source code is licensed under the MIT license found in the
+     * LICENSE.md file in the root directory of this source tree.
+     *
+     * @license MIT
+     */
+
+@tanstack/react-table/build/lib/index.mjs:
+  /**
+     * react-table
+     *
+     * Copyright (c) TanStack
+     *
+     * This source code is licensed under the MIT license found in the
+     * LICENSE.md file in the root directory of this source tree.
+     *
+     * @license MIT
+     */

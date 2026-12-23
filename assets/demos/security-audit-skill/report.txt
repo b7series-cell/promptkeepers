@@ -1,0 +1,29 @@
+### Security review of this change: 2 blocking findings
+
+**HIGH: Any signed-in customer can open any file on the server**  
+`src/photos.js:14` · confidence high · introduced · path-traversal · CWE-22
+
+- Attacker: A signed-in customer. They control the file name in the web address.
+- Path: GET /photos?file=../../etc/hostname \(src/photos.js:13\) -&gt; path.join removes the ../ steps and leaves the photo folder \(src/photos.js:14\) -&gt; res.sendFile sends the file
+- Missing control: Nothing checks that the final path is still inside /data/photos, or that the photo belongs to this customer.
+- Impact: The customer can read files that the app can read, such as settings and passwords, and photos of other customers' homes.
+- Fix: Look up the photo in the database by its id and the customer's id, then call res.sendFile\(name, { root: "/data/photos" }\).
+
+**HIGH: A customer can read another customer's job**  
+`src/photos.js:7` · confidence high · introduced · broken-access-control · CWE-639
+
+- Attacker: A signed-in customer. They control the job number in the web address.
+- Path: GET /jobs/123 \(src/photos.js:6\) -&gt; the query looks for the job number only \(src/photos.js:7\) -&gt; the full job goes back \(src/photos.js:9\)
+- Missing control: The query doesn't check customer\_id. The job list in src/app.js:10 does.
+- Impact: By changing the number, a customer can read the names, addresses and job details of other customers.
+- Fix: Add "and customer\_id = $2" to the query with req.user.id. Let office staff skip that check by role.
+
+- Reviewer note: The search uses query parameters and checks customer\_id, so it isn't a finding.
+
+<details><summary>Suggested threat model updates</summary>
+
+- The change adds two surfaces: photo files on disk, and a search by street name.
+
+</details>
+
+<sub>Automated review of the diff. Gate: severity high, confidence medium. It does not replace human review.</sub>

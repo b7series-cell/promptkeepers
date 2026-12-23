@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>A big plan as small tasks</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>#list{list-style:none;padding:0;margin:14px 0 0}#list li{display:grid;grid-template-columns:28px 1fr auto;gap:2px 14px;padding:14px 0;margin:0;border-top:1px solid var(--line);align-items:start}#list input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--go)}#list label{font-weight:700;cursor:pointer}#list p{grid-column:2/-1}#list li.wait label,#list li.wait p{color:var(--muted)}
+@media(max-width:560px){#list .tag{grid-column:2;justify-self:start}}</style>
+</head>
+<body>
+<main>
+<p class="muted">Check a task when it is done. Tasks that wait for it open up.</p><ol id="list"></ol>
+</main>
+<script>
+const tasks = [["01", "A customer sees the price for one phone", "Pick “Phone 15” and “Weak battery”, and see $89 and 40 minutes.", []], ["02", "The page shows every phone and repair", "All the prices come from the price file. Anything else shows “Call us”.", ["01"]], ["03", "A customer books a time", "Pick a day and a time, leave a phone number, and see “Booked”.", ["01"]], ["04", "The shop gets a text for each booking", "The text has the name, the phone, the repair and the time.", ["03"]], ["05", "A time that is taken disappears", "Two people can’t book 10:00 on the same day.", ["03"]]];
+const done = new Set();
+const list = document.getElementById("list");
+const rows = tasks.map(([id, title, what, needs]) => {
+  const li = document.createElement("li");
+  const box = Object.assign(document.createElement("input"), { type: "checkbox", id: "t" + id });
+  const label = Object.assign(document.createElement("label"), { htmlFor: "t" + id, textContent: Number(id) + ". " + title });
+  const tag = document.createElement("span");
+  const p = Object.assign(document.createElement("p"), { textContent: what });
+  li.append(box, label, tag, p);
+  list.append(li);
+  box.addEventListener("change", () => {
+    box.checked ? done.add(id) : done.delete(id);
+    draw();
+  });
+  return { id, needs, li, box, tag };
+});
+function draw() {
+  for (const r of rows) {
+    const left = r.needs.filter((x) => !done.has(x));
+    if (left.length) done.delete(r.id);
+    r.box.checked = done.has(r.id);
+    r.box.disabled = left.length > 0;
+    r.li.classList.toggle("wait", left.length > 0);
+    r.tag.className = "tag " + (r.box.checked ? "" : left.length ? "warn" : "go");
+    r.tag.textContent = r.box.checked ? "Done" : left.length ? "Waits for task " + left.map(Number).join(", ") : "Can start now";
+  }
+}
+draw();
+</script>
+</body>
+</html>

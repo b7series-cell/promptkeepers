@@ -1,0 +1,18 @@
+{
+  "name": "promptkeepers-openui-demo",
+  "private": true,
+  "type": "module",
+  "description": "Builds assets/openui/dist, the OpenUI renderer used by the examples on tools/openui/. Run: npm install && npm run build",
+  "scripts": {
+    "build": "rm -rf ../../assets/openui/dist && esbuild src/frame.jsx src/ui.css --bundle --loader:.woff2=empty --loader:.woff=empty --loader:.ttf=empty --metafile=meta.json --alias:lucide-react/dynamicIconImports.mjs=./src/no-icons.js --alias:react-syntax-highlighter/dist/cjs/styles/prism/index.js=./src/plain-code.jsx --alias:react-syntax-highlighter=./src/plain-code.jsx --splitting --format=esm --minify --jsx=automatic --target=es2022 --define:process.env.NODE_ENV='\"production\"' --legal-comments=linked --outdir=../../assets/openui/dist"
+  },
+  "dependencies": {
+    "@openuidev/dashboard-library": "1.2.1",
+    "@openuidev/react-email": "0.4.0",
+    "@openuidev/react-lang": "1.4.2",
+    "@openuidev/react-ui": "0.20.8",
+    "esbuild": "^0.25.12",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}

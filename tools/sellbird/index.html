@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../assets/examples.css">
 </head>
 <body class="docpage cardpage sec-tools">
 <!-- pk-topbar --><div class="topbar"><div class="container tb"><a class="brand" href="../../"><b>Prompt Keepers</b><span>Claude learning library</span></a><nav class="menu" aria-label="Site"><a href="../../" aria-current=page>Library</a><a href="../../guide/">Guide</a><a href="../../blog/">Blog</a><a href="../../notes/">Notes</a><a href="../../about/">About</a><button class="theme-btn tbtheme" type="button" aria-label="Switch to the dark theme"></button></nav></div></div><!-- /pk-topbar -->
@@ -25,18 +26,56 @@
  <p class="nmeta postmeta"><span class="tag">Open-source app (runs through Claude Code)</span> <a class="btn" href="https://github.com/ethanplusai/sellbird" target="_blank" rel="noopener">Open</a></p>
 <!-- pk-card-actions --><div class="card-actions"><button class="card-act card-share-btn" type="button" aria-haspopup="dialog" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 14.5V3M7.8 7.2L12 3l4.2 4.2M8.5 10.5H6v10h12v-10h-2.5"/></svg><span>Share pane</span></button><button class="card-act card-star-btn" type="button" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.4l2.65 5.37 5.93.86-4.29 4.18 1.01 5.9L12 16.92l-5.3 2.79 1.01-5.9-4.29-4.18 5.93-.86z"/></svg><span>Star</span></button></div><!-- /pk-card-actions -->
 </div></header>
-<div class="cardhero container"><svg class="ch" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Sellbird (AI agent that finds customers and writes cold…"><style>.ch .o{fill:none;stroke:#1b1a19;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}.ch .f{fill:#1b1a19}
-.ch *{transform-box:fill-box}.ch .spin{transform-origin:center;animation:sp 9s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
-.ch .pulse{transform-origin:center;animation:pu 2.4s ease-in-out infinite}@keyframes pu{50%{transform:scale(1.18)}}
-.ch .bar{transform-origin:left;animation:ba 6s linear infinite}@keyframes ba{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.ch .typ1{animation:t1 5s steps(12) infinite}.ch .typ2{animation:t2 5s steps(8) infinite}.ch .caret{animation:ca 5s infinite}
-@keyframes t1{0%{width:0}30%,100%{width:120px}}@keyframes t2{0%,30%{width:0}55%,100%{width:80px}}@keyframes ca{0%,30%{transform:translateX(0)}55%,100%{transform:translateX(82px)}}
-.ch .hop{animation:ho 4s ease-in-out infinite}@keyframes ho{0%,15%{transform:translate(0,0)}33%,48%{transform:translate(58px,-40px)}66%,85%{transform:translate(116px,-80px)}100%{transform:translate(0,0)}}
-.ch .tick{stroke-dasharray:90;stroke-dashoffset:90;animation:tk 4.5s infinite}.ch .t2{animation-delay:.6s}.ch .t3{animation-delay:1.2s}@keyframes tk{15%,80%{stroke-dashoffset:0}95%,100%{stroke-dashoffset:90}}
-.ch .link{stroke-dasharray:380;animation:li 5s ease-in-out infinite}@keyframes li{0%{stroke-dashoffset:380}40%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:380}}
-.ch .n1,.ch .n2,.ch .n3{transform-origin:center;animation:pu 2.5s ease-in-out infinite}.ch .n2{animation-delay:.4s}.ch .n3{animation-delay:.8s}
-.ch .drift{animation:dr 12s ease-in-out infinite alternate}@keyframes dr{to{transform:translate(-40px,14px) rotate(-4deg)}}
-@media (prefers-reduced-motion:reduce){.ch *{animation:none!important}.ch .typ1{width:120px}.ch .typ2{width:80px}.ch .tick{stroke-dashoffset:0}}</style><rect width="1200" height="300" fill="var(--series)"/><g class="drift" opacity=".18"><rect x="760" y="30" width="300" height="200" rx="8" fill="#fff" transform="rotate(8 900 130)"/><rect x="820" y="80" width="300" height="200" rx="8" fill="#fff" transform="rotate(-6 970 180)"/></g><g transform="translate(940 50)"><g class="ic"><g class="spin"><circle cx="100" cy="100" r="42" class="o"/><path d="M100 40v-20M100 180v-20M40 100h-20M180 100h-20M58 58l-14-14M156 156l-14-14M58 142l-14 14M156 44l-14 14" class="o"/></g><circle cx="100" cy="100" r="14" class="f"/></g></g><text x="60" y="110" font-family="Cabin,system-ui,sans-serif" font-weight="700" font-size="22" letter-spacing="3" fill="#1b1a19">TOOLS</text><text x="60" y="180" font-family="Cabin Condensed,Cabin,system-ui,sans-serif" font-weight="700" font-size="56" fill="#1b1a19"></text></svg></div>
+<section class="exs container" aria-labelledby="useTitle">
+<h2 id="useTitle">What to use it for</h2>
+<p>Use it when you sell to other businesses and need to find and write to them.</p>
+<ul class="uses"><li><h3>Email</h3><b>Yes, this is its main job</b><p>First emails to new businesses, two follow-ups, and answers.</p><a href="#draft-check">An email that has to pass a check</a><a href="#replies">What it does with each answer</a><a href="#other-sellers">Three other people who sell</a></li><li><h3>Lists of businesses</h3><b>Yes</b><p>You can stop after the list and never send an email.</p><a href="#list">A list of people worth writing to</a></li><li><h3>Website sales</h3><b>Yes</b><p>It can look for businesses that lack something you offer. Check each one yourself.</p><a href="#list">A list of people worth writing to</a></li><li><h3>Phone and social media</h3><b>Partly, not tried here</b><p>It has guides for LinkedIn and social posts, and it can use text messages.</p></li><li><h3>Websites and videos</h3><b>No</b><p>It writes to people. It doesn’t build pages or video.</p></li></ul>
+</section>
+<section class="exs container" aria-labelledby="exsTitle">
+<h2 id="exsTitle">See what it can do</h2>
+<p>One made-up job from start to end: an electrician wants to sell outdoor lights to clinics. Then three other sellers. All businesses and people are made up.</p>
+<section class="ex" id="list" data-frame="../../assets/demos/sellbird/list.html">
+<p class="exfor">Lists of businesses</p>
+<h3>A list of people worth writing to</h3>
+<p>Each business gets a score, with the reason. Move the slider to see more or fewer.</p>
+<p class="ask"><b>What you could ask</b>Find clinics near us that could need outdoor lights. Tell me who decides, and why each one fits.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this list as an example, using Sellbird’s scoring rules. It isn’t a real search.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="draft-check" data-frame="../../assets/demos/sellbird/draft-check.html">
+<p class="exfor">Email</p>
+<h3>An email that has to pass a check</h3>
+<p>Sellbird checks each email with fixed rules, not with AI. See what it says about two emails.</p>
+<p class="ask"><b>What you could ask</b>Write a first email to Maple Dental about the lights in the parking lot. Keep it short.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude wrote both emails. The results are real: we ran them through Sellbird’s own checks.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="replies" data-frame="../../assets/demos/sellbird/replies.html">
+<p class="exfor">Email</p>
+<h3>What it does with each answer</h3>
+<p>A yes, a question, a no and an angry reply. It must not treat them the same way.</p>
+<p class="ask"><b>What you could ask</b>Someone asked to be removed. What happens now?</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">These rules come from Sellbird’s code. The messages are made up.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="other-sellers" data-frame="../../assets/demos/sellbird/other-sellers.html">
+<p class="exfor">Email</p>
+<h3>Three other people who sell</h3>
+<p>A photographer, a coffee roaster and a translator. Each email starts with one thing they saw on the website.</p>
+<p class="ask"><b>What you could ask</b>Write a first email for each of my three best leads. Start with what you found on their website, and offer one small free thing.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude wrote the emails. All three passed Sellbird’s real checks.</p>
+<div class="exbar"></div>
+</section>
+</section>
+<section class="exs container" aria-labelledby="ideasTitle">
+<h2 id="ideasTitle">More ideas to try</h2>
+<p>Copy one, change the details, and see what you get.</p>
+<ul class="uses ideas"><li><h3>A yoga teacher</h3><p class="idea">Find offices with 20 to 80 people that list health benefits. Offer one free lunch class.</p></li><li><h3>A sign painter</h3><p class="idea">Find shops that opened in the last three months. Offer a free sketch of a window sign.</p></li><li><h3>A caterer</h3><p class="idea">Find event halls with no caterer on their website. Offer a free tasting for the manager.</p></li><li><h3>A bookkeeper</h3><p class="idea">Find small builders that are hiring office help. Offer to check one month of their books.</p></li><li><h3>A museum</h3><p class="idea">Find schools within an hour of us. Offer one free visit for a class.</p></li></ul>
+</section>
 <div class="doc container">
 <main class="post cardbody">
 
@@ -48,6 +87,9 @@
 <p><code>cd sellbird</code></p>
 <p><code>claude</code></p>
 <p>Then type: <code>set up Sellbird for me</code>. Claude installs what is missing and asks about your product.</p>
+<h2>What happened when we tried it</h2>
+<p>We ran only its email checks, on five example emails. We didn’t set up the app or send anything.</p>
+<ul><li>It stopped the typical AI email for 3 reasons and named 6 writing problems.</li><li>It passed the other four. They have 43 to 50 words, one question and no links.</li><li>The first email said “supercharging”, and the check missed it because it only knows “supercharge”. Read each email yourself.</li></ul>
 <h2>Why it matters</h2>
 <p>It covers the whole job, from an empty list to a reply, with no separate AI bill. By default, each email waits for your approval and shows why that person was picked. You can also stop early and export only the list of businesses.</p>
 <h2>Watch out</h2>
@@ -68,8 +110,9 @@ const sync=()=>{const d=de.dataset.theme==='dark';bs.forEach(b=>{b.setAttribute(
 bs.forEach(b=>b.addEventListener('click',()=>{const n=de.dataset.theme==='dark'?'light':'dark';de.dataset.theme=n;try{localStorage.setItem('pk-theme',n)}catch(_){}sync()}));
 new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:['data-theme']});sync()}
 </script>
+<script src="../../assets/examples.js"></script>
 <!-- pk-card-js -->
-<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/sellbird.md","kind":"tools","title":"Sellbird (AI agent that finds customers and writes cold email)","sections":{"what it is":{"items":[],"todos":[],"prose":"An app that runs on your own computer and does the steps of cold email. It finds businesses that fit your customer, reads their websites, finds the person who decides, checks the email address, writes a short personal email and drafts answers to replies. It was called Harvey before. It isn't a skill. It's a separate Python program that uses your Claude plan (through Claude Code) or your ChatGPT plan (through Codex) to think. You watch it in a dashboard in your browser. To set it up, run these lines in a terminal: `git clone https://github.com/ethanplusai/sellbird.git` `cd sellbird` `claude` Then type: `set up Sellbird for me`. Claude installs what is missing and asks about your product."},"why it matters":{"items":[],"todos":[],"prose":"It covers the whole job, from an empty list to a reply, with no separate AI bill. By default, each email waits for your approval and shows why that person was picked. You can also stop early and export only the list of businesses."},"watch out":{"items":["**The app is free, but the setup isn't.** You need Claude Pro or Max (or a ChatGPT plan with Codex) and a mailbox. The project estimates about $7 a month for Google Workspace.","**You need an address checker.** Without one, the addresses it finds are guesses and it never sends to them. The project suggests Reoon, which has a free tier.","**Use a separate sending domain and warm up the mailbox first.** The project recommends both. Its TrulyInbox warmup links are affiliate links.","**You are the legal sender.** US law needs a postal address and a way to opt out. Some countries, such as Germany, want consent first, even for business email.","**Check each claim before you approve.** Its own docs warn that an automated read of a website can be wrong, for example about missing online booking.","**Leave autopilot off until you trust it.** Autopilot sends emails without asking you.","To find people who already posted about a problem, see [Lead Finder](https://github.com/maverickmaltin/lead-finder) (own card). It only reads, and you send each message yourself.","Needs Python 3.11 or newer. AGPL-3.0 license, about 12,200 stars, updated 2026-12-21 (checked 2026-12-23)."],"todos":[],"prose":""},"things to try":{"items":[],"todos":[{"done":false,"text":"Set it up for one small product and stop at the list. Check ten businesses by hand before you write to anyone."},{"done":false,"text":"Ask Claude Code to review the waiting drafts and check each claim against the business's website."},{"done":false,"text":"Rewrite one draft in your own words, then compare it with the original."}],"prose":""}},"link":"https://github.com/ethanplusai/sellbird","creator":"","creator_url":"","format":"","added":"","status":"untried","label":"Open-source app (runs through Claude Code)","level":"","cost":"","source":[{"title":"I let an AI agent find customers for my startup (Sellbird)","link":"https://www.youtube.com/shorts/KlB63IjyuYY"}],"tags":["agents","automation","claude-code","email","marketing","open-source"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/sellbird/"}</script>
+<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/sellbird.md","kind":"tools","title":"Sellbird (AI agent that finds customers and writes cold email)","sections":{"what it is":{"items":[],"todos":[],"prose":"An app that runs on your own computer and does the steps of cold email. It finds businesses that fit your customer, reads their websites, finds the person who decides, checks the email address, writes a short personal email and drafts answers to replies. It was called Harvey before. It isn't a skill. It's a separate Python program that uses your Claude plan (through Claude Code) or your ChatGPT plan (through Codex) to think. You watch it in a dashboard in your browser. To set it up, run these lines in a terminal: `git clone https://github.com/ethanplusai/sellbird.git` `cd sellbird` `claude` Then type: `set up Sellbird for me`. Claude installs what is missing and asks about your product."},"what to use it for":{"items":["**Email: yes, this is its main job.** First emails to new businesses, two follow-ups, and answers.","**Lists of businesses: yes.** You can stop after the list and never send an email.","**Website sales: yes.** It can look for businesses that lack something you offer. Check each one yourself.","**Phone and social media: partly, not tried here.** It has guides for LinkedIn and social posts, and it can use text messages.","**Websites and videos: no.** It writes to people. It doesn't build pages or video."],"todos":[],"prose":"Use it when you sell to other businesses and need to find and write to them."},"what happened when we tried it":{"items":["It stopped the typical AI email for 3 reasons and named 6 writing problems.","It passed the other four. They have 43 to 50 words, one question and no links.","The first email said \"supercharging\", and the check missed it because it only knows \"supercharge\". Read each email yourself."],"todos":[],"prose":"We ran only its email checks, on five example emails. We didn't set up the app or send anything."},"why it matters":{"items":[],"todos":[],"prose":"It covers the whole job, from an empty list to a reply, with no separate AI bill. By default, each email waits for your approval and shows why that person was picked. You can also stop early and export only the list of businesses."},"watch out":{"items":["**The app is free, but the setup isn't.** You need Claude Pro or Max (or a ChatGPT plan with Codex) and a mailbox. The project estimates about $7 a month for Google Workspace.","**You need an address checker.** Without one, the addresses it finds are guesses and it never sends to them. The project suggests Reoon, which has a free tier.","**Use a separate sending domain and warm up the mailbox first.** The project recommends both. Its TrulyInbox warmup links are affiliate links.","**You are the legal sender.** US law needs a postal address and a way to opt out. Some countries, such as Germany, want consent first, even for business email.","**Check each claim before you approve.** Its own docs warn that an automated read of a website can be wrong, for example about missing online booking.","**Leave autopilot off until you trust it.** Autopilot sends emails without asking you.","To find people who already posted about a problem, see [Lead Finder](https://github.com/maverickmaltin/lead-finder) (own card). It only reads, and you send each message yourself.","Needs Python 3.11 or newer. AGPL-3.0 license, about 12,200 stars, updated 2026-12-21 (checked 2026-12-23)."],"todos":[],"prose":""},"things to try":{"items":[],"todos":[{"done":false,"text":"Set it up for one small product and stop at the list. Check ten businesses by hand before you write to anyone."},{"done":false,"text":"Ask Claude Code to review the waiting drafts and check each claim against the business's website."},{"done":false,"text":"Rewrite one draft in your own words, then compare it with the original."}],"prose":""}},"link":"https://github.com/ethanplusai/sellbird","creator":"","creator_url":"","format":"","added":"","status":"tried","label":"Open-source app (runs through Claude Code)","level":"","cost":"","source":[{"title":"I let an AI agent find customers for my startup (Sellbird)","link":"https://www.youtube.com/shorts/KlB63IjyuYY"}],"tags":["agents","automation","claude-code","email","marketing","open-source"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/sellbird/"}</script>
 <script src="../../assets/share.js"></script>
 <!-- /pk-card-js -->
 </body>

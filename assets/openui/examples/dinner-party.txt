@@ -1,0 +1,15 @@
+root = Stack([title, body])
+$guests = [6]
+$pizza = [1]
+title = CardHeader("Pizza for how many?", "Move the sliders. The shopping list follows.")
+body = Stack([inputs, answer], "row", "m", "stretch", "start", true)
+inputs = Card([f1, f2, plan])
+f1 = Slider("guests", "discrete", 2, 16, 1, [6], "Guests", null, $guests)
+f2 = Slider("pizza", "discrete", 1, 2, 0.5, [1], "Pizzas for each guest", null, $pizza)
+plan = TextCallout("info", "When to start", "Make the dough 8 hours before you eat. Turn the oven on 45 minutes before.")
+answer = Card([big, list, share, note], "sunk")
+big = TextContent(@Ceil(n) + " pizzas", "large-heavy")
+list = EntityList([{left: "Flour", right: @Round(n * 160, 0) + " g"}, {left: "Water", right: @Round(n * 104, 0) + " g"}, {left: "Salt", right: @Round(n * 4, 0) + " g"}, {left: "Tomatoes", right: @Round(n * 80, 0) + " g"}, {left: "Mozzarella", right: @Round(n * 90, 0) + " g"}])
+share = SingleStackedBarChart(["Flour", "Water", "Tomatoes", "Mozzarella"], [@Round(n * 160, 0), @Round(n * 104, 0), @Round(n * 80, 0), @Round(n * 90, 0)])
+note = TextContent(n > 8 ? "That is a lot for one oven. Bake in rounds of two, and keep the first ones warm." : "One oven can do this in about " + @Ceil(n / 2) * 10 + " minutes.", "small")
+n = @Ceil($guests[0] * $pizza[0])

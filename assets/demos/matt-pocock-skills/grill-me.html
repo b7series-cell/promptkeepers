@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Questions before the work starts</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>.q{padding-bottom:16px;border-bottom:1px solid var(--line)}.q h3 span{color:var(--muted)}.q .rec{margin-top:10px;padding-left:28px;position:relative;font-weight:600}.q .rec::before{content:"→";position:absolute;left:0}
+.q .ok{display:none}.q.set{padding-bottom:10px}.q.set p.why{display:none}.q.set .ok{display:inline-block}</style>
+</head>
+<body>
+<main>
+<p class="say">/grill-me I want a page where customers see repair prices and book a time.</p>
+<div id="qs" class="stack" style="margin-top:20px"></div>
+<div class="bar" style="margin:20px 0 0"><button id="yes"></button></div>
+<div id="done" hidden style="margin-top:20px"><h2>This is what we agreed</h2><ul id="plan" style="margin-top:12px"></ul><p style="margin-top:14px"><b>Is this right? I won’t start until you say yes.</b></p></div>
+</main>
+<script>
+const rounds = [[["Who sees the prices?", "Everyone, or only people who give a phone number? A form in front of the price gets you more numbers, but many people will leave.", "Everyone sees the price. Ask for the number only when they book."], ["What is the first version?", "All repairs, or only screens and batteries? I looked at last month’s list: those two are 7 of every 10 jobs.", "Only screens and batteries. For anything else, show “Call us”."], ["Where do the prices live?", "They are on a paper list at the counter now. The page needs one place to read them from.", "One simple file that you can edit. A full system can come later."]], [["What if a price is wrong?", "Someone books at $89 and the real price is $109. Do you honor it?", "Yes, honor it, and show the date of the last price change on the page."], ["How does a booking reach you?", "Email, a text, or a line in a calendar?", "A text to the shop phone. You look at that all day."], ["Can two people book the same time?", "One person does the repairs, so two at 10:00 is a problem.", "No. Once a time is taken, hide it."]]];
+const $ = (id) => document.getElementById(id);
+let round = 0, n = 0;
+const add = (tag, cls, text, to) => {
+  const el = document.createElement(tag);
+  if (cls) el.className = cls;
+  el.textContent = text;
+  to.append(el);
+  return el;
+};
+const ask = () => {
+  for (const [title, why, rec] of rounds[round]) {
+    const q = add("div", "q", "", $("qs"));
+    add("h3", "", `Question ${++n}: ${title}`, q);
+    add("p", "why", why, q);
+    add("p", "rec", rec, q);
+    add("li", "", rec, $("plan"));
+  }
+  $("yes").textContent = "Say yes to all " + rounds[round].length;
+};
+$("yes").addEventListener("click", () => {
+  if (round === rounds.length) {
+    round = n = 0;
+    $("qs").replaceChildren();
+    $("plan").replaceChildren();
+    $("done").hidden = true;
+    return ask();
+  }
+  document.querySelectorAll(".q").forEach((q) => q.classList.add("set"));
+  if (++round < rounds.length) return ask();
+  $("done").hidden = false;
+  $("yes").textContent = "Start again";
+});
+ask();
+</script>
+</body>
+</html>

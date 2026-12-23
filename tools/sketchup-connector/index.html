@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../assets/examples.css">
 </head>
 <body class="docpage cardpage sec-tools">
 <!-- pk-topbar --><div class="topbar"><div class="container tb"><a class="brand" href="../../"><b>Prompt Keepers</b><span>Claude learning library</span></a><nav class="menu" aria-label="Site"><a href="../../" aria-current=page>Library</a><a href="../../guide/">Guide</a><a href="../../blog/">Blog</a><a href="../../notes/">Notes</a><a href="../../about/">About</a><button class="theme-btn tbtheme" type="button" aria-label="Switch to the dark theme"></button></nav></div></div><!-- /pk-topbar -->
@@ -25,18 +26,47 @@
  <p class="nmeta postmeta"><span class="tag">Official Claude connector (by Trimble SketchUp)</span> <a class="btn" href="https://claude.com/connectors/sketchup" target="_blank" rel="noopener">Open</a></p>
 <!-- pk-card-actions --><div class="card-actions"><button class="card-act card-share-btn" type="button" aria-haspopup="dialog" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 14.5V3M7.8 7.2L12 3l4.2 4.2M8.5 10.5H6v10h12v-10h-2.5"/></svg><span>Share pane</span></button><button class="card-act card-star-btn" type="button" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.4l2.65 5.37 5.93.86-4.29 4.18 1.01 5.9L12 16.92l-5.3 2.79 1.01-5.9-4.29-4.18 5.93-.86z"/></svg><span>Star</span></button></div><!-- /pk-card-actions -->
 </div></header>
-<div class="cardhero container"><svg class="ch" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="SketchUp connector (make 3D models you can edit)"><style>.ch .o{fill:none;stroke:#1b1a19;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}.ch .f{fill:#1b1a19}
-.ch *{transform-box:fill-box}.ch .spin{transform-origin:center;animation:sp 9s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
-.ch .pulse{transform-origin:center;animation:pu 2.4s ease-in-out infinite}@keyframes pu{50%{transform:scale(1.18)}}
-.ch .bar{transform-origin:left;animation:ba 6s linear infinite}@keyframes ba{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.ch .typ1{animation:t1 5s steps(12) infinite}.ch .typ2{animation:t2 5s steps(8) infinite}.ch .caret{animation:ca 5s infinite}
-@keyframes t1{0%{width:0}30%,100%{width:120px}}@keyframes t2{0%,30%{width:0}55%,100%{width:80px}}@keyframes ca{0%,30%{transform:translateX(0)}55%,100%{transform:translateX(82px)}}
-.ch .hop{animation:ho 4s ease-in-out infinite}@keyframes ho{0%,15%{transform:translate(0,0)}33%,48%{transform:translate(58px,-40px)}66%,85%{transform:translate(116px,-80px)}100%{transform:translate(0,0)}}
-.ch .tick{stroke-dasharray:90;stroke-dashoffset:90;animation:tk 4.5s infinite}.ch .t2{animation-delay:.6s}.ch .t3{animation-delay:1.2s}@keyframes tk{15%,80%{stroke-dashoffset:0}95%,100%{stroke-dashoffset:90}}
-.ch .link{stroke-dasharray:380;animation:li 5s ease-in-out infinite}@keyframes li{0%{stroke-dashoffset:380}40%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:380}}
-.ch .n1,.ch .n2,.ch .n3{transform-origin:center;animation:pu 2.5s ease-in-out infinite}.ch .n2{animation-delay:.4s}.ch .n3{animation-delay:.8s}
-.ch .drift{animation:dr 12s ease-in-out infinite alternate}@keyframes dr{to{transform:translate(-40px,14px) rotate(-4deg)}}
-@media (prefers-reduced-motion:reduce){.ch *{animation:none!important}.ch .typ1{width:120px}.ch .typ2{width:80px}.ch .tick{stroke-dashoffset:0}}</style><rect width="1200" height="300" fill="var(--series)"/><g class="drift" opacity=".18"><rect x="760" y="30" width="300" height="200" rx="8" fill="#fff" transform="rotate(8 900 130)"/><rect x="820" y="80" width="300" height="200" rx="8" fill="#fff" transform="rotate(-6 970 180)"/></g><g transform="translate(940 50)"><g class="ic"><g class="spin"><circle cx="100" cy="100" r="42" class="o"/><path d="M100 40v-20M100 180v-20M40 100h-20M180 100h-20M58 58l-14-14M156 156l-14-14M58 142l-14 14M156 44l-14 14" class="o"/></g><circle cx="100" cy="100" r="14" class="f"/></g></g><text x="60" y="110" font-family="Cabin,system-ui,sans-serif" font-weight="700" font-size="22" letter-spacing="3" fill="#1b1a19">TOOLS</text><text x="60" y="180" font-family="Cabin Condensed,Cabin,system-ui,sans-serif" font-weight="700" font-size="56" fill="#1b1a19"></text></svg></div>
+<section class="exs container" aria-labelledby="useTitle">
+<h2 id="useTitle">What to use it for</h2>
+<p>Use it when you need a 3D model that you or someone else can change later.</p>
+<ul class="uses"><li><h3>Houses and rooms</h3><b>Yes</b><p>Turn a floor plan or a sketch into a model you can open in SketchUp.</p><a href="#house">A floor plan that becomes a house</a></li><li><h3>Furniture and shop fittings</h3><b>Yes</b><p>Give exact sizes, then hand the file to the person who builds it.</p><a href="#counter">A shop counter with exact sizes</a></li><li><h3>Gardens and play</h3><b>Yes</b><p>A tree house, a deck, raised beds or a shed.</p><a href="#treehouse">A tree house for two children</a></li><li><h3>Videos</h3><b>Only the first step</b><p>Use the model as the start for realistic pictures in another tool.</p><a href="#house">A floor plan that becomes a house</a></li><li><h3>Websites</h3><b>Not directly</b><p>It makes a SketchUp file and a still picture, not something visitors can turn.</p></li><li><h3>Reports and email</h3><b>No</b><p>It makes 3D models only.</p></li></ul>
+</section>
+<section class="exs container" aria-labelledby="exsTitle">
+<h2 id="exsTitle">See what it can do</h2>
+<p>Three things you could ask for. You can turn all of them.</p>
+<section class="ex" id="house" data-frame="../../assets/demos/sketchup-connector/house.html">
+<p class="exfor">Houses and rooms</p>
+<h3>A floor plan that becomes a house</h3>
+<p>Start with the plan, look inside, then put the roof on.</p>
+<p class="ask"><b>What you could ask</b>Turn this floor plan into a 3D house: 36 by 26 feet, two bedrooms, one bathroom, one big living room with a kitchen.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this model for this page. It isn’t from SketchUp. The connector gives you a SketchUp file that you can change.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="counter" data-frame="../../assets/demos/sketchup-connector/counter.html">
+<p class="exfor">Furniture and shop fittings</p>
+<h3>A shop counter with exact sizes</h3>
+<p>A counter for Pocket Fix, the made-up phone shop. Change the length or the height, and the list of parts follows.</p>
+<p class="ask"><b>What you could ask</b>Make a shop counter 72 inches long, 24 deep and 36 high, with one shelf. Use wood that is three quarters of an inch thick, and a top of one and a half inches.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this too. Check the sizes with your builder before you cut anything.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="treehouse" data-frame="../../assets/demos/sketchup-connector/treehouse.html">
+<p class="exfor">Gardens and play</p>
+<h3>A tree house for two children</h3>
+<p>Move the floor up or down. The posts and the ladder follow.</p>
+<p class="ask"><b>What you could ask</b>Make a tree house, 12 by 12 feet, with a small room at the back, a rail around the front and a ladder. The floor is 6 feet above the ground.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this too. It is an idea, not a building plan. Ask a builder about the tree, the load and the safety rules.</p>
+<div class="exbar"></div>
+</section>
+</section>
+<section class="exs container" aria-labelledby="ideasTitle">
+<h2 id="ideasTitle">More ideas to try</h2>
+<p>Copy one, change the details, and see what you get.</p>
+<ul class="uses ideas"><li><h3>A stage for a school play</h3><p class="idea">Make a stage 24 feet wide with two doors, a balcony and stairs that children can carry.</p></li><li><h3>A tiny house</h3><p class="idea">Make a house on a trailer, 8.5 by 20 feet, with a bed above the kitchen.</p></li><li><h3>A booth for a market</h3><p class="idea">Make a booth 10 by 10 feet with a counter, two shelves and a sign you can read from far away.</p></li><li><h3>A cat wall</h3><p class="idea">Make shelves for two cats on a wall 9 feet wide. No jump may be more than 16 inches.</p></li><li><h3>A game board</h3><p class="idea">Make a castle for a board game, with walls you can take off. It must fit in a box 12 inches wide.</p></li></ul>
+</section>
 <div class="doc container">
 <main class="post cardbody">
 
@@ -63,8 +93,9 @@ const sync=()=>{const d=de.dataset.theme==='dark';bs.forEach(b=>{b.setAttribute(
 bs.forEach(b=>b.addEventListener('click',()=>{const n=de.dataset.theme==='dark'?'light':'dark';de.dataset.theme=n;try{localStorage.setItem('pk-theme',n)}catch(_){}sync()}));
 new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:['data-theme']});sync()}
 </script>
+<script src="../../assets/examples.js"></script>
 <!-- pk-card-js -->
-<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/sketchup-connector.md","kind":"tools","title":"SketchUp connector (make 3D models you can edit)","sections":{"what it is":{"items":[],"todos":[],"prose":"A connector that lets Claude build a 3D model and give it to you as a SketchUp file (.skp). SketchUp is a 3D design app for buildings, rooms and furniture. You describe what you want, or attach a sketch, photo or floor plan. To set it up, go to Customize, then Connectors, find SketchUp, and select Connect. You need a free Trimble ID. Setup help: https://help.sketchup.com/en/sketchup-claude-connector"},"why it matters":{"items":[],"todos":[],"prose":"A 3D model made as a Claude artifact is for looking at. This gives you a file you can open in SketchUp and change by hand, or pass to someone who works in SketchUp."},"watch out":{"items":["Download each model before you finish. Models aren't kept between sessions.","Free access covers up to 30 models. After that you need a paid SketchUp plan.","It makes new files only. It can't open or change a SketchUp file you already have.","The preview in Claude is a still picture. Open the file in SketchUp to look around.","It makes shapes, not realistic pictures. The video uses Higgsfield for those.","Give exact measurements. Claude uses inches unless you ask for metric.","Details are from SketchUp's help page (checked 2026-12-22)."],"todos":[],"prose":""},"things to try":{"items":[],"todos":[{"done":false,"text":"Ask for one simple piece of furniture with exact measurements, then open the file in SketchUp and measure it."}],"prose":""}},"link":"https://claude.com/connectors/sketchup","creator":"","creator_url":"","format":"","added":"","status":"untried","label":"Official Claude connector (by Trimble SketchUp)","level":"","cost":"","source":[{"title":"Claude turned my floor plan into a 3D house (SketchUp and Higgsfield connectors)","link":"https://www.youtube.com/shorts/8ZFhKDqAoc0"}],"tags":["3d","connectors","design","mcp","sketchup","tools"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/sketchup-connector/"}</script>
+<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/sketchup-connector.md","kind":"tools","title":"SketchUp connector (make 3D models you can edit)","sections":{"what it is":{"items":[],"todos":[],"prose":"A connector that lets Claude build a 3D model and give it to you as a SketchUp file (.skp). SketchUp is a 3D design app for buildings, rooms and furniture. You describe what you want, or attach a sketch, photo or floor plan. To set it up, go to Customize, then Connectors, find SketchUp, and select Connect. You need a free Trimble ID. Setup help: https://help.sketchup.com/en/sketchup-claude-connector"},"what to use it for":{"items":["**Houses and rooms: yes.** Turn a floor plan or a sketch into a model you can open in SketchUp.","**Furniture and shop fittings: yes.** Give exact sizes, then hand the file to the person who builds it.","**Gardens and play: yes.** A tree house, a deck, raised beds or a shed.","**Videos: only the first step.** Use the model as the start for realistic pictures in another tool.","**Websites: not directly.** It makes a SketchUp file and a still picture, not something visitors can turn.","**Reports and email: no.** It makes 3D models only."],"todos":[],"prose":"Use it when you need a 3D model that you or someone else can change later."},"why it matters":{"items":[],"todos":[],"prose":"A 3D model made as a Claude artifact is for looking at. This gives you a file you can open in SketchUp and change by hand, or pass to someone who works in SketchUp."},"watch out":{"items":["Download each model before you finish. Models aren't kept between sessions.","Free access covers up to 30 models. After that you need a paid SketchUp plan.","It makes new files only. It can't open or change a SketchUp file you already have.","The preview in Claude is a still picture. Open the file in SketchUp to look around.","It makes shapes, not realistic pictures. The video uses Higgsfield for those.","Give exact measurements. Claude uses inches unless you ask for metric.","Details are from SketchUp's help page (checked 2026-12-22)."],"todos":[],"prose":""},"things to try":{"items":[],"todos":[{"done":false,"text":"Ask for one simple piece of furniture with exact measurements, then open the file in SketchUp and measure it."}],"prose":""}},"link":"https://claude.com/connectors/sketchup","creator":"","creator_url":"","format":"","added":"","status":"untried","label":"Official Claude connector (by Trimble SketchUp)","level":"","cost":"","source":[{"title":"Claude turned my floor plan into a 3D house (SketchUp and Higgsfield connectors)","link":"https://www.youtube.com/shorts/8ZFhKDqAoc0"}],"tags":["3d","connectors","design","mcp","sketchup","tools"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/sketchup-connector/"}</script>
 <script src="../../assets/share.js"></script>
 <!-- /pk-card-js -->
 </body>

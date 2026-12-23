@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>A list of people worth writing to</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>.r{width:100%;max-width:420px}.r input{display:block;width:100%;height:44px;accent-color:var(--blue)}#l{list-style:none;padding:0;margin:10px 0 0}#l li{display:grid;grid-template-columns:64px 1fr;gap:16px;padding:16px 0;margin:0;border-top:1px solid var(--line)}#l p{margin-top:4px}.score{align-self:start;padding:8px 0;border-radius:4px;text-align:center;font:700 28px/1.1 "Cabin Condensed",sans-serif;background:var(--go-soft);color:var(--go)}.score.warn{background:var(--warn-soft);color:var(--warn)}.score.stop{background:var(--stop-soft);color:var(--stop)}</style>
+</head>
+<body>
+<main>
+<div class="bar"><label class="r">Show scores from <b id="v">60</b> and up<input id="min" type="range" min="0" max="90" step="10" value="60"></label></div>
+<p id="n" class="muted" role="status"></p><ol id="l"><li data-s="88"><b class="score go">88</b><div><h3>Maple Dental</h3><p class="muted">Office manager</p><p><b>What it found:</b> The website asks patients to park in front after dusk, because the back lot has no lights. The clinic closes at 6.</p><p><b>Why this score:</b> Right kind of business, right person, and a problem you fix.</p></div></li><li data-s="81"><b class="score go">81</b><div><h3>Northside Animal Clinic</h3><p class="muted">Owner</p><p><b>What it found:</b> The website lists a new building that opens in March.</p><p><b>Why this score:</b> A new building needs lights inside and outside.</p></div></li><li data-s="64"><b class="score warn">64</b><div><h3>Harbor Family Practice</h3><p class="muted">Practice manager</p><p><b>What it found:</b> Open until 8 pm on weekdays. Nothing about lights on the site.</p><p><b>Why this score:</b> A good match, but no clear reason to write now.</p></div></li><li data-s="47"><b class="score warn">47</b><div><h3>Bright Smile Group</h3><p class="muted">Regional director</p><p><b>What it found:</b> 42 offices. A national company looks after the buildings.</p><p><b>Why this score:</b> Probably too big. Somebody else decides.</p></div></li><li data-s="12"><b class="score stop">12</b><div><h3>info@corner-gym.example</h3><p class="muted">No name found</p><p><b>What it found:</b> A shared mailbox, and a gym, not a clinic.</p><p><b>Why this score:</b> Skip it. Nobody to write to, and the wrong kind of business.</p></div></li></ol>
+</main>
+<script>
+const min = document.getElementById("min");
+const rows = [...document.querySelectorAll("#l li")];
+const draw = () => {
+  document.getElementById("v").textContent = min.value;
+  for (const r of rows) r.hidden = +r.dataset.s < +min.value;
+  document.getElementById("n").textContent = `${rows.filter((r) => !r.hidden).length} of ${rows.length} businesses`;
+};
+min.addEventListener("input", draw);
+draw();
+</script>
+</body>
+</html>

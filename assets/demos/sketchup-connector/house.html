@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>A floor plan that becomes a house</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>#stage{height:460px;border-radius:4px;overflow:hidden;background:var(--soft)}#stage canvas{display:block;cursor:grab}@media(max-width:560px){#stage{height:340px}}</style>
+</head>
+<body>
+<main>
+<div class="bar"><button data-view="plan">Floor plan</button><button data-view="open">Look inside</button><button data-view="roof">With the roof</button></div>
+<div id="stage"></div><div class="bar" style="margin:12px 0 0"><button id="left">Turn left</button><button id="right">Turn right</button></div>
+<p class="muted" style="margin-top:10px">Drag sideways to turn the house. 36 by 26 feet, two bedrooms, one bathroom.</p><script type="module" src="house.js"></script>
+</main>
+</body>
+</html>

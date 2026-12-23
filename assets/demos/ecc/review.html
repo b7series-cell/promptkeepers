@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>A second look at new code</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+</head>
+<body>
+<main>
+<h2>Don’t put this live yet</h2><p>1 high, 1 medium. Everything else is fine.</p>
+<div class="stack" style="margin-top:20px">
+<section><p><span class="tag stop">High</span> <span class="muted">weekly.js, line 4</span></p><h3 style="margin-top:8px">A week with no calls sends “NaN” to the client</h3><pre style="margin-top:10px">4  const costPerJob = adCost / jobs.length;
+5  return `Each job cost $${costPerJob.toFixed(0)}`;</pre><p style="margin-top:10px"><b>When it happens:</b> no jobs and no ads that week, for example over a holiday. Zero divided by zero is not a number, so the email says “Each job cost $NaN”. With ads but no jobs, it says “$Infinity”.</p><p><b>Why nothing stops it:</b> the code before this line checks that the list exists, not that it has jobs in it.</p><p><b>Fix:</b> if there are no jobs, write “No booked jobs this week”.</p></section>
+<section style="border-top:1px solid var(--line);padding-top:16px"><p><span class="tag warn">Medium</span> <span class="muted">weekly.js, line 11</span></p><h3 style="margin-top:8px">The week starts on the wrong day for a server in London</h3><p><b>When it happens:</b> the server uses its own clock. Calls from Sunday evening in New York count in the next week.</p><p><b>Fix:</b> set the time zone to New York when you work out the week.</p></section>
+<section style="border-top:1px solid var(--line);padding-top:16px"><h3>What it left alone</h3><p>It saw a few small style choices and didn’t report them. The reviewer’s rules say to skip anything a senior developer wouldn’t change.</p></section></div>
+</main>
+</body>
+</html>

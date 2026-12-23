@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>What a full check would cost, before it starts</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>.steps{margin:18px 0;padding:0;list-style:none;counter-reset:s}.steps li{display:grid;grid-template-columns:34px 1fr auto;gap:0 12px;padding:12px 0;border-top:1px solid var(--line);counter-increment:s}.steps li::before{content:counter(s);font-weight:700}.steps li>p{grid-column:2/-1;margin:2px 0 0;color:var(--muted)}.steps span{font-weight:600}@media(max-width:560px){.steps li{grid-template-columns:24px 1fr}.steps span{grid-column:2}}</style>
+</head>
+<body>
+<main>
+<h2>The plan for this small app</h2><p>The skill read the folder. It ran none of the app’s code.</p>
+<ol class="steps"><li><b>Read every file</b><span>2 agents</span><p>One reads the code. One checks each finding again.</p></li>
+<li><b>Follow what goes from one file to another</b><span>1 agent, plus 1 to check</span><p>It answers questions that one file alone can’t.</p></li>
+<li><b>Look for the same mistake in other places</b><span>1 agent, plus 1 to check</span><p>For each problem that was confirmed.</p></li>
+<li><b>Join small problems together</b><span>1 agent, if needed</span><p>Two small weaknesses can make one big one.</p></li></ol>
+<p class="say">May I start about 7 agents, 4 at a time, for about 0.3 hours?</p>
+<p class="muted" style="margin-top:14px">It also warned that this computer isn’t a container, and that the code should be checked in one.</p>
+</main>
+</body>
+</html>

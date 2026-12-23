@@ -1,0 +1,19 @@
+root = Stack([head, body])
+$phone = "s24"
+$problem = "screen"
+head = CardHeader("Pocket Fix phone repair", "Pick your phone and the problem to see the price.")
+body = Stack([pick, quote], "row", "m", "stretch", "start", true)
+pick = Card([l1, phone, l2, problem])
+l1 = Label("Your phone")
+phone = Select("phone", [SelectItem("s24", "Galaxy S24"), SelectItem("s23", "Galaxy S23"), SelectItem("fold", "Galaxy Z Fold")], "Choose a phone", null, $phone)
+l2 = Label("What is wrong?")
+problem = RadioGroup("problem", [RadioItem("Cracked screen", "New screen, fitted and tested", "screen"), RadioItem("Battery runs out fast", "New battery", "battery"), RadioItem("It will not charge", "Clean or replace the port", "port")], "screen", null, $problem)
+quote = Card([price, facts, form], "sunk")
+price = TextContent("$" + prices[$phone][$problem], "large-heavy")
+facts = EntityList([{left: "Repair time", right: times[$problem]}, {left: "Part in stock", right: $phone == "fold" ? "Order, 2 days" : "Yes"}, {left: "Warranty", right: "90 days"}], "small")
+form = Form("booking", Buttons([Button("Book this repair", @ToAssistant("Book this repair"), "primary")]), [day, name, contact])
+day = FormControl("Day", Chips("day", "single", [ChipItem("mon", "Mon"), ChipItem("tue", "Tue"), ChipItem("wed", "Wed"), ChipItem("thu", "Thu")], {required: true}))
+name = FormControl("Name", Input("name", "Your name", "text", {required: true}))
+contact = FormControl("Email", Input("email", "you@example.com", "email", {required: true, email: true}))
+prices = {s24: {screen: 219, battery: 89, port: 79}, s23: {screen: 189, battery: 79, port: 69}, fold: {screen: 449, battery: 129, port: 99}}
+times = {screen: "About 1 hour", battery: "About 40 minutes", port: "About 30 minutes"}
