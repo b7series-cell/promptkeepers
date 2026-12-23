@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Three ways to open the same film</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.cards section>div+div{margin-top:14px}.phone{border-radius:14px;overflow:hidden;border:2px solid var(--ink);max-width:250px;background:#1b3247}.phone svg{display:block;width:100%}.hook b{font:700 40px/1 "Cabin Condensed",sans-serif}.best .hook b{color:var(--go)}
+@media(max-width:640px){.cards{grid-template-columns:1fr}.cards section{display:grid;grid-template-columns:118px 1fr;gap:16px}.cards section>div+div{margin:0}}
+.sea{animation:sea 3s linear infinite}.sea.b{animation-duration:4.4s}@keyframes sea{to{transform:translateX(-120px)}}
+.title{animation:gone .4s 1.5s both}@keyframes gone{to{opacity:0}}
+.glow{animation:out .25s .5s both}@keyframes out{to{opacity:0}}.eyes{transform-origin:120px 214px;animation:open .3s 1.1s both}@keyframes open{from{transform:scaleY(0)}}
+.wave{animation:wave 1.6s cubic-bezier(.3,0,.5,1) .2s both}@keyframes wave{from{transform:translate(-190px,160px)}60%{transform:translate(0,0)}to{transform:translate(26px,18px)}}</style>
+</head>
+<body>
+<main>
+<div class="bar"><button id="again">Play the three openings again</button></div><div class="cards"><section class=""><div class="phone"><svg viewBox="0 0 240 427" class="a" role="img" aria-label="A title card, then a lighthouse"><rect width="240" height="427" fill="#1b3247"/><g class="sea"><path d="M-60 330q30-14 60 0t60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0V480H-60z" fill="#173b52"/></g><g class="sea b"><path d="M-60 360q30-12 60 0t60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0V480H-60z" fill="#0f2c40"/></g><g transform="translate(130 330) scale(.8)"><path class="tower" d="M-34 0L-22-190H22L34 0z" fill="#f2efe6"/><path d="M-31-50L-28-95H28L31-50zM-26-130L-23-170H23L26-130z" fill="#b8402f"/><rect x="-27" y="-198" width="54" height="9" fill="#22303d"/><rect class="lamp" x="-17" y="-232" width="34" height="34" fill="#ffdf7e"/><path d="M-23-232L0-258L23-232z" fill="#22303d"/></g><g class="title"><rect width="240" height="427" fill="#1b3247"/><text x="120" y="190" text-anchor="middle" fill="#f2efe6" font-size="25" font-weight="700">The Lighthouse</text><text x="120" y="222" text-anchor="middle" fill="#f2efe6" font-size="25" font-weight="700">Cat</text><text x="120" y="262" text-anchor="middle" fill="#9fb8c8" font-size="13">A short film</text></g></svg></div><div><h2>Title first</h2><p class="hook"><b>34</b> hook score</p><p class="muted">Hold rate 41%</p><p>The title fills the screen for a second and a half. Nothing moves, so there is no reason to stay.</p></div></section><section class="best"><div class="phone"><svg viewBox="0 0 240 427" class="b" role="img" aria-label="The light goes out and two cat eyes open"><rect width="240" height="427" fill="#1b3247"/><rect class="glow" width="240" height="427" fill="#ffdf7e" opacity=".85"/><path class="cat" d="M52 330V170l22-38 26 26h40l26-26 22 38v160z" fill="#0d1822" opacity=".35"/><g class="eyes"><ellipse cx="86" cy="214" rx="25" ry="20" fill="#ffd75e"/><ellipse cx="154" cy="214" rx="25" ry="20" fill="#ffd75e"/><ellipse cx="86" cy="214" rx="6" ry="17" fill="#0d1822"/><ellipse cx="154" cy="214" rx="6" ry="17" fill="#0d1822"/></g></svg></div><div><h2>Eyes in the dark</h2><p class="hook"><b>81</b> hook score</p><p class="muted">Hold rate 72%</p><p>The light goes out and two eyes open. People stay to see what it is.</p></div></section><section class=""><div class="phone"><svg viewBox="0 0 240 427" class="c" role="img" aria-label="A big wave hits the lighthouse"><rect width="240" height="427" fill="#1b3247"/><g transform="translate(150 350) scale(.9)"><path class="tower" d="M-34 0L-22-190H22L34 0z" fill="#f2efe6"/><path d="M-31-50L-28-95H28L31-50zM-26-130L-23-170H23L26-130z" fill="#b8402f"/><rect x="-27" y="-198" width="54" height="9" fill="#22303d"/><rect class="lamp" x="-17" y="-232" width="34" height="34" fill="#ffdf7e"/><path d="M-23-232L0-258L23-232z" fill="#22303d"/></g><g class="sea"><path d="M-60 330q30-14 60 0t60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0V480H-60z" fill="#173b52"/></g><g class="sea b"><path d="M-60 360q30-12 60 0t60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0V480H-60z" fill="#0f2c40"/></g><path class="wave" d="M-40 440C-20 250 60 170 150 190c-40 14-52 44-34 70 40 40 120 60 170 180z" fill="#2f6480" stroke="#d9ecf4" stroke-width="5"/></svg></div><div><h2>The big wave</h2><p class="hook"><b>67</b> hook score</p><p class="muted">Hold rate 58%</p><p>A lot of movement at once, but the cat isn’t there yet. It could be any sea video.</p></div></section></div><p class="say" style="margin-top:22px;max-width:none"><b>What to do:</b> open with the eyes. Move the title to the end.</p>
+</main>
+<script>
+document.getElementById("again").addEventListener("click", () => {
+  for (const p of document.querySelectorAll(".phone")) p.replaceChildren(p.firstElementChild.cloneNode(true));
+});
+</script>
+</body>
+</html>

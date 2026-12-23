@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>A small project as text</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+</head>
+<body>
+<main>
+<div class="bar" data-tabs><button data-show="ask">Ask a question</button><button data-show="tree">Folder list</button><button data-show="files">All the files</button></div>
+<div id="ask" class="stack">
+<p>The text went to Claude with one question.</p>
+<p class="say">What does this project do, how do I start it, and what should I watch out for?</p>
+<div><h3>What it does</h3><p>It shows repair prices for a phone shop. A customer picks a phone and a problem, and the page shows the price and the time. If the shop doesn’t fix that phone, the page says “Call us for a price.”</p></div>
+<div><h3>How to start it</h3><p>Run <code>npm install</code>, then <code>npm start</code>, and open <code>http://localhost:3000</code>.</p></div>
+<div><h3>What to watch out for</h3><ul><li>The prices are read once, at the start. If you change <code>data/prices.json</code>, restart the app or customers see the old price.</li><li>The three phones are also typed by hand in <code>public/index.html</code>. A new phone needs a change in both files.</li><li>There are two small tests. They check the price, but not the web page.</li></ul></div>
+</div>
+<div id="tree" hidden><p class="muted">8 files, about 870 tokens. That is a very small part of a chat.</p><pre style="margin-top:12px">Directory structure:
+└── pocketfix-prices/
+    ├── README.md
+    ├── package.json
+    ├── data/
+    │   └── prices.json
+    ├── public/
+    │   ├── app.js
+    │   └── index.html
+    ├── src/
+    │   ├── price.js
+    │   └── server.js
+    └── test/
+        └── price.test.js</pre></div>
+<div id="files" hidden><pre style="max-height:460px" tabindex="0">================================================
+FILE: README.md
+================================================
+# Pocket Fix prices
+
+The price finder on the Pocket Fix website. A customer picks a phone and a
+problem, and sees the price and the repair time.
+
+## Start it
+
+    npm install
+    npm start
+
+Then open http://localhost:3000.
+
+## Change a price
+
+Edit `data/prices.json`, then restart the app.
+
+
+
+================================================
+FILE: package.json
+================================================
+{
+  "name": "pocketfix-prices",
+  "private": true,
+  "type": "module",
+  "scripts": { "start": "node src/server.js", "test": "node --test" },
+  "dependencies": { "express": "^4.19.2" }
+}
+
+
+
+================================================
+FILE: data/prices.json
+================================================
+{
+  "Phone 14": { "screen": [149, 60], "battery": [79, 40] },
+  "Phone 15": { "screen": [189, 60], "battery": [89, 40] },
+  "Galaxy 24": { "screen": [209, 90], "battery": [85, 45] }
+}
+
+
+
+================================================
+FILE: public/app.js
+================================================
+const get = (id) =&gt; document.getElementById(id);
+
+async function show() {
+  const q = new URLSearchParams({ phone: get("phone").value, problem: get("problem").value });
+  const res = await fetch("/api/price?" + q);
+  const p = await res.json();
+  get("answer").textContent = res.ok ? `$${p.dollars}, about ${p.minutes} minutes` : p.error;
+}
+
+get("phone").onchange = get("problem").onchange = show;
+show();
+
+
+
+================================================
+FILE: public/index.html
+================================================
+&lt;!doctype html&gt;
+&lt;title&gt;Repair prices | Pocket Fix&lt;/title&gt;
+&lt;h1&gt;What does it cost?&lt;/h1&gt;
+&lt;select id="phone"&gt;&lt;option&gt;Phone 14&lt;/option&gt;&lt;option&gt;Phone 15&lt;/option&gt;&lt;option&gt;Galaxy 24&lt;/option&gt;&lt;/select&gt;
+&lt;select id="problem"&gt;&lt;option value="screen"&gt;Broken screen&lt;/option&gt;&lt;option value="battery"&gt;Weak battery&lt;/option&gt;&lt;/select&gt;
+&lt;p id="answer"&gt;&lt;/p&gt;
+&lt;script type="module" src="app.js"&gt;&lt;/script&gt;
+
+
+
+================================================
+FILE: src/price.js
+================================================
+import { readFileSync } from "node:fs";
+
+const prices = JSON.parse(readFileSync(new URL("../data/prices.json", import.meta.url)));
+
+export function findPrice(phone, problem) {
+  const row = prices[phone]?.[problem];
+  if (!row) return null;
+  const [dollars, minutes] = row;
+  return { phone, problem, dollars, minutes };
+}
+
+
+
+================================================
+FILE: src/server.js
+================================================
+import express from "express";
+import { findPrice } from "./price.js";
+
+const app = express();
+app.use(express.static("public"));
+
+app.get("/api/price", (req, res) =&gt; {
+  const price = findPrice(req.query.phone, req.query.problem);
+  if (!price) return res.status(404).json({ error: "Call us for a price." });
+  res.json(price);
+});
+
+app.listen(3000);
+
+
+
+================================================
+FILE: test/price.test.js
+================================================
+import test from "node:test";
+import assert from "node:assert/strict";
+import { findPrice } from "../src/price.js";
+
+test("finds a price", () =&gt; assert.equal(findPrice("Phone 15", "battery").dollars, 89));
+test("says nothing for a phone we do not fix", () =&gt; assert.equal(findPrice("Phone 3", "screen"), null));</pre></div>
+</main>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Where people stop watching</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>#c{display:block;width:100%}@media(max-width:560px){#c text{font-size:24px}}.r{display:block;margin:10px 0;font-weight:600}.r input{display:block;width:100%;height:44px;accent-color:var(--blue)}</style>
+</head>
+<body>
+<main>
+<h2>Most people leave at second 8</h2><p>A 15-second clip for a phone repair shop. The line shows how many people are still there.</p>
+<div class="wrap" style="margin-top:16px"><svg viewBox="0 0 820 270" id="c" role="img" aria-label="Viewers left: 100% at the start, 79% at second 8, 49% at second 10, 43% at the end"><g stroke="var(--line)"><path d="M40 30H790M40 130H790M40 230H790"/></g><g fill="var(--muted)" font-size="14"><text x="0" y="35">100</text><text x="8" y="135">50</text><text x="16" y="235">0</text><text x="40" y="256" text-anchor="middle">0 s</text><text x="290" y="256" text-anchor="middle">5 s</text><text x="540" y="256" text-anchor="middle">10 s</text><text x="790" y="256" text-anchor="middle">15 s</text></g><rect x="440" y="30" width="100" height="200" fill="var(--stop-soft)"/><polyline points="40,30 90,44 140,54 190,58 240,60 290,62 340,66 390,70 440,72 490,114 540,132 590,138 640,140 690,142 740,144 790,144" fill="none" stroke="var(--blue)" stroke-width="4" stroke-linejoin="round"/><g id="m"><path d="M0 30V230" stroke="var(--ink)" stroke-width="2"/><circle r="7" fill="var(--ink)" id="dot"/></g></svg></div>
+<label class="r">Move through the clip<input type="range" min="0" max="15" value="8" id="t"></label>
+<p class="say" role="status" style="max-width:none"><b id="s"></b><br><span id="w"></span></p>
+<p style="margin-top:16px"><b>What to do:</b> cut the shop’s history. Put the new screen at second 8, and the shop name in the last second.</p>
+</main>
+<script>
+const curve = [100, 93, 88, 86, 85, 84, 82, 80, 79, 58, 49, 46, 45, 44, 43, 43];
+const beats = [[0, "A cracked phone on the counter", "People stay. They want to see it fixed."], [3, "The old screen comes off", "Close-up and quick. Few people leave."], [8, "“We have been in business since…”", "The shop talks about itself. This is where people leave."], [11, "The new screen lights up", "The best moment comes after most people have gone."]];
+const t = document.getElementById("t");
+const draw = () => {
+  const i = +t.value;
+  const [, shot, why] = beats.findLast((b) => b[0] <= i);
+  document.getElementById("m").setAttribute("transform", `translate(${40 + i * 50} 0)`);
+  document.getElementById("dot").setAttribute("cy", 230 - curve[i] * 2);
+  document.getElementById("s").textContent = `Second ${i}: ${curve[i]}% are still watching. ${shot}`;
+  document.getElementById("w").textContent = why;
+};
+t.addEventListener("input", draw);
+draw();
+</script>
+</body>
+</html>

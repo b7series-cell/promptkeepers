@@ -1,0 +1,8 @@
+{
+  "name": "sketchup-demo",
+  "private": true,
+  "description": "The two 3D examples on tools/sketchup-connector/. Drawn with three.js, not with SketchUp.",
+  "scripts": { "build": "esbuild src/house.js --bundle --minify --format=esm --outfile=../../assets/demos/sketchup-connector/house.js" },
+  "dependencies": { "three": "^0.180.0" },
+  "devDependencies": { "esbuild": "^0.25.0" }
+}

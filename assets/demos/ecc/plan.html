@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>A plan that waits for your yes</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>table{min-width:460px}</style>
+</head>
+<body>
+<main>
+<div class="bar" data-tabs><button data-show="what">What I understood</button><button data-show="steps">Steps</button><button data-show="risk">Risks</button></div>
+<div id="what" class="stack"><h2>A weekly results email for Brightwire Electric</h2><ul><li>Every Monday at 7 am, send one email with last week’s calls, booked jobs and ad cost.</li><li>Use the numbers the report page already has. Don’t count anything twice.</li><li>If a number is missing, say so in the email. Never show a zero that isn’t true.</li></ul><p><b>Size of the job:</b> medium.</p></div>
+<div id="steps" hidden class="stack"><div><h3>Step 1. Take the weekly numbers out of the report page</h3><p>Move them to one place that the page and the email both use. <b>Check:</b> the page still shows the same numbers.</p></div><div><h3>Step 2. Write the email</h3><p>Three numbers, the change from the week before, and one thing to do. <b>Check:</b> send it to yourself.</p></div><div><h3>Step 3. Send it on a schedule</h3><p>Monday at 7 am, New York time. <b>Check:</b> run it by hand once, then look at the log on Monday.</p></div><div><h3>Step 4. Tell you when it fails</h3><p>A short message to you, not to the client. <b>Check:</b> break it on purpose once.</p></div></div>
+<div id="risk" hidden><div class="wrap"><table><thead><tr><th>What could go wrong</th><th>Chance</th><th>What to do about it</th></tr></thead><tbody><tr><td>The ad numbers for Sunday arrive late</td><td><span class="tag stop">High</span></td><td>Send at 7 am, and mark Sunday “not final” if it is missing.</td></tr><tr><td>The client gets the email two times</td><td><span class="tag warn">Medium</span></td><td>Save the date of each email sent, and check it first.</td></tr><tr><td>The email goes to spam</td><td><span class="tag">Low</span></td><td>Send from the address the client already writes to.</td></tr></tbody></table></div></div>
+<p class="say" style="margin-top:22px"><b>Waiting for you.</b> Shall I go on with this plan? Say yes, no, or what to change.</p>
+</main>
+</body>
+</html>

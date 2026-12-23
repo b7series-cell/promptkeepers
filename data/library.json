@@ -3843,6 +3843,17 @@
      "todos": [],
      "prose": "DeepSeek's own coding agent, called `dsh` for short. You give it a task in plain English, and it reads and edits files, runs commands and keeps a plan, much like Claude Code. It opens as a page in your browser, and almost every part of it is a plugin you can swap. To start it, install Node.js, then run `npx @deepseek-ai/dsh web` in a terminal. Next, add an API key under Settings, Models, and choose a project folder."
     },
+    "what to use it for": {
+     "items": [
+      "**Websites: yes.** One-page sites, and changes to a site you have.",
+      "**Apps and scripts: yes.** It reads and changes files and runs commands, like Claude Code.",
+      "**Reports: yes, if you ask for a page or a file.** It can turn numbers in a file into a page. We haven't tried it.",
+      "**Videos: not by itself.** It writes code and text. Another tool must make the video.",
+      "**Private or client work: no, not with a DeepSeek key.** What it reads goes to DeepSeek's servers."
+     ],
+     "todos": [],
+     "prose": "Use it when you want an AI that builds things on your computer and you want to pay only for what you use."
+    },
     "why it matters": {
      "items": [],
      "todos": [],
@@ -4044,6 +4055,17 @@
      "items": [],
      "todos": [],
      "prose": "One large plugin that changes how Claude Code works: plan, test, build, review, check, remember. The README lists 72 agents and 329 skills, plus rules, memory between sessions and a scanner for unsafe settings. It was called Everything Claude Code, and the old link still works. MIT license, ~327K stars (2026-12-23). Install: `npx ecc-universal@2.2.3 setup`. On Windows PowerShell, use `npx.cmd` instead of `npx`. The setup asks where to install it and how strict it should be."
+    },
+    "what to use it for": {
+     "items": [
+      "**Apps and scripts: yes, this is its main job.** Plan, build, test and review.",
+      "**Websites: yes.** Skills for search, access for everyone, and safety.",
+      "**Reports and dashboards: yes.** Skills for dashboards, and for two reports that don't agree.",
+      "**Email: yes, not tried here.** It can sort your mail and draft answers.",
+      "**Videos: yes, not tried here.** Skills for video from code, for cutting, and for posting."
+     ],
+     "todos": [],
+     "prose": "Use it when you build software with Claude often and want the same steps each time."
     },
     "why it matters": {
      "items": [],
@@ -4331,6 +4353,17 @@
      "todos": [],
      "prose": "A website that draws a map of a GitHub project: its main parts and how they connect. Open a project on GitHub, change `github.com` to `gitdiagram.com` in the address bar and press Enter. Click a part to open its file. You can save the map as a PNG picture. The code is at [ahmedkhaleel2004/gitdiagram](https://github.com/ahmedkhaleel2004/gitdiagram). Claude can use it too. Add `https://gitdiagram.com/mcp` as a custom connector (no key or sign-in), then ask \"How is fastapi/fastapi structured?\" In Claude Code, run `claude mcp add --transport http gitdiagram https://gitdiagram.com/mcp`."
     },
+    "what to use it for": {
+     "items": [
+      "**Apps and code: yes.** See the main parts, then open the right file.",
+      "**Websites: yes, for how one works inside.** It draws the parts behind a site, not the design of the page.",
+      "**Videos: only about a project.** It can also make a narrated video of about a minute about a GitHub project. New ones are in early access. We haven't tried it.",
+      "**Reports and teaching: yes.** Save the map as a picture for a guide or a slide.",
+      "**Your own ideas: no.** It needs a project on GitHub. To draw a plan or a process, use Diagram Design."
+     ],
+     "todos": [],
+     "prose": "Use it when you want to see how a project fits together before you read any code."
+    },
     "why it matters": {
      "items": [],
      "todos": [],
@@ -4399,6 +4432,25 @@
      "todos": [],
      "prose": "A website that puts a whole GitHub project on one page as plain text: a summary, the folder list and the contents of the files. Open a project on GitHub, change `github.com` to `gitingest.com` in the address bar and press Enter. Then select Copy all or Download, and give the text to Claude. The code is at [coderamp-labs/gitingest](https://github.com/coderamp-labs/gitingest). To use it on a folder on your own computer, install it with `pipx install gitingest`, then run `gitingest /path/to/folder`. It writes a file named digest.txt."
     },
+    "what to use it for": {
+     "items": [
+      "**Apps and code: yes.** Learn what a project does before you install it, or find the file to change.",
+      "**Websites: yes, if you have the files.** Ask why a page acts strangely, or how it was made. It can't read a live website, only its files.",
+      "**Guides and notes: yes.** Give Claude all the written guides of a project at once.",
+      "**Videos, reports and email: no.** It makes no pictures, video or messages. It only turns files into text."
+     ],
+     "todos": [],
+     "prose": "Use it when you want to ask Claude about a project that is on GitHub or in a folder."
+    },
+    "what happened when we tried it": {
+     "items": [
+      "A small project with 8 files became about 870 tokens, which is very little.",
+      "A big one with 1,907 files became almost 3 million tokens, far too much for one chat. With an include filter, the part we wanted was about 179,000.",
+      "If a `GITHUB_TOKEN` is set on your computer in a form it doesn't know, it stops with an error, even for a local folder. Remove the setting for that one command."
+     ],
+     "todos": [],
+     "prose": "We ran the command-line version on two projects. We didn't test the website."
+    },
     "why it matters": {
      "items": [],
      "todos": [],
@@ -4432,7 +4484,7 @@
    "creator_url": "",
    "format": "",
    "added": "",
-   "status": "untried",
+   "status": "tried",
    "label": "Free website (open source), also a browser extension and command-line tool",
    "level": "",
    "cost": "",
@@ -4871,6 +4923,16 @@
      "todos": [],
      "prose": "You give it a clip of up to 15 seconds. It gives back a virality score out of 100, a hook score (how strongly the opening gets attention), a hold rate (how well it keeps attention) and a brain heatmap. You can use it on the Higgsfield site or from Claude. To connect it in the Claude app, go to Customize, then Connectors, add a custom connector with the address `https://mcp.higgsfield.ai/mcp`, and sign in to Higgsfield. In Claude Code, run `claude mcp add --transport http higgsfield https://mcp.higgsfield.ai/mcp`, then type `/mcp` to sign in."
     },
+    "what to use it for": {
+     "items": [
+      "**Short videos: yes, this is its only job.** Reels, Shorts and TikTok clips of up to 15 seconds.",
+      "**Video ads: yes.** Compare openings before you pay to show the ad.",
+      "**Long videos: only the first seconds.** Cut out the opening and test that part.",
+      "**Websites, email and reports: no.** It only looks at video."
+     ],
+     "todos": [],
+     "prose": "Use it when you have two or more openings for a short video and can't choose."
+    },
     "why it matters": {
      "items": [],
      "todos": [],
@@ -5175,6 +5237,27 @@
      "todos": [],
      "prose": "A design skill with commands for one change at a time. `/impeccable critique` scores a design and says what to fix first. `/impeccable audit` checks accessibility, speed and phone layout. `bolder`, `quieter`, `typeset`, `layout` and `polish` each make one kind of change. It also has a checker with 63 fixed rules that finds signs of AI design, such as purple gradients and cards inside cards. The checker uses no AI and no API key. Install: run `npx impeccable install` in your project folder. Restart Claude Code, then run `/impeccable init`. Apache 2.0 license, ~130K stars (2026-12-23)."
     },
+    "what to use it for": {
+     "items": [
+      "**Websites: yes, this is its main job.** Home pages, price pages and forms that need a look of their own.",
+      "**Apps and dashboards: yes.** It can check screens for reading, size and order.",
+      "**Phone apps: yes, for the review.** It has rules for iPhone and Android. The checker only reads web pages.",
+      "**Videos: no.** It works on pages, not on video.",
+      "**Email: not its job.** It has no rules for email. Use a tool made for email."
+     ],
+     "todos": [],
+     "prose": "Use it when a page works, but looks like every other AI page."
+    },
+    "what happened when we tried it": {
+     "items": [
+      "It found 16 problems on a typical AI page, and none on the page we made after it.",
+      "It ran in a few seconds and needed no account.",
+      "It found real reading problems too: white text on pink that is too faint.",
+      "No problems found doesn't mean a good page. The checker doesn't judge whether the words are true or useful."
+     ],
+     "todos": [],
+     "prose": "We ran the free checker on two pages. We didn't install the full skill."
+    },
     "why it matters": {
      "items": [],
      "todos": [],
@@ -5209,7 +5292,7 @@
    "creator_url": "",
    "format": "",
    "added": "",
-   "status": "untried",
+   "status": "tried",
    "label": "Community skill / Claude Code plugin",
    "level": "",
    "cost": "",
@@ -5590,6 +5673,16 @@
      "items": [],
      "todos": [],
      "prose": "A pack of 27 small skills that developer Matt Pocock uses every day. Each one does one job. Most are for code, but five work for anything. Not sure which one to use? Type `/ask-matt` and describe your situation. Install in Claude Code: `claude plugin install mattpocock-skills@claude-plugins-official`. For the code skills, also run `/setup-matt-pocock-skills` once in each project. MIT license, ~356K stars, version 1.3.2 (2026-12-23)."
+    },
+    "what to use it for": {
+     "items": [
+      "**Any plan: yes.** A website, a video, a trip or a price change. The questions work for anything.",
+      "**Websites and apps: yes.** Go from an idea to small tasks, then to tested code.",
+      "**Reports and email: yes, to make the text clear.** Ask for the same answer in simple words.",
+      "**Videos: only for the plan.** Let it question your idea first. Another tool must make the video."
+     ],
+     "todos": [],
+     "prose": "Use it when you want Claude to understand the plan before it builds."
     },
     "skills for anything, not only code": {
      "items": [
@@ -7615,6 +7708,25 @@
      "todos": [],
      "prose": "A skill that makes Claude Code read a whole project and look for security holes. Several agents each review a part of the code. Then a second, independent check goes over every finding. You get a report with the way in, the impact and a fix for each problem. It can also review one change at a time. MIT license, ~90K stars (2026-12-23). To install it, download the repo and copy `skills/security-audit` into `~/.claude/skills/`. The README has the exact commands. Then ask Claude: \"security audit this codebase\"."
     },
+    "what to use it for": {
+     "items": [
+      "**Apps with sign-in: yes, this is its main job.** Customer pages, job boards and booking systems, where one person must not see another's data.",
+      "**Websites: only if they have code behind them.** Forms, payments and sign-in. A plain page with text has little to check.",
+      "**Scripts and tools: yes.** Anything that reads files or takes text from other people.",
+      "**Videos, reports and email: no.** It reads code. It doesn't check documents or make anything."
+     ],
+     "todos": [],
+     "prose": "Use it before other people use something you built with AI."
+    },
+    "what happened when we tried it": {
+     "items": [
+      "The review found both mistakes, and it said the search was safe. We knew where the mistakes were, so this isn't a fair test of how much it finds.",
+      "The scripts need no install. They ran with only Node.js and git.",
+      "The report blocks the change until the two problems are fixed."
+     ],
+     "todos": [],
+     "prose": "We used the review for one change on a small app with two mistakes in it. We didn't run a full audit."
+    },
     "why it matters": {
      "items": [],
      "todos": [],
@@ -7648,7 +7760,7 @@
    "creator_url": "",
    "format": "",
    "added": "",
-   "status": "untried",
+   "status": "tried",
    "label": "Community skill from Cloudflare (Claude Code and other coding agents)",
    "level": "",
    "cost": "",
@@ -7680,6 +7792,26 @@
      "items": [],
      "todos": [],
      "prose": "An app that runs on your own computer and does the steps of cold email. It finds businesses that fit your customer, reads their websites, finds the person who decides, checks the email address, writes a short personal email and drafts answers to replies. It was called Harvey before. It isn't a skill. It's a separate Python program that uses your Claude plan (through Claude Code) or your ChatGPT plan (through Codex) to think. You watch it in a dashboard in your browser. To set it up, run these lines in a terminal: `git clone https://github.com/ethanplusai/sellbird.git` `cd sellbird` `claude` Then type: `set up Sellbird for me`. Claude installs what is missing and asks about your product."
+    },
+    "what to use it for": {
+     "items": [
+      "**Email: yes, this is its main job.** First emails to new businesses, two follow-ups, and answers.",
+      "**Lists of businesses: yes.** You can stop after the list and never send an email.",
+      "**Website sales: yes.** It can look for businesses that lack something you offer. Check each one yourself.",
+      "**Phone and social media: partly, not tried here.** It has guides for LinkedIn and social posts, and it can use text messages.",
+      "**Websites and videos: no.** It writes to people. It doesn't build pages or video."
+     ],
+     "todos": [],
+     "prose": "Use it when you sell to other businesses and need to find and write to them."
+    },
+    "what happened when we tried it": {
+     "items": [
+      "It stopped the typical AI email for 3 reasons and named 6 writing problems.",
+      "It passed a 48-word email with one question and no links.",
+      "The first email said \"supercharging\", and the check missed it because it only knows \"supercharge\". Read each email yourself."
+     ],
+     "todos": [],
+     "prose": "We ran only its email checks, on two example emails. We didn't set up the app or send anything."
     },
     "why it matters": {
      "items": [],
@@ -7724,7 +7856,7 @@
    "creator_url": "",
    "format": "",
    "added": "",
-   "status": "untried",
+   "status": "tried",
    "label": "Open-source app (runs through Claude Code)",
    "level": "",
    "cost": "",
@@ -7752,6 +7884,17 @@
      "items": [],
      "todos": [],
      "prose": "A connector that lets Claude build a 3D model and give it to you as a SketchUp file (.skp). SketchUp is a 3D design app for buildings, rooms and furniture. You describe what you want, or attach a sketch, photo or floor plan. To set it up, go to Customize, then Connectors, find SketchUp, and select Connect. You need a free Trimble ID. Setup help: https://help.sketchup.com/en/sketchup-claude-connector"
+    },
+    "what to use it for": {
+     "items": [
+      "**Houses and rooms: yes.** Turn a floor plan or a sketch into a model you can open in SketchUp.",
+      "**Furniture and shop fittings: yes.** Give exact sizes, then hand the file to the person who builds it.",
+      "**Videos: only the first step.** Use the model as the start for realistic pictures in another tool.",
+      "**Websites: not directly.** It makes a SketchUp file and a still picture, not something visitors can turn.",
+      "**Reports and email: no.** It makes 3D models only."
+     ],
+     "todos": [],
+     "prose": "Use it when you need a 3D model that you or someone else can change later."
     },
     "why it matters": {
      "items": [],

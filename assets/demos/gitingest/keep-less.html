@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Keep only what you need</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>fieldset{border:0;padding:0;margin:0}legend{font-weight:700;padding:0;margin-bottom:4px}label{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}input{width:20px;height:20px;margin:0;flex:none}
+#cmd{margin-top:14px;padding:12px 16px;background:var(--soft);border-radius:4px;max-width:none}
+.size{margin-top:20px;font-size:18px}.size b{font:700 44px/1 "Cabin Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.track{position:relative;height:30px;margin:12px 0;border-radius:4px;background:var(--soft);overflow:hidden}.track i{display:block;height:100%;transition:width .35s;background:var(--go)}.track.over i{background:var(--stop)}.track s{position:absolute;top:0;bottom:0;left:50%;width:3px;background:var(--ink)}
+#verdict{margin-top:14px;max-width:none}</style>
+</head>
+<body>
+<main>
+<fieldset><legend>What do you want to ask about?</legend>
+<label><input type="radio" name="r" value="0" checked> The whole project</label><label><input type="radio" name="r" value="1"> Only the part that makes the maps</label><label><input type="radio" name="r" value="2"> Only the written guides</label></fieldset>
+<p id="cmd"><code></code></p>
+<div class="size"><b id="tok"></b> tokens in <span id="files"></span> files</div>
+<div class="track" role="img" id="track"><i></i><s></s></div>
+<p class="muted">The line marks 200,000 tokens, a common size for one Claude chat. Some models hold more.</p>
+<p id="verdict" class="say" role="status"></p>
+</main>
+<script>
+const rows = [["gitingest . -s 51200", 1907, 2971256], ["gitingest . -s 51200 -i \"src/server/generate/*\"", 87, 179310], ["gitingest . -s 51200 -i \"*.md\"", 44, 63215]];
+const say = [
+  "Too big. This is about 15 times what one chat can hold, so choose a part.",
+  "It fits, but only just. There is little room left for your questions.",
+  "It fits, with a lot of room for questions. Start here when you want to know what a project is for.",
+];
+const $ = (id) => document.getElementById(id);
+const draw = (i) => {
+  const [cmd, files, tokens] = rows[i];
+  $("cmd").firstElementChild.textContent = cmd;
+  $("tok").textContent = "About " + (Math.round(tokens / 1000) * 1000).toLocaleString("en-US");
+  $("files").textContent = files.toLocaleString("en-US");
+  const over = tokens > 200000;
+  $("track").classList.toggle("over", over);
+  $("track").firstElementChild.style.width = Math.min(100, tokens / 4000) + "%";
+  $("track").setAttribute("aria-label", over ? "Over the 200,000 mark" : "Under the 200,000 mark");
+  $("verdict").textContent = say[i];
+};
+document.querySelectorAll("input").forEach((r) => r.addEventListener("change", () => draw(+r.value)));
+draw(0);
+</script>
+</body>
+</html>
