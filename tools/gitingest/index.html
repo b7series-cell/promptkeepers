@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gitingest (turn a GitHub project into text for Claude) | Tools | Prompt Keepers</title>
+<script>(function(){var t;try{t=localStorage.getItem('pk-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
+<meta name="description" content="A website that puts a whole GitHub project on one page as plain text: a summary, the folder list and the contents of the files. Open a project on GitHub…">
+<link rel="canonical" href="https://promptkeepers.com/tools/gitingest/">
+<meta property="og:title" content="Gitingest (turn a GitHub project into text for Claude)">
+<meta property="og:description" content="A website that puts a whole GitHub project on one page as plain text: a summary, the folder list and the contents of the files. Open a project on GitHub…">
+<meta property="og:url" content="https://promptkeepers.com/tools/gitingest/">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="docpage cardpage sec-tools">
+<!-- pk-topbar --><div class="topbar"><div class="container tb"><a class="brand" href="../../"><b>Prompt Keepers</b><span>Claude learning library</span></a><nav class="menu" aria-label="Site"><a href="../../" aria-current=page>Library</a><a href="../../guide/">Guide</a><a href="../../blog/">Blog</a><a href="../../notes/">Notes</a><a href="../../about/">About</a><button class="theme-btn tbtheme" type="button" aria-label="Switch to the dark theme"></button></nav></div></div><!-- /pk-topbar -->
+<header class="mast"><div class="container">
+ <a class="back" href="../../tools/">Back to Tools</a>
+ <p class="kicker">Free website</p>
+ <h1>Gitingest (turn a GitHub project into text for Claude)</h1>
+ <p class="nmeta postmeta"><span class="tag">Free website (open source), also a browser extension and command-line tool</span> <a class="btn" href="https://gitingest.com" target="_blank" rel="noopener">Open</a></p>
+<!-- pk-card-actions --><div class="card-actions"><button class="card-act card-share-btn" type="button" aria-haspopup="dialog" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 14.5V3M7.8 7.2L12 3l4.2 4.2M8.5 10.5H6v10h12v-10h-2.5"/></svg><span>Share pane</span></button><button class="card-act card-star-btn" type="button" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.4l2.65 5.37 5.93.86-4.29 4.18 1.01 5.9L12 16.92l-5.3 2.79 1.01-5.9-4.29-4.18 5.93-.86z"/></svg><span>Star</span></button></div><!-- /pk-card-actions -->
+</div></header>
+<div class="cardhero container"><svg class="ch" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Gitingest (turn a GitHub project into text for Claude)"><style>.ch .o{fill:none;stroke:#1b1a19;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}.ch .f{fill:#1b1a19}
+.ch *{transform-box:fill-box}.ch .spin{transform-origin:center;animation:sp 9s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.ch .pulse{transform-origin:center;animation:pu 2.4s ease-in-out infinite}@keyframes pu{50%{transform:scale(1.18)}}
+.ch .bar{transform-origin:left;animation:ba 6s linear infinite}@keyframes ba{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.ch .typ1{animation:t1 5s steps(12) infinite}.ch .typ2{animation:t2 5s steps(8) infinite}.ch .caret{animation:ca 5s infinite}
+@keyframes t1{0%{width:0}30%,100%{width:120px}}@keyframes t2{0%,30%{width:0}55%,100%{width:80px}}@keyframes ca{0%,30%{transform:translateX(0)}55%,100%{transform:translateX(82px)}}
+.ch .hop{animation:ho 4s ease-in-out infinite}@keyframes ho{0%,15%{transform:translate(0,0)}33%,48%{transform:translate(58px,-40px)}66%,85%{transform:translate(116px,-80px)}100%{transform:translate(0,0)}}
+.ch .tick{stroke-dasharray:90;stroke-dashoffset:90;animation:tk 4.5s infinite}.ch .t2{animation-delay:.6s}.ch .t3{animation-delay:1.2s}@keyframes tk{15%,80%{stroke-dashoffset:0}95%,100%{stroke-dashoffset:90}}
+.ch .link{stroke-dasharray:380;animation:li 5s ease-in-out infinite}@keyframes li{0%{stroke-dashoffset:380}40%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:380}}
+.ch .n1,.ch .n2,.ch .n3{transform-origin:center;animation:pu 2.5s ease-in-out infinite}.ch .n2{animation-delay:.4s}.ch .n3{animation-delay:.8s}
+.ch .drift{animation:dr 12s ease-in-out infinite alternate}@keyframes dr{to{transform:translate(-40px,14px) rotate(-4deg)}}
+@media (prefers-reduced-motion:reduce){.ch *{animation:none!important}.ch .typ1{width:120px}.ch .typ2{width:80px}.ch .tick{stroke-dashoffset:0}}</style><rect width="1200" height="300" fill="var(--series)"/><g class="drift" opacity=".18"><rect x="760" y="30" width="300" height="200" rx="8" fill="#fff" transform="rotate(8 900 130)"/><rect x="820" y="80" width="300" height="200" rx="8" fill="#fff" transform="rotate(-6 970 180)"/></g><g transform="translate(940 50)"><g class="ic"><g class="spin"><circle cx="100" cy="100" r="42" class="o"/><path d="M100 40v-20M100 180v-20M40 100h-20M180 100h-20M58 58l-14-14M156 156l-14-14M58 142l-14 14M156 44l-14 14" class="o"/></g><circle cx="100" cy="100" r="14" class="f"/></g></g><text x="60" y="110" font-family="Cabin,system-ui,sans-serif" font-weight="700" font-size="22" letter-spacing="3" fill="#1b1a19">TOOLS</text><text x="60" y="180" font-family="Cabin Condensed,Cabin,system-ui,sans-serif" font-weight="700" font-size="56" fill="#1b1a19"></text></svg></div>
+<div class="doc container">
+<main class="post cardbody">
+
+<h2>What it is</h2>
+<p>A website that puts a whole GitHub project on one page as plain text: a summary, the folder list and the contents of the files. Open a project on GitHub, change <code>github.com</code> to <code>gitingest.com</code> in the address bar and press Enter. Then select Copy all or Download, and give the text to Claude. The code is at <a href="https://github.com/coderamp-labs/gitingest">coderamp-labs/gitingest</a>.</p>
+<p>To use it on a folder on your own computer, install it with <code>pipx install gitingest</code>, then run <code>gitingest /path/to/folder</code>. It writes a file named digest.txt.</p>
+<h2>Why it matters</h2>
+<p>In a normal chat, Claude sees only the files you paste. This gives it the full project in one step, so you can ask questions in plain English.</p>
+<h2>Watch out</h2>
+<ul><li>Look at "Estimated tokens" in the summary first. A big project can fill the chat or use up your limit. Use Include and Exclude to keep only the folders you need.</li><li>The website skips files over 50 kB unless you move the slider. If an answer seems incomplete, check that the file is in the list.</li><li>Private projects need a GitHub token. Don't give one for work or client code unless you are allowed to. The command-line version is safer, because it runs on your computer.</li><li>The text comes from a stranger's project and can contain instructions aimed at AI. Tell Claude to treat it as reference only.</li><li>Claude Code can already read a folder on your computer, so you don't need this there.</li><li>MIT license, about 16,400 stars, created 2024-11-29 (checked 2026-12-22).</li></ul>
+<h2>Things to try</h2>
+<ul><li>☐ Paste a small project into Claude and ask: "What does this do, how do I install it, and what should I watch out for?"</li></ul>
+<h2>Where it comes from</h2><ul><li><a href="../../sources/2026-12-22_chinese-ai-master_change-one-word-github-link/">Change one word in a GitHub link and the project draws itself (GitDiagram and Gitingest)</a></li></ul>
+</main>
+<aside class="related" aria-labelledby="relTitle"><h2 id="relTitle">More in Tools</h2><a class="relcard" href="../../tools/gitdiagram/"><b>GitDiagram (turn a GitHub project into a map)</b><span>Free website (open source), also a connector and Claude Code plugin</span></a><a class="relcard" href="../../tools/codeburn/"><b>CodeBurn (see where your tokens and money go)</b><span>Open-source tracker: command-line tool + desktop app, also a Claude Code plugin and MCP server</span></a><a class="relcard" href="../../tools/graphify/"><b>Graphify (turn a codebase into a knowledge graph)</b><span>Open-source command-line tool + skill (Claude Code, Codex, Cursor, Gemini CLI)</span></a><a class="relcard" href="../../tools/headroom/"><b>Headroom (shrink what Claude reads)</b><span>Open-source token saver: proxy, command-line tool, MCP server and library (not a skill)</span></a></aside>
+</div>
+<footer class="foot-page"><div class="container"><p>Updated 2026-12-22. <a href="../">All Tools</a> · <a href="../../">Library home</a>.</p></div></footer>
+<script>
+document.addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;const t=document.querySelector('.cardbody pre code')?.textContent||'';let ok=false;
+ try{await navigator.clipboard.writeText(t);ok=true}catch(_){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{ok=document.execCommand('copy')}catch(_){}a.remove()}
+ b.textContent=ok?'Copied':'Select the text to copy';setTimeout(()=>{b.textContent='Copy prompt'},1800)});
+{const bs=document.querySelectorAll('.theme-btn'),de=document.documentElement;
+const sync=()=>{const d=de.dataset.theme==='dark';bs.forEach(b=>{b.setAttribute('aria-label',d?'Switch to the light theme':'Switch to the dark theme');b.title=d?'Switch to the light theme':'Switch to the dark theme'})};
+bs.forEach(b=>b.addEventListener('click',()=>{const n=de.dataset.theme==='dark'?'light':'dark';de.dataset.theme=n;try{localStorage.setItem('pk-theme',n)}catch(_){}sync()}));
+new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:['data-theme']});sync()}
+</script>
+<!-- pk-card-js -->
+<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/gitingest.md","kind":"tools","title":"Gitingest (turn a GitHub project into text for Claude)","sections":{"what it is":{"items":[],"todos":[],"prose":"A website that puts a whole GitHub project on one page as plain text: a summary, the folder list and the contents of the files. Open a project on GitHub, change `github.com` to `gitingest.com` in the address bar and press Enter. Then select Copy all or Download, and give the text to Claude. The code is at [coderamp-labs/gitingest](https://github.com/coderamp-labs/gitingest). To use it on a folder on your own computer, install it with `pipx install gitingest`, then run `gitingest /path/to/folder`. It writes a file named digest.txt."},"why it matters":{"items":[],"todos":[],"prose":"In a normal chat, Claude sees only the files you paste. This gives it the full project in one step, so you can ask questions in plain English."},"watch out":{"items":["Look at \"Estimated tokens\" in the summary first. A big project can fill the chat or use up your limit. Use Include and Exclude to keep only the folders you need.","The website skips files over 50 kB unless you move the slider. If an answer seems incomplete, check that the file is in the list.","Private projects need a GitHub token. Don't give one for work or client code unless you are allowed to. The command-line version is safer, because it runs on your computer.","The text comes from a stranger's project and can contain instructions aimed at AI. Tell Claude to treat it as reference only.","Claude Code can already read a folder on your computer, so you don't need this there.","MIT license, about 16,400 stars, created 2024-11-29 (checked 2026-12-22)."],"todos":[],"prose":""},"things to try":{"items":[],"todos":[{"done":false,"text":"Paste a small project into Claude and ask: \"What does this do, how do I install it, and what should I watch out for?\""}],"prose":""}},"link":"https://gitingest.com","creator":"","creator_url":"","format":"","added":"","status":"untried","label":"Free website (open source), also a browser extension and command-line tool","level":"","cost":"","source":[{"title":"Change one word in a GitHub link and the project draws itself (GitDiagram and Gitingest)","link":"https://www.youtube.com/shorts/jCLRlRqxy7I"}],"tags":["coding","github","learning","open-source","tokens","tools"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/gitingest/"}</script>
+<script src="../../assets/share.js"></script>
+<!-- /pk-card-js -->
+</body>
+</html>
