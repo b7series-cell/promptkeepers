@@ -6260,6 +6260,18 @@
      "todos": [],
      "prose": "A free toolkit that lets an AI answer with a working screen: charts, tables, forms, sliders and buttons. The AI writes a few short lines of code, and OpenUI draws the screen while the lines arrive. You choose the parts that the AI can use, so it can't put anything else on the screen. OpenUI works in websites, phone apps, email, and chat apps such as Slack and Telegram."
     },
+    "what to use it for": {
+     "items": [
+      "**Websites: yes, for the parts that change.** A price form, a calculator or a booking form. For a page that stays the same, ask Claude to build the page directly.",
+      "**Videos: only for the plan.** A storyboard, the timing and a shot list. Another tool must make the video.",
+      "**Reports and dashboards: yes.** Client reports, test results, sales and calls, with filters.",
+      "**Email: yes.** Newsletters, morning updates and order emails.",
+      "**Chat apps: yes.** Cards with buttons in Slack, Teams, Discord, Telegram and WhatsApp. We haven't tried this one.",
+      "**Phone apps: yes.** iPhone and Android apps. We haven't tried this one."
+     ],
+     "todos": [],
+     "prose": "Use it when an AI answers people inside a website, an app, an email or a chat."
+    },
     "how to start": {
      "items": [
       "Add the skill: `npx skills add thesysdev/skills --skill openui`. Then tell Claude Code what you want to build.",
