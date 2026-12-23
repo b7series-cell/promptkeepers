@@ -1,6 +1,67 @@
 {
  "sources": [
   {
+   "file": "videos/2026-12-23_chinese-ai-master_four-chatgpt-photo-words.md",
+   "kind": "videos",
+   "title": "Drop any photo in ChatGPT, then type one of these 4 words (photo editing shorthands)",
+   "sections": {
+    "key takeaways": {
+     "items": [
+      "**The idea:** add a photo to ChatGPT, type one short word, then compare the before and after. This one is for ChatGPT, not Claude.",
+      "**/identitylock [0:02]:** fixes the photo \"without changing a single feature\".",
+      "**/studioquality [0:15]:** studio light and crisp details, so a selfie looks like a photographer took it.",
+      "**/upscale [0:21]:** more clarity and detail, so an old blurry picture looks sharp again.",
+      "**/cleanup [0:30]:** \"wipes out the mess behind you\", so only you are left. He calls it the best one.",
+      "**He says it plainly [0:08]:** \"It's a shorthand, not a hidden command.\" ChatGPT reads the word as a short instruction.",
+      "**When the word misses:** his description gives a full sentence for each one. Those sentences are in our Prompts section."
+     ],
+     "todos": [],
+     "prose": "From the video's on-screen captions, frames and description:"
+    },
+    "context worth knowing": {
+     "items": [
+      "**None of the four is in OpenAI's list of slash commands.** That fits what he says. The full sentences are the safer choice, because they say what must not change.",
+      "**The faces in the video are cartoons.** The before and after pictures are drawings, so the video doesn't show how well a real face is kept.",
+      "**Your face can still shift.** His description says ChatGPT redraws the whole picture. OpenAI also warns that edits can reach past the area you select.",
+      "**Claude isn't a swap-in here.** Claude can look at your photo and suggest fixes, but Anthropic says it doesn't generate photos the way image tools do.",
+      "**A sharpened old photo is partly a guess.** Detail that was never in the photo has to be made up. Keep the original."
+     ],
+     "todos": [],
+     "prose": "Checked 2026-12-23. We did not run the four words ourselves."
+    },
+    "things to try": {
+     "items": [],
+     "todos": [
+      {
+       "done": false,
+       "text": "Use one photo twice: first with `/identitylock`, then with the full sentence. Put both next to the original and compare the eyes, nose and mouth."
+      }
+     ],
+     "prose": ""
+    },
+    "my notes / verdict": {
+     "items": [],
+     "todos": [],
+     "prose": ""
+    }
+   },
+   "link": "https://www.youtube.com/shorts/sNMKxn_8TsI",
+   "creator": "Chinese AI Master",
+   "creator_url": "https://www.youtube.com/@ChineseAIMaster",
+   "format": "YouTube Short (39s), posted 2026-12-21",
+   "added": "2026-12-23",
+   "status": "reviewed",
+   "label": "",
+   "level": "",
+   "cost": "",
+   "source": [],
+   "tags": [
+    "chatgpt",
+    "photo-editing",
+    "prompting"
+   ]
+  },
+  {
    "file": "videos/2026-12-22_esha-ai_floor-plan-to-3d-house.md",
    "kind": "videos",
    "title": "Claude turned my floor plan into a 3D house (SketchUp and Higgsfield connectors)",
@@ -1996,6 +2057,23 @@
    "notes": "OODA is a real military decision model, so Claude knows the structure. Shorthand, not a built-in command.",
    "source_title": "Stop Getting Generic AI Answers! 🛑 (The 5 Secret Claude Codes)",
    "source_link": "https://www.youtube.com/shorts/YBg0ZlOE3ZM"
+  },
+  {
+   "file": "prompts/photo-fix-keep-face.md",
+   "title": "Photo fixes in ChatGPT: retouch, relight, sharpen or clean up",
+   "text": "Edit the photo I attached. Do only this one job:\n\n<keep ONE line and delete the other three>\nFix the light and the skin. Keep my face shape, eyes, nose, mouth, hair and expression exactly as they are.\nRelight this like a studio portrait: soft light from both sides, plain backdrop, crisp detail.\nMake this old blurry photo sharp and clean. Don't change who is in it.\nRemove everything behind me and leave a plain background.",
+   "category": "images",
+   "rating": "untested",
+   "source": "videos/2026-12-23_chinese-ai-master_four-chatgpt-photo-words.md",
+   "tags": [
+    "chatgpt",
+    "photo-editing",
+    "prompting"
+   ],
+   "use": "You want a better profile photo, or want to rescue an old blurry one, and you use ChatGPT. Attach the photo to the message first.",
+   "notes": "The four job lines are the creator's own, from the video description. The opening line and the \"keep one\" instruction were added for this library. The short versions from the video are, in the same order: `/identitylock`, `/studioquality`, `/upscale` and `/cleanup`. They are shorthand, not built-in commands, so the full sentence is clearer. ChatGPT may redraw the whole picture. Compare the face with the original before you use it, and add \"Keep my face exactly as it is\" to any line if it drifts.",
+   "source_title": "Drop any photo in ChatGPT, then type one of these 4 words (photo editing shorthands)",
+   "source_link": "https://www.youtube.com/shorts/sNMKxn_8TsI"
   },
   {
    "file": "prompts/scaffold.md",
@@ -8486,7 +8564,7 @@
     "what it is": {
      "items": [],
      "todos": [],
-     "prose": "Some \"codes\" are real features (ultrathink in Claude Code). Most (L99, GHOST, SCAFFOLD) are shorthand Claude interprets from context. Named standards (ASD-STE100, OODA) work because Claude already knows them."
+     "prose": "Some \"codes\" are real features (ultrathink in Claude Code). Most (L99, GHOST, SCAFFOLD) are shorthand Claude interprets from context. Named standards (ASD-STE100, OODA) work because Claude already knows them. ChatGPT works the same way: photo words like /identitylock and /cleanup are shorthand, not commands."
     },
     "why it matters": {
      "items": [],
@@ -8526,6 +8604,10 @@
     {
      "title": "Make Your AI Explain Things Simply (ASD-STE100 prompt trick)",
      "link": "https://www.youtube.com/shorts/1WZUSkHyEfE"
+    },
+    {
+     "title": "Drop any photo in ChatGPT, then type one of these 4 words (photo editing shorthands)",
+     "link": "https://www.youtube.com/shorts/sNMKxn_8TsI"
     }
    ],
    "tags": [
