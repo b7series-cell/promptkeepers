@@ -1,6 +1,76 @@
 {
  "sources": [
   {
+   "file": "videos/2026-12-24_derek-holloway_power-words-video-scripts.md",
+   "kind": "videos",
+   "title": "Power words sharpen video storytelling (build a word bank with Claude)",
+   "sections": {
+    "key takeaways": {
+     "items": [
+      "**The idea [0:04]:** he calls it \"power word copywriting\". Power words are specific words that make a viewer pay attention. You collect the ones that work in your niche, then use them in your scripts.",
+      "**Way 1, with Claude [0:23]:** take the transcripts of the top 100 videos in your category. Give them to Claude and ask for the most used power words.",
+      "**The shortcut [0:30]:** with the Sandcastles plugin, a skill does this for you. The file name on screen is `power-word-hunter.skill`.",
+      "**What you get [0:36]:** a word bank. Each row has a word or phrase, its group, a score, how many videos use it, and an example line.",
+      "**The six groups on screen:** effortless and speed, forbidden and secret, hyper specificity, stakes and absolutes, intensity and violence, science and authority. Phrases in the table include \"nobody talks about\", \"the only ... you need\" and \"the secret\".",
+      "**Way 2, the eyes closed test [0:42]:** find the best videos in your niche from the last three months. Listen with your eyes closed. Write down each word that makes you pay attention.",
+      "**Use it [1:06]:** keep the bank open when you write. His drawing puts most of the power words in the hook, which is the opening."
+     ],
+     "todos": [],
+     "prose": "From the video's captions and frames:"
+    },
+    "context worth knowing": {
+     "items": [
+      "**You don't need the plugin.** Any set of transcripts and the Power word bank prompt will do. The plugin saves you from collecting the transcripts.",
+      "**The skill he shows isn't in the public plugin.** We read all 15 skills in [sandcastles-ai/plugins](https://github.com/sandcastles-ai/plugins), and none of them finds power words. He offers his guide to people who comment \"GUIDE\".",
+      "**Sandcastles is a paid service.** Its site lists plans from $39 a month, paid yearly.",
+      "**Compare with ordinary videos too.** He counts words in top videos only. A word that is in every video, good or bad, will also score high. Our prompt asks for both groups.",
+      "**Words do matter, but not always the ones you expect.** One study of [35,000 pieces of online content](https://www.ama.org/2023/03/21/the-challenge-of-keeping-an-audience-engaged-how-language-shapes-attention/) found that anxious, exciting and hopeful language kept people reading, and sad language did the opposite. A study of [thousands of headline tests](https://home.uchicago.edu/ourminsky/Banerjee_Urminsky_Headlines.pdf) found that common advice often predicted the wrong result. Both are about reading, not video.",
+      "**\"Hijack your brain\" is a figure of speech.** The video gives no test results."
+     ],
+     "todos": [],
+     "prose": "Checked 2026-12-24. We didn't run Sandcastles."
+    },
+    "things to try": {
+     "items": [],
+     "todos": [
+      {
+       "done": false,
+       "text": "Collect 10 top and 10 ordinary transcripts in your niche, and run the Power word bank prompt."
+      },
+      {
+       "done": false,
+       "text": "Do the eyes closed test on three videos. See if Claude's list has the same words."
+      }
+     ],
+     "prose": ""
+    },
+    "my notes / verdict": {
+     "items": [],
+     "todos": [],
+     "prose": ""
+    }
+   },
+   "link": "https://www.youtube.com/shorts/752ENi-hEsM",
+   "creator": "Derek Holloway",
+   "creator_url": "https://www.youtube.com/@forcceeeee",
+   "format": "YouTube Short (1:16), posted 2026-12-23",
+   "added": "2026-12-24",
+   "status": "reviewed",
+   "label": "",
+   "level": "",
+   "cost": "",
+   "source": [],
+   "tags": [
+    "connectors",
+    "copywriting",
+    "marketing",
+    "prompting",
+    "skills",
+    "video",
+    "writing"
+   ]
+  },
+  {
    "file": "videos/2026-12-24_sami_phone-scan-to-3d-room.md",
    "kind": "videos",
    "title": "Opus 5.6 can turn one phone scan into a 3D room you can walk through (3D Model Anything)",
@@ -2500,6 +2570,25 @@
    "notes": "The four job lines are the creator's own, from the video description. The opening line and the \"keep one\" instruction were added for this library. The short versions from the video are, in the same order: `/identitylock`, `/studioquality`, `/upscale` and `/cleanup`. They are shorthand, not built-in commands, so the full sentence is clearer. ChatGPT may redraw the whole picture. Compare the face with the original before you use it, and add \"Keep my face exactly as it is\" to any line if it drifts.",
    "source_title": "Drop any photo in ChatGPT, then type one of these 4 words (photo editing shorthands)",
    "source_link": "https://www.youtube.com/shorts/sNMKxn_8TsI"
+  },
+  {
+   "file": "prompts/power-word-bank.md",
+   "title": "Power word bank: find the words that hold attention in your niche",
+   "text": "I make short videos about <your niche>. Build me a power word bank from real transcripts.\n\nGROUP A: transcripts of videos that did very well\n<paste them or attach the files>\n\nGROUP B: transcripts of ordinary videos from the same channels\n<paste them or attach the files>\n\n1. Find the words and short phrases that make a listener pay attention. Skip words that every video uses.\n2. For each one, count how many videos in group A use it and how many in group B use it. Count videos, not repeats. Use code to count if you can.\n3. Keep only the ones that are clearly more common in group A. If the groups are too small to tell, say so.\n4. Make a table: word or phrase, type (speed and ease, secrets, exact numbers, high stakes, strong action, proof), count in A, count in B, where it appears (hook, middle or end), and one real example line.\n5. Mark each one that makes a promise, and say what the video must show to keep that promise.\n\nThen rewrite the hook below in three ways. Use at most two words from the bank in each one. Don't add any claim that isn't true in my script.\n<paste your hook>",
+   "category": "video",
+   "rating": "untested",
+   "source": "videos/2026-12-24_derek-holloway_power-words-video-scripts.md",
+   "tags": [
+    "copywriting",
+    "marketing",
+    "prompting",
+    "video",
+    "writing"
+   ],
+   "use": "You write scripts for short videos, ads or emails, and your openings sound flat. You need about 10 transcripts in each group to start. More is better.",
+   "notes": "The video describes this method but doesn't show a full prompt, so this one was written for this library. He uses the top 100 videos only. We added group B, because a word that is in every video tells you nothing. The word types are based on the six groups in his table. Take the phrases as ideas, and don't copy another creator's lines. A power word only works once if the video doesn't keep the promise. See it work on made-up transcripts: [live examples on the Sandcastles page](https://promptkeepers.com/tools/sandcastles/).",
+   "source_title": "Power words sharpen video storytelling (build a word bank with Claude)",
+   "source_link": "https://www.youtube.com/shorts/752ENi-hEsM"
   },
   {
    "file": "prompts/scaffold.md",
@@ -8106,6 +8195,80 @@
    ]
   },
   {
+   "file": "tools/sandcastles.md",
+   "kind": "tools",
+   "title": "Sandcastles (research short videos from Claude)",
+   "sections": {
+    "what it is": {
+     "items": [],
+     "todos": [],
+     "prose": "Sandcastles finds short videos that did much better than normal on Instagram, TikTok and YouTube Shorts. It gives you the transcript and explains the hook, the format and the story. With its connector, you ask for this in Claude. To connect it, open [its page in the Claude directory](https://claude.ai/directory/sandcastles), add it, and sign in to Sandcastles. In Claude Code, run `/plugin marketplace add sandcastles-ai/plugins`, then `/plugin install sandcastles@sandcastles`. The plugin adds 15 commands, such as `/analyze`, `/hooks-global` and `/channels-recap`."
+    },
+    "what to use it for": {
+     "items": [
+      "See the live examples: [promptkeepers.com/tools/sandcastles](https://promptkeepers.com/tools/sandcastles/)",
+      "**Short videos: yes, this is its job.** Find top videos, read their transcripts and study their hooks.",
+      "**Scripts and ads: yes.** Build a word bank from the transcripts, then use it when you write.",
+      "**Email and web pages: only for ideas.** A phrase that works when spoken can look loud in writing.",
+      "**Reports: only about short videos.** For example, a weekly summary of the channels you follow.",
+      "**Long videos and apps: no.** It studies short videos only."
+     ],
+     "todos": [],
+     "prose": "Use it when you make short videos often and want to learn from the ones that did well."
+    },
+    "why it matters": {
+     "items": [],
+     "todos": [],
+     "prose": "The slow part of a word bank is collecting the transcripts. This tool has them, so Claude can start with the analysis."
+    },
+    "watch out": {
+     "items": [
+      "The `power-word-hunter` skill in the video isn't one of the plugin's 15 commands. Use our Power word bank prompt instead.",
+      "Each video that isn't in your workspace yet costs one credit to analyze. Credits don't carry over to the next month.",
+      "If you need only a few transcripts, copy them from YouTube's \"Show transcript\" button for free.",
+      "Prices and commands were checked on 2026-12-24. We haven't tried the tool."
+     ],
+     "todos": [],
+     "prose": "It is a paid service. Plans start at $39 a month if you pay for a year, or $49 month by month, and its help page says the Starter plan doesn't include the Claude connector."
+    },
+    "things to try": {
+     "items": [],
+     "todos": [
+      {
+       "done": false,
+       "text": "Before you pay, run the Power word bank prompt on 20 transcripts that you copied yourself."
+      }
+     ],
+     "prose": ""
+    }
+   },
+   "link": "https://sandcastles.ai/",
+   "creator": "",
+   "creator_url": "",
+   "format": "",
+   "added": "",
+   "status": "untried",
+   "label": "Paid web app with a Claude connector and plugin",
+   "level": "",
+   "cost": "",
+   "source": [
+    {
+     "title": "Power words sharpen video storytelling (build a word bank with Claude)",
+     "link": "https://www.youtube.com/shorts/752ENi-hEsM"
+    }
+   ],
+   "tags": [
+    "claude-code",
+    "connectors",
+    "marketing",
+    "mcp",
+    "plugins",
+    "tools",
+    "video",
+    "writing"
+   ]
+  },
+  {
    "file": "tools/scrolltide-ai-studio.md",
    "kind": "tools",
    "title": "Scrolltide AI Studio (websites that move when you scroll)",
@@ -9593,6 +9756,63 @@
     "connectors",
     "safety",
     "skills"
+   ]
+  },
+  {
+   "file": "habits/eyes-closed-test.md",
+   "kind": "habits",
+   "title": "Listen with your eyes closed to find the words that work",
+   "sections": {
+    "what it is": {
+     "items": [],
+     "todos": [],
+     "prose": "Find the best videos in your niche from the last three months. Play each one with your eyes closed. When a word or phrase makes you pay attention, stop and write it down. Those words start your own word bank."
+    },
+    "why it matters": {
+     "items": [],
+     "todos": [],
+     "prose": "Fast cuts and captions hide the writing. With your eyes closed, only the words are left, so you hear which ones do the work. You need no tool and no account."
+    },
+    "watch out": {
+     "items": [],
+     "todos": [],
+     "prose": "It shows what gets your attention, and you may not be the audience. Compare your list with what Claude finds in the transcripts. Do the same test on your own video before you post it."
+    },
+    "things to try": {
+     "items": [],
+     "todos": [
+      {
+       "done": false,
+       "text": "Listen to three top videos in your niche and write down five phrases."
+      },
+      {
+       "done": false,
+       "text": "Record your next script as audio only. Mark each place where your attention drops."
+      }
+     ],
+     "prose": ""
+    }
+   },
+   "link": "",
+   "creator": "",
+   "creator_url": "",
+   "format": "",
+   "added": "",
+   "status": "untried",
+   "label": "Writing habit",
+   "level": "",
+   "cost": "",
+   "source": [
+    {
+     "title": "Power words sharpen video storytelling (build a word bank with Claude)",
+     "link": "https://www.youtube.com/shorts/752ENi-hEsM"
+    }
+   ],
+   "tags": [
+    "copywriting",
+    "video",
+    "workflow",
+    "writing"
    ]
   },
   {

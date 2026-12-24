@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Build a word bank</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>tbody button{min-height:32px;padding:0;border:0;text-align:left;text-decoration:underline;text-underline-offset:3px}
+tbody button:hover{background:none}
+tbody button[aria-pressed=true]{background:none;color:var(--blue)}
+mark{background:var(--warn-soft);color:inherit;padding:0 3px;border-radius:3px}
+.wrap{min-height:330px}
+@media(max-width:560px){th,td{padding-right:8px}th:nth-child(2),td:nth-child(2){display:none}}</style>
+</head>
+<body>
+<main>
+<p><b>Count the words in:</b></p><div class="bar" id="mode" style="margin-top:8px"></div>
+<div class="wrap"><table><thead><tr><th>Word or phrase</th><th>Type</th><th class="num">Top videos</th><th class="num" id="oh">Ordinary videos</th><th>Keep it?</th></tr></thead><tbody id="b"></tbody></table></div>
+<p class="say" id="s" aria-live="polite" style="margin-top:18px"></p>
+<div style="margin-top:22px"><h3 id="lt">Select a row to see its lines</h3><ul id="lines" style="margin-top:8px"></ul></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const el = (tag, text, cls) => Object.assign(document.createElement(tag), { textContent: text, className: cls || "" });
+// Opening lines of twelve made-up videos about houseplants.
+const TOP = [
+  "Stop watering your fern like this. One secret saves it every time.",
+  "Here is the real reason your basil dies in 7 days.",
+  "Nobody tells you this about orchids, and your orchid pays for it.",
+  "This fern was dead. I brought it back in 7 days by fixing one mistake.",
+  "Stop buying new soil. This mistake ruins your plants, not the soil.",
+  "Here is the real reason your cactus leans to one side.",
+];
+const ORDINARY = [
+  "Here is how I water your favorite fern in summer.",
+  "Here is your tour of my plant shelf, because you asked.",
+  "Today your orchid gets a new pot, and I show the soil I use.",
+  "Some tips for your basil this summer.",
+  "Here is what your plants eat in spring.",
+  "Today I show you my new cactus.",
+];
+const WORDS = [["your", "everyday word"], ["here is", "everyday word"], ["the real reason", "secrets"], ["stop", "strong action"], ["mistake", "high stakes"], ["in 7 days", "exact numbers"], ["secret", "secrets"], ["nobody tells you", "secrets"], ["today", "everyday word"]];
+const rx = (w) => new RegExp("\\b" + w + "\\b", "i");
+const count = (list, w) => list.filter((t) => rx(w).test(t)).length;
+let both = false, pick = "";
+const lines = () => {
+  $("lt").textContent = pick ? `Lines with “${pick}”` : "Select a row to see its lines";
+  const all = [...TOP.map((t) => [t, "top"]), ...(both ? ORDINARY.map((t) => [t, "ordinary"]) : [])].filter(([t]) => pick && rx(pick).test(t));
+  $("lines").replaceChildren(...all.map(([t, k]) => { const m = t.match(rx(pick)), li = document.createElement("li"); li.append(t.slice(0, m.index), el("mark", m[0]), t.slice(m.index + m[0].length) + " ", el("span", k, "tag " + (k === "top" ? "go" : ""))); return li; }));
+};
+const draw = () => {
+  const rows = WORDS.map(([w, type]) => ({ w, type, a: count(TOP, w), b: count(ORDINARY, w) })).filter((r) => both || r.a);
+  rows.sort((x, y) => (both ? y.a - y.b - (x.a - x.b) : y.a - x.a));
+  document.querySelectorAll("#mode button").forEach((b, i) => b.setAttribute("aria-pressed", String(!!i === both)));
+  $("oh").hidden = !both;
+  $("b").replaceChildren(...rows.map((r) => {
+    const tr = document.createElement("tr"), b = el("button", r.w), td = document.createElement("td"), keep = document.createElement("td");
+    b.type = "button"; b.setAttribute("aria-pressed", String(pick === r.w)); b.onclick = () => { pick = r.w; draw(); [...document.querySelectorAll("tbody button")].find((x) => x.textContent === r.w).focus(); };
+    td.append(b);
+    const [t, c] = !both ? ["can't tell yet", ""] : r.a - r.b >= 2 ? ["keep", "go"] : r.a > r.b ? ["seen once", "warn"] : ["drop", "stop"];
+    keep.append(el("span", t, "tag " + c)); tr.append(td, el("td", r.type), el("td", `${r.a} of 6`, "num"));
+    if (both) tr.append(el("td", `${r.b} of 6`, "num"));
+    tr.append(keep); return tr;
+  }));
+  $("s").textContent = both ? "Now “your” drops down the list, because ordinary videos use it just as often. The phrases at the top are the ones that make a difference." : "“Your” wins, but is it a power word? You can't know from the top videos only. Add the ordinary videos and see what happens.";
+  lines();
+};
+["Top videos only", "Top and ordinary videos"].forEach((t, i) => { const b = el("button", t); b.type = "button"; b.onclick = () => { both = !!i; draw(); }; $("mode").append(b); });
+draw();
+</script>
+</body>
+</html>
