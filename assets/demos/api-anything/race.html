@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Browser or direct call?</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>.lanes{margin:18px 0}
+.lane+.lane{margin-top:18px}
+.lane div{display:flex;justify-content:space-between;gap:12px}
+.lane output{font-weight:700;font-variant-numeric:tabular-nums}
+.track{height:26px;margin-top:6px;background:var(--soft);border-radius:4px;overflow:hidden}
+.track i{display:block;height:100%;width:0;background:var(--warn)}
+.lane:last-child .track i{background:var(--go)}</style>
+</head>
+<body>
+<main>
+<p><b>The question for Claude:</b></p><div class="bar" id="q" style="margin-top:8px"></div>
+<p id="d"></p>
+<div class="lanes" id="l"></div>
+<button type="button" id="go">Start the race</button>
+<p class="say" id="s" aria-live="polite" style="margin-top:18px"></p>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const el = (tag, text, cls) => Object.assign(document.createElement(tag), { textContent: text, className: cls || "" });
+// Medians of five runs each, from the project's own benchmark of 2026-12-23 (bench/README.md).
+const Q = [
+  ["Google Maps", "Find the five ramen places with the most reviews, out of 20.", [18.2, 5, .065], [5.6, 5, .045], "Three times faster, and both were always right."],
+  ["Google Flights", "Find the cheapest nonstop flight on each of five dates.", [46.7, 4, .118], [14.3, 5, .124], "Google often showed the browser an error, so one browser run took ten minutes and was stopped. The cost was about the same."],
+  ["YouTube", "Find the three most viewed videos in a search.", [10.4, 5, .044], [9.6, 5, .063], "Almost a tie, and the direct call cost more. For a small question like this, a browser is just as good."],
+];
+let at = 0, raf = 0;
+const lanes = ["Claude with a browser", "Claude with API Anything"].map((n) => { const box = el("div", "", "lane"), top = document.createElement("div"), o = document.createElement("output"), t = el("div", "", "track"), i = document.createElement("i"); top.append(el("span", n), o); t.append(i); box.append(top, t); $("l").append(box); return [o, i]; });
+const paint = (time) => lanes.forEach(([o, i], n) => {
+  const [sec, right, cost] = Q[at][2 + n], max = Math.max(Q[at][2][0], Q[at][3][0]), t = Math.min(time, sec);
+  o.textContent = t.toFixed(1) + " s" + (time >= sec ? `, ${right} of 5 right, $${cost.toFixed(3)}` : "");
+  i.style.width = (t / max) * 100 + "%";
+});
+const pick = (n) => { cancelAnimationFrame(raf); at = n; document.querySelectorAll("#q button").forEach((b, i) => b.setAttribute("aria-pressed", String(i === n))); $("d").textContent = Q[n][1]; $("s").textContent = "Which one do you think is faster?"; lanes.forEach(([o, i]) => { o.textContent = "0.0 s"; i.style.width = 0; }); };
+$("go").onclick = () => {
+  cancelAnimationFrame(raf);
+  const max = Math.max(Q[at][2][0], Q[at][3][0]), t0 = performance.now(), len = matchMedia("(prefers-reduced-motion:reduce)").matches ? 1 : 4000;
+  $("s").textContent = "Running…";
+  const step = (now) => { const p = Math.min(1, Math.max(0, (now - t0) / len)); paint(p * max); if (p < 1) raf = requestAnimationFrame(step); else $("s").textContent = Q[at][4]; };
+  raf = requestAnimationFrame(step);
+};
+Q.forEach(([n], i) => { const b = el("button", n); b.type = "button"; b.onclick = () => pick(i); $("q").append(b); });
+pick(0);
+</script>
+</body>
+</html>

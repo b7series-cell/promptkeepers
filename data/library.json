@@ -1,6 +1,75 @@
 {
  "sources": [
   {
+   "file": "videos/2026-12-24_duncan-rogoff_any-website-into-an-api.md",
+   "kind": "videos",
+   "title": "This Free Repo Turns Any Website Into an API for Your Agent (API Anything)",
+   "sections": {
+    "key takeaways": {
+     "items": [
+      "**The problem [0:05]:** most agents open a browser and click around a site the way a person would. That is slow and uses a lot of tokens.",
+      "**The idea [0:12]:** a web page asks its own server for data behind the scenes. This tool watches those requests and turns the right one into an API, which is a direct line to the data. Your agent then calls it and skips the clicking.",
+      "**The tool:** [API Anything](https://github.com/goodnight000/api-anything). He never says the name, but it is on screen at 0:18 and 0:30. See the API Anything card, which now has live examples.",
+      "**The one catch [0:19]:** your agent needs browser access for the first capture.",
+      "**His proof [0:18]:** five books on Goodreads took 179.6 seconds with a browser agent and 30.5 seconds with API Anything."
+     ],
+     "todos": [],
+     "prose": "From the video's captions and frames:"
+    },
+    "context worth knowing": {
+     "items": [
+      "**The catch is smaller than he says.** Over 120 sites are already learned, so you don't need a browser to start with most of them. You need one to teach it a new site.",
+      "**We didn't find the Goodreads numbers** in the project's README or its benchmark page. Its newest test (2026-12-23) shows a smaller gap: Google Maps 5.6 against 18 seconds, Google Flights 14 against 47 seconds, and a YouTube search was a tie.",
+      "**\"Any website\" is too strong.** Some sites block it, and it doesn't solve CAPTCHAs. The project lists these limits itself.",
+      "**The flight site in the video is made up.** \"Skyway\" and its token counter are animations, not a recording.",
+      "**His written guide teaches two other tools:** [Reverse API Engineer](https://github.com/kalil0321/reverse-api-engineer) and [site2cli](https://github.com/lonexreb/site2cli). They do a similar job, but they need Python and start with no sites learned.",
+      "**Read the site's terms first.** His video description says this too. Many sites don't allow automatic access."
+     ],
+     "todos": [],
+     "prose": "Checked 2026-12-24. We read the repo, but we didn't run the tool."
+    },
+    "things to try": {
+     "items": [],
+     "todos": [
+      {
+       "done": false,
+       "text": "Try one call before you install anything. The command is on the API Anything card."
+      },
+      {
+       "done": false,
+       "text": "Think of one page you check every week. Ask Claude if API Anything already knows that site."
+      }
+     ],
+     "prose": ""
+    },
+    "my notes / verdict": {
+     "items": [],
+     "todos": [],
+     "prose": ""
+    }
+   },
+   "link": "https://www.youtube.com/shorts/TGIOojw7szA",
+   "creator": "Duncan Rogoff | Learn Claude Code",
+   "creator_url": "https://www.youtube.com/@duncanrogoff",
+   "format": "YouTube Short (32s), posted 2026-12-23",
+   "added": "2026-12-24",
+   "status": "reviewed",
+   "label": "",
+   "level": "",
+   "cost": "",
+   "source": [],
+   "tags": [
+    "api",
+    "automation",
+    "browser",
+    "claude-code",
+    "mcp",
+    "open-source",
+    "tokens",
+    "tools"
+   ]
+  },
+  {
    "file": "videos/2026-12-24_nocode-joshua_five-new-claude-skills.md",
    "kind": "videos",
    "title": "5 new Claude skills blowing up right now (Antialgorithm, AI Studio, Visualize, Claude Shorts, Sprite Stacking)",
@@ -2922,34 +2991,55 @@
     "what it is": {
      "items": [],
      "todos": [],
-     "prose": "A tool that learns the hidden request a website's own page makes to get its data, then calls that request directly over plain HTTP. Claude gets a short JSON answer back instead of clicking through a browser. It ships with 122 sites and 373 read operations already learned (Hacker News, Goodreads, Google Flights and more). A shared online catalog holds operations other people taught it. When a site changes, it can re-learn and repair the operation. Install: `npx -y api-anything setup` and pick Claude Code. Or in Claude Code: `/plugin marketplace add goodnight000/api-anything`, then `/plugin install api-anything@api-anything`. Needs Node 22.13 or newer. Try it first with no setup: `npx -y api-anything call hacker-news search query=sqlite --fields title,url --max-tier 1`."
+     "prose": "A web page asks its own server for data behind the scenes. API Anything learns that request, then sends it directly. Claude gets a short answer with only the data, and doesn't have to click through a browser. It comes with 122 sites and 373 kinds of question already learned, such as Google Maps, Google Flights, YouTube, Hacker News and Goodreads. You can teach it more. When a site changes, it tries to learn the request again. Install: run `npx -y api-anything setup` and pick Claude Code. Or in Claude Code: `/plugin marketplace add goodnight000/api-anything`, then `/plugin install api-anything@api-anything`. It needs Node.js 22.13 or newer. Try it first with no setup: `npx -y api-anything call hacker-news search query=sqlite --fields title,url --max-tier 1`. MIT license, ~4,700 stars, first published 2026-09-27, updated almost every day (checked 2026-12-24)."
+    },
+    "what to use it for": {
+     "items": [
+      "**Prices, places and lists: yes, this is its main job.** Ask for many items and get a clean list or a spreadsheet file.",
+      "**Watching a page: yes.** Run the same question every day, and it shows only what is new or different.",
+      "**Reports and email: yes, for the numbers.** It gets the data. Claude writes the text.",
+      "**Your own app or website: yes, with care.** Your code can use it too, but a site can change its hidden requests at any time.",
+      "**A page you read only once: not worth it.** A browser agent can open any page without learning it first.",
+      "**Posting, booking and buying: no.** It is made for reading. Writing is off until you allow it."
+     ],
+     "todos": [],
+     "prose": "Use it when Claude reads the same kind of page again and again."
+    },
+    "how we made the examples": {
+     "items": [],
+     "todos": [],
+     "prose": "We didn't run API Anything. The race uses the project's own published test results. In the other two examples, Claude made up the sites and the data to show the idea."
     },
     "why it matters": {
      "items": [],
      "todos": [],
-     "prose": "Faster and cheaper than a browser agent for reads it already knows. The README's race shows Google Flights, 5 dates, at about 21 s against about 42 s for an agent driving a browser. `--fields` keeps only the fields you ask for, so answers use fewer tokens. It is the website cousin of [CLI-Anything](https://github.com/HKUDS/CLI-Anything), which does the same job for desktop apps."
+     "prose": "It is often faster than a browser agent for pages it already knows. In the project's own test on 2026-12-23, with Claude Code, Google Maps took 5.6 seconds against 18, and five Google Flights dates took 14 against 47. A YouTube search was a tie, and it cost a little more. You also choose which fields come back, so Claude has less to read. [CLI-Anything](https://github.com/HKUDS/CLI-Anything) does a similar job for desktop apps."
     },
     "watch out": {
      "items": [
-      "It only knows operations someone has taught it. A new site needs a Chromium browser to learn it first.",
-      "Signed-in sites: `api-anything login <site>` copies that site's cookies from your browser into a local file. Only do this for sites you trust it with.",
-      "Sharing to the catalog is opt-in. Use `--local-only` to keep everything on your machine.",
-      "Writes (posting, buying) are off unless you allow them. No CAPTCHA solving. Read each site's terms: you're responsible for how you use it.",
-      "MIT license, about 4.5k stars, created 2026-09-27, updated daily (checked 2026-12-16)."
+      "It only knows what someone has taught it. To learn a new site, it needs Chrome or a similar browser on your computer.",
+      "Some sites block it, and it doesn't solve CAPTCHAs.",
+      "For a site where you sign in, `api-anything login <site>` copies that site's cookies from your browser into a file on your computer. Anyone with that file can act as you on that site.",
+      "Setup asks if you want to share what you teach it. Use `--local-only` to never contact the shared catalog.",
+      "Similar tools: [Reverse API Engineer](https://github.com/kalil0321/reverse-api-engineer) and [site2cli](https://github.com/lonexreb/site2cli) also learn a site's requests, but they start with no sites learned."
      ],
      "todos": [],
-     "prose": ""
+     "prose": "Read each site's terms before you use it, because many sites don't allow automatic access."
     },
     "things to try": {
      "items": [],
      "todos": [
       {
        "done": false,
-       "text": "Run the Hacker News call above (no setup needed)."
+       "text": "Run the Hacker News call above. It needs no setup."
       },
       {
        "done": false,
        "text": "Install the plugin and ask Claude \"What does Goodreads rate Piranesi?\""
+      },
+      {
+       "done": false,
+       "text": "Ask Claude to teach it one page you check often. First read that site's terms."
       }
      ],
      "prose": ""
@@ -2966,18 +3056,24 @@
    "cost": "",
    "source": [
     {
+     "title": "This Free Repo Turns Any Website Into an API for Your Agent (API Anything)",
+     "link": "https://www.youtube.com/shorts/TGIOojw7szA"
+    },
+    {
      "title": "Added directly by Bryant (2026-12-16)",
      "link": ""
     }
    ],
    "tags": [
+    "api",
     "automation",
     "browser",
     "claude-code",
     "mcp",
     "open-source",
     "plugins",
-    "tokens"
+    "tokens",
+    "tools"
    ]
   },
   {

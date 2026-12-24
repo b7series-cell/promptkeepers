@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The request behind the page</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>.page{padding:18px;border:1.5px solid var(--ink);border-radius:4px}
+.page label{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px}
+.page select{min-height:44px;width:65%;padding:0 10px;background:var(--bg);border:1.5px solid var(--line);border-radius:4px}
+.page button{margin-top:14px;width:100%}
+#boats{min-height:112px;margin-top:14px}
+#boats p{display:flex;justify-content:space-between;margin:0;padding:6px 0;border-bottom:1px solid var(--line)}
+.net{list-style:none;padding:0;margin-top:12px;min-height:300px}
+.net li{margin:0;padding:8px 10px;border-bottom:1px solid var(--line);font:14px/1.4 ui-monospace,Consolas,monospace;color:var(--muted)}
+.net li span{display:block;font:14px/1.4 Cabin,system-ui,sans-serif}
+.net li.hit{background:var(--go-soft);color:var(--go);font-weight:700}
+#direct{margin-top:22px}#direct pre{margin-top:10px}#direct .say{margin-top:12px}</style>
+</head>
+<body>
+<main>
+<div class="two">
+<section class="page"><h2>Island Ferries</h2>
+<label>From <select id="from"></select></label>
+<label>To <select id="to"></select></label>
+<label>Day <select id="day"></select></label>
+<button type="button" id="go">Find boats</button>
+<div id="boats" aria-live="polite"></div></section>
+<section><h3>What the page asks for</h3><p class="muted" id="hint">Press Find boats, and watch this list.</p><ul class="net" id="net"></ul></section>
+</div>
+<section id="direct" hidden><h3>The same request, without the page</h3><pre tabindex="0" id="call"></pre><p class="say" id="say"></p></section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const PORTS = ["Northpier", "Gull Rock", "Seal Bay"], DAYS = ["Friday", "Saturday", "Sunday"];
+const el = (tag, text, cls) => Object.assign(document.createElement(tag), { textContent: text, className: cls || "" });
+for (const [id, list, at] of [["from", PORTS, 0], ["to", PORTS, 1], ["day", DAYS, 1]]) { $(id).append(...list.map((x) => el("option", x))); $(id).selectedIndex = at; }
+const slug = (x) => x.toLowerCase().replace(" ", "-");
+// Made-up timetable: each route and day always gives the same boats.
+const boats = () => {
+  const a = $("from").selectedIndex, b = $("to").selectedIndex, d = $("day").selectedIndex;
+  return [0, 1, 2].map((n) => ({ leaves: `${String(7 + n * 4 + a).padStart(2, "0")}:${["10", "25", "40"][(b + d + n) % 3]}`, price: 9 + Math.abs(a - b) * 4 + d * 2, seats: (a * 7 + b * 11 + d * 5 + n * 13) % 40 + 3 }));
+};
+let run = 0;
+const wait = (ms) => new Promise((r) => setTimeout(r, matchMedia("(prefers-reduced-motion:reduce)").matches ? 0 : ms));
+$("go").onclick = async () => {
+  const me = ++run, from = $("from").value, to = $("to").value, day = $("day").value;
+  $("net").replaceChildren(); $("boats").replaceChildren(); $("direct").hidden = true;
+  if (from === to) { $("boats").append(el("div", "Choose two different harbors.")); $("hint").textContent = "Nothing was sent."; return; }
+  $("boats").append(el("div", "Looking for boats…", "muted")); $("hint").textContent = "Seven requests for one small answer.";
+  const path = `/api/sailings?from=${slug(from)}&to=${slug(to)}&day=${day.toLowerCase()}`, list = boats();
+  const rows = [["/logo.svg", "a picture"], ["/fonts/ferry.woff2", "the letters"], ["/visitor-counter.js", "counts visitors"], [path, "the boats: this is the one", 1], ["/map/tiles/14.png", "a piece of the map"], ["/chat-window.js", "the help window"], ["/banner/winter-sale.jpg", "an ad"]];
+  for (const [p, plain, hit] of rows) {
+    await wait(260); if (me !== run) return;
+    const li = el("li", p, hit ? "hit" : ""); li.append(el("span", plain)); $("net").append(li);
+    if (hit) $("boats").replaceChildren(...list.map((b) => { const r = el("p", ""); r.append(el("b", b.leaves), el("span", `$${b.price}, ${b.seats} seats`)); return r; }));
+  }
+  await wait(300); if (me !== run) return;
+  $("call").textContent = `GET ${path}\n\n[\n${list.map((b) => "  " + JSON.stringify(b)).join(",\n")}\n]`;
+  $("say").textContent = "This is all Claude needs. Change the harbor or the day, and only the end of the address changes. So the tool can ask about any boat.";
+  $("direct").hidden = false;
+};
+</script>
+</body>
+</html>
