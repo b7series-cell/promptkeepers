@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>One question, three projects</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px}
+.three pre{margin-top:12px}
+input{accent-color:var(--blue)}</style>
+</head>
+<body>
+<main>
+<p><b>River level today:</b> <output id="o"></output></p>
+<input id="r" type="range" min="1" max="6" step="0.1" value="3.4" aria-label="River level in feet" style="width:100%;min-height:44px">
+<p><b>The bridge closes above:</b></p>
+<div class="bar" id="lim" style="margin-top:8px"></div>
+<div class="three">
+<section><h3>Sensor</h3><p class="muted">trail-sensors, Python</p><p id="a"></p><pre tabindex="0">level = read_river_level(sensor)
+send("river_level",
+     {"feet": round(level, 1)})</pre></section>
+<section><h3>Map for walkers</h3><p class="muted">trail-map, TypeScript</p><p><span class="tag" id="b"></span></p><pre tabindex="0">return feet > 4 ? 'red'
+     : feet > 3 ? 'yellow'
+     : 'green';</pre></section>
+<section><h3>Message to rangers</h3><p class="muted">trail-alerts, Go</p><p><span class="tag" id="c"></span></p><pre tabindex="0" id="go"></pre></section>
+</div>
+<p class="say" id="s" aria-live="polite" style="margin-top:20px"></p>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+let limit = 4;
+const draw = () => {
+  const v = +$("r").value, red = v > 4, tell = v > limit;
+  $("o").textContent = v.toFixed(1) + " feet";
+  $("a").textContent = "Sends " + v.toFixed(1) + " feet.";
+  $("b").textContent = red ? "Red: closed" : v > 3 ? "Yellow: careful" : "Green: open"; $("b").className = "tag " + (red ? "stop" : v > 3 ? "warn" : "go");
+  $("c").textContent = tell ? "“Close the bridge”" : "No message"; $("c").className = "tag " + (tell ? "stop" : "go");
+  $("go").textContent = `const closeAtFeet = ${limit.toFixed(1)}\n\nif feet > closeAtFeet {\n    textRangers(...)`;
+  for (const b of document.querySelectorAll("#lim button")) b.setAttribute("aria-pressed", String(+b.dataset.l === limit));
+  $("s").textContent = limit === 4 ? "The limit of 4 feet is written in two projects: the map and the messages. If you change it, change both."
+    : red !== tell ? "Now they don’t agree. The rangers get a message, but the map still tells walkers the bridge is open."
+    : "You changed the messages to 3.5 feet, but the map still uses 4. Move the river to 3.8 feet and see what happens.";
+};
+for (const [l, t] of [[4, "4 feet, as it is now"], [3.5, "3.5 feet, changed in one project only"]]) { const b = document.createElement("button"); b.type = "button"; b.dataset.l = l; b.textContent = t; b.onclick = () => { limit = l; draw(); }; $("lim").append(b); }
+$("r").oninput = draw;
+draw();
+</script>
+</body>
+</html>

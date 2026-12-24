@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SpannerCG (a shared map of all your code) | Tools | Prompt Keepers</title>
+<script>(function(){var t;try{t=localStorage.getItem('pk-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
+<meta name="description" content="SpannerCG (Spanner Code Graph) makes a map of your code: which part uses which. Claude asks the map one question and gets the right code, the path between the…">
+<link rel="canonical" href="https://promptkeepers.com/tools/spannercg/">
+<meta property="og:title" content="SpannerCG (a shared map of all your code)">
+<meta property="og:description" content="SpannerCG (Spanner Code Graph) makes a map of your code: which part uses which. Claude asks the map one question and gets the right code, the path between the…">
+<meta property="og:url" content="https://promptkeepers.com/tools/spannercg/">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../assets/examples.css">
+</head>
+<body class="docpage cardpage sec-tools">
+<!-- pk-topbar --><div class="topbar"><div class="container tb"><a class="brand" href="../../"><b>Prompt Keepers</b><span>Claude learning library</span></a><nav class="menu" aria-label="Site"><a href="../../" aria-current=page>Library</a><a href="../../guide/">Guide</a><a href="../../blog/">Blog</a><a href="../../notes/">Notes</a><a href="../../about/">About</a><button class="theme-btn tbtheme" type="button" aria-label="Switch to the dark theme"></button></nav></div></div><!-- /pk-topbar -->
+<header class="mast"><div class="container">
+ <a class="back" href="../../tools/">Back to Tools</a>
+ <p class="kicker">Open-source command-line tool + MCP server + Claude Code plugin, from Google Cloud</p>
+ <h1>SpannerCG (a shared map of all your code)</h1>
+ <p class="nmeta postmeta"> <a class="btn" href="https://github.com/cloudspannerecosystem/spannercg" target="_blank" rel="noopener">Open</a></p>
+<!-- pk-card-actions --><div class="card-actions"><button class="card-act card-share-btn" type="button" aria-haspopup="dialog" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 14.5V3M7.8 7.2L12 3l4.2 4.2M8.5 10.5H6v10h12v-10h-2.5"/></svg><span>Share pane</span></button><button class="card-act card-star-btn" type="button" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.4l2.65 5.37 5.93.86-4.29 4.18 1.01 5.9L12 16.92l-5.3 2.79 1.01-5.9-4.29-4.18 5.93-.86z"/></svg><span>Star</span></button></div><!-- /pk-card-actions -->
+</div></header>
+<section class="exs container" aria-labelledby="useTitle">
+<h2 id="useTitle">What to use it for</h2>
+<p>Use it when the code is too big, or in too many projects, for Claude to read all of it.</p>
+<ul class="uses"><li><h3>Several projects at once</h3><b>Yes, this is its main job</b><p>Ask one question about projects that work together.</p><a href="#one-question-many-projects">One question, three projects</a></li><li><h3>Big apps</h3><b>Yes</b><p>See what a change can break before you make it.</p><a href="#what-breaks">What breaks if I change this?</a><a href="#follow-the-path">From a button to a text message</a></li><li><h3>Phone apps</h3><b>Yes, for the code</b><p>It reads Swift, Kotlin and Dart, but it doesn’t look at the screens.</p></li><li><h3>Small websites</h3><b>Not worth the setup</b><p>Claude can read a small site by itself.</p></li><li><h3>Videos, reports and email</h3><b>No</b><p>It only reads code.</p></li></ul>
+</section>
+<section class="exs container" aria-labelledby="exsTitle">
+<h2 id="exsTitle">See what it can do</h2>
+<p>We made small projects and let SpannerCG map them. Select the buttons and move the slider.</p>
+<section class="ex" id="what-breaks" data-frame="../../assets/demos/spannercg/what-breaks.html" data-code="../../assets/demos/spannercg/what-breaks.txt" data-code-label="the tool’s own answers">
+<p class="exfor">Big apps</p>
+<h3>What breaks if I change this?</h3>
+<p>A made-up bakery sells cakes on its website. Choose what to change, and see which other parts you must check.</p>
+<p class="ask"><b>What you could ask</b>I want to add a holiday price for cakes. What else uses the cake price, and what can break?</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">The lists are real SpannerCG output for this small project. We left out whole-file entries and wrote the plain names. It looks two steps away unless you ask for more, so ask for more before a big change.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="follow-the-path" data-frame="../../assets/demos/spannercg/follow-the-path.html">
+<p class="exfor">Big apps</p>
+<h3>From a button to a text message</h3>
+<p>A public library lets readers request a book. Follow the request from the button to the message on the reader’s phone.</p>
+<p class="ask"><b>What you could ask</b>What happens between pressing Request and getting the text message? Show me each step.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">The path, the files and the line numbers are real SpannerCG output, from a small app we made up. Claude wrote the short explanations.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="one-question-many-projects" data-frame="../../assets/demos/spannercg/one-question-many-projects.html">
+<p class="exfor">Several projects at once</p>
+<h3>One question, three projects</h3>
+<p>A park measures its river, shows a map to walkers, and warns the rangers. Each job is a separate project in a different language. Change the limit and see why one question about all three helps.</p>
+<p class="ask"><b>What you could ask</b>Where do our projects use the river level? I want to close the bridge at 3.5 feet instead of 4.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">SpannerCG found this code when we asked each project about the “river level”. We asked them one at a time, because we didn’t set up the shared database that answers for all of them. Claude noticed the double limit and built the sliders.</p>
+<div class="exbar"></div>
+</section>
+</section>
+<section class="exs container" aria-labelledby="ideasTitle">
+<h2 id="ideasTitle">More ideas to try</h2>
+<p>Copy one, change the details, and see what you get.</p>
+<ul class="uses ideas"><li><h3>Take over an old app</h3><p class="idea">I just got this project from someone who left. What are the five most important parts, and what depends on each one?</p></li><li><h3>Change a game rule</h3><p class="idea">In this game, what happens from the moment a player is hit until the score changes? I want to add a shield.</p></li><li><h3>Remove something safely</h3><p class="idea">Can I delete the old newsletter code? Look five steps away and show me everything that still uses it.</p></li><li><h3>Find who else does it</h3><p class="idea">Which of our projects send text messages? I want them all to use the same one.</p></li><li><h3>Check a school app</h3><p class="idea">Where does a student’s date of birth go after the sign-up form? List every part that reads it.</p></li></ul>
+</section>
+<div class="doc container">
+<main class="post cardbody">
+
+<h2>What it is</h2>
+<p>SpannerCG (Spanner Code Graph) makes a map of your code: which part uses which. Claude asks the map one question and gets the right code, the path between the parts, and a list of what a change would affect. One person makes the map, and the whole team's AI agents read it, even for projects they never downloaded.</p>
+<p>It is from Google. Google Cloud <a href="https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner">announced it on its blog</a> on 2026-12-19, and the license names Google LLC. It is based on <a href="https://github.com/colbymchenry/codegraph">CodeGraph</a>, a free project by Colby Mchenry.</p>
+<p>In Claude Code, run <code>claude plugin marketplace add cloudspannerecosystem/spannercg</code>, then <code>claude plugin install spannercg@spannercg</code>. Then ask Claude to "Set up SpannerCG". The map needs a place to live: a Google Cloud Spanner database (paid), or Spanner Omni on your own computer (free for personal, non-commercial use).</p>
+<h2>What happened when we tried it</h2>
+<p>We ran its map maker and its question tools on five tiny made-up projects. We didn't set up the shared database, the plugin, or a team.</p>
+<ul><li>Each project took less than a second to map.</li><li>It found every function that uses the cake price, but only when we told it to look further than its normal two steps.</li><li>It read TypeScript, Python and Go without any settings.</li><li>We didn't measure the token savings. Our projects are too small for that.</li></ul>
+<h2>Why it matters</h2>
+<p>Without a map, Claude opens file after file to find its way, and you pay for all that reading. Google says its own tests showed up to 50% fewer tokens and up to 65% fewer tool calls on large projects. It doesn't name the projects or the models, so take that as the best case.</p>
+<h2>Watch out</h2>
+<p>Most people who work alone don't need this one: it is made for teams with a lot of code.</p>
+<ul><li>The Google Cloud version costs money for every hour it exists, also when nobody uses it. Google's price list showed about $1.23 an hour for one full unit in Iowa, which is about $900 a month. The setup makes one to three of these. Delete it when you stop.</li><li>The free version on your own computer needs Docker, up to 4 processor cores and about 16 GB of memory. Work for a business needs a paid license.</li><li>The map shows the code as it was at the last update. Changes you haven't saved to the project aren't in it.</li><li>For one project on your own computer, Graphify is easier. To see a picture of a public project, use GitDiagram.</li><li>MIT license, about 3,200 stars, created 2026-11-30 (checked 2026-12-24).</li></ul>
+<h2>Things to try</h2>
+<ul><li>☐ Try Graphify first on one project, and see if a map helps you at all.</li><li>☐ If you have several projects that work together, try the free version on your own computer with two of them.</li></ul>
+<h2>Where it comes from</h2><ul><li>Added directly by Bryant (2026-12-24)</li></ul>
+</main>
+<aside class="related" aria-labelledby="relTitle"><h2 id="relTitle">More in Tools</h2><a class="relcard" href="../../tools/codeburn/"><b>CodeBurn (see where your tokens and money go)</b><span>Open-source tracker: command-line tool + desktop app, also a Claude Code plugin and MCP server</span></a><a class="relcard" href="../../tools/ecc/"><b>ECC, or Everything Claude Code (a full setup in one install)</b><span>Community plugin bundle for Claude Code (skills, agents, hooks and memory)</span></a><a class="relcard" href="../../tools/api-anything/"><b>API Anything (call websites without a browser)</b><span>Open-source plugin (skill + MCP server) for Claude Code, also Codex, Cursor, Claude Desktop, Gemini CLI, VS Code</span></a><a class="relcard" href="../../tools/earshot/"><b>Earshot (sound effects for coding agents)</b><span>Open-source command-line tool + MCP server + Claude Code plugin and skills</span></a></aside>
+</div>
+<footer class="foot-page"><div class="container"><p>Updated 2026-12-24. <a href="../">All Tools</a> · <a href="../../">Library home</a>.</p></div></footer>
+<script>
+document.addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;const t=document.querySelector('.cardbody pre code')?.textContent||'';let ok=false;
+ try{await navigator.clipboard.writeText(t);ok=true}catch(_){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{ok=document.execCommand('copy')}catch(_){}a.remove()}
+ b.textContent=ok?'Copied':'Select the text to copy';setTimeout(()=>{b.textContent='Copy prompt'},1800)});
+{const bs=document.querySelectorAll('.theme-btn'),de=document.documentElement;
+const sync=()=>{const d=de.dataset.theme==='dark';bs.forEach(b=>{b.setAttribute('aria-label',d?'Switch to the light theme':'Switch to the dark theme');b.title=d?'Switch to the light theme':'Switch to the dark theme'})};
+bs.forEach(b=>b.addEventListener('click',()=>{const n=de.dataset.theme==='dark'?'light':'dark';de.dataset.theme=n;try{localStorage.setItem('pk-theme',n)}catch(_){}sync()}));
+new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:['data-theme']});sync()}
+</script>
+<script src="../../assets/examples.js"></script>
+<!-- pk-card-js -->
+<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/spannercg.md","kind":"tools","title":"SpannerCG (a shared map of all your code)","sections":{"what it is":{"items":[],"todos":[],"prose":"SpannerCG (Spanner Code Graph) makes a map of your code: which part uses which. Claude asks the map one question and gets the right code, the path between the parts, and a list of what a change would affect. One person makes the map, and the whole team's AI agents read it, even for projects they never downloaded. It is from Google. Google Cloud [announced it on its blog](https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner) on 2026-12-19, and the license names Google LLC. It is based on [CodeGraph](https://github.com/colbymchenry/codegraph), a free project by Colby Mchenry. In Claude Code, run `claude plugin marketplace add cloudspannerecosystem/spannercg`, then `claude plugin install spannercg@spannercg`. Then ask Claude to \"Set up SpannerCG\". The map needs a place to live: a Google Cloud Spanner database (paid), or Spanner Omni on your own computer (free for personal, non-commercial use)."},"what to use it for":{"items":["**Several projects at once: yes, this is its main job.** Ask one question about projects that work together.","**Big apps: yes.** See what a change can break before you make it.","**Phone apps: yes, for the code.** It reads Swift, Kotlin and Dart, but it doesn't look at the screens.","**Small websites: not worth the setup.** Claude can read a small site by itself.","**Videos, reports and email: no.** It only reads code."],"todos":[],"prose":"Use it when the code is too big, or in too many projects, for Claude to read all of it."},"what happened when we tried it":{"items":["Each project took less than a second to map.","It found every function that uses the cake price, but only when we told it to look further than its normal two steps.","It read TypeScript, Python and Go without any settings.","We didn't measure the token savings. Our projects are too small for that."],"todos":[],"prose":"We ran its map maker and its question tools on five tiny made-up projects. We didn't set up the shared database, the plugin, or a team."},"why it matters":{"items":[],"todos":[],"prose":"Without a map, Claude opens file after file to find its way, and you pay for all that reading. Google says its own tests showed up to 50% fewer tokens and up to 65% fewer tool calls on large projects. It doesn't name the projects or the models, so take that as the best case."},"watch out":{"items":["The Google Cloud version costs money for every hour it exists, also when nobody uses it. Google's price list showed about $1.23 an hour for one full unit in Iowa, which is about $900 a month. The setup makes one to three of these. Delete it when you stop.","The free version on your own computer needs Docker, up to 4 processor cores and about 16 GB of memory. Work for a business needs a paid license.","The map shows the code as it was at the last update. Changes you haven't saved to the project aren't in it.","For one project on your own computer, Graphify is easier. To see a picture of a public project, use GitDiagram.","MIT license, about 3,200 stars, created 2026-11-30 (checked 2026-12-24)."],"todos":[],"prose":"Most people who work alone don't need this one: it is made for teams with a lot of code."},"things to try":{"items":[],"todos":[{"done":false,"text":"Try Graphify first on one project, and see if a map helps you at all."},{"done":false,"text":"If you have several projects that work together, try the free version on your own computer with two of them."}],"prose":""}},"link":"https://github.com/cloudspannerecosystem/spannercg","creator":"","creator_url":"","format":"","added":"","status":"tried","label":"Open-source command-line tool + MCP server + Claude Code plugin, from Google Cloud","level":"","cost":"","source":[{"title":"Added directly by Bryant (2026-12-24)","link":""}],"tags":["agents","claude-code","coding","mcp","open-source","plugins","tokens","tools"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/spannercg/"}</script>
+<script src="../../assets/share.js"></script>
+<!-- /pk-card-js -->
+</body>
+</html>
