@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Drive the tractor</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>#c{display:block;width:100%;image-rendering:pixelated;border-radius:4px;background:#79b34f;cursor:pointer}
+.row{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:14px}.keys{margin:0}.keys button{touch-action:none;user-select:none;-webkit-user-select:none}</style>
+</head>
+<body>
+<main>
+<canvas id="c" tabindex="0" role="img" aria-label="A small pixel tractor on a field. Drive over the grass to plow it."></canvas>
+<div class="row"><div class="bar keys"><button data-k="left">Left</button><button data-k="up">Forward</button><button data-k="down">Back</button><button data-k="right">Right</button></div><p><b id="done">0% plowed</b><br><span class="muted">Hold a button, or select the field and use the arrow keys.</span></p></div>
+</main>
+<script src="stack.js"></script>
+<script>
+const c = document.getElementById("c"), g = c.getContext("2d");
+const W = innerWidth < 560 ? 170 : 300, H = innerWidth < 560 ? 190 : 170;
+c.width = W; c.height = H;
+const tractor = MODELS.tractor(), tree = MODELS.tree(), hay = MODELS.hay();
+const FIELD = [22, 46, W - 22, H - 18];
+// The ground: grass around it, a field in the middle, and what the tractor has plowed.
+const ground = canvasOf(W, H), q = ground.getContext("2d");
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+q.fillStyle = "#79b34f"; q.fillRect(0, 0, W, H);
+for (let i = 0; i < W * 3; i++) { q.fillStyle = rnd() < 0.5 ? "#6aa445" : "#8ac25c"; q.fillRect(Math.floor(rnd() * W), Math.floor(rnd() * H), 2, 1); }
+q.fillStyle = "#b9c95a"; q.fillRect(FIELD[0], FIELD[1], FIELD[2] - FIELD[0], FIELD[3] - FIELD[1]);
+for (let i = 0; i < W * 4; i++) { q.fillStyle = rnd() < 0.5 ? "#a9bb4e" : "#cbd86c"; q.fillRect(FIELD[0] + Math.floor(rnd() * (FIELD[2] - FIELD[0] - 1)), FIELD[1] + Math.floor(rnd() * (FIELD[3] - FIELD[1] - 2)), 1, 2); }
+const plowed = new Uint8Array(W * H); let count = 0;
+const plow = () => {
+  const s = Math.sin(me.a), k = Math.cos(me.a);
+  for (let u = -8; u <= 8; u += 0.5) for (let v = -13; v <= -9; v += 0.5) {
+    const x = Math.round(me.x + u * k - v * s), y = Math.round(me.y + (u * s + v * k) * SQUASH);
+    if (x < FIELD[0] || y < FIELD[1] || x >= FIELD[2] || y >= FIELD[3]) continue;
+    const i = y * W + x;
+    if (!plowed[i]) { plowed[i] = 1; count++; }
+    q.fillStyle = Math.round(u) % 4 === 0 ? "#6b4329" : Math.round(u) % 4 === 1 ? "#a06c44" : "#8a5a38"; q.fillRect(x, y, 1, 1);
+  }
+};
+const me = { x: W * 0.3, y: H * 0.62, a: -1.2, v: 0 };
+const props = [[12, 40, tree], [34, 34, tree], [W - 14, 42, tree], [W - 40, 36, hay], [W - 58, 34, hay], [W * 0.5, 34, tree], [10, H - 10, tree], [W - 12, H - 6, tree]];
+const keys = {}, NAMES = { ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right", w: "up", s: "down", a: "left", d: "right" };
+const draw = () => {
+  g.imageSmoothingEnabled = false;
+  g.drawImage(ground, 0, 0);
+  const all = [...props.map(([x, y, s], i) => [y, () => drawStack(g, s, x, y, i * 0.7)]), [me.y, () => { g.fillStyle = "#1d1a2655"; g.beginPath(); g.ellipse(me.x + 2, me.y + 2, 13, 9, 0, 0, 7); g.fill(); drawStack(g, tractor, me.x, me.y, me.a); }]];
+  all.sort((a, b) => a[0] - b[0]).forEach(([, f]) => f());
+};
+const tell = () => (document.getElementById("done").textContent = Math.min(100, Math.round((count / ((FIELD[2] - FIELD[0]) * (FIELD[3] - FIELD[1]))) * 100)) + "% plowed");
+let before = 0, running = false;
+const tick = (now) => {
+  const dt = Math.min(0.05, (now - before) / 1000); before = now;
+  const want = keys.up ? 46 : keys.down ? -26 : 0;
+  me.v += (want - me.v) * Math.min(1, dt * 5);
+  const turn = (keys.right ? 1 : 0) - (keys.left ? 1 : 0);
+  me.a += turn * dt * 2.1 * (Math.abs(me.v) < 6 ? 0.6 : Math.sign(me.v));
+  me.x = Math.max(14, Math.min(W - 14, me.x - Math.sin(me.a) * me.v * dt));
+  me.y = Math.max(50, Math.min(H - 10, me.y + Math.cos(me.a) * me.v * dt * SQUASH));
+  if (Math.abs(me.v) > 3) { plow(); tell(); }
+  draw();
+  running = Object.values(keys).some(Boolean) || Math.abs(me.v) > 0.5;
+  if (running) requestAnimationFrame(tick);
+};
+const press = (k, on) => { keys[k] = on; if (on && !running) { running = true; before = performance.now(); requestAnimationFrame(tick); } };
+c.addEventListener("keydown", (e) => { const k = NAMES[e.key]; if (k) { e.preventDefault(); press(k, true); } });
+addEventListener("keyup", (e) => NAMES[e.key] && press(NAMES[e.key], false));
+c.addEventListener("blur", () => Object.keys(keys).forEach((k) => (keys[k] = false)));
+for (const b of document.querySelectorAll("[data-k]")) {
+  b.addEventListener("pointerdown", (e) => { b.setPointerCapture(e.pointerId); press(b.dataset.k, true); });
+  for (const end of ["pointerup", "pointercancel", "lostpointercapture"]) b.addEventListener(end, () => press(b.dataset.k, false));
+  b.addEventListener("keydown", (e) => (e.key === "Enter" || e.key === " ") && press(b.dataset.k, true));
+  b.addEventListener("keyup", () => press(b.dataset.k, false));
+  b.addEventListener("contextmenu", (e) => e.preventDefault());
+}
+// Start with some rows already plowed, so the first picture shows what the tractor does.
+for (let y = FIELD[1] + 14; y < FIELD[1] + 50; y += 13) for (me.x = FIELD[0] + 14; me.x < W * 0.62; me.x++) { me.y = y; me.a = -Math.PI / 2; plow(); }
+me.x = W * 0.66; me.y = FIELD[1] + 42; me.a = -1.15;
+tell(); draw();
+</script>
+</body>
+</html>
