@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>From afternoon to night</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>.site{height:540px;overflow-y:auto;border-radius:4px;background:#070d22;color:#fff}
+.stage{height:2400px}.pin{position:sticky;top:0;height:540px;overflow:hidden}.pin>svg{position:absolute;inset:0;width:100%;height:100%}
+.words{position:absolute;left:24px;top:64px;max-width:min(430px,86%);text-shadow:0 1px 14px #0b1530b0}.words h2{font-size:clamp(34px,7vw,58px)}.words p{font-size:18px}
+.clock{position:absolute;right:22px;top:20px;font-size:19px;font-variant-numeric:tabular-nums;text-shadow:0 1px 10px #0b1530b0}</style>
+</head>
+<body>
+<main>
+<div class="site" id="site" tabindex="0" role="region" aria-label="Example web page. Scroll inside it.">
+<div class="stage"><div class="pin">
+<svg viewBox="0 0 1000 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><linearGradient id="day" x2="0" y2="1"><stop stop-color="#7cc0df"/><stop offset="1" stop-color="#f7e6bf"/></linearGradient><linearGradient id="dusk" x2="0" y2="1"><stop stop-color="#5a3f7d"/><stop offset=".7" stop-color="#f08a5b"/></linearGradient><linearGradient id="night" x2="0" y2="1"><stop stop-color="#070d22"/><stop offset="1" stop-color="#22406a"/></linearGradient><radialGradient id="fire"><stop stop-color="#ffcf6b" stop-opacity=".9"/><stop offset="1" stop-color="#ff8a3c" stop-opacity="0"/></radialGradient></defs>
+<rect width="1000" height="600" fill="url(#day)"/><rect id="s1" width="1000" height="600" fill="url(#dusk)"/><rect id="s2" width="1000" height="600" fill="url(#night)"/>
+<g id="stars" fill="#fff"><circle cx="243" cy="303" r="2"/><circle cx="133" cy="189" r="2"/><circle cx="485" cy="320" r="2"/><circle cx="67" cy="310" r="1"/><circle cx="930" cy="240" r="1.4"/><circle cx="564" cy="119" r="1"/><circle cx="734" cy="240" r="2"/><circle cx="856" cy="281" r="1.4"/><circle cx="406" cy="327" r="1"/><circle cx="237" cy="325" r="1"/><circle cx="888" cy="267" r="1.4"/><circle cx="759" cy="7" r="2"/><circle cx="795" cy="32" r="1"/><circle cx="776" cy="302" r="1"/><circle cx="308" cy="15" r="1.4"/><circle cx="484" cy="304" r="2"/><circle cx="942" cy="198" r="2"/><circle cx="807" cy="218" r="1.4"/><circle cx="745" cy="295" r="1.4"/><circle cx="987" cy="68" r="1.4"/><circle cx="99" cy="18" r="1"/><circle cx="506" cy="111" r="1.4"/><circle cx="988" cy="223" r="2"/><circle cx="875" cy="154" r="1.4"/><circle cx="519" cy="197" r="2"/><circle cx="359" cy="273" r="2"/><circle cx="417" cy="299" r="1"/><circle cx="925" cy="172" r="2"/><circle cx="937" cy="14" r="1.4"/><circle cx="620" cy="83" r="2"/><circle cx="881" cy="167" r="2"/><circle cx="926" cy="292" r="2"/><circle cx="106" cy="108" r="2"/><circle cx="851" cy="293" r="1.4"/><circle cx="291" cy="63" r="1"/><circle cx="493" cy="327" r="1.4"/><circle cx="90" cy="176" r="1"/><circle cx="420" cy="77" r="1"/><circle cx="300" cy="218" r="1.4"/><circle cx="893" cy="60" r="1"/><circle cx="619" cy="314" r="1"/><circle cx="386" cy="300" r="1.4"/><circle cx="564" cy="142" r="2"/><circle cx="241" cy="18" r="1.4"/><circle cx="7" cy="39" r="1"/><circle cx="614" cy="274" r="1"/><circle cx="971" cy="101" r="1.4"/><circle cx="298" cy="312" r="1.4"/><circle cx="159" cy="21" r="1.4"/><circle cx="321" cy="184" r="1"/><circle cx="918" cy="193" r="1.4"/><circle cx="471" cy="266" r="1.4"/><circle cx="659" cy="304" r="2"/><circle cx="572" cy="52" r="2"/><circle cx="996" cy="259" r="1.4"/><circle cx="441" cy="324" r="2"/><circle cx="732" cy="121" r="1.4"/><circle cx="447" cy="132" r="2"/><circle cx="310" cy="280" r="1.4"/><circle cx="11" cy="212" r="2"/><circle cx="322" cy="10" r="1.4"/><circle cx="630" cy="301" r="2"/><circle cx="136" cy="30" r="2"/><circle cx="642" cy="170" r="1.4"/><circle cx="361" cy="180" r="2"/><circle cx="723" cy="142" r="2"/><circle cx="501" cy="11" r="2"/><circle cx="62" cy="10" r="1.4"/><circle cx="257" cy="321" r="1.4"/><circle cx="305" cy="303" r="2"/><circle cx="327" cy="90" r="1.4"/><circle cx="189" cy="160" r="1.4"/><circle cx="864" cy="304" r="1.4"/><circle cx="307" cy="193" r="1"/><circle cx="790" cy="13" r="2"/><circle cx="700" cy="67" r="1.4"/><circle cx="512" cy="113" r="2"/><circle cx="823" cy="137" r="1"/><circle cx="335" cy="95" r="2"/><circle cx="445" cy="49" r="1"/><circle cx="615" cy="164" r="1.4"/><circle cx="691" cy="114" r="1.4"/><circle cx="829" cy="86" r="1"/><circle cx="344" cy="111" r="2"/><circle cx="461" cy="138" r="1"/><circle cx="805" cy="61" r="1"/><circle cx="542" cy="97" r="1.4"/><circle cx="826" cy="294" r="1"/><circle cx="884" cy="142" r="1.4"/><circle cx="826" cy="328" r="1"/><circle cx="825" cy="317" r="1.4"/><circle cx="603" cy="66" r="1.4"/><circle cx="298" cy="265" r="1.4"/><circle cx="475" cy="177" r="2"/><circle cx="426" cy="148" r="1.4"/><circle cx="581" cy="209" r="1"/><circle cx="942" cy="211" r="1"/><circle cx="204" cy="2" r="1.4"/><circle cx="965" cy="318" r="2"/><circle cx="444" cy="286" r="2"/><circle cx="227" cy="16" r="2"/><circle cx="467" cy="265" r="1.4"/><circle cx="556" cy="174" r="1"/><circle cx="882" cy="34" r="2"/><circle cx="994" cy="146" r="1"/><circle cx="829" cy="125" r="1"/><circle cx="35" cy="262" r="1"/><circle cx="918" cy="220" r="2"/><circle cx="50" cy="6" r="1.4"/><circle cx="763" cy="61" r="1"/></g><circle id="sun" cx="690" r="38" fill="#fff3c4"/>
+<g data-d=".12"><path d="M-90 700L-90 296L0 362L90 354L180 307L270 330L360 325L450 344L540 357L630 293L720 287L810 361L900 324L990 354L1080 284L1090 700z" fill="#8fa7b8"/></g><g data-d=".28"><path d="M-70 700L-70 416L0 415L70 355L140 357L210 408L280 401L350 397L420 372L490 392L560 392L630 391L700 362L770 380L840 378L910 400L980 419L1050 416L1070 700z" fill="#66869a"/></g><g data-d=".5"><path d="M-60 700L-60 444L-47 373L-34 444L-34 446L-21 380L-8 446L-8 448L5 405L18 448L18 449L31 382L44 449L44 450L57 407L70 450L70 452L83 391L96 452L96 454L109 412L122 454L122 456L135 418L148 456L148 453L161 382L174 453L174 449L187 404L200 449L200 451L213 405L226 451L226 454L239 379L252 454L252 449L265 379L278 449L278 435L291 387L304 435L304 424L317 351L330 424L330 431L343 373L356 431L356 438L369 375L382 438L382 445L395 400L408 445L408 453L421 380L434 453L434 453L447 390L460 453L460 449L473 375L486 449L486 446L499 375L512 446L512 450L525 402L538 450L538 454L551 403L564 454L564 443L577 399L590 443L590 431L603 388L616 431L616 429L629 390L642 429L642 435L655 386L668 435L668 438L681 378L694 438L694 434L707 397L720 434L720 431L733 368L746 431L746 436L759 385L772 436L772 440L785 391L798 440L798 442L811 374L824 442L824 442L837 387L850 442L850 439L863 390L876 439L876 431L889 375L902 431L902 423L915 359L928 423L928 426L941 386L954 426L954 429L967 355L980 429L980 431L993 392L1006 431L1006 432L1019 366L1032 432L1032 432L1045 363L1058 432L1058 432L1071 394L1084 432L1060 700z" fill="#3f6467"/></g>
+<rect id="dark" width="1000" height="700" fill="#060b1c"/>
+<g data-d=".85"><path d="M-80 700L-80 510L0 510L80 505L160 501L240 497L320 508L400 505L480 509L560 503L640 509L720 501L800 510L880 509L960 504L1040 506L1080 700z" fill="#2f4a3c"/><g transform="translate(330 508) scale(0.8)"><path d="M-80 0L0-92L80 0z" fill="#d97b3f"/><path d="M0-92L80 0L112-14L30-96z" fill="#a9552a"/><path class="glow" d="M-80 0L0-92L80 0z" fill="#ffd27a"/><path d="M-20 0L0-60L20 0z" fill="#3a2418"/></g><g transform="translate(640 512) scale(1.05)"><path d="M-80 0L0-92L80 0z" fill="#d97b3f"/><path d="M0-92L80 0L112-14L30-96z" fill="#a9552a"/><path class="glow" d="M-80 0L0-92L80 0z" fill="#ffd27a"/><path d="M-20 0L0-60L20 0z" fill="#3a2418"/></g><circle class="glow" cx="480" cy="505" r="130" fill="url(#fire)"/><path class="glow" d="M480 470c18 18 20 40 0 44c-20-4-18-26 0-44z" fill="#ffd27a"/><path d="M458 518l44-8M458 510l44 8" stroke="#2a1a12" stroke-width="7"/></g>
+<g data-d="1.5"><path d="M-50 700L-50 595L-19 417L12 595L12 605L43 510L74 605L74 598L105 453L136 598L136 595L167 472L198 595L198 595L229 447L260 595L260 607L291 487L322 607L322 598L353 447L384 598L384 600L415 467L446 600L446 599L477 452L508 599L508 599L539 429L570 599L570 599L601 458L632 599L632 597L663 495L694 597L694 594L725 499L756 594L756 591L787 417L818 591L818 596L849 463L880 596L880 604L911 497L942 604L942 599L973 426L1004 599L1004 593L1035 452L1066 593L1050 700z" fill="#152620"/></g></svg>
+<div class="words"><h2 id="h"></h2><p id="p"></p></div><b class="clock" id="t"></b>
+</div></div></div>
+<p class="muted" style="margin-top:10px">Scroll inside the page. The time in the corner follows you.</p>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), site = $("site");
+const range = (v, a, b) => { const t = Math.min(1, Math.max(0, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
+const STEPS = [[0, "Six tents by a lake", "No road, no signal. We carry your bags in."], [0.3, "Dinner is at seven", "One pot, one long table, and bread from the fire."], [0.62, "Then it gets dark", "Really dark. The next street lamp is 14 miles away."], [0.86, "Stay for two nights", "The first night you listen. The second night you sleep."]];
+const layers = [...document.querySelectorAll("[data-d]")], glows = document.querySelectorAll(".glow");
+let now = -1;
+const draw = () => {
+  const k = site.scrollTop / (2400 - 540);
+  $("s1").style.opacity = range(k, 0.12, 0.42); $("s2").style.opacity = range(k, 0.42, 0.74);
+  $("stars").style.opacity = range(k, 0.6, 0.85); $("dark").style.opacity = 0.62 * range(k, 0.35, 0.8);
+  $("sun").setAttribute("cy", 110 + 420 * range(k, 0, 0.55));
+  glows.forEach((g) => (g.style.opacity = range(k, 0.4, 0.62)));
+  for (const l of layers) l.setAttribute("transform", `translate(0 ${(-k * 70 * l.dataset.d + (l.dataset.d > 1 ? 40 : 0)).toFixed(1)})`);
+  const min = Math.round((16 * 60 + k * 390) / 5) * 5; $("t").textContent = `${Math.floor(min / 60) - 12}:${String(min % 60).padStart(2, "0")} pm`;
+  const n = STEPS.findLastIndex(([a]) => k >= a);
+  if (n !== now) { now = n; $("h").textContent = STEPS[n][1]; $("p").textContent = STEPS[n][2]; }
+};
+site.addEventListener("scroll", () => requestAnimationFrame(draw), { passive: true });
+draw();
+</script>
+</body>
+</html>

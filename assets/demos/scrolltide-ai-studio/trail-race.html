@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>A race course that draws itself</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>.site{height:540px;overflow-y:auto;border-radius:4px;background:#14261f;color:#f4f6ec;scrollbar-color:#ff7a3d #14261f}
+.stage{height:2700px}.pin{position:sticky;top:0;height:540px;overflow:hidden}
+.pin>svg{position:absolute;inset:0;width:100%;height:100%}.line{fill:none;stroke-width:3;stroke-linecap:round}
+.top{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;padding:18px 22px;font-size:17px}
+.words{position:absolute;left:22px;top:62px;max-width:min(300px,82%)}.words h2{font-size:clamp(30px,6vw,46px)}.words p{font-size:17px;text-shadow:0 0 12px #14261f,0 0 4px #14261f}
+.meter{position:absolute;inset:auto 0 0;display:flex;flex-wrap:wrap;gap:4px 24px;padding:14px 22px 18px;font-variant-numeric:tabular-nums;background:linear-gradient(#14261f00,#14261f 40%)}.meter svg{flex:1 1 100%;height:44px;width:100%}
+.end{padding:70px 22px 80px;background:#ff7a3d;color:#1d130c}.end h2{font-size:clamp(32px,7vw,54px)}.end button{margin-top:20px;border-color:#1d130c}.end button:hover{background:#ffffff40}</style>
+</head>
+<body>
+<main>
+<div class="site" id="site" tabindex="0" role="region" aria-label="Example web page. Scroll inside it.">
+<div class="stage"><div class="pin">
+<svg viewBox="0 0 800 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g id="hills" fill="none" stroke="#e9f0d8" stroke-opacity=".13"></g><path id="ghost" class="line" stroke="#fff" stroke-opacity=".22" stroke-dasharray="2 9"/><path id="line" class="line" stroke="#ff7a3d" stroke-width="5"/><g id="signs"></g><g id="me"><circle r="15" fill="#ff7a3d" opacity=".3"/><circle r="7" fill="#fff"/></g></svg>
+<div class="top"><strong>Fern Ridge 21</strong><span>9 May</span></div>
+<div class="words" aria-live="polite"><h2 id="h"></h2><p id="p"></p></div>
+<div class="meter"><b><span id="km">0.0</span> km</b><b><span id="up">120</span> m high</b><svg viewBox="0 0 200 44" preserveAspectRatio="none" aria-hidden="true"><path id="pro" fill="#ffffff2b"/><clipPath id="cp"><rect id="cr" height="44" width="0"/></clipPath><path id="pro2" fill="#ff7a3d" clip-path="url(#cp)"/></svg></div>
+</div></div>
+<div class="end"><h2>120 places. 84 are gone.</h2><p>Bring your own cup. There are none at the stops.</p><button type="button" id="again">Back to the start</button></div>
+</div>
+<p class="muted" style="margin-top:10px">Scroll inside the page, up and down.</p>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), site = $("site"), NS = "http://www.w3.org/2000/svg";
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const COURSE = "M90 372C150 330 130 270 196 252S300 300 352 250 330 150 412 118 540 90 590 142 560 236 628 262 742 236 716 330 560 402 470 384 320 420 236 402";
+const STEPS = [
+  [0, "Start at the mill", "8 o’clock, one group, no loudspeaker."],
+  [0.2, "Up through the ferns", "The path is one person wide here. Pass at the wooden gates."],
+  [0.42, "The ridge", "The highest point. On a clear morning you can see the sea."],
+  [0.62, "The long way down", "Six kilometers of loose stones. Tie your laces at the top."],
+  [0.84, "Back along the river", "Flat to the end. You hear the finish before you see it."],
+];
+const HIGH = [[0, 120], [0.12, 170], [0.25, 330], [0.36, 520], [0.46, 640], [0.54, 610], [0.66, 390], [0.8, 180], [0.9, 130], [1, 120]];
+const high = (k) => { const i = Math.max(1, HIGH.findIndex(([a]) => a >= k)), [a, x] = HIGH[i - 1], [b, y] = HIGH[i], t = (k - a) / (b - a); return x + (y - x) * t * t * (3 - 2 * t); };
+// Height lines: rings around the ridge, a little uneven.
+for (let i = 0; i < 17; i++) { const p = document.createElementNS(NS, "path"); let d = ""; for (let n = 0; n <= 60; n++) { const a = (n / 60) * Math.PI * 2, r = 26 + i * 30, k = r * (1 + 0.16 * Math.sin(a * 3 + i * 0.25) + 0.08 * Math.sin(a * 5 - i * 0.4)); d += (n ? "L" : "M") + (500 + k * 1.35 * Math.cos(a)).toFixed(1) + " " + (140 + k * 0.82 * Math.sin(a)).toFixed(1); } p.setAttribute("d", d + "z"); if (i % 4 === 0) p.setAttribute("stroke-width", 2); $("hills").append(p); }
+$("ghost").setAttribute("d", COURSE); $("line").setAttribute("d", COURSE);
+const line = $("line"), total = line.getTotalLength(); line.style.strokeDasharray = total;
+const flags = STEPS.map(([at]) => { const c = document.createElementNS(NS, "circle"), q = line.getPointAtLength(total * at); c.setAttribute("cx", q.x); c.setAttribute("cy", q.y); c.setAttribute("r", 6); c.setAttribute("stroke", "#fff"); c.setAttribute("stroke-width", 2); $("signs").append(c); return c; });
+let pro = "M0 44"; for (let i = 0; i <= 100; i++) pro += `L${i * 2} ${(44 - ((high(i / 100) - 90) / 560) * 42).toFixed(1)}`; $("pro").setAttribute("d", pro + "L200 44z"); $("pro2").setAttribute("d", pro + "L200 44z");
+let now = -1;
+const draw = () => {
+  const k = clamp((site.scrollTop / (2700 - 540) - 0.03) / 0.92), q = line.getPointAtLength(total * k);
+  line.style.strokeDashoffset = total * (1 - k);
+  $("me").setAttribute("transform", `translate(${q.x} ${q.y})`);
+  $("km").textContent = (21.1 * k).toFixed(1); $("up").textContent = Math.round(high(k)); $("cr").setAttribute("width", 200 * k);
+  flags.forEach((f, i) => f.setAttribute("fill", k >= STEPS[i][0] ? "#ff7a3d" : "#14261f"));
+  const n = STEPS.findLastIndex(([a]) => k >= a);
+  if (n !== now) { now = n; $("h").textContent = STEPS[n][1]; $("p").textContent = STEPS[n][2]; }
+};
+site.addEventListener("scroll", () => requestAnimationFrame(draw), { passive: true });
+$("again").onclick = () => site.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+draw();
+</script>
+</body>
+</html>

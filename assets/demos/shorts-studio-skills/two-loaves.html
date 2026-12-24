@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Two loaves</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>.film{display:flex;flex-wrap:wrap;gap:24px;align-items:center}#stage{position:relative;flex:0 0 auto;width:min(100%,315px);aspect-ratio:9/16;border-radius:6px;overflow:hidden;background:#8fd0ea}#stage canvas{display:block}
+#cap{position:absolute;inset:auto 14px 13%;text-align:center;font:700 23px/1.15 "Cabin Condensed",Cabin,sans-serif;color:#fff;paint-order:stroke;-webkit-text-stroke:5px #2a2030}#cap .on{color:#ffd84d}
+.side{flex:1 1 240px}label{display:block;font-weight:600}input{display:block;width:100%;height:44px;accent-color:var(--blue)}</style>
+</head>
+<body>
+<main>
+<div class="film"><div id="stage"><p id="cap"></p></div><div class="side"><h2>Two loaves</h2><p>A 16-second story in five shots. The words light up one by one.</p>
+<div class="bar" style="margin:16px 0 4px"><button id="play" type="button">Play</button></div><label>Move through it<input id="time" type="range" min="0" max="16" step="0.05" value="0"></label><p class="muted" id="clock"></p></div></div>
+</main>
+<script type="module" src="../skills-3d/short.js"></script>
+</body>
+</html>

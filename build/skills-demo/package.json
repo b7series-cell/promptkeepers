@@ -1,0 +1,8 @@
+{
+  "name": "skills-demo",
+  "private": true,
+  "description": "The 3D examples on tools/visualize/ and tools/shorts-studio-skills/. Drawn with three.js by Claude, not made with those skills' own scripts.",
+  "scripts": { "build": "esbuild src/moka.js src/short.js --bundle --splitting --minify --format=esm --outdir=../../assets/demos/skills-3d" },
+  "dependencies": { "three": "^0.180.0" },
+  "devDependencies": { "esbuild": "^0.25.0" }
+}
