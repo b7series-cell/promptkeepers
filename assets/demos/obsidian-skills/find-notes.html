@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Find the right notes</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>input{display:block;width:100%;min-height:44px;margin:6px 0 18px;padding:8px 12px;background:var(--bg);border:1.5px solid var(--ink);border-radius:4px}
+.cols{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:28px;margin-top:22px}
+#v h4{margin:14px 0 4px;font-size:14px;color:var(--muted)}
+#v p{margin:0;padding:3px 8px;border-radius:4px;color:var(--muted)}
+#v p.on{background:var(--go-soft);color:var(--go);font-weight:700}
+#o{margin-top:12px}
+.note{padding:14px 16px;background:var(--soft);border-radius:4px}
+.note h4{margin:0 0 6px;font-size:17px}
+mark{background:var(--warn-soft);color:inherit;padding:0 2px;border-radius:3px}
+@media(max-width:560px){.cols{grid-template-columns:minmax(0,1fr)}}</style>
+</head>
+<body>
+<main>
+<p><b>Your task for Claude:</b></p><div class="bar" id="pick" style="margin-top:8px"></div>
+<label for="q">Or write your own</label><input id="q" type="text" autocomplete="off">
+<p class="say" id="s" aria-live="polite"></p>
+<div class="cols"><div><h3>The vault</h3><div id="v"></div></div><div><h3>What Claude reads</h3><div id="o" class="stack"></div></div></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const el = (tag, text, cls) => Object.assign(document.createElement(tag), { textContent: text, className: cls || "" });
+// A made-up vault of a small theatre group.
+const VAULT = [
+  ["People", "Rosa", "Makes the costumes. Free on Tuesdays and Thursdays. Needs the sizes three weeks before a show."],
+  ["People", "Emil", "Does the lights. Has the key to the light room. Prefers one list of changes, not many messages."],
+  ["People", "June", "Sells the tickets. Sends the numbers every Friday."],
+  ["People", "Town hall office", "Rents us the hall. Answers by phone only, in the morning."],
+  ["Projects", "Spring play", "A comedy with nine actors. Opens on 14 March. Costumes: Rosa. Lights: Emil."],
+  ["Projects", "Summer show in the park", "Outdoors, so no stage lights. We need a plan for rain."],
+  ["Projects", "New website", "Must show the dates and a link for tickets. Not started."],
+  ["Decisions", "Ticket price stays at 12", "We asked 80 visitors. A higher price would keep families away."],
+  ["Decisions", "No smoke on stage", "The smoke alarm in the hall started twice. We use blue lights for fog."],
+  ["Decisions", "Rent costumes for big shows", "Sewing for more than eight actors took too long last year."],
+  ["Lessons", "Autumn play", "We started the light rehearsal too late. Plan two evenings for it."],
+  ["Lessons", "Poster test", "Posters in shops sold more tickets than posters in the street."],
+];
+const SMALL = new Set("a an and are as at be before by can do does for from get has have how i in is it list make me my need of on or our plan should so that the this to us we what when where which who will with write you your play show about new".split(" "));
+const stem = (w) => w.toLowerCase().replace(/(ies|es|s)$/, "");
+const words = (t) => (t.toLowerCase().match(/[a-z0-9]+/g) || []).filter((w) => !SMALL.has(w)).map(stem).filter((w) => w.length > 2);
+const TASKS = ["Plan the costumes for the spring play", "Write a list of light changes for Emil", "Should tickets cost more next year?"];
+const count = (t) => t.split(/ +/).length;
+const run = () => {
+  const ask = $("q").value, want = new Set(words(ask));
+  const hits = VAULT.map(([f, t, x], i) => {
+    const inTitle = new Set(words(t)), inText = new Set(words(x));
+    return { i, n: [...want].reduce((s, w) => s + (inTitle.has(w) ? 3 : 0) + (inText.has(w) ? 2 : 0), 0) };
+  }).filter((h) => h.n).sort((a, b) => b.n - a.n || a.i - b.i).slice(0, 3);
+  const on = new Set(hits.map((h) => h.i));
+  document.querySelectorAll("#pick button").forEach((b) => b.setAttribute("aria-pressed", String(b.textContent === ask)));
+  $("v").replaceChildren(...[...new Set(VAULT.map((n) => n[0]))].flatMap((f) => [el("h4", f), ...VAULT.flatMap((n, i) => (n[0] === f ? [el("p", n[1], on.has(i) ? "on" : "")] : []))]));
+  $("o").replaceChildren(...hits.map(({ i }) => {
+    const d = el("div", "", "note"), p = el("p", "");
+    for (const part of VAULT[i][2].split(/([A-Za-z0-9]+)/)) p.append(part && !SMALL.has(part.toLowerCase()) && want.has(stem(part)) ? el("mark", part) : part);
+    d.append(el("h4", VAULT[i][1]), p); return d;
+  }));
+  const all = VAULT.reduce((s, n) => s + count(n[2]), 0), read = hits.reduce((s, h) => s + count(VAULT[h.i][2]), 0);
+  $("s").textContent = hits.length ? `${hits.length} of ${VAULT.length} notes ${hits.length === 1 ? "matches" : "match"}, so Claude reads ${read} words and not all ${all}.` : ask.trim() ? "No note matches. Claude should say so, and not guess." : "Write a task to see which notes match.";
+};
+TASKS.forEach((t) => { const b = el("button", t); b.type = "button"; b.onclick = () => { $("q").value = t; run(); }; $("pick").append(b); });
+$("q").value = TASKS[0]; $("q").oninput = run; run();
+</script>
+</body>
+</html>
