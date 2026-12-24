@@ -1,6 +1,74 @@
 {
  "sources": [
   {
+   "file": "videos/2026-12-24_sami_phone-scan-to-3d-room.md",
+   "kind": "videos",
+   "title": "Opus 5.6 can turn one phone scan into a 3D room you can walk through (3D Model Anything)",
+   "sections": {
+    "key takeaways": {
+     "items": [
+      "**1. Get the free app [0:12].** It is called 3D Model Anything. It needs an iPhone Pro or iPad Pro, because those have the LiDAR scanner, which measures distance with light.",
+      "**2. Scan the room [0:19].** Walk slowly. The phone finds the walls, doors, windows and furniture, and takes photos as you go.",
+      "**3. Export to the repo [0:28].** Put the scan in Wes Bos's free project, [wesbos/3d-model-anything](https://github.com/wesbos/3d-model-anything), in the folder `data/captures-in/`.",
+      "**4. Rebuild it [0:33].** Open Claude Code, pick Opus 5.6, and ask for the `scan-to-threejs` skill. It measures, builds, and compares the result with your photos.",
+      "**5. Look around [0:46].** You can see the room as a dollhouse, walk in it, look from above, or see only the lines."
+     ],
+     "todos": [],
+     "prose": "Your iPhone scans a room, and Claude rebuilds it in code, wall by wall. The video shows five steps: He says it himself at 0:51: it isn't one click, so check the measurements against the real room."
+    },
+    "context worth knowing": {
+     "items": [
+      "**The app and the project are real and free.** The app has no account, and Apple's page says it collects no data. You still pay for Claude.",
+      "**The bedroom in the video wasn't scanned with this app.** His description says so: it is a public scan from 2021, made with a different app. So the video doesn't show what the app's own scans look like.",
+      "**Claude Code may not find the skill by itself.** The project keeps it in `.agents/skills`, but Claude Code's help page only lists `.claude/skills`. Copy the folder there, or tell Claude where the file is.",
+      "**You can start without the right iPhone.** The skill also reads normal 3D scan files (GLB or glTF), and an iPhone without LiDAR can open scans that other people share.",
+      "**Opus 5.6 isn't required.** The project says it works with any coding agent that can use skills. It names no model.",
+      "**The word \"photos\" matters.** A scan shows your home and your things. Keep it out of public projects."
+     ],
+     "todos": [],
+     "prose": "Checked 2026-12-24. We read the project and its App Store page, but we didn't scan a room or run the skill."
+    },
+    "things to try": {
+     "items": [],
+     "todos": [
+      {
+       "done": false,
+       "text": "Open [Wes Bos's finished office](https://wesbos.github.io/3d-model-anything/) in your browser. You don't have to install anything."
+      },
+      {
+       "done": false,
+       "text": "Check whether your iPhone is a Pro model before you plan a scan."
+      }
+     ],
+     "prose": ""
+    },
+    "my notes / verdict": {
+     "items": [],
+     "todos": [],
+     "prose": ""
+    }
+   },
+   "link": "https://www.youtube.com/shorts/Ibiei__5uwg",
+   "creator": "Sami | Building & selling AI",
+   "creator_url": "https://www.youtube.com/@samro_ai",
+   "format": "YouTube Short (57s), posted 2026-12-22",
+   "added": "2026-12-24",
+   "status": "reviewed",
+   "label": "",
+   "level": "",
+   "cost": "",
+   "source": [],
+   "tags": [
+    "3d",
+    "claude-code",
+    "design",
+    "iphone",
+    "open-source",
+    "skills",
+    "tools"
+   ]
+  },
+  {
    "file": "videos/2026-12-24_duncan-rogoff_any-website-into-an-api.md",
    "kind": "videos",
    "title": "This Free Repo Turns Any Website Into an API for Your Agent (API Anything)",
@@ -2833,6 +2901,91 @@
   }
  ],
  "tools": [
+  {
+   "file": "tools/3d-model-anything.md",
+   "kind": "tools",
+   "title": "3D Model Anything (scan a room, then rebuild it in 3D)",
+   "sections": {
+    "what it is": {
+     "items": [],
+     "todos": [],
+     "prose": "Two free parts by Wes Bos that work together. An iPhone app scans your room and takes photos. Then a skill, `scan-to-threejs`, helps Claude rebuild that room as a 3D scene in code, which you can open in a browser and change. Get the app from the [App Store](https://apps.apple.com/app/3d-model-anything/id6825843398). Scanning needs an iPhone Pro or iPad Pro with LiDAR, on iOS 17 or later. For the rebuild you need a computer with Claude Code, Node.js 22.12 or newer, and Python 3. The code is MIT license, ~3,700 stars, first published 2026-10-21 (checked 2026-12-24). The pictures of his own office have separate terms, so don't reuse those."
+    },
+    "what to use it for": {
+     "items": [
+      "See the live examples: [promptkeepers.com/tools/3d-model-anything](https://promptkeepers.com/tools/3d-model-anything/)",
+      "**Planning a room: yes.** Move things around and try new furniture before you buy. Check the final sizes with a tape measure.",
+      "**Showing a place: yes.** A shop, a studio or a rental that people can walk through in the browser.",
+      "**Websites: yes.** The result is a web page already.",
+      "**Videos: only by recording the screen.** It makes a scene, not a film.",
+      "**Building work: no.** The App Store page says that the measurements are approximate.",
+      "**Reports and email: no.** Send a link or a picture instead."
+     ],
+     "todos": [],
+     "prose": "Use it when the room is real and you want a 3D copy that you can change."
+    },
+    "how we made the examples": {
+     "items": [],
+     "todos": [],
+     "prose": "Claude wrote both examples with its own code, and the rooms are made up. We didn't scan a room or run the skill. A real rebuild has more detail, because Claude works from your photos."
+    },
+    "why it matters": {
+     "items": [],
+     "todos": [],
+     "prose": "A normal phone scan is one lumpy shape with photos on it. You can look at it, but you can't move the chair. Here every wall and chair is a separate piece of code, so you can ask Claude to change just one."
+    },
+    "watch out": {
+     "items": [
+      "Check important sizes with a tape measure. In a [2024 test of iPad scanning apps](https://isprs-archives.copernicus.org/articles/XLVIII-2-W8-2024/431/2024/isprs-archives-XLVIII-2-W8-2024-431-2024.pdf), errors went from about 1 cm to about 10 cm. That test didn't include this app.",
+      "The skill is in `.agents/skills`, but Claude Code's help page only lists `.claude/skills`. Copy it there, or give Claude the path to its SKILL.md file.",
+      "The comparing step needs more tools: Pillow and `agent-browser`.",
+      "A detailed room is a big job, so it will use a lot of your Claude plan.",
+      "A scan shows the inside of your home. Keep it out of public projects.",
+      "The SketchUp connector is the better choice if you have only a floor plan, or need a file for SketchUp. img2threejs does one object from one photo."
+     ],
+     "todos": [],
+     "prose": "It takes several rounds of building and comparing, not one click."
+    },
+    "things to try": {
+     "items": [],
+     "todos": [
+      {
+       "done": false,
+       "text": "Open the [finished office](https://wesbos.github.io/3d-model-anything/) and try the walking view."
+      },
+      {
+       "done": false,
+       "text": "Scan your smallest room first. Then measure one wall by hand and compare."
+      }
+     ],
+     "prose": ""
+    }
+   },
+   "link": "https://github.com/wesbos/3d-model-anything",
+   "creator": "",
+   "creator_url": "",
+   "format": "",
+   "added": "",
+   "status": "untried",
+   "label": "iPhone app + Claude Code skill",
+   "level": "",
+   "cost": "",
+   "source": [
+    {
+     "title": "Opus 5.6 can turn one phone scan into a 3D room you can walk through (3D Model Anything)",
+     "link": "https://www.youtube.com/shorts/Ibiei__5uwg"
+    }
+   ],
+   "tags": [
+    "3d",
+    "claude-code",
+    "design",
+    "iphone",
+    "open-source",
+    "skills",
+    "tools"
+   ]
+  },
   {
    "file": "tools/anatomy.md",
    "kind": "tools",

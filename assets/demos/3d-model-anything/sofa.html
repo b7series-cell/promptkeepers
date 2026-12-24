@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Will the sofa fit?</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>svg{width:100%;display:block}
+.bar{margin:8px 0 0}
+label{display:block;font-weight:600}output{float:right;font-weight:400}
+input{display:block;width:100%;height:44px;margin:0;accent-color:var(--blue)}
+.wall{fill:none;stroke:var(--ink);stroke-width:10}
+.thing{fill:var(--soft);stroke:var(--muted);stroke-width:1.5}
+.door{fill:none;stroke:var(--muted);stroke-width:1.5;stroke-dasharray:5 4}
+.gap{stroke:var(--bg);stroke-width:10}.glass{stroke:var(--blue);stroke-width:4}
+text{font:600 14px Cabin,system-ui,sans-serif;fill:var(--ink);text-anchor:middle}
+.dim{stroke:var(--ink);stroke-width:1.5}
+#box.go{background:var(--go-soft)}#box.warn{background:var(--warn-soft)}#box.stop{background:var(--stop-soft)}
+.sofa{stroke-width:2;fill-opacity:.85}.sofa.go{fill:var(--go-soft);stroke:var(--go)}.sofa.warn{fill:var(--warn-soft);stroke:var(--warn)}.sofa.stop{fill:var(--stop-soft);stroke:var(--stop)}</style>
+</head>
+<body>
+<main>
+<div class="two">
+<svg id="plan" viewBox="-20 -20 460 400" role="img" aria-labelledby="verdict"></svg>
+<div class="stack">
+<div><h3 id="h1">Sofa</h3><div class="bar" id="sofas" role="group" aria-labelledby="h1"></div></div>
+<div><h3 id="h2">Where</h3><div class="bar" id="spots" role="group" aria-labelledby="h2"></div></div>
+<label>The scan can be wrong by<output id="eo"></output><input id="err" type="range" min="0" max="10" value="3"></label>
+<div class="say" id="box" aria-live="polite"><b id="verdict"></b><p id="why"></p></div>
+</div></div>
+</main>
+<script>
+// The room, in centimeters: 420 wide and 360 deep.
+const SOFAS = [["Small", 180, 85], ["Medium", 208, 92], ["Large", 238, 95]];
+// Each spot: name, the free space, where it starts, and which wall it is on.
+const SPOTS = [["Under the window", 214, 90, "top"], ["Next to the door", 186, 100, "bottom"], ["By the right wall", 240, 60, "right"]];
+const $ = (id) => document.getElementById(id);
+let sofa = 1, spot = 0;
+const ROOM = `<rect class="wall" x="-5" y="-5" width="430" height="370"/>
+<path class="gap" d="M10 365H100"/><path class="glass" d="M120 -5H280"/>
+<path class="door" d="M10 360V270A90 90 0 0 1 100 360"/>
+<rect class="thing" x="0" y="0" width="90" height="38"/><text x="45" y="24">Books</text>
+<rect class="thing" x="304" y="0" width="116" height="60"/><text x="362" y="35">Closet</text>
+<rect class="thing" x="286" y="300" width="134" height="60"/><text x="353" y="335">Piano</text>`;
+function draw() {
+  const [, w, d] = SOFAS[sofa];
+  const [, free, from, side] = SPOTS[spot];
+  const err = +$("err").value;
+  const spare = free - w;
+  const kind = spare > err ? "go" : spare < -err ? "stop" : "warn";
+  const at = from + spare / 2;
+  const [x, y, a, b] = side === "right" ? [420 - d, at, d, w] : [at, side === "top" ? 0 : 360 - d, w, d];
+  const label = `${w} cm`;
+  const line = side === "right"
+    ? `<path class="dim" d="M${405 - d} ${from}v${free}m-6 0h12m-12 ${-free}h12"/><text transform="translate(${393 - d} ${from + free / 2}) rotate(-90)">${free} cm free</text>`
+    : `<path class="dim" d="M${from} ${side === "top" ? d + 16 : 344 - d}h${free}m0 -6v12m${-free} -12v12"/><text x="${from + free / 2}" y="${side === "top" ? d + 37 : 332 - d}">${free} cm free</text>`;
+  $("plan").innerHTML = ROOM + `<rect class="sofa ${kind}" x="${x}" y="${y}" width="${a}" height="${b}" rx="8"/><text x="${x + a / 2}" y="${y + b / 2 + 5}">${label}</text>` + line;
+  $("box").className = "say " + kind;
+  $("eo").textContent = err ? `up to ${err} cm` : "0 cm";
+  $("verdict").textContent = { go: "It fits.", warn: "Too close to call.", stop: "It doesn’t fit." }[kind];
+  const gap = spare > 0 ? `By the scan, ${spare} cm is left over.` : spare < 0 ? `By the scan, it is ${-spare} cm too wide.` : "By the scan, nothing is left over.";
+  $("why").textContent = gap + { go: err ? " That is more than the scan can be wrong by." : "", warn: " The scan can be wrong by that much, so measure this gap with a tape before you buy.", stop: err ? " Even a wrong scan doesn’t change that." : "" }[kind];
+  for (const [id, n] of [["sofas", sofa], ["spots", spot]]) [...$(id).children].forEach((b, i) => b.setAttribute("aria-pressed", String(i === n)));
+}
+const add = (id, list, set) => list.forEach(([name], i) => {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.textContent = name;
+  b.addEventListener("click", () => (set(i), draw()));
+  $(id).append(b);
+});
+add("sofas", SOFAS, (i) => (sofa = i));
+add("spots", SPOTS, (i) => (spot = i));
+$("err").addEventListener("input", draw);
+draw();
+</script>
+</body>
+</html>

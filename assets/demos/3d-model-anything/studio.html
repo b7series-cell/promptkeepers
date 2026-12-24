@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Walk through a small studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>#stage{height:480px;border-radius:4px;overflow:hidden;background:var(--soft)}
+#stage canvas{display:block;cursor:grab;touch-action:pan-y}
+@media(max-width:560px){#stage{height:340px}#sizes td{padding:8px 8px 8px 0}}</style>
+</head>
+<body>
+<main>
+<div class="bar" style="margin-bottom:10px"><button id="scan" type="button">What the scan gives</button><button id="built" type="button">What Claude builds</button></div>
+<div id="stage"></div>
+<div class="bar" style="margin:12px 0 0" role="group" aria-label="View"><button type="button" data-view="dollhouse">Dollhouse</button><button type="button" data-view="walk">Walk</button><button type="button" data-view="overhead">Overhead</button><button type="button" data-view="wireframe">Wireframe</button></div>
+<div class="two" style="margin-top:14px"><div><p id="say" class="say" aria-live="polite"></p>
+<div class="bar" id="turns" style="margin:12px 0 0"><button id="tl" type="button">Turn left</button><button id="tr" type="button">Turn right</button></div>
+<div class="bar" id="walks" style="margin:12px 0 0" hidden><button id="wl" type="button">Look left</button><button id="fw" type="button">Forward</button><button id="bk" type="button">Back</button><button id="wr" type="button">Look right</button></div></div>
+<div><table><thead><tr><th>Measured</th><th class="num">Width × depth × height, m</th></tr></thead><tbody id="sizes"></tbody></table></div></div>
+</main>
+<script type="module" src="../skills-3d/studio.js"></script>
+</body>
+</html>
