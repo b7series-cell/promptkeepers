@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>What breaks if I change this?</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>.files{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;margin-top:18px}
+.file{padding:16px;border:1.5px solid var(--line);border-radius:4px}
+.file.hit{border-color:var(--ink)}
+.file ul{list-style:none;padding:0;margin-top:10px}
+.file li{padding:7px 10px;border-radius:4px;color:var(--muted)}
+.file li.on{background:var(--warn-soft);color:var(--warn);font-weight:600}
+.file li.me{background:var(--ink);color:var(--bg);font-weight:600}
+.file li span{display:block;font-weight:400;font-size:14px}</style>
+</head>
+<body>
+<main>
+<p><b>I want to change:</b></p>
+<div class="bar" id="pick" style="margin-top:8px"></div>
+<p><b>How far to look:</b></p>
+<div class="bar" id="far" style="margin-top:8px"></div>
+<p class="say" id="sum" aria-live="polite"></p>
+<div class="files" id="files"></div>
+</main>
+<script>
+const FILES = {
+  "Prices": [["cakePrice", "the price of a cake"], ["depositFor", "what you pay today"]],
+  "Orders": [["placeOrder", "take an order"], ["cancelOrder", "cancel an order"], ["refundAmount", "how much goes back"], ["ordersFor", "orders for one day"]],
+  "Email": [["sendReceipt", "the thank-you email"], ["sendRefundNote", "the refund email"]],
+  "Website": [["showPriceTag", "the price on the page"], ["onOrderClick", "the Order button"], ["onCancelClick", "the Cancel button"]],
+  "Reports": [["dayTotal", "money for one day"], ["bakingList", "what to bake"], ["mondayReport", "the Monday report"]],
+};
+// Real answers from SpannerCG's impact question, for 1, 2 and 5 steps.
+const HITS = {
+  cakePrice: { 1: "depositFor refundAmount showPriceTag dayTotal", 2: "depositFor refundAmount showPriceTag dayTotal cancelOrder placeOrder mondayReport", 5: "depositFor refundAmount showPriceTag dayTotal cancelOrder placeOrder mondayReport onCancelClick onOrderClick" },
+  ordersFor: { 1: "dayTotal bakingList", 2: "dayTotal bakingList mondayReport", 5: "dayTotal bakingList mondayReport" },
+  sendReceipt: { 1: "placeOrder", 2: "placeOrder onOrderClick", 5: "placeOrder onOrderClick" },
+};
+const NAMES = { cakePrice: "The cake price", ordersFor: "The list of orders for a day", sendReceipt: "The thank-you email" };
+let what = "cakePrice", far = 2;
+const $ = (id) => document.getElementById(id);
+const el = (tag, text, cls) => Object.assign(document.createElement(tag), { textContent: text, className: cls || "" });
+const draw = () => {
+  const hits = HITS[what][far].split(" "), most = HITS[what][5].split(" ").length, missing = most - hits.length;
+  for (const b of document.querySelectorAll("[data-what]")) b.setAttribute("aria-pressed", String(b.dataset.what === what));
+  for (const b of document.querySelectorAll("[data-far]")) b.setAttribute("aria-pressed", String(+b.dataset.far === far));
+  $("sum").textContent = `${hits.length} other ${hits.length === 1 ? "part depends" : "parts depend"} on it. ` + (missing ? `Look further: ${missing} more ${missing === 1 ? "is" : "are"} not on this list yet.` : "That is all of them.");
+  $("files").replaceChildren(...Object.entries(FILES).map(([name, parts]) => {
+    const box = el("section", "", "file"), list = document.createElement("ul");
+    for (const [id, plain] of parts) {
+      const li = el("li", plain, id === what ? "me" : hits.includes(id) ? "on" : "");
+      li.append(el("span", id + (id === what ? ": you change this" : hits.includes(id) ? ": check this" : "")));
+      list.append(li);
+    }
+    box.classList.toggle("hit", !!list.querySelector(".on,.me"));
+    box.append(el("h3", name), list);
+    return box;
+  }));
+};
+for (const k in NAMES) { const b = el("button", NAMES[k]); b.type = "button"; b.dataset.what = k; b.onclick = () => { what = k; draw(); }; $("pick").append(b); }
+for (const [n, t] of [[1, "1 step"], [2, "2 steps (normal)"], [5, "5 steps"]]) { const b = el("button", t); b.type = "button"; b.dataset.far = n; b.onclick = () => { far = n; draw(); }; $("far").append(b); }
+draw();
+</script>
+</body>
+</html>

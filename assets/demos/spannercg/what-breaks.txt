@@ -1,0 +1,123 @@
+> impact cakePrice --depth 1
+
+**Impact: "cakePrice" affects 8 symbols**
+
+**src/prices.ts:**
+cakePrice:6, depositFor:11
+
+**src/orders.ts:**
+refundAmount:20, orders.ts:1
+
+**src/website.ts:**
+showPriceTag:4, website.ts:1
+
+**src/reports.ts:**
+dayTotal:4, reports.ts:1
+
+
+> impact cakePrice --depth 2
+
+**Impact: "cakePrice" affects 11 symbols**
+
+**src/prices.ts:**
+cakePrice:6, depositFor:11
+
+**src/orders.ts:**
+refundAmount:20, orders.ts:1, cancelOrder:13, placeOrder:6
+
+**src/website.ts:**
+showPriceTag:4, website.ts:1
+
+**src/reports.ts:**
+dayTotal:4, reports.ts:1, mondayReport:12
+
+
+> impact cakePrice --depth 5
+
+**Impact: "cakePrice" affects 13 symbols**
+
+**src/prices.ts:**
+cakePrice:6, depositFor:11
+
+**src/orders.ts:**
+refundAmount:20, orders.ts:1, cancelOrder:13, placeOrder:6
+
+**src/website.ts:**
+showPriceTag:4, website.ts:1, onCancelClick:13, onOrderClick:8
+
+**src/reports.ts:**
+dayTotal:4, reports.ts:1, mondayReport:12
+
+
+> impact ordersFor --depth 1
+
+**Impact: "ordersFor" affects 4 symbols**
+
+**src/orders.ts:**
+ordersFor:24
+
+**src/reports.ts:**
+dayTotal:4, bakingList:8, reports.ts:1
+
+
+> impact ordersFor --depth 2
+
+**Impact: "ordersFor" affects 5 symbols**
+
+**src/orders.ts:**
+ordersFor:24
+
+**src/reports.ts:**
+dayTotal:4, bakingList:8, reports.ts:1, mondayReport:12
+
+
+> impact ordersFor --depth 5
+
+**Impact: "ordersFor" affects 5 symbols**
+
+**src/orders.ts:**
+ordersFor:24
+
+**src/reports.ts:**
+dayTotal:4, bakingList:8, reports.ts:1, mondayReport:12
+
+
+> impact sendReceipt --depth 1
+
+**Impact: "sendReceipt" affects 3 symbols**
+
+**src/mail.ts:**
+sendReceipt:3
+
+**src/orders.ts:**
+placeOrder:6, orders.ts:1
+
+
+> impact sendReceipt --depth 2
+
+**Impact: "sendReceipt" affects 5 symbols**
+
+**src/mail.ts:**
+sendReceipt:3
+
+**src/orders.ts:**
+placeOrder:6, orders.ts:1
+
+**src/website.ts:**
+onOrderClick:8, website.ts:1
+
+
+> impact sendReceipt --depth 5
+
+**Impact: "sendReceipt" affects 5 symbols**
+
+**src/mail.ts:**
+sendReceipt:3
+
+**src/orders.ts:**
+placeOrder:6, orders.ts:1
+
+**src/website.ts:**
+onOrderClick:8, website.ts:1
+
+

@@ -7956,6 +7956,94 @@
    ]
   },
   {
+   "file": "tools/spannercg.md",
+   "kind": "tools",
+   "title": "SpannerCG (a shared map of all your code)",
+   "sections": {
+    "what it is": {
+     "items": [],
+     "todos": [],
+     "prose": "SpannerCG (Spanner Code Graph) makes a map of your code: which part uses which. Claude asks the map one question and gets the right code, the path between the parts, and a list of what a change would affect. One person makes the map, and the whole team's AI agents read it, even for projects they never downloaded. It is from Google. Google Cloud [announced it on its blog](https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner) on 2026-12-19, and the license names Google LLC. It is based on [CodeGraph](https://github.com/colbymchenry/codegraph), a free project by Colby Mchenry. In Claude Code, run `claude plugin marketplace add cloudspannerecosystem/spannercg`, then `claude plugin install spannercg@spannercg`. Then ask Claude to \"Set up SpannerCG\". The map needs a place to live: a Google Cloud Spanner database (paid), or Spanner Omni on your own computer (free for personal, non-commercial use)."
+    },
+    "what to use it for": {
+     "items": [
+      "**Several projects at once: yes, this is its main job.** Ask one question about projects that work together.",
+      "**Big apps: yes.** See what a change can break before you make it.",
+      "**Phone apps: yes, for the code.** It reads Swift, Kotlin and Dart, but it doesn't look at the screens.",
+      "**Small websites: not worth the setup.** Claude can read a small site by itself.",
+      "**Videos, reports and email: no.** It only reads code."
+     ],
+     "todos": [],
+     "prose": "Use it when the code is too big, or in too many projects, for Claude to read all of it."
+    },
+    "what happened when we tried it": {
+     "items": [
+      "Each project took less than a second to map.",
+      "It found every function that uses the cake price, but only when we told it to look further than its normal two steps.",
+      "It read TypeScript, Python and Go without any settings.",
+      "We didn't measure the token savings. Our projects are too small for that."
+     ],
+     "todos": [],
+     "prose": "We ran its map maker and its question tools on five tiny made-up projects. We didn't set up the shared database, the plugin, or a team."
+    },
+    "why it matters": {
+     "items": [],
+     "todos": [],
+     "prose": "Without a map, Claude opens file after file to find its way, and you pay for all that reading. Google says its own tests showed up to 50% fewer tokens and up to 65% fewer tool calls on large projects. It doesn't name the projects or the models, so take that as the best case."
+    },
+    "watch out": {
+     "items": [
+      "The Google Cloud version costs money for every hour it exists, also when nobody uses it. Google's price list showed about $1.23 an hour for one full unit in Iowa, which is about $900 a month. The setup makes one to three of these. Delete it when you stop.",
+      "The free version on your own computer needs Docker, up to 4 processor cores and about 16 GB of memory. Work for a business needs a paid license.",
+      "The map shows the code as it was at the last update. Changes you haven't saved to the project aren't in it.",
+      "For one project on your own computer, Graphify is easier. To see a picture of a public project, use GitDiagram.",
+      "MIT license, about 3,200 stars, created 2026-11-30 (checked 2026-12-24)."
+     ],
+     "todos": [],
+     "prose": "Most people who work alone don't need this one: it is made for teams with a lot of code."
+    },
+    "things to try": {
+     "items": [],
+     "todos": [
+      {
+       "done": false,
+       "text": "Try Graphify first on one project, and see if a map helps you at all."
+      },
+      {
+       "done": false,
+       "text": "If you have several projects that work together, try the free version on your own computer with two of them."
+      }
+     ],
+     "prose": ""
+    }
+   },
+   "link": "https://github.com/cloudspannerecosystem/spannercg",
+   "creator": "",
+   "creator_url": "",
+   "format": "",
+   "added": "",
+   "status": "tried",
+   "label": "Open-source command-line tool + MCP server + Claude Code plugin, from Google Cloud",
+   "level": "",
+   "cost": "",
+   "source": [
+    {
+     "title": "Added directly by Bryant (2026-12-24)",
+     "link": ""
+    }
+   ],
+   "tags": [
+    "agents",
+    "claude-code",
+    "coding",
+    "mcp",
+    "open-source",
+    "plugins",
+    "tokens",
+    "tools"
+   ]
+  },
+  {
    "file": "tools/superpowers.md",
    "kind": "tools",
    "title": "Superpowers (plan and test before building)",

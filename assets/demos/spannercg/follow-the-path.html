@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>From a button to a text message</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>.path{list-style:none;padding:0}
+.path li+li{margin-top:26px;position:relative}
+.path li+li:before{content:"";position:absolute;left:24px;top:-26px;height:26px;border-left:2px solid var(--ink)}
+.path button{width:100%;padding:10px 16px;text-align:left}
+.path small{display:block;font-weight:400}
+.path button[aria-pressed=true] small{color:inherit}</style>
+</head>
+<body>
+<main>
+<p class="muted">Select a step to see its code.</p>
+<div class="two" style="margin-top:14px"><ol class="path" id="path"></ol><div><h3 id="t"></h3><p id="p"></p><pre id="c" tabindex="0" style="margin-top:12px"></pre></div></div>
+</main>
+<script>
+const STEPS = [
+  ["The reader presses Request", "on_request_button", "src/desk.py, line 4", "The button only passes the wish on.", `def on_request_button(reader, title):
+    return request_book(reader, title)`],
+  ["Look for a free copy", "request_book", "src/holds.py, line 6", "No free copy? Then the reader goes into the queue, and the path ends here.", `def request_book(reader, title):
+    """A reader asks for a book."""
+    copy = find_copy(title)
+    if copy is None:
+        return add_to_queue(reader, title)
+    return hold_copy(reader, copy)`],
+  ["Put it on the hold shelf", "hold_copy", "src/holds.py, line 14", "A returned book uses this step too, so a change here affects both.", `def hold_copy(reader, copy):
+    """Keep one copy on the hold shelf for a reader."""
+    mark_reserved(copy, reader)
+    tell_reader(reader, copy)
+    return copy`],
+  ["Choose text or email", "tell_reader", "src/notices.py, line 1", "This is the place to add a third way, such as a phone call.", `def tell_reader(reader, copy):
+    """Choose a text message or an email, as the reader prefers."""
+    words = f"{copy['title']} is on the hold shelf for you."
+    if reader.get("phone"):
+        send_text(reader["phone"], words)
+    else:
+        send_email(reader["email"], words)`],
+  ["Send the text message", "send_text", "src/notices.py, line 10", "The end of the path.", `def send_text(phone, words):
+    print("text", phone, words)`],
+];
+const $ = (id) => document.getElementById(id);
+const show = (i) => {
+  document.querySelectorAll(".path button").forEach((b, n) => b.setAttribute("aria-pressed", String(n === i)));
+  $("t").textContent = STEPS[i][2]; $("p").textContent = STEPS[i][3]; $("c").textContent = STEPS[i][4];
+};
+STEPS.forEach(([plain, name], i) => {
+  const li = document.createElement("li"), b = document.createElement("button"), s = document.createElement("small");
+  b.type = "button"; b.textContent = `${i + 1}. ${plain}`; s.textContent = name; b.append(s); b.onclick = () => show(i); li.append(b); $("path").append(li);
+});
+show(0);
+</script>
+</body>
+</html>
