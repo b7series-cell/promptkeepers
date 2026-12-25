@@ -1,0 +1,36 @@
+filters:
+  and:
+    - 'file.inFolder("Applications")'
+properties:
+  note.town:
+    displayName: Town
+  note.next:
+    displayName: Next step
+  note.status:
+    displayName: Status
+views:
+  - type: table
+    name: All jobs
+    order:
+      - file.name
+      - town
+      - next
+      - status
+  - type: cards
+    name: Cards
+    order:
+      - file.name
+      - town
+      - next
+  - type: kanban
+    name: Board
+    groupBy:
+      property: note.status
+      direction: ASC
+    groupOrder:
+      - To send
+      - Sent
+      - Interview
+    order:
+      - file.name
+      - next

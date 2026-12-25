@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Obsidian memory: let Claude keep and use your project notes | Prompts | Prompt Keepers</title>
+<script>(function(){var t;try{t=localStorage.getItem('pk-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
+<meta name="description" content="You explain the same project to Claude again and again. Install the Obsidian Skills plugin, open Claude Code in your vault folder, and paste this once.">
+<link rel="canonical" href="https://promptkeepers.com/prompts/obsidian-memory/">
+<meta property="og:title" content="Obsidian memory: let Claude keep and use your project notes">
+<meta property="og:description" content="You explain the same project to Claude again and again. Install the Obsidian Skills plugin, open Claude Code in your vault folder, and paste this once.">
+<meta property="og:url" content="https://promptkeepers.com/prompts/obsidian-memory/">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="docpage cardpage sec-prompts">
+<!-- pk-topbar --><div class="topbar"><div class="container tb"><a class="brand" href="../../"><b>Prompt Keepers</b><span>Claude learning library</span></a><nav class="menu" aria-label="Site"><a href="../../" aria-current=page>Library</a><a href="../../guide/">Guide</a><a href="../../blog/">Blog</a><a href="../../notes/">Notes</a><a href="../../about/">About</a><button class="theme-btn tbtheme" type="button" aria-label="Switch to the dark theme"></button></nav></div></div><!-- /pk-topbar -->
+<header class="mast"><div class="container">
+ <a class="back" href="../../prompts/">Back to Prompts</a>
+ <p class="kicker">Prompts</p>
+ <h1>Obsidian memory: let Claude keep and use your project notes</h1>
+ <p class="nmeta postmeta"><span class="tag">claude-code</span></p>
+<!-- pk-card-actions --><div class="card-actions"><button class="card-act card-share-btn" type="button" aria-haspopup="dialog" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 14.5V3M7.8 7.2L12 3l4.2 4.2M8.5 10.5H6v10h12v-10h-2.5"/></svg><span>Share pane</span></button><button class="card-act card-star-btn" type="button" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.4l2.65 5.37 5.93.86-4.29 4.18 1.01 5.9L12 16.92l-5.3 2.79 1.01-5.9-4.29-4.18 5.93-.86z"/></svg><span>Star</span></button></div><!-- /pk-card-actions -->
+</div></header>
+<div class="cardhero container"><svg class="ch" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Obsidian memory: let Claude keep and use your project notes"><style>.ch .o{fill:none;stroke:#1b1a19;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}.ch .f{fill:#1b1a19}
+.ch *{transform-box:fill-box}.ch .spin{transform-origin:center;animation:sp 9s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.ch .pulse{transform-origin:center;animation:pu 2.4s ease-in-out infinite}@keyframes pu{50%{transform:scale(1.18)}}
+.ch .bar{transform-origin:left;animation:ba 6s linear infinite}@keyframes ba{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.ch .typ1{animation:t1 5s steps(12) infinite}.ch .typ2{animation:t2 5s steps(8) infinite}.ch .caret{animation:ca 5s infinite}
+@keyframes t1{0%{width:0}30%,100%{width:120px}}@keyframes t2{0%,30%{width:0}55%,100%{width:80px}}@keyframes ca{0%,30%{transform:translateX(0)}55%,100%{transform:translateX(82px)}}
+.ch .hop{animation:ho 4s ease-in-out infinite}@keyframes ho{0%,15%{transform:translate(0,0)}33%,48%{transform:translate(58px,-40px)}66%,85%{transform:translate(116px,-80px)}100%{transform:translate(0,0)}}
+.ch .tick{stroke-dasharray:90;stroke-dashoffset:90;animation:tk 4.5s infinite}.ch .t2{animation-delay:.6s}.ch .t3{animation-delay:1.2s}@keyframes tk{15%,80%{stroke-dashoffset:0}95%,100%{stroke-dashoffset:90}}
+.ch .link{stroke-dasharray:380;animation:li 5s ease-in-out infinite}@keyframes li{0%{stroke-dashoffset:380}40%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:380}}
+.ch .n1,.ch .n2,.ch .n3{transform-origin:center;animation:pu 2.5s ease-in-out infinite}.ch .n2{animation-delay:.4s}.ch .n3{animation-delay:.8s}
+.ch .drift{animation:dr 12s ease-in-out infinite alternate}@keyframes dr{to{transform:translate(-40px,14px) rotate(-4deg)}}
+@media (prefers-reduced-motion:reduce){.ch *{animation:none!important}.ch .typ1{width:120px}.ch .typ2{width:80px}.ch .tick{stroke-dashoffset:0}}</style><rect width="1200" height="300" fill="var(--series)"/><g class="drift" opacity=".18"><rect x="760" y="30" width="300" height="200" rx="8" fill="#fff" transform="rotate(8 900 130)"/><rect x="820" y="80" width="300" height="200" rx="8" fill="#fff" transform="rotate(-6 970 180)"/></g><g transform="translate(940 50)"><g class="ic"><path d="M20 30h160v110H90l-40 35v-35H20z" class="o"/><rect x="40" y="60" width="0" height="12" class="f typ1"/><rect x="40" y="88" width="0" height="12" class="f typ2"/><rect x="40" y="88" width="6" height="12" class="f caret"/></g></g><text x="60" y="110" font-family="Cabin,system-ui,sans-serif" font-weight="700" font-size="22" letter-spacing="3" fill="#1b1a19">PROMPTS</text><text x="60" y="180" font-family="Cabin Condensed,Cabin,system-ui,sans-serif" font-weight="700" font-size="56" fill="#1b1a19"></text></svg></div>
+<div class="doc container">
+<main class="post cardbody">
+
+<h2>Prompt</h2>
+<pre><code>Set up this Obsidian vault as your long-term memory for my work.
+
+FIRST, LOOK
+1. Read the folder names, a few of my notes and any CLAUDE.md file. Tell me how the vault is organized now.
+2. Show me your plan. Wait for my OK before you change anything.
+
+THEN, SET UP
+3. Add the folders People, Projects and Decisions, if I don&#x27;t have folders like these. Don&#x27;t move, rename, rewrite or delete any note that I already have.
+4. Make one short example note in each new folder. Use Obsidian properties (type, date, status) and [[links]].
+5. Add the rules below to CLAUDE.md in the main folder of the vault. Keep what is already in that file, and keep the rules short.
+
+RULES FOR EVERY SESSION
+- Before a task, search the vault for the people, the project and the topic. Open only the 2 or 3 notes that fit best, and tell me which ones you used. If nothing fits, say so.
+- After a bigger task, save one short note: what we did, what we learned, and what is still open. Link it to the people and projects in it. If a note about this exists, update that note.
+- When I make a decision, save it in Decisions with the date and the reason. First search for older notes that disagree. If you find one, show me both side by side and ask which one is right. Never choose for me.
+- When a decision is replaced, keep the old note. Set its status to &quot;replaced&quot; and link it to the new one.
+- Mark what you guessed as a guess. Never save passwords, keys or private details of other people.
+
+LAST, TEST IT
+6. Ask me for one real decision, log it, and show me the note.</code></pre>
+<p><button class="copy" type="button">Copy prompt</button></p>
+<h2>Use it when</h2>
+<p>You explain the same project to Claude again and again. Install the Obsidian Skills plugin, open Claude Code in your vault folder, and paste this once.</p>
+<h2>Notes</h2>
+<p>The video shows only the first line of its prompt, "Build my Obsidian second brain". We wrote this one from the steps that he describes. We added the plan before any change, the rule to keep old decisions, and the rule about private details.</p>
+<p>Make a backup of your vault first. The rules load only when Claude Code starts in the vault. To use the notes from another project folder, add this line to that project's CLAUDE.md, with your own path: <code>Before a task, read C:/Notes/CLAUDE.md and follow its rules for the notes in C:/Notes.</code></p>
+<p>See the idea work on made-up notes: <a href="https://promptkeepers.com/tools/obsidian-skills/">live examples on the Obsidian Skills page</a>.</p>
+<h2>Where it comes from</h2><ul><li><a href="../../sources/2026-12-24_morenicksaraev1_obsidian-vault-claude-memory/">One prompt turns your Obsidian vault into Claude&#x27;s long-term memory (Obsidian Skills)</a></li></ul>
+</main>
+<aside class="related" aria-labelledby="relTitle"><h2 id="relTitle">More in Prompts</h2><a class="relcard" href="../../prompts/handoff-file/"><b>Handoff file: reset a long session</b><span>claude-code</span></a><a class="relcard" href="../../prompts/goal-example/"><b>/goal: keep going until it&#x27;s done</b><span>claude-code</span></a><a class="relcard" href="../../prompts/loop-pr-watch/"><b>/loop: watch a pull request</b><span>claude-code</span></a><a class="relcard" href="../../prompts/ask-for-100x/"><b>Ask for 100x: push Claude past small tweaks</b><span>claude-code</span></a></aside>
+</div>
+<footer class="foot-page"><div class="container"><p>Updated 2026-12-24. <a href="../">All Prompts</a> · <a href="../../">Library home</a>.</p></div></footer>
+<script>
+document.addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;const t=document.querySelector('.cardbody pre code')?.textContent||'';let ok=false;
+ try{await navigator.clipboard.writeText(t);ok=true}catch(_){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{ok=document.execCommand('copy')}catch(_){}a.remove()}
+ b.textContent=ok?'Copied':'Select the text to copy';setTimeout(()=>{b.textContent='Copy prompt'},1800)});
+{const bs=document.querySelectorAll('.theme-btn'),de=document.documentElement;
+const sync=()=>{const d=de.dataset.theme==='dark';bs.forEach(b=>{b.setAttribute('aria-label',d?'Switch to the light theme':'Switch to the dark theme');b.title=d?'Switch to the light theme':'Switch to the dark theme'})};
+bs.forEach(b=>b.addEventListener('click',()=>{const n=de.dataset.theme==='dark'?'light':'dark';de.dataset.theme=n;try{localStorage.setItem('pk-theme',n)}catch(_){}sync()}));
+new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:['data-theme']});sync()}
+</script>
+<!-- pk-card-js -->
+<script id="pk-card-data" type="application/json">{"v":"prompts","x":{"file":"prompts/obsidian-memory.md","title":"Obsidian memory: let Claude keep and use your project notes","text":"Set up this Obsidian vault as your long-term memory for my work.\n\nFIRST, LOOK\n1. Read the folder names, a few of my notes and any CLAUDE.md file. Tell me how the vault is organized now.\n2. Show me your plan. Wait for my OK before you change anything.\n\nTHEN, SET UP\n3. Add the folders People, Projects and Decisions, if I don't have folders like these. Don't move, rename, rewrite or delete any note that I already have.\n4. Make one short example note in each new folder. Use Obsidian properties (type, date, status) and [[links]].\n5. Add the rules below to CLAUDE.md in the main folder of the vault. Keep what is already in that file, and keep the rules short.\n\nRULES FOR EVERY SESSION\n- Before a task, search the vault for the people, the project and the topic. Open only the 2 or 3 notes that fit best, and tell me which ones you used. If nothing fits, say so.\n- After a bigger task, save one short note: what we did, what we learned, and what is still open. Link it to the people and projects in it. If a note about this exists, update that note.\n- When I make a decision, save it in Decisions with the date and the reason. First search for older notes that disagree. If you find one, show me both side by side and ask which one is right. Never choose for me.\n- When a decision is replaced, keep the old note. Set its status to \"replaced\" and link it to the new one.\n- Mark what you guessed as a guess. Never save passwords, keys or private details of other people.\n\nLAST, TEST IT\n6. Ask me for one real decision, log it, and show me the note.","category":"claude-code","rating":"untested","source":"videos/2026-12-24_morenicksaraev1_obsidian-vault-claude-memory.md","tags":["claude-code","memory","notes","obsidian","workflow"],"use":"You explain the same project to Claude again and again. Install the Obsidian Skills plugin, open Claude Code in your vault folder, and paste this once.","notes":"The video shows only the first line of its prompt, \"Build my Obsidian second brain\". We wrote this one from the steps that he describes. We added the plan before any change, the rule to keep old decisions, and the rule about private details. Make a backup of your vault first. The rules load only when Claude Code starts in the vault. To use the notes from another project folder, add this line to that project's CLAUDE.md, with your own path: `Before a task, read C:/Notes/CLAUDE.md and follow its rules for the notes in C:/Notes.` See the idea work on made-up notes: [live examples on the Obsidian Skills page](https://promptkeepers.com/tools/obsidian-skills/).","source_title":"One prompt turns your Obsidian vault into Claude's long-term memory (Obsidian Skills)","source_link":"https://www.youtube.com/shorts/TGHMNeMCCr8"},"section":"prompts","sectionName":"Prompts","url":"https://promptkeepers.com/prompts/obsidian-memory/"}</script>
+<script src="../../assets/share.js"></script>
+<!-- /pk-card-js -->
+</body>
+</html>

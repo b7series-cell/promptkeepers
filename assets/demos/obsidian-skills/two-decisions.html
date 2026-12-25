@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Catch two decisions that disagree</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>.side{padding:16px 18px;background:var(--soft);border-radius:4px}
+.side .tag{background:var(--bg)}
+.side p.big{font-size:20px;line-height:1.35;margin-top:10px;font-weight:600}
+#files{margin-top:10px}</style>
+</head>
+<body>
+<main>
+<p><b>You tell Claude a new decision:</b></p><div class="bar" id="pick" style="margin-top:8px"></div>
+<p class="say" id="s" aria-live="polite"></p>
+<div class="two" id="sides" style="margin-top:20px"></div>
+<div id="ask" style="margin-top:20px"><p><b>Which one is right?</b></p><div class="bar" id="choice" style="margin-top:8px"></div></div>
+<div id="files"><h3 id="ft"></h3><div class="two" id="f" style="margin-top:10px"></div></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const el = (tag, text, cls) => Object.assign(document.createElement(tag), { textContent: text, className: cls || "" });
+// A made-up community garden. The third decision has no older note against it.
+const CASES = [
+  { b: "Water in the evening", n: ["Water the beds in the evening", "2026-07-02", "More people are free after work."], o: ["Water the beds in the morning", "2026-03-18", "Wet soil at night brought slugs."], name: "When to water the beds", both: "Water in the evening in July and August. Water in the morning in the other months." },
+  { b: "Open the gate on Sundays", n: ["Open the gate to visitors on Sundays", "2026-07-05", "Visitors ask for it every week."], o: ["Keep the gate locked on Sundays", "2026-04-09", "We promised the neighbors one quiet day."], name: "When to open the gate", both: "Open the gate on the first Sunday of the month. Keep it locked on the others." },
+  { b: "Buy six rakes", n: ["Buy six rakes", "2026-07-08", "We have two rakes for eleven people."] },
+];
+const LINKS = "Project: [[Garden]]";
+const file = (d, status, more) => { const w = document.createElement("div"); w.append(el("p", `Decisions/${d[0]}.md`, "muted"), el("pre", `---\ntype: decision\ndate: ${d[1]}\nstatus: ${status}\n---\n\n${d[2]}\n\n${more}`)); return w; };
+const side = (label, d) => { const w = el("div", "", "side"); w.append(el("span", label, "tag"), el("p", d[0], "big"), el("p", `Reason: ${d[2]}`), el("p", d[1], "muted")); return w; };
+let at = 0;
+const save = (title, ...files) => { $("files").hidden = false; $("ft").textContent = title; $("f").replaceChildren(...files); };
+const CHOICES = [
+  ["The new one", ({ n, o }) => save("Both notes stay. The old one now points to the new one.", file(n, "active", `Replaces: [[${o[0]}]]\n${LINKS}`), file(o, "replaced", `Replaced by: [[${n[0]}]]\n${LINKS}`))],
+  ["The old one", ({ n, o }) => save("The old decision stays. The idea is saved, so nobody has to ask again.", file(o, "active", LINKS), file(n, "not chosen", `We kept: [[${o[0]}]]\n${LINKS}`))],
+  ["Both, at different times", ({ n, o, both, name }) => save("Claude writes down when each one is true.", file([name, n[1], both], "active", `Replaces: [[${o[0]}]]\n${LINKS}`), file(o, "replaced", `Replaced by: [[${name}]]\n${LINKS}`))],
+];
+const show = (i) => {
+  at = i; const c = CASES[i];
+  document.querySelectorAll("#pick button").forEach((b, k) => b.setAttribute("aria-pressed", String(k === i)));
+  document.querySelectorAll("#choice button").forEach((b) => b.setAttribute("aria-pressed", "false"));
+  $("ask").hidden = !c.o; $("files").hidden = true;
+  if (c.o) { $("s").textContent = "Wait: an older note disagrees. Here are both."; $("sides").replaceChildren(side("Older note", c.o), side("New decision", c.n)); }
+  else { $("s").textContent = "No older note disagrees, so Claude saves it."; $("sides").replaceChildren(); save("The new note", file(c.n, "active", LINKS)); }
+};
+CASES.forEach((c, i) => { const b = el("button", c.b); b.type = "button"; b.onclick = () => show(i); $("pick").append(b); });
+CHOICES.forEach(([t, f], i) => { const b = el("button", t); b.type = "button"; b.onclick = () => { document.querySelectorAll("#choice button").forEach((x, k) => x.setAttribute("aria-pressed", String(k === i))); f(CASES[at]); }; $("choice").append(b); });
+show(0);
+</script>
+</body>
+</html>

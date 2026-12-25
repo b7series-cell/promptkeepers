@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>From a flat hook to a strong one</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>.line{font-size:21px;line-height:1.4;margin-top:8px;padding:16px 18px;background:var(--soft);border-radius:4px}
+.line.small{font-size:17px;margin-top:10px}
+mark{background:var(--go-soft);color:var(--go);font-weight:700;padding:0 4px;border-radius:3px}
+textarea{display:block;width:100%;margin-top:8px;padding:12px;font:inherit;color:inherit;background:var(--bg);border:1.5px solid var(--ink);border-radius:4px;resize:vertical}</style>
+</head>
+<body>
+<main>
+<p><b>The video is about:</b></p><div class="bar" id="pick" style="margin-top:8px"></div>
+<div class="two"><div><h3>Before</h3><p class="line" id="a"></p></div><div><h3>After</h3><p class="line" id="z" aria-live="polite"></p></div></div>
+<h3 style="margin-top:22px">What the video must now show</h3><ul id="p" style="margin-top:8px"></ul>
+<div style="margin-top:24px"><label for="mine"><b>Try your own opening</b></label><textarea id="mine" rows="3"></textarea><p id="r" class="line small" aria-live="polite"></p><p class="muted" id="c"></p></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const el = (tag, text, cls) => Object.assign(document.createElement(tag), { textContent: text, className: cls || "" });
+const SHOWS = [
+  ["Fixing a bike", "In this video I am going to talk about bike chains and how you can clean them.", "Stop oiling a dirty chain. It takes 4 minutes to do it right.", ["“Stop”: show what goes wrong when you oil a dirty chain.", "“4 minutes”: keep a clock on screen. If it takes ten, change the number."]],
+  ["A museum tour", "Today we look at a painting from our collection and I tell you about its history.", "This painting has a secret. Nobody noticed it until the frame came off.", ["“Secret”: show the hidden part, and don't make people wait for it.", "“Nobody noticed”: this must be true. Ask the museum before you say it."]],
+  ["Onion soup", "Hi everyone, here is my recipe for onion soup, which I like very much.", "The real reason your onion soup is pale? You stop 20 minutes too early.", ["“The real reason”: show a pale soup and a dark one side by side.", "“20 minutes too early”: show the onions at both times."]],
+];
+const BANK = ["stop", "never", "nobody \\w+", "secret", "hidden", "the real reason", "the only", "mistake", "ruins?", "proven", "instantly", "in seconds", "\\d+ (?:seconds?|minutes?|hours?|days?|weeks?|times|percent|dollars)"];
+const rx = new RegExp("\\b(?:" + BANK.join("|") + ")\\b", "gi");
+const paint = (node, text) => { let at = 0, n = 0; node.replaceChildren(); for (const m of text.matchAll(rx)) { node.append(text.slice(at, m.index), el("mark", m[0])); at = m.index + m[0].length; n++; } node.append(text.slice(at)); return n; };
+const mine = () => { const t = $("mine").value.trim(), n = paint($("r"), t); $("r").hidden = !t; $("c").textContent = !t ? "Type the first lines of your video." : n === 0 ? "No word from this small bank. That can be fine, if the line is already interesting." : n < 3 ? `${n} from the bank. Can your video keep ${n === 1 ? "that promise" : "both promises"}?` : `${n} from the bank. That is a lot for one opening. Try to use only two.`; };
+const show = (i) => { document.querySelectorAll("#pick button").forEach((b, k) => b.setAttribute("aria-pressed", String(k === i))); paint($("a"), SHOWS[i][1]); paint($("z"), SHOWS[i][2]); $("p").replaceChildren(...SHOWS[i][3].map((t) => el("li", t))); };
+SHOWS.forEach(([n], i) => { const b = el("button", n); b.type = "button"; b.onclick = () => show(i); $("pick").append(b); });
+$("mine").value = "The secret to a quiet dog is 5 minutes of walking before the bell rings."; $("mine").oninput = mine;
+show(0); mine();
+</script>
+</body>
+</html>

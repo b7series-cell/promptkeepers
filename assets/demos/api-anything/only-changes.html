@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tell me only what changed</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>tr.gone td:first-child{text-decoration:line-through}
+.wrap{min-height:150px}</style>
+</head>
+<body>
+<main>
+<p><b>Day:</b></p><div class="bar" id="days" style="margin-top:8px"></div>
+<p><b>Show me:</b></p><div class="bar" id="mode" style="margin-top:8px"></div>
+<h3 id="t" aria-live="polite"></h3>
+<div class="wrap" style="margin-top:8px"><table><thead><tr><th>Instrument</th><th>Price</th><th>What happened</th></tr></thead><tbody id="b"></tbody></table></div>
+<p class="say" id="s" style="margin-top:18px"></p>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const el = (tag, text, cls) => Object.assign(document.createElement(tag), { textContent: text, className: cls || "" });
+// A made-up second-hand music shop, Monday to Thursday.
+const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday"];
+const SHOP = [
+  { "Cello, half size": 420, "Violin, full size": 260, "Trumpet": 180, "Clarinet": 150, "Snare drum": 75, "Flute": 130 },
+  { "Cello, half size": 420, "Violin, full size": 260, "Trumpet": 180, "Clarinet": 150, "Snare drum": 75, "Flute": 130 },
+  { "Cello, half size": 350, "Violin, full size": 260, "Trumpet": 180, "Clarinet": 150, "Flute": 130, "Viola": 290 },
+  { "Cello, half size": 350, "Violin, full size": 260, "Trumpet": 160, "Clarinet": 150, "Flute": 130, "Viola": 290 },
+];
+let day = 2, only = true;
+const draw = () => {
+  const now = SHOP[day], old = SHOP[day - 1], rows = [];
+  for (const k in now) {
+    const was = old?.[k], what = !old ? ["first look", ""] : was === undefined ? ["new", "go"] : was > now[k] ? [`$${was - now[k]} cheaper`, "go"] : was < now[k] ? [`$${now[k] - was} more`, "warn"] : ["same", ""];
+    rows.push([k, now[k], ...what]);
+  }
+  for (const k in old || {}) if (!(k in now)) rows.push([k, old[k], "gone", "stop"]);
+  const shown = only && old ? rows.filter((r) => r[2] !== "same") : rows;
+  document.querySelectorAll("#days button").forEach((b, i) => b.setAttribute("aria-pressed", String(i === day)));
+  document.querySelectorAll("#mode button").forEach((b, i) => b.setAttribute("aria-pressed", String(!i === only)));
+  $("t").textContent = `${DAYS[day]}: ${shown.length ? `${shown.length} ${shown.length === 1 ? "line" : "lines"} to read` : "nothing to read"}`;
+  $("b").replaceChildren(...shown.map(([k, p, what, cls]) => { const tr = el("tr", "", what === "gone" ? "gone" : ""), td = document.createElement("td"); td.append(el("span", what, "tag " + cls)); tr.append(el("td", k), el("td", "$" + p), td); return tr; }));
+  $("s").textContent = !old ? "On the first day there is nothing to compare, so you see the whole list once." : !only ? "You must compare this list with yesterday by yourself." : shown.length ? "Claude reads only these lines, so it can write you a one-line message." : "No change, so there is no message today.";
+};
+DAYS.forEach((d, i) => { const b = el("button", d); b.type = "button"; b.onclick = () => { day = i; draw(); }; $("days").append(b); });
+["Only what changed", "Everything"].forEach((t, i) => { const b = el("button", t); b.type = "button"; b.onclick = () => { only = !i; draw(); }; $("mode").append(b); });
+draw();
+</script>
+</body>
+</html>

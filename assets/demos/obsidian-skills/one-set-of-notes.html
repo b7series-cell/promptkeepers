@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>One set of notes, three views</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.card{padding:14px 16px;background:var(--soft);border-radius:4px}
+.card b{display:block}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.col{display:grid;gap:10px;align-content:start}
+.col button,.card button{min-height:40px;margin-top:10px;padding:0 12px;font-size:15px}
+.link,.card .link{min-height:32px;margin:0;padding:0;font-size:inherit;border:0;text-align:left;text-decoration:underline;text-underline-offset:3px}
+.link:hover{background:none}
+#view{min-height:330px}
+@media(max-width:560px){.board{grid-template-columns:minmax(0,1fr)}th:nth-child(2),td:nth-child(2){display:none}}</style>
+</head>
+<body>
+<main>
+<div class="bar" id="tabs"></div>
+<div id="view" aria-live="polite"></div>
+<div style="margin-top:24px"><h3 id="nt"></h3><pre id="n" style="margin-top:8px"></pre></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const el = (tag, text, cls) => Object.assign(document.createElement(tag), { textContent: text, className: cls || "" });
+const STEPS = ["To send", "Sent", "Interview"];
+// Made-up job applications. In Obsidian each one is a note with these properties.
+const NOTES = [
+  { name: "Museum guide", town: "Lakeside", next: "Ask Mina for a reference", status: "To send" },
+  { name: "Library assistant", town: "Northfield", next: "Finish the letter", status: "To send" },
+  { name: "Tour planner", town: "Lakeside", next: "Call on Monday", status: "Sent" },
+  { name: "School office", town: "Hillview", next: "Wait for an answer", status: "Sent" },
+  { name: "Archive helper", town: "Northfield", next: "Read about old maps", status: "Interview" },
+];
+let view = "Table", open = NOTES[0];
+const act = (text, cls, f) => { const b = el("button", text, cls); b.type = "button"; b.onclick = () => { f(); draw(); }; return b; };
+const name = (n) => act(n.name, "link", () => { open = n; });
+const VIEWS = {
+  Table() {
+    const w = el("div", "", "wrap"), t = document.createElement("table"), h = t.createTHead().insertRow(), b = t.createTBody();
+    ["Job", "Town", "Next step", "Status"].forEach((x) => h.append(el("th", x)));
+    NOTES.forEach((n) => { const r = b.insertRow(); r.insertCell().append(name(n)); [n.town, n.next, n.status].forEach((x) => r.append(el("td", x))); });
+    w.append(t); return w;
+  },
+  Cards() {
+    const w = el("div", "", "cards");
+    NOTES.forEach((n) => { const c = el("div", "", "card"); c.append(name(n), el("p", n.town, "muted"), el("p", n.next)); w.append(c); });
+    return w;
+  },
+  Board() {
+    const w = el("div", "", "board");
+    STEPS.forEach((s, i) => {
+      const c = el("div", "", "col"); c.append(el("h3", s));
+      NOTES.filter((n) => n.status === s).forEach((n) => { const k = el("div", "", "card"); k.append(name(n), el("p", n.next)); const to = STEPS[(i + 1) % 3]; k.append(act(`Move to “${to}”`, "", () => { n.status = to; open = n; })); c.append(k); });
+      w.append(c);
+    });
+    return w;
+  },
+};
+const draw = () => {
+  document.querySelectorAll("#tabs button").forEach((b) => b.setAttribute("aria-pressed", String(b.textContent === view)));
+  $("view").replaceChildren(VIEWS[view]());
+  $("nt").textContent = `The note: Applications/${open.name}.md`;
+  $("n").textContent = `---\ntown: ${open.town}\nnext: ${open.next}\nstatus: ${open.status}\n---`;
+};
+Object.keys(VIEWS).forEach((v) => $("tabs").append(act(v, "", () => { view = v; })));
+draw();
+</script>
+</body>
+</html>
