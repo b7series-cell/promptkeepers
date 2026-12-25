@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Late Shelf: small films on a shelf</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Newsreader:opsz,wght@6..72,400&family=Oswald:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>html,body{background:#edebe6}
+body{color:#141414;font-family:"Inter Tight",system-ui,sans-serif}
+.stage{--h:330px;--w:52px;--c:176px;padding:22px 32px 26px;overflow:hidden;touch-action:pan-y}
+.stage:focus-visible{outline-offset:-4px}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-size:15px;font-weight:500}
+header b{font-size:19px;color:#1f3fb0}
+.shelf{position:relative;height:calc(var(--h) + 96px);perspective:1500px;perspective-origin:50% 45%}
+.tape{position:absolute;left:50%;top:44px;width:var(--w);height:var(--h);margin-left:calc(var(--w)/-2);padding:0;border:0;border-radius:0;background:none;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.2,.8,.2,1)}
+.tape:hover{background:none}
+.face{position:absolute;top:0;height:100%;backface-visibility:hidden;overflow:hidden}
+.spine{left:0;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:12px 0;box-shadow:inset 0 0 0 1px #0002,inset 5px 0 6px -4px #fff6,inset -6px 0 8px -5px #0007}
+.spine b{writing-mode:vertical-rl;font:600 21px/1 Oswald,Impact,sans-serif;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.spine i{width:22px;height:22px;border-radius:50%;background:currentColor}
+.spine small{font:600 11px/1 "Inter Tight",sans-serif;color:inherit;border:1px solid;padding:3px 4px}
+.cover{left:100%;width:var(--c);transform-origin:0 50%;transform:rotateY(90deg)}
+.cover svg{display:block;width:100%;height:100%}
+.floor{position:absolute;left:-40px;right:-40px;top:calc(var(--h) + 44px);height:26px;background:linear-gradient(#14141433,transparent)}
+footer{display:flex;align-items:center;justify-content:space-between;gap:16px;text-align:center}
+footer button{width:52px;height:52px;padding:0;border-radius:50%;font-size:22px;flex:none}
+footer button:hover{background:#141414;color:#edebe6}
+.cap{overflow:hidden;min-height:96px}
+.cap h2{font:400 clamp(30px,4.6vw,50px)/1.05 Newsreader,Georgia,serif;letter-spacing:-.02em}
+.cap p{margin:8px auto 0}
+@media(max-width:640px){.stage{--h:270px;--w:43px;--c:144px;padding:16px 16px 20px}header span{display:none}.cap{min-height:142px}.cap h2{font-size:26px}}</style>
+</head>
+<body>
+<main class="stage" id="stage" tabindex="0" aria-label="Film shelf. Use the left and right arrow keys.">
+<header><b>Late Shelf</b><span>Seven short films, made at night</span></header>
+<div class="shelf" id="shelf"></div>
+<footer><button type="button" id="prev" aria-label="Previous film">←</button><div class="cap" aria-live="polite"><h2 id="t"></h2><p id="m"></p></div><button type="button" id="next" aria-label="Next film">→</button></footer>
+</main>
+<script>
+const INK = "#141414", BLUE = "#1f3fb0", RED = "#d8432b", CREAM = "#efe6d0";
+// Covers are drawn in four colors. Each picture is 176 x 330.
+const ART = {
+  light: `<rect width="176" height="330" fill="${BLUE}"/><path d="M88 120 0 60v70zM88 120l88-60v70z" fill="${CREAM}"/><path d="M72 128h32l12 142H60z" fill="${CREAM}"/><path d="M69 165h38l3 34H66zM63 232h50l3 38H60z" fill="${RED}"/><rect x="70" y="104" width="36" height="26" fill="${INK}"/><path d="M66 104 88 86l22 18z" fill="${RED}"/><path d="M0 270q22-14 44 0t44 0 44 0 44 0v60H0z" fill="${INK}"/>`,
+  moth: `<rect width="176" height="330" fill="${INK}"/><circle cx="88" cy="160" r="66" fill="${CREAM}"/><path d="M88 170C60 110 20 110 14 140c-4 34 40 50 74 34 34 16 78 0 74-34-6-30-46-30-74 30z" fill="${RED}"/><path d="M88 176c-30 0-46 26-34 44 12 12 30-6 34-24 4 18 22 36 34 24 12-18-4-44-34-44z" fill="${BLUE}"/><path d="M88 150v66M88 152 74 126M88 152l14-26" stroke="${INK}" stroke-width="6" stroke-linecap="round"/><circle cx="46" cy="146" r="8" fill="${CREAM}"/><circle cx="130" cy="146" r="8" fill="${CREAM}"/>`,
+  train: `<rect width="176" height="330" fill="${RED}"/><circle cx="126" cy="112" r="30" fill="${CREAM}"/><path d="M0 200 60 130l50 60 30-34 36 44v130H0z" fill="${INK}"/><g fill="${CREAM}"><rect x="-10" y="214" width="58" height="34" rx="4"/><rect x="54" y="214" width="58" height="34" rx="4"/><path d="M118 214h38q18 8 20 34h-58z"/></g><g fill="${BLUE}"><rect x="0" y="222" width="12" height="12"/><rect x="22" y="222" width="12" height="12"/><rect x="64" y="222" width="12" height="12"/><rect x="88" y="222" width="12" height="12"/><rect x="128" y="222" width="14" height="12"/></g><path d="M0 254h176" stroke="${CREAM}" stroke-width="3"/><path d="M0 262h176v10H0z" fill="${BLUE}"/>`,
+  tide: `<rect width="176" height="330" fill="${CREAM}"/><circle cx="88" cy="130" r="52" fill="${RED}"/>${[150, 176, 202, 228, 254, 280].map((y, i) => `<path d="M-20 ${y}q24-20 48 0t48 0 48 0 48 0 48 0v60H-20z" fill="${i % 2 ? CREAM : BLUE}" transform="translate(${i % 2 ? 10 : -14})"/>`).join("")}<path d="M76 158h30l-6 14H82z" fill="${INK}"/><path d="M90 156v-30l16 26z" fill="${INK}"/>`,
+  fox: `<rect width="176" height="330" fill="${CREAM}"/><path d="M0 250h176v80H0z" fill="${INK}"/><path d="M36 110 60 160h56l24-50 6 70-58 66-58-66z" fill="${RED}"/><path d="M30 180l58 66 58-66-32 6-26 34-26-34z" fill="#fff8e6"/><circle cx="66" cy="180" r="6" fill="${INK}"/><circle cx="110" cy="180" r="6" fill="${INK}"/><circle cx="88" cy="240" r="9" fill="${INK}"/><path d="M20 80h14M142 80h14M80 74h16" stroke="${BLUE}" stroke-width="6"/>`,
+  glass: `<rect width="176" height="330" fill="${BLUE}"/><path d="M24 160 88 96l64 64v110H24z" fill="${CREAM}"/><path d="M24 160 88 96l64 64zM56 128v142M88 96v174M120 128v142M24 160h128M24 214h128" fill="none" stroke="${INK}" stroke-width="5"/><path d="M88 270c0-60-40-50-44-84 34 0 44 24 44 50 2-34 12-52 46-56 0 40-44 40-46 90z" fill="${RED}"/><rect y="270" width="176" height="60" fill="${INK}"/>`,
+  radio: `<rect width="176" height="330" fill="${INK}"/>${[84, 66, 48].map((r, i) => `<circle cx="88" cy="130" r="${r}" fill="${[BLUE, INK, RED][i]}"/>`).join("")}<path d="M88 130 60 270h56z" fill="${CREAM}"/><path d="M76 190h24M70 220h36M65 246h46M78 190l28 30M100 190l-30 30M70 220l42 26M106 220l-41 26" stroke="${INK}" stroke-width="4"/><circle cx="88" cy="128" r="12" fill="${CREAM}"/><rect y="270" width="176" height="60" fill="${RED}"/>`,
+};
+const FILMS = [
+  ["The Last Lamp", "light", BLUE, CREAM, "A keeper who never met the ships. 9 minutes, 2021"],
+  ["Moth Season", "moth", INK, CREAM, "Two sisters and one porch light. 12 minutes, 2022"],
+  ["Night Train, Slow", "train", RED, CREAM, "Everybody on board is awake. 7 minutes, 2022"],
+  ["High Tide at Home", "tide", CREAM, BLUE, "The sea comes in, and stays for dinner. 11 minutes, 2023"],
+  ["Fox, Probably", "fox", "#e9a03b", INK, "Something is in the garden. 5 minutes, 2024"],
+  ["Glass Garden", "glass", "#c9d6c4", INK, "A plant that only grows when you talk. 8 minutes, 2025"],
+  ["Tower 9", "radio", INK, "#f08a76", "A radio host with one listener. 14 minutes, 2026"],
+];
+const $ = (id) => document.getElementById(id), calm = matchMedia("(prefers-reduced-motion: reduce)");
+const cover = ([name, art, , , ], light) => {
+  const words = name.toUpperCase().split(" "), rows = [""];
+  for (const w of words) { if ((rows.at(-1) + " " + w).trim().length > 11 && rows.at(-1)) rows.push(w); else rows[rows.length - 1] = (rows.at(-1) + " " + w).trim(); }
+  const dark = art === "tide" || art === "fox";
+  return `<svg viewBox="0 0 176 330" preserveAspectRatio="none" aria-hidden="true">${ART[art]}<g font-family="Oswald,Impact,sans-serif" font-weight="600" fill="${dark ? INK : CREAM}">${rows.map((r, i) => `<text x="12" y="${32 + i * 28}" font-size="27">${r}</text>`).join("")}</g><text x="12" y="318" font-size="11" font-weight="600" font-family="Inter Tight,sans-serif" fill="${CREAM}">A LATE SHELF FILM</text><rect width="7" height="330" fill="#fff" opacity=".18"/></svg>`;
+};
+// Three sets of the seven films make a shelf without an end.
+const N = FILMS.length * 3, tapes = [];
+let now = FILMS.length;
+for (let i = 0; i < N; i++) {
+  const f = FILMS[i % FILMS.length], b = document.createElement("button");
+  b.type = "button"; b.className = "tape"; b.setAttribute("aria-label", f[0]);
+  b.innerHTML = `<span class="face spine" style="background:${f[2]};color:${f[3]}"><i></i><b>${f[0]}</b><small>${String(i % FILMS.length + 1).padStart(2, "0")}</small></span><span class="face cover">${cover(f)}</span>`;
+  b.onclick = () => go(i); $("shelf").append(b); tapes.push(b);
+}
+$("shelf").insertAdjacentHTML("beforeend", '<div class="floor"></div>');
+const half = (N - 1) / 2, rel = (i) => ((i - now + half + N) % N) - half;
+const place = (first) => {
+  const s = getComputedStyle($("stage")), W = parseFloat(s.getPropertyValue("--w")), C = parseFloat(s.getPropertyValue("--c"));
+  tapes.forEach((t, i) => {
+    const r = rel(i), far = Math.abs(r - (t.r ?? r)) > half;
+    t.style.transition = first || far || calm.matches ? "none" : "";
+    // The open tape turns 78 degrees, comes forward, and its cover fills the gap.
+    t.style.transform = r === 0 ? `translate3d(${-C / 2 + 6}px,-14px,90px) rotateY(-78deg)` : `translateX(${r * (W + 2) + Math.sign(r) * (C / 2 + 4)}px)`;
+    t.style.zIndex = 20 - Math.abs(r); // the tape closer to the middle hides the side of the next one
+    t.tabIndex = Math.abs(r) <= 3 ? 0 : -1;
+    t.setAttribute("aria-pressed", String(r === 0));
+    t.r = r;
+  });
+  const f = FILMS[now % FILMS.length];
+  $("t").textContent = f[0]; $("m").textContent = f[4];
+  if (!first && !calm.matches) for (const [id, d] of [["t", 0], ["m", 70]]) $(id).animate([{ transform: "translateY(110px)" }, { transform: "none" }], { duration: 650, delay: d, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" });
+};
+const go = (i) => { i = (i + N) % N; if (i === now) return; now = i; place(); };
+$("next").onclick = () => go(now + 1); $("prev").onclick = () => go(now - 1);
+$("stage").addEventListener("keydown", (e) => { if (e.key === "ArrowRight") go(now + 1); if (e.key === "ArrowLeft") go(now - 1); });
+let x0 = null; $("stage").addEventListener("pointerdown", (e) => (x0 = e.clientX));
+addEventListener("pointerup", (e) => { const d = e.clientX - x0; if (x0 !== null && Math.abs(d) > 45) go(now + (d < 0 ? 1 : -1)); x0 = null; });
+addEventListener("resize", () => place(true)); place(true);
+</script>
+</body>
+</html>

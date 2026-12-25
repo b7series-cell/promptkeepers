@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tall Grass Sky Club</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>html,body{background:#000}
+body{color:#ddd;font:15px/1.5 "JetBrains Mono",ui-monospace,Consolas,monospace}
+.stage{position:relative;height:640px;padding:0;overflow:hidden;background:#000}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+header,.say3,.tabs{position:absolute;z-index:1}
+header{inset:22px 28px auto;display:flex;justify-content:space-between;gap:16px;pointer-events:none}
+header b{color:#fff}
+.say3{left:28px;bottom:28px;max-width:330px;pointer-events:none}
+.say3 h2{font:600 30px/1.1 "JetBrains Mono",monospace;letter-spacing:-.04em;color:#ffd58a}
+.say3 p{margin-top:10px}
+.tabs{right:28px;bottom:28px;display:flex;flex-direction:column;gap:6px;align-items:stretch}
+.tabs button{border:1px solid #444;border-radius:2px;background:#000a;font-weight:400;text-align:left}
+.tabs button:hover{background:#222}
+.tabs button[aria-pressed=true]{background:#ffd58a;border-color:#ffd58a;color:#000}
+@media(max-width:640px){.stage{height:620px}header{inset:16px 16px auto;flex-direction:column;gap:0}.say3{left:16px;right:16px;bottom:124px;max-width:none}.say3 p{min-height:4.5em}.tabs{left:16px;right:16px;bottom:16px;display:grid;grid-template-columns:1fr 1fr}}</style>
+</head>
+<body>
+<main class="stage" id="stage">
+<canvas id="sky" aria-label="Thousands of dots that form a shape in the sky" role="img"></canvas>
+<header><b>Tall Grass Sky Club</b><span>Next night out: Friday, 21:30</span></header>
+<div class="say3"><h2 id="t"></h2><p id="p" aria-live="polite"></p></div>
+<div class="tabs" id="tabs"></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), cv = $("sky"), cx = cv.getContext("2d"), calm = matchMedia("(prefers-reduced-motion: reduce)");
+// Each shape gives one point, in a box from -1 to 1. "k" is how bright it is.
+const R = Math.random, turn = (x, y, a) => [x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + y * Math.cos(a)];
+const bell = () => (R() + R() + R() - 1.5) / 1.5;
+const SHAPES = {
+  Saturn: ["You can see the rings with a small telescope. We bring four.", () => {
+    if (R() < .45) { const a = R() * 6.283, r = Math.sqrt(R()) * .42, x = Math.cos(a) * r, y = Math.sin(a) * r; return [x, y, .35 + .65 * Math.max(0, (-x - y) / .6 + .4)]; }
+    for (;;) { const a = R() * 6.283, r = R() < .7 ? .58 + R() * .2 : .82 + R() * .12, x = Math.cos(a) * r, y = Math.sin(a) * r * .28; if (y < 0 && x * x + y * y < .17) continue; const [u, v] = turn(x, y, -.35); return [u, v, .5 + R() * .5]; }
+  }],
+  Moon: ["The best night is not the full moon. Go when you see half, and look at the edge.", () => {
+    for (;;) { const a = R() * 6.283, r = Math.sqrt(R()) * .72, x = Math.cos(a) * r, y = Math.sin(a) * r; const d = Math.hypot(x + .34, y + .1); if (d < .66) continue; const c = [[.38, -.3, .1], [.52, .12, .12], [.3, .46, .08], [.6, -.1, .06]].some(([p, q, s]) => Math.abs(Math.hypot(x - p, y - q) - s) < .018); return [x - .12, y, c ? 1 : .25 + Math.min(.6, (d - .66) * 1.8)]; }
+  }],
+  Galaxy: ["Andromeda is one of the farthest things you can see with your eyes alone. Bring a blanket.", () => {
+    if (R() < .22) return [bell() * .2, bell() * .13, 1];
+    const t = Math.pow(R(), .7), a = t * 7.2 + (R() < .5 ? 0 : 3.1416), r = .1 + t * .82, s = .05 + t * .07, x = Math.cos(a) * r + bell() * s, y = Math.sin(a) * r + bell() * s; const [u, v] = turn(x, y * .55, -.3); return [u, v, 1 - t * .6];
+  }],
+  Comet: ["Nobody knows when the next bright one comes. We send a message the same day.", () => {
+    if (R() < .22) { const a = R() * 6.283, r = Math.sqrt(R()) * .1; return [-.5 + Math.cos(a) * r, .36 + Math.sin(a) * r, 1]; }
+    const t = Math.pow(R(), 1.5), w = .07 + t * .2, [u, v] = turn(t * 1.5, bell() * w + t * t * .16, -.62); return [-.5 + u, .36 + v, Math.max(.12, 1 - t * 1.05)];
+  }],
+};
+const N = innerWidth < 640 ? 5000 : 9000, P = Array.from({ length: N }, () => ({ x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, k: 1, tk: 1, z: R() }));
+const STARS = Array.from({ length: 160 }, () => [R(), R(), R()]);
+let W = 0, H = 0, now = "Saturn", mouse = null, on = true, raf = 0, still = 0;
+const aim = (jump) => {
+  const phone = W < 640, s = phone ? W * .46 : Math.min(H * .47, W * .3), ox = W / 2, oy = phone ? H * .36 : H * .48, make = SHAPES[now][1];
+  for (const p of P) { const [x, y, k] = make(); p.tx = ox + x * s; p.ty = oy + y * s; p.tk = k; if (jump) { p.x = p.tx; p.y = p.ty; p.k = k; p.vx = p.vy = 0; } }
+  still = 0; wake();
+};
+const size = () => { const r = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0); aim(true); };
+const draw = (t) => {
+  cx.fillStyle = "#000"; cx.fillRect(0, 0, W, H);
+  cx.fillStyle = "#fff"; for (const [x, y, b] of STARS) { cx.globalAlpha = .12 + b * .4; cx.fillRect(x * W, y * H, 1 + b, 1 + b); }
+  for (let c = 0; c < 2; c++) {
+    cx.fillStyle = c ? "#ffd58a" : "#f4f1ff";
+    for (let i = c; i < N; i += 2) { const p = P[i], w = calm.matches ? 0 : Math.sin(t / 900 + p.z * 40) * 1.4; cx.globalAlpha = p.k * (.45 + p.z * .55); const s = .9 + p.z * 1.1; cx.fillRect(p.x + w, p.y + w * .6, s, s); }
+  }
+  cx.globalAlpha = 1;
+};
+const step = (t) => {
+  raf = 0;
+  for (const p of P) {
+    p.vx += (p.tx - p.x) * (.006 + p.z * .008); p.vy += (p.ty - p.y) * (.006 + p.z * .008);
+    if (mouse) { const dx = p.x - mouse[0], dy = p.y - mouse[1], d = dx * dx + dy * dy; if (d < 8100) { const f = (1 - d / 8100) * 1.5; const l = Math.sqrt(d) || 1; p.vx += dx / l * f - dy / l * f * .7; p.vy += dy / l * f + dx / l * f * .7; } }
+    p.vx *= .88; p.vy *= .88; p.x += p.vx; p.y += p.vy; p.k += (p.tk - p.k) * .06;
+  }
+  draw(t); wake();
+};
+const wake = () => { if (calm.matches) { if (W) requestAnimationFrame(draw); } else if (on && !raf) raf = requestAnimationFrame(step); };
+const show = (name) => {
+  now = name; $("t").textContent = name; $("p").textContent = SHAPES[name][0];
+  for (const b of $("tabs").children) b.setAttribute("aria-pressed", String(b.textContent === name));
+  if (W) aim(calm.matches);
+};
+for (const n in SHAPES) { const b = document.createElement("button"); b.type = "button"; b.textContent = n; b.onclick = () => show(n); $("tabs").append(b); }
+cv.addEventListener("pointermove", (e) => { const r = cv.getBoundingClientRect(); mouse = [e.clientX - r.left, e.clientY - r.top]; });
+for (const n of ["pointerleave", "pointerup", "pointercancel"]) cv.addEventListener(n, () => (mouse = null));
+new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on) wake(); }).observe(cv);
+show(now); size(); addEventListener("resize", size);
+</script>
+</body>
+</html>
