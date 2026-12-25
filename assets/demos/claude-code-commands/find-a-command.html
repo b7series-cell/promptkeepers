@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Find the right command</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>#q{display:block;width:100%;min-height:46px;margin:8px 0 18px;padding:0 14px;background:var(--bg);border:1.5px solid var(--ink);border-radius:4px}
+#berg{display:grid;gap:4px;margin-top:18px}
+.layer{display:grid;grid-template-columns:130px 1fr;gap:6px 16px;align-items:center;padding:12px 16px;border-radius:4px;background:color-mix(in srgb,var(--blue) var(--deep),var(--bg))}
+.layer b{font-size:15px}
+.layer .bar{margin:0}
+.layer button{min-height:40px;padding:0 12px;background:var(--bg);font:600 14px ui-monospace,Consolas,monospace}
+.layer button[aria-pressed=true]{background:var(--ink)}
+.layer button.off{opacity:.35}
+#d{min-height:150px}
+#d code{font-weight:700}
+@media(max-width:560px){.layer{grid-template-columns:1fr;padding:12px}#d{min-height:215px}}</style>
+</head>
+<body>
+<main>
+<label for="q"><b>What do you want to do?</b></label>
+<input id="q" type="search" placeholder="For example: undo, cost, phone, review" autocomplete="off">
+<div class="say" id="d" aria-live="polite"></div>
+<div id="berg"></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const el = (tag, text, cls) => Object.assign(document.createElement(tag), { textContent: text, className: cls || "" });
+// name, what it does, what to type, what to know, extra search words
+const LAYERS = [
+  ["Day one", [
+    ["help", "Shows help and the commands you have.", "/help", "", "start learn list"],
+    ["init", "Writes a first CLAUDE.md, the file that tells Claude about your project.", "/init", "Read the file after, and remove what isn't true.", "start new project setup"],
+    ["clear", "Starts a new conversation with nothing in it.", "/clear", "The old conversation isn't lost. Open it with /resume.", "new fresh empty reset start"],
+    ["model", "Changes the model and saves it as your default.", "/model", "Press s in the list to change only this session.", "switch opus sonnet haiku"],
+    ["compact", "Replaces the conversation with a summary, to free up space.", "/compact keep the list of failed tests", "Tell it what to keep, or a detail can get lost.", "full long space shorter summary"]]],
+  ["Still safe", [
+    ["resume", "Opens an earlier conversation.", "/resume", "", "back old yesterday continue history"],
+    ["rewind", "Takes the conversation, the code or both back to an earlier point.", "/rewind", "Files that only a terminal command changed stay changed. Keep using Git.", "undo mistake back wrong restore"],
+    ["plan", "Makes Claude write a plan before it starts the work.", "/plan add a search box to the menu page", "", "think before first big"],
+    ["usage", "Shows the cost of the session and how much of your plan is used.", "/usage", "", "cost money price limit tokens"],
+    ["context", "Shows what fills the conversation space.", "/context", "Try it before /compact. You may find one big file that you can drop.", "full long space memory tokens slow"]]],
+  ["Now you build", [
+    ["memory", "Opens your CLAUDE.md files and what Claude saved by itself.", "/memory", "", "remember rules forget"],
+    ["permissions", "Sets what Claude may do without asking.", "/permissions", "Start with a short list. Add a rule when you're tired of one question.", "allow ask safe stop asking approve"],
+    ["hooks", "Shows your hooks, which are actions that run by themselves at set moments.", "/hooks", "This command only shows them.", "automatic automate event"],
+    ["skills", "Lists your skills.", "/skills", "Press t to see which ones use the most tokens.", "list installed"],
+    ["btw", "Asks a side question that isn't added to the conversation.", "/btw what does this error code mean?", "", "quick question ask space"]]],
+  ["Deeper", [
+    ["loop", "Repeats a request while the session is open.", "/loop 10m check if the website is live", "It stops when you close the session.", "repeat again every minutes watch timer automatic check"],
+    ["sandbox", "Puts the commands that Claude runs in a closed area.", "/sandbox", "It works on supported systems only.", "safe security protect"],
+    ["branch", "Copies the conversation so you can try another direction.", "/branch second-idea", "The original stays. Go back to it with /resume.", "copy try idea fork alternative"],
+    ["remote-control", "Lets you continue this session from claude.ai on another device.", "/remote-control", "You need a Claude subscription.", "phone away mobile tablet device"],
+    ["security-review", "Checks the changes on your branch for security problems.", "/security-review", "It looks at your changes, not at the whole project.", "safe review check bugs passwords"]]],
+  ["The deep end", [
+    ["teleport", "Brings a cloud session into your terminal.", "/teleport", "You need a Claude subscription.", "web cloud move device"],
+    ["batch", "Splits a large change into 5 to 30 parts, with one agent for each part.", "/batch translate every page in docs/ into Spanish", "You approve the plan first. Many agents can use a lot of your plan.", "big many parallel agents large fast"],
+    ["autofix-pr", "Starts a cloud session that watches your pull request, and fixes failed checks and review comments.", "/autofix-pr only fix spelling and lint errors", "You need GitHub's command line tool and access to cloud sessions.", "github pull request automatic checks fix watch"],
+    ["ultrareview", "Runs a deep code review in the cloud with many agents.", "/code-review ultra", "Three free runs on Pro, Max and Ultra. Then a review typically costs $5 to $25.", "review bugs check cost money"],
+    ["heapdump", "Saves a report for when Claude Code uses too much memory on your computer.", "/heapdump", "Never share the .heapsnapshot file. It holds your conversation and your keys.", "slow memory computer crash"]]],
+];
+const all = LAYERS.flatMap(([l, c]) => c.map((x) => ({ l, x })));
+const btn = new Map();
+const show = (name) => {
+  const { l, x } = all.find((a) => a.x[0] === name);
+  btn.forEach((b, n) => b.setAttribute("aria-pressed", String(n === name)));
+  const type = el("p", "Type: "); type.append(el("code", x[2]));
+  $("d").replaceChildren(el("h3", "/" + name), el("p", x[1]), type, ...(x[3] ? [el("p", "Good to know: " + x[3])] : []));
+};
+LAYERS.forEach(([l, cs], i) => {
+  const row = el("div", "", "layer"), bar = el("div", "", "bar");
+  row.style.setProperty("--deep", 8 + i * 11 + "%");
+  cs.forEach(([n]) => { const b = el("button", "/" + n); b.type = "button"; b.onclick = () => show(n); btn.set(n, b); bar.append(b); });
+  row.append(el("b", l), bar); $("berg").append(row);
+});
+$("q").oninput = () => {
+  const words = $("q").value.toLowerCase().replace("/", "").split(/\s+/).filter((w) => w.length > 1);
+  const score = (x) => words.filter((w) => x[0].startsWith(w) || (x[1] + " " + x[4]).toLowerCase().split(/[^a-z-]+/).some((t) => t.startsWith(w))).length;
+  const s = all.map(({ x }) => [x[0], score(x)]), best = Math.max(...s.map((a) => a[1]));
+  s.forEach(([n, k]) => btn.get(n).classList.toggle("off", words.length > 0 && (k === 0 || k < best)));
+  if (!words.length) return;
+  if (!best) { btn.forEach((b) => b.setAttribute("aria-pressed", "false")); $("d").replaceChildren(el("p", "No command here matches those words. Try one word, such as undo, cost or review.")); return; }
+  show(s.find((a) => a[1] === best)[0]);
+};
+show("rewind");
+</script>
+</body>
+</html>

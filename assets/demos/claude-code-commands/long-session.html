@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Rescue a long session</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>#meter{display:flex;gap:2px;height:44px;margin:10px 0 14px;background:var(--soft);border-radius:4px;overflow:hidden}
+#meter i{display:block;flex:0 0 auto;transition:width .35s}
+#parts{list-style:none;padding:0;min-height:172px}
+#parts li{display:flex;align-items:center;gap:10px;margin:0;padding:5px 0}
+#parts i{width:14px;height:14px;border-radius:3px;flex:none}
+#parts span:last-child{white-space:nowrap;margin-left:auto;font-variant-numeric:tabular-nums}
+.c0{background:var(--muted)}.c1{background:var(--blue)}.c2{background:var(--stop)}.c3{background:var(--go)}.c4{background:var(--warn)}
+#cmds button{font:600 15px ui-monospace,Consolas,monospace}
+#s{min-height:80px}
+@media(max-width:560px){#s{min-height:128px}#parts{min-height:200px}}</style>
+</head>
+<body>
+<main>
+<p id="t"><b></b></p>
+<div id="meter" role="img"></div>
+<ul id="parts"></ul>
+<p style="margin-top:18px"><b>Type a command:</b></p>
+<div class="bar" id="cmds" style="margin:8px 0 14px"></div>
+<p class="say" id="s" aria-live="polite"></p>
+<div class="bar" style="margin:14px 0 0"><button type="button" id="reset">Start again</button></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const el = (tag, text, cls) => Object.assign(document.createElement(tag), { textContent: text, className: cls || "" });
+// Made-up sizes, as a percent of the space Claude has for one conversation.
+const BASE = ["Claude's own instructions and your CLAUDE.md", 10, "c0"];
+const FULL = [BASE, ["Three long files that Claude read", 26, "c1"], ["First try at the booking form (it failed)", 31, "c2"], ["Second try (it works)", 19, "c3"]];
+let parts, open;
+const used = () => parts.reduce((n, p) => n + p[1], 0);
+const draw = (say) => {
+  $("t").firstChild.textContent = `The conversation is ${used()}% full`;
+  $("meter").setAttribute("aria-label", `${used()} percent full`);
+  $("meter").replaceChildren(...parts.map(([, n, c]) => { const i = el("i", "", c); i.style.width = n + "%"; return i; }));
+  $("parts").replaceChildren(...(open ? parts : []).map(([t, n, c]) => { const li = el("li", ""); li.append(el("i", "", c), el("span", t), el("span", n + "%")); return li; }));
+  if (!open) $("parts").append(el("li", "You can't see what fills it yet. Try /context.", "muted"));
+  $("s").textContent = say;
+};
+const has = (t) => parts.some((p) => p[0].startsWith(t));
+const CMDS = {
+  "/context": () => { open = true; draw(has("First try") ? "Now you can see the problem. The failed try takes the most space, and it can also mislead Claude." : "This is what fills the conversation now."); },
+  "/btw": () => draw("You ask “What time zone does the form use?” and get an answer. The bar doesn't move, because a side question isn't added to the conversation."),
+  "/rewind": () => {
+    if (!has("First try")) return draw("There is no failed try to remove here. Select Start again to see what /rewind does.");
+    parts = parts.filter((p) => !/try/.test(p[0])); draw("You go back to the point before the first try. Both tries leave the conversation, so tell Claude what worked. You choose if the code goes back too.");
+  },
+  "/compact": () => {
+    if (parts.length < 2 || has("A summary")) return draw("There is nothing left to make shorter.");
+    parts = [BASE, ["A summary of the conversation", 7, "c4"]]; draw("The conversation is now a short summary. It is quick, but a wrong idea from the failed try can stay in the summary.");
+  },
+  "/clear": () => { parts = [BASE]; draw("A new conversation. Claude still reads your CLAUDE.md, but it doesn't know about the booking form. The old conversation is in /resume."); },
+  "/branch": () => draw("You are now in a copy, so the bar stays the same. Try a bold idea here. The original conversation waits for you in /resume."),
+};
+for (const [n, f] of Object.entries(CMDS)) { const b = el("button", n); b.type = "button"; b.onclick = f; $("cmds").append(b); }
+const start = () => { parts = [...FULL]; open = false; draw("Claude starts to forget things and repeats a mistake. Which command helps?"); };
+$("reset").onclick = start; start();
+</script>
+</body>
+</html>
