@@ -6876,11 +6876,11 @@
     },
     "how we made the examples": {
      "items": [
-      "One example uses a background video from the skill's free list. The other two use drawings made in code.",
-      "The three starting designs are Wild Pil, Smoothie Slider and Orvante Agency."
+      "One example uses a background video from the skill's free list. The other five use drawings made in code.",
+      "The starting designs are Wild Pil, Smoothie Slider, Orvante Agency, Shelf Hero, AXON and Solar Fog."
      ],
      "todos": [],
-     "prose": "Claude read the skill and three of its designs, and followed its steps to make three pages for made-up businesses. We didn't install the skill or run its screenshot script. We used our own browser check instead."
+     "prose": "Claude read the skill and six of its designs, and followed its steps to make six pages for made-up businesses. We didn't install the skill or run its screenshot script. We used our own browser check instead."
     },
     "why it matters": {
      "items": [],

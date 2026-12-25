@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Early Bread: open at five</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>html,body{background:#0b1426}
+body{font-family:"Instrument Sans",system-ui,sans-serif}
+.stage{--ink:#fff;--fog:#5d6a8c;--wall:#4a3a3c;--roof:#1b1a26;--next:#1a2138;--win:#ffc766;--win2:#1f2947;--road:#131728;--lamp:#ffe0a0;position:relative;height:730px;padding:0;overflow:hidden;color:var(--ink);background:#0b1426}
+[data-time=noon]{--ink:#14202f;--fog:#e9f1f5;--wall:#d98e62;--roof:#6d3b2e;--next:#b9cbd3;--win:#8fb6c6;--win2:#dbe8ed;--road:#8d989b;--lamp:#dfe5e6}
+[data-time=late]{--ink:#fff;--fog:#c98a80;--wall:#93543f;--roof:#3b2230;--next:#6a4560;--win:#ffd58a;--win2:#f0a878;--road:#3d2c3c;--lamp:#ffe9c4}
+.sky i{position:absolute;inset:0;opacity:0;transition:opacity .9s}
+.sky .a{background:linear-gradient(#070d1d,#1c2a50 62%,#7a5c74)}
+.sky .b{background:linear-gradient(#a9d3ea,#eaf5f8 75%)}
+.sky .c{background:linear-gradient(#4b3163,#c4617a 48%,#ffb176 82%)}
+[data-time=early] .a,[data-time=noon] .b,[data-time=late] .c{opacity:1}
+.shop,.shop svg{position:absolute;inset:auto 0 0;width:100%}
+.shop svg{height:420px;overflow:visible}
+.shop{height:420px;bottom:64px}
+.wall{fill:var(--wall)}.roof{fill:var(--roof)}.next{fill:var(--next)}.win{fill:var(--win)}.win2{fill:var(--win2)}.road{fill:var(--road)}
+.bread{fill:#b8692c}.bar2{fill:none;stroke:var(--roof);stroke-width:6}.sign rect{fill:#fff}.sign text{font:600 15px "Instrument Sans",sans-serif;fill:#14202f}
+.lamp path{stroke:var(--roof)}.lamp circle{fill:var(--lamp)}.smoke{fill:#fff;opacity:.16}
+.smoke circle{animation:up 5s ease-in-out infinite alternate}.smoke circle:nth-child(2){animation-delay:-2s}.smoke circle:nth-child(3){animation-delay:-3.4s}
+@keyframes up{to{transform:translate(12px,-10px)}}
+.glow{position:absolute;inset:auto 0 0;height:240px;background:radial-gradient(38% 90% at 46% 78%,#ffc76655,transparent);transition:opacity .8s;pointer-events:none}
+[data-time=noon] .glow{opacity:0}
+.fog{position:absolute;inset:auto -10% 0;height:130px;pointer-events:none;color:var(--fog)}
+.fog i{position:absolute;bottom:-90px;width:44%;height:210px;border-radius:50%;background:radial-gradient(closest-side,currentColor,transparent);opacity:.75;animation:drift 14s ease-in-out infinite alternate}
+.fog i:nth-child(1){left:-6%}.fog i:nth-child(2){left:16%;animation-duration:19s}.fog i:nth-child(3){left:38%;animation-duration:16s}.fog i:nth-child(4){left:58%;animation-duration:21s}.fog i:nth-child(5){left:74%;animation-duration:15s}
+@keyframes drift{from{transform:translateX(-5%)}to{transform:translateX(9%)}}
+header{position:absolute;z-index:2;inset:20px 28px auto;display:flex;justify-content:space-between;align-items:center}
+header b{font-size:20px;letter-spacing:-.02em}
+header a{color:inherit;min-height:44px;display:flex;align-items:center;font-weight:500}
+.head{position:absolute;z-index:2;inset:84px 24px auto;text-align:center}
+.head h2{font:500 clamp(34px,5.4vw,62px)/1.06 "Instrument Sans",sans-serif;letter-spacing:-.03em}
+.head p{margin:12px auto 0;font-size:17px}
+.when{position:absolute;z-index:2;left:50%;bottom:26px;transform:translateX(-50%);display:flex;gap:4px;padding:5px;border-radius:14px;background:#0f1a2fb8;backdrop-filter:blur(12px);color:#fff;width:min(540px,calc(100% - 32px))}
+.when button{flex:1;min-height:58px;border:0;border-radius:10px;padding:4px 8px;line-height:1.25}
+.when small{display:block;color:inherit;font-weight:400}
+.when button:hover{background:#ffffff22}
+.when button[aria-pressed=true]{background:#fff3cf;color:#241a08}
+@media(max-width:640px){.stage{height:680px}header{inset:12px 18px auto}.head{inset:72px 14px auto}.head h2{font-size:30px}.shop,.shop svg{height:330px}.when small{font-size:13px}}</style>
+</head>
+<body>
+<main class="stage" id="stage" data-time="early">
+<div class="sky"><i class="a"></i><i class="b"></i><i class="c"></i></div>
+<div class="shop" id="shop"><svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<rect y="372" width="1200" height="260" class="road"/>
+<g class="next"><rect x="60" y="120" width="270" height="260"/><rect x="870" y="80" width="280" height="300"/><path d="M50 120h290l-20-26H70zM860 80h300l-24-30H884z"/></g>
+<g class="win2"><rect x="100" y="160" width="44" height="60"/><rect x="172" y="160" width="44" height="60"/><rect x="244" y="160" width="44" height="60"/><rect x="920" y="120" width="44" height="60"/><rect x="990" y="120" width="44" height="60"/><rect x="1060" y="120" width="44" height="60"/><rect x="920" y="210" width="44" height="60"/><rect x="1060" y="210" width="44" height="60"/></g>
+<rect x="350" y="70" width="500" height="306" class="wall"/><path d="M336 70h528l-26-40H362z" class="roof"/><path d="M740 30V-4h44v34z" class="roof"/>
+<g class="smoke"><circle cx="764" cy="-22" r="14"/><circle cx="780" cy="-52" r="20"/><circle cx="768" cy="-92" r="26"/></g>
+<g class="win"><rect x="410" y="100" width="56" height="56"/><rect x="572" y="100" width="56" height="56"/><rect x="734" y="100" width="56" height="56"/><rect x="384" y="232" width="270" height="112"/><rect x="694" y="222" width="100" height="154"/></g>
+<g class="bread"><ellipse cx="430" cy="322" rx="34" ry="19"/><ellipse cx="502" cy="322" rx="34" ry="19"/><ellipse cx="574" cy="322" rx="34" ry="19"/><rect x="606" y="276" width="13" height="66" rx="6" transform="rotate(14 612 310)"/><rect x="626" y="272" width="13" height="70" rx="6" transform="rotate(6 632 308)"/></g>
+<path d="M416 312l12 14M432 309l12 14M488 312l12 14M504 309l12 14M560 312l12 14M576 309l12 14" stroke="#f6dcae" stroke-width="4" stroke-linecap="round"/>
+<path d="M384 286h270M519 232v54M744 222v154" class="bar2"/>
+<g class="aw">AWNING</g>
+<g class="sign"><rect x="712" y="256" width="64" height="34" rx="3"/><text x="744" y="279" text-anchor="middle" id="open">OPEN</text></g>
+<g class="lamp"><path d="M286 376V150q0-22 26-22" fill="none" stroke-width="7"/><circle cx="314" cy="136" r="13"/></g>
+</svg></div>
+<div class="glow"></div>
+<div class="fog" id="fog"><i></i><i></i><i></i><i></i><i></i></div>
+<header><b>Early Bread</b><a href="#today">Today’s bread</a></header>
+<div class="head"><h2 id="t"></h2><p id="p" aria-live="polite"></p></div>
+<div class="when" id="when" role="group" aria-label="Time of day"></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), stage = $("stage"), calm = matchMedia("(prefers-reduced-motion: reduce)");
+// The awning: striped scallops over the big window and the door.
+document.querySelector(".aw").innerHTML = Array.from({ length: 12 }, (_, i) => `<path d="M${368 + i * 38.6} 180h38.6v34a19.3 14 0 0 1-38.6 0z" fill="${i % 2 ? "#f7efe0" : "#c8452f"}"/>`).join("");
+const TIMES = {
+  early: ["5:00", "Oven on", "We are up,<br>so you don’t have to be", "The first loaves come out at ten past five. The back door is open.", "OPEN"],
+  noon: ["12:00", "Lunch", "Soup, bread,<br>and a place to sit", "The sourdough is usually gone by one. We keep one back if you call.", "OPEN"],
+  late: ["18:00", "Last loaves", "Half price,<br>and still soft", "What we don’t sell by six goes to the shelter on Mill Road.", "LAST"],
+};
+let now = "early", busy = false;
+const put = (k) => {
+  now = k; stage.dataset.time = k; $("t").innerHTML = TIMES[k][2]; $("p").textContent = TIMES[k][3]; $("open").textContent = TIMES[k][4];
+  for (const b of $("when").children) b.setAttribute("aria-pressed", String(b.dataset.k === k));
+};
+// The shop sinks into the fog, the time of day changes while it is hidden, and it comes back in the new light.
+const go = async (k) => {
+  if (busy || k === now) return;
+  if (calm.matches) return put(k);
+  busy = true;
+  const shop = $("shop"), fog = $("fog"), head = document.querySelector(".head"), down = { duration: 420, easing: "cubic-bezier(.4,0,.8,.6)", fill: "forwards" }, back = { duration: 1100, easing: "cubic-bezier(.15,.8,.25,1)" };
+  const a = [shop.animate([{ transform: "none" }, { transform: "translateY(90%)" }], down), fog.animate([{ transform: "none" }, { transform: "translateY(-60px) scaleY(3.4)" }], { ...down }), head.animate([{ opacity: 1 }, { opacity: 0 }], { ...down, duration: 300 })];
+  try { await a[1].finished; } catch (_) {}
+  put(k); a.forEach((x) => x.cancel());
+  shop.animate([{ transform: "translateY(90%)" }, { transform: "none" }], back);
+  fog.animate([{ transform: "translateY(-60px) scaleY(3.4)" }, { transform: "none" }], { ...back, duration: 1300 });
+  head.animate([{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "none" }], { duration: 700, delay: 200, fill: "backwards", easing: "ease-out" });
+  busy = false;
+};
+for (const [k, [h, s]] of Object.entries(TIMES)) { const b = document.createElement("button"), m = document.createElement("small"); b.type = "button"; b.dataset.k = k; b.textContent = h; m.textContent = s; b.append(m); b.onclick = () => go(k); $("when").append(b); }
+document.querySelector("header a").addEventListener("click", (e) => e.preventDefault());
+put(now);
+</script>
+</body>
+</html>
