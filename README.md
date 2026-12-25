@@ -17,7 +17,7 @@ Live at https://promptkeepers.com
 
 ## Add or change cards
 
-1. Edit `data/library.json`. It has one list per kind: `sources`, `tutorials`, `prompts`, `tools`, `habits`, `concepts` (same fields as before).
+1. Edit `data/library.json`. It has one list per kind: `sources`, `tutorials`, `prompts`, `tools`, `habits`, `concepts` (same fields as before). `added` is the date the card was added (YYYY-MM-DD), used by the Sort menu; the build fills in today if it is missing.
 2. Run `python3 build/build_site.py`. It rebuilds the home page, the four section pages and the collections, and puts the shared top menu on every other page (card pages, guide, notes, blog, about). It is safe to run more than once.
 3. New card pages (for example `tools/<name>/index.html`) are made as before; run the build afterwards so they get the menu.
 
