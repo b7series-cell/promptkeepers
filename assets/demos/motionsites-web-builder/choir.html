@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Low Voices: a choir you can switch on</title>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+html,body{background:#3a0c16}
+body{color:#ffe9dc;font-family:"Schibsted Grotesk",system-ui,sans-serif}
+.stage{position:relative;height:680px;padding:0;overflow:hidden;background:#3a0c16}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+header{position:absolute;z-index:1;inset:16px 32px auto;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:18px;pointer-events:none}
+header button{pointer-events:auto;border-color:#ffe9dc88;border-radius:24px;font-size:16px;font-weight:500}
+header button:hover{background:#ffffff1c}
+header button[aria-pressed=true]{background:#ffe9dc;color:#3a0c16}
+h2{position:absolute;z-index:1;inset:84px 32px auto;font:500 clamp(52px,10.4vw,124px)/.88 "Schibsted Grotesk",sans-serif;letter-spacing:-.06em;pointer-events:none}
+.voices{position:absolute;z-index:1;inset:auto 32px 92px;display:flex;gap:8px;flex-wrap:wrap}
+.voices button{border-radius:28px;min-height:52px;padding:0 22px;border-color:#ffe9dc66;font-weight:500}
+.voices button:hover{background:#ffffff1c}
+.voices button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#2a0710}
+.facts{position:absolute;z-index:1;inset:auto 32px 26px;display:flex;justify-content:space-between;gap:20px}
+.facts b{font-weight:700}
+@media(max-width:640px){.stage{height:700px}header{inset:12px 18px auto}h2{inset:76px 18px auto;font-size:17.5vw}.voices{inset:auto 18px 118px;display:grid;grid-template-columns:1fr 1fr}.facts{inset:auto 18px 18px;flex-direction:column;gap:2px}}
+</style>
+</head>
+<body>
+<main class="stage" id="stage">
+<canvas id="cv" role="img" aria-label="One wave for each voice that sings"></canvas>
+<header>Low Voices<button type="button" id="snd" aria-pressed="false">Sound is off</button></header>
+<h2>Sing badly,<br>together.</h2>
+<div class="voices" id="voices" role="group" aria-label="Voices"></div>
+<div class="facts"><span><b>41</b> singers</span><span><b>No</b> audition, ever</span><span><b>Tuesdays</b> at 19:00, bring a cup</span></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), cv = $("cv"), cx = cv.getContext("2d"), calm = matchMedia("(prefers-reduced-motion: reduce)");
+// name, color, how many waves fit on the screen, height of the wave, note in hertz
+const V = [["Sopranos", "#ffd0a8", 7.4, 34, 523.25], ["Altos", "#ff9a7d", 4.8, 52, 329.63], ["Tenors", "#f26a5c", 3.1, 76, 196], ["Basses", "#e9b949", 1.7, 108, 130.81]].map(([name, color, n, amp, hz], i) => ({ name, color, n, amp, hz, on: i > 0 && i < 3, k: 0, i }));
+let W = 0, H = 0, raf = 0, seen = true, mouse = null, push = 0, prev = 0, clock = 0, ac = null, out = null;
+const draw = () => {
+  cx.clearRect(0, 0, W, H);
+  const base = H * (W < 640 ? .49 : .6), LINES = 12, tall = W < 640 ? .68 : 1;
+  cx.lineWidth = 1.4;
+  for (const v of V) {
+    if (v.k < .004) { cx.strokeStyle = v.color; cx.globalAlpha = .16; cx.beginPath(); cx.moveTo(0, base + v.i * 3); cx.lineTo(W, base + v.i * 3); cx.stroke(); continue; }
+    cx.strokeStyle = v.color;
+    for (let l = 0; l < LINES; l++) {
+      const u = l / (LINES - 1); cx.globalAlpha = (.16 + .84 * Math.pow(1 - Math.abs(u - .35), 3)) * Math.min(1, v.k + .1); cx.beginPath();
+      for (let x = 0; x <= W + 6; x += 6) {
+        const s = x / W, env = Math.sin(Math.PI * Math.min(1, s * .92 + .04)), near = mouse ? Math.exp(-((x - mouse) ** 2) / 16000) * push : 0;
+        const y = base + v.i * 3 * (1 - v.k) + Math.sin(s * v.n * 6.283 - clock * (1.1 + v.i * .16) + u * 1.5) * v.amp * tall * (1 - u * .72) * v.k * env * (1 + near * .9) + Math.sin(s * 3.1 + clock * .5 + v.i) * 18 * v.k;
+        x ? cx.lineTo(x, y) : cx.moveTo(x, y);
+      }
+      cx.stroke();
+    }
+  }
+  cx.globalAlpha = 1;
+};
+const frame = (t) => {
+  raf = 0; const dt = Math.min(.05, (t - prev) / 1000 || .016); prev = t; let busy = false;
+  if (!calm.matches) clock += dt;
+  push += ((mouse ? 1 : 0) - push) * .08;
+  for (const v of V) { v.k = calm.matches ? +v.on : v.k + (+v.on - v.k) * (1 - Math.exp(-dt * 4)); if (v.k > .004) busy = true; }
+  draw(); if (busy && seen && !calm.matches) wake();
+};
+const wake = () => { raf ||= requestAnimationFrame(frame); };
+// The sound is made in the browser. Nothing plays before the button is selected.
+const sing = () => {
+  if (!ac) return;
+  for (const v of V) {
+    if (!v.gain) {
+      v.gain = ac.createGain(); v.gain.gain.value = 0; v.gain.connect(out);
+      for (const cents of [-7, 0, 8]) { const o = ac.createOscillator(), wob = ac.createOscillator(), dep = ac.createGain(); o.type = "triangle"; o.frequency.value = v.hz; o.detune.value = cents; wob.frequency.value = 4.6 + cents / 20; dep.gain.value = 9; wob.connect(dep).connect(o.detune); o.connect(v.gain); o.start(); wob.start(); }
+    }
+    v.gain.gain.setTargetAtTime(v.on ? [.028, .042, .06, .085][v.i] : 0, ac.currentTime, .18);
+  }
+};
+const sound = (want) => {
+  if (want && !ac) { ac = new AudioContext(); const low = ac.createBiquadFilter(); low.type = "lowpass"; low.frequency.value = 1500; out = ac.createGain(); out.gain.value = 0; out.connect(low).connect(ac.destination); }
+  if (ac) { if (want) { ac.resume(); sing(); } out.gain.setTargetAtTime(want ? 1 : 0, ac.currentTime, .1); if (!want) setTimeout(() => $("snd").getAttribute("aria-pressed") === "false" && ac.suspend(), 700); }
+  $("snd").setAttribute("aria-pressed", String(want)); $("snd").textContent = want ? "Sound is on" : "Sound is off";
+};
+$("snd").onclick = () => sound($("snd").getAttribute("aria-pressed") !== "true");
+for (const v of V) { const b = document.createElement("button"); b.type = "button"; b.textContent = v.name; b.style.setProperty("--c", v.color); b.setAttribute("aria-pressed", String(v.on)); b.onclick = () => { v.on = !v.on; b.setAttribute("aria-pressed", String(v.on)); sing(); wake(); }; $("voices").append(b); }
+$("stage").addEventListener("pointermove", (e) => { mouse = e.clientX; wake(); });
+for (const n of ["pointerleave", "pointercancel"]) $("stage").addEventListener(n, () => (mouse = null));
+new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) wake(); else if (ac) sound(false); }).observe(cv);
+const size = () => { const r = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0); wake(); };
+addEventListener("resize", size); size();
+</script>
+</body>
+</html>

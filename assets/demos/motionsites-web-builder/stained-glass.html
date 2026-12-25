@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>North Light Glass: a window in pieces</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Mulish:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+html,body{background:#1a1412}
+body{color:#efe3d0;font-family:Mulish,system-ui,sans-serif}
+.stage{position:relative;height:680px;padding:0;overflow:hidden;background:#1a1412}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+header{position:absolute;z-index:1;inset:22px 32px auto;font-weight:700;pointer-events:none}
+.say3{position:absolute;z-index:1;left:32px;bottom:40px;width:min(40%,390px);pointer-events:none}
+.say3 h2{font:500 clamp(40px,6vw,66px)/.98 "Cormorant Garamond",Georgia,serif;letter-spacing:-.025em}
+.say3 p{margin:18px 0 24px;min-height:4.6em}
+.say3 button{pointer-events:auto;border:0;border-radius:3px;padding:0 24px;min-height:50px;background:#f0b545;color:#1a1412;font-weight:700}
+.say3 button:hover{background:#ffd070}
+@media(max-width:700px){.stage{height:760px}header{inset:16px 18px auto}.say3{left:18px;right:18px;bottom:20px;width:auto}.say3 h2{font-size:38px}.say3 p{margin:10px 0 14px}}
+</style>
+</head>
+<body>
+<main class="stage" id="stage">
+<canvas id="cv" role="img" aria-label="A stained glass window with a sun over the sea"></canvas>
+<header>North Light Glass</header>
+<div class="say3"><h2 id="t"></h2><p id="p" aria-live="polite"></p><button type="button" id="go"></button></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), cv = $("cv"), cx = cv.getContext("2d"), calm = matchMedia("(prefers-reduced-motion: reduce)");
+// The window is 360 x 560 with a round top. Rings and rays around the sun cut it into pieces.
+const WW = 180, TOP = -280, FOOT = 280, SUN = [0, 40];
+const arch = [[WW, FOOT], [-WW, FOOT], ...Array.from({ length: 25 }, (_, i) => { const a = Math.PI + i / 24 * Math.PI; return [Math.cos(a) * WW, TOP + WW + Math.sin(a) * WW]; })];
+const area = (p) => p.reduce((s, [x, y], i) => { const [u, v] = p[(i + 1) % p.length]; return s + x * v - u * y; }, 0) / 2;
+if (area(arch) < 0) arch.reverse();
+const cut = (poly) => { // keep only the part of a piece that is inside the arch
+  for (let i = 0; i < arch.length && poly.length; i++) {
+    const [ax, ay] = arch[i], [bx, by] = arch[(i + 1) % arch.length], side = ([x, y]) => (bx - ax) * (y - ay) - (by - ay) * (x - ax), out = [];
+    poly.forEach((q, j) => { const n = poly[(j + 1) % poly.length], s = side(q), t = side(n); if (s >= 0) out.push(q); if (s * t < 0) { const k = s / (s - t); out.push([q[0] + (n[0] - q[0]) * k, q[1] + (n[1] - q[1]) * k]); } });
+    poly = out;
+  }
+  return poly;
+};
+const at = (r, a) => [SUN[0] + Math.cos(a) * r, SUN[1] + Math.sin(a) * r];
+const SKY = [["#ffd35c", "#f9b233"], ["#f58a2c", "#ee6a2e"], ["#dd3f3a", "#c02b45"], ["#2f62b5", "#7d2450"], ["#1f4694", "#2b57a8"]];
+const SEA = [["#ffd35c", "#f9b233"], ["#7fd0c0", "#4fb3a9"], ["#2b8f93", "#46a89c"], ["#1f6f86", "#2b8f93"], ["#17527a", "#1f6f86"]];
+const RINGS = [46, 98, 158, 228, 326, 480], RAYS = 18, PIECES = [];
+const add = (poly, color) => {
+  poly = cut(poly); if (poly.length < 3 || Math.abs(area(poly)) < 260) return;
+  const c = poly.reduce((s, [x, y]) => [s[0] + x / poly.length, s[1] + y / poly.length], [0, 0]);
+  PIECES.push({ c, v: poly.map(([x, y]) => [x - c[0], y - c[1]]), color, r: Math.max(...poly.map(([x, y]) => Math.hypot(x - c[0], y - c[1]))), up: 0, uv: 0, t: 0 });
+};
+add(Array.from({ length: 18 }, (_, i) => at(RINGS[0], i / 18 * 6.2832)), "#fff0a8");
+for (let k = 0; k < RINGS.length - 1; k++) for (let i = 0; i < RAYS; i++) {
+  const o = k % 2 ? .5 : 0, a = (i + o) / RAYS * 6.2832, b = (i + 1 + o) / RAYS * 6.2832, m = (a + b) / 2, r = RINGS[k], s = RINGS[k + 1];
+  const mid = at((r + s) / 2, m), set = mid[1] > SUN[1] + 34 ? SEA : SKY;
+  add([at(r, a), at(s, a), at(s, m), at(s, b), at(r, b), at(r, m)], set[k][i % 2]);
+}
+const COLORS = [...new Set(PIECES.map((p) => p.color))];
+// On the workbench the same pieces lie in rows, sorted by color.
+const hue = (c) => { const n = parseInt(c.slice(1), 16), r = n >> 16, g = n >> 8 & 255, b = n & 255, h = Math.atan2(1.732 * (g - b), 2 * r - g - b); return (h * 57.3 + 420) % 360; };
+const sorted = [...PIECES].sort((a, b) => hue(a.color) - hue(b.color) || b.r - a.r);
+let W = 0, H = 0, S = 1, ox = 0, oy = 0, apart = false, began = 0, mouse = null, tx = 0, ty = 0, raf = 0, hover = null;
+const small = document.createElement("canvas"), sx = small.getContext("2d");
+const ease = (t) => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const mixc = (hex, k) => { const n = parseInt(hex.slice(1), 16), f = (v) => Math.max(0, Math.min(255, Math.round(k > 0 ? v + (255 - v) * k : v * (1 + k)))); return `rgb(${f(n >> 16)},${f(n >> 8 & 255)},${f(n & 255)})`; };
+const bench = () => {
+  const phone = W < 700, cols = phone ? 9 : 10, gw = phone ? W - 40 : Math.min(W * .52, 560), step = gw / cols, rows = Math.ceil(sorted.length / cols), gh = Math.min(phone ? 430 : 590, rows * step * 1.05);
+  sorted.forEach((p, i) => { p.g = [(i % cols - (cols - 1) / 2) * step / S, ((i / cols | 0) - (rows - 1) / 2) * gh / rows / S]; p.gs = Math.min(1, step * .43 / S / p.r); p.gr = ((i * 37) % 11 - 5) * .07; p.n = i; });
+};
+const shape = (p) => {
+  const e = ease(p.t), lift = p.up * 60 + Math.sin(Math.PI * e) * (120 + p.n % 7 * 26), k = 1 + (p.gs - 1) * e, a = p.gr * e + Math.sin(Math.PI * e) * ((p.n % 5) - 2) * .7, ca = Math.cos(a), sa = Math.sin(a);
+  const mx = p.c[0] + (p.g[0] - p.c[0]) * e, my = p.c[1] + (p.g[1] - p.c[1]) * e, cy = Math.cos(ty), sy = Math.sin(ty), cxr = Math.cos(tx), sxr = Math.sin(tx), tip = p.up * .3;
+  return p.v.map(([x, y]) => { x *= k; y *= k; let X = mx + x * ca - y * sa, Y = my + x * sa + y * ca, Z = lift + x * tip; let q = X * cy + Z * sy; Z = Z * cy - X * sy; X = q; q = Y * cxr - Z * sxr; Z = Y * sxr + Z * cxr; Y = q; const f = 1300 / (1300 - Z) * S; return [ox + X * f, oy + Y * f]; });
+};
+const trace = (c, q) => { c.beginPath(); q.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); c.closePath(); };
+const draw = () => {
+  cx.fillStyle = "#1a1412"; cx.fillRect(0, 0, W, H);
+  for (const p of PIECES) p.q = shape(p);
+  // A tiny copy, drawn large again, makes the soft light around the glass and on the floor.
+  small.width = Math.ceil(W / 26); small.height = Math.ceil(H / 26); sx.setTransform(1 / 26, 0, 0, 1 / 26, 0, 0);
+  for (const p of PIECES) { sx.fillStyle = p.color; trace(sx, p.q); sx.fill(); }
+  cx.imageSmoothingQuality = "high"; cx.globalAlpha = .5 - .34 * PIECES.reduce((s, p) => s + p.t, 0) / PIECES.length; cx.drawImage(small, -W * .06, -H * .06, W * 1.12, H * 1.12); cx.globalAlpha = 1;
+  for (const p of [...PIECES].sort((a, b) => a.up - b.up)) {
+    const ys = p.q.map((v) => v[1]), xs = p.q.map((v) => v[0]), g = cx.createLinearGradient(Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys));
+    g.addColorStop(0, mixc(p.color, .22 + p.up * .3)); g.addColorStop(.5, mixc(p.color, p.up * .2)); g.addColorStop(1, mixc(p.color, -.24));
+    trace(cx, p.q); cx.fillStyle = g; cx.fill(); cx.lineJoin = "round"; cx.lineWidth = 5.5 * S; cx.strokeStyle = "#120d0c"; cx.stroke(); cx.lineWidth = 1; cx.strokeStyle = `rgba(255,240,210,${.16 + p.up * .5})`; cx.stroke();
+  }
+};
+const frame = (now) => {
+  raf = 0; let busy = false;
+  const mx = mouse ? (mouse[0] - ox) / W : 0, my = mouse ? (mouse[1] - oy) / H : 0, gy = mx * .42, gx = -my * .3;
+  tx += (gx - tx) * .09; ty += (gy - ty) * .09; if (Math.abs(gx - tx) + Math.abs(gy - ty) > .0006) busy = true;
+  for (const p of PIECES) {
+    const k = Math.max(0, Math.min(1, (now - began - p.n * 9) / 950)); p.t = calm.matches ? +apart : apart ? k : 1 - k; if (k < 1) busy = true;
+    const goal = p === hover ? 1 : 0; p.uv += ((goal - p.up) * 170 - p.uv * 19) * .016; p.up = calm.matches ? goal : p.up + p.uv * .016; if (Math.abs(p.uv) > .01 || Math.abs(goal - p.up) > .004) busy = true;
+  }
+  draw(); if (busy) wake();
+};
+const wake = () => { raf ||= requestAnimationFrame(frame); };
+const inside = (q, [x, y]) => { let r = false; for (let i = 0, j = q.length - 1; i < q.length; j = i++) if ((q[i][1] > y) !== (q[j][1] > y) && x < (q[j][0] - q[i][0]) * (y - q[i][1]) / (q[j][1] - q[i][1]) + q[i][0]) r = !r; return r; };
+const say = () => {
+  $("t").textContent = apart ? `${PIECES.length} pieces, ${COLORS.length} colors` : "Light, cut by hand";
+  $("p").textContent = apart ? "This is the workbench on the last day of week two. Every piece has one place, and only one." : "We make and repair windows for houses, chapels and one very lucky bus stop.";
+  $("go").textContent = apart ? "Put it back together" : "Take the window apart";
+};
+$("go").onclick = () => { apart = !apart; began = performance.now(); hover = null; say(); wake(); };
+cv.addEventListener("pointermove", (e) => { const r = cv.getBoundingClientRect(); mouse = [e.clientX - r.left, e.clientY - r.top]; hover = PIECES.find((p) => p.q && inside(p.q, mouse)) || null; wake(); });
+for (const n of ["pointerleave", "pointercancel"]) cv.addEventListener(n, () => { mouse = hover = null; wake(); });
+const size = () => {
+  const r = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1), phone = r.width < 700; W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0);
+  S = phone ? .78 : 1.06; ox = phone ? W / 2 : W * .7; oy = phone ? 286 : H / 2; bench(); wake();
+};
+began = -1e9; say(); addEventListener("resize", size); size();
+</script>
+</body>
+</html>

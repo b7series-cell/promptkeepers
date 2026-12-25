@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Slow Seeds: a row of seed packets</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600&family=Young+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+html,body{background:#17352a}
+body{color:#f6ecd2;font-family:Figtree,system-ui,sans-serif}
+.stage{position:relative;height:660px;padding:0;overflow:hidden;background:#17352a}
+header{position:absolute;z-index:3;inset:18px 28px auto;display:flex;justify-content:space-between;gap:16px;font-weight:500}
+header b{font-weight:600}
+h2{position:absolute;inset:58px 0 auto;text-align:center;font:400 min(17.5vw,210px)/1 "Young Serif",Georgia,serif;letter-spacing:-.045em;white-space:nowrap}
+.row{position:absolute;inset:0;perspective:1400px;perspective-origin:50% 30%}
+.pk{position:absolute;left:0;top:0;width:132px;height:196px;min-height:0;padding:0;border:0;border-radius:3px;background:none;transform-style:preserve-3d;will-change:transform}
+.pk:hover{background:none}
+.pk svg{display:block;width:100%;height:100%;border-radius:3px;box-shadow:-10px 8px 18px #0006}
+.pk::after{content:"";position:absolute;right:0;top:0;width:9px;height:100%;background:#cfc3a3;transform-origin:100% 50%;transform:rotateY(-90deg)}
+.pk[aria-pressed=true]{background:none}
+.cap{position:absolute;z-index:4;left:28px;bottom:26px;width:330px}
+.cap h3{font:400 28px/1.1 "Young Serif",Georgia,serif}
+.cap p{margin-top:6px}
+@media(max-width:640px){.stage{height:620px}header{inset:14px 16px auto}header span{display:none}h2{top:62px;font-size:18.5vw}.pk{width:104px;height:154px}.cap{left:16px;right:16px;bottom:18px;width:auto;min-height:92px}}
+</style>
+</head>
+<body>
+<main class="stage" id="stage">
+<header><b>Slow Seeds</b><span>Posted on the first of every month</span></header>
+<h2>Slow Seeds</h2>
+<div class="row" id="row" role="group" aria-label="Seed packets. Select one to read when to sow it."></div>
+<div class="cap" aria-live="polite"><h3 id="t"></h3><p id="p"></p></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), stage = $("stage"), calm = matchMedia("(prefers-reduced-motion: reduce)");
+// Every packet is drawn in code: paper color, ink color, name, when to sow, picture (132 x 196).
+const leaf = (x, y, a, s, c) => `<path d="M0 0C10-14 10-34 0-48-10-34-10-14 0 0z" transform="translate(${x} ${y}) rotate(${a}) scale(${s})" fill="${c}"/>`;
+const SEEDS = [
+  ["Radish", "#f4e6c4", "#b3202c", "Sow from March to September. Ready in four weeks, so start here.", leaf(66, 104, -32, 1.1, "#3d7a45") + leaf(66, 104, 32, 1.1, "#3d7a45") + leaf(66, 104, 0, 1.3, "#54974f") + '<path d="M66 176c-4-14-30-22-30-46 0-18 14-28 30-28s30 10 30 28c0 24-26 32-30 46z" fill="#d9354a"/><path d="M66 180c-2-12-14-20-20-28h40c-6 8-18 16-20 28z" fill="#fff3ea"/>'],
+  ["Sunflower", "#2f6fa8", "#fff1c4", "Sow in April, one hand deep. It will be taller than you by August.", '<path d="M66 190v-60" stroke="#8cc06a" stroke-width="7"/>' + Array.from({ length: 16 }, (_, i) => leaf(66 + Math.sin(i * .3927) * 17, 118 - Math.cos(i * .3927) * 17, i * 22.5, .72, i % 2 ? "#ffc93c" : "#f5a623")).join("") + '<circle cx="66" cy="118" r="21" fill="#53301c"/><circle cx="66" cy="118" r="12" fill="#6f4427"/>'],
+  ["Carrot", "#f7dfb0", "#22503a", "Sow from April to July. Don’t move them. They hate it.", leaf(66, 100, -26, .9, "#3d7a45") + leaf(66, 100, 26, .9, "#3d7a45") + leaf(66, 100, 0, 1.1, "#54974f") + '<path d="M44 104q22-12 44 0c0 30-14 62-22 80-8-18-22-50-22-80z" fill="#ef7d22"/><path d="M48 122h16M70 136h13M54 150h11" stroke="#c95f10" stroke-width="3" stroke-linecap="round"/>'],
+  ["Poppy", "#e9ece3", "#17352a", "Throw them on bare earth in autumn, then forget about them.", '<path d="M66 192q-8-34 0-60" fill="none" stroke="#54805a" stroke-width="4"/><path d="M66 134c-40 6-46-22-30-38 8-12 24-10 30 0 6-10 22-12 30 0 16 16 10 44-30 38z" fill="#e2412e"/><path d="M66 134c-20 0-26-16-18-26 8-8 28-8 36 0 8 10 2 26-18 26z" fill="#c42f20"/><circle cx="66" cy="116" r="9" fill="#1d1a1c"/>'],
+  ["Pea", "#cfe0a4", "#1f4a2e", "Sow in March. Give them something to climb.", '<g transform="rotate(-24 66 130)"><path d="M10 130c20-30 92-30 112 0-20 30-92 30-112 0z" fill="#4c9445"/><path d="M20 130c20-18 72-18 92 0-20 18-72 18-92 0z" fill="#2f6b36"/><circle cx="38" cy="130" r="10" fill="#a8d468"/><circle cx="57" cy="130" r="12" fill="#a8d468"/><circle cx="78" cy="130" r="12" fill="#a8d468"/><circle cx="97" cy="130" r="9" fill="#a8d468"/></g>'],
+  ["Beetroot", "#5b1733", "#ffd9d3", "Sow in May. Your hands will be pink until October.", leaf(66, 104, -30, 1.1, "#4d8a4e") + leaf(66, 104, 30, 1.1, "#4d8a4e") + leaf(66, 104, 0, 1.3, "#6aa35e") + '<path d="M66 188c-2-18-34-18-34-48 0-22 16-34 34-34s34 12 34 34c0 30-32 30-34 48z" fill="#b02a5c"/><path d="M44 138q22 12 44 0M42 126q24 12 48 0" fill="none" stroke="#8d1f49" stroke-width="3"/>'],
+  ["Pumpkin", "#223c57", "#ffd08a", "Sow in May, indoors. Then give up half of the garden.", '<path d="M62 100q0-16 12-22" fill="none" stroke="#6aa35e" stroke-width="8" stroke-linecap="round"/><ellipse cx="36" cy="138" rx="25" ry="34" fill="#d96a16"/><ellipse cx="96" cy="138" rx="25" ry="34" fill="#d96a16"/><ellipse cx="50" cy="138" rx="24" ry="38" fill="#ec8325"/><ellipse cx="82" cy="138" rx="24" ry="38" fill="#ec8325"/><ellipse cx="66" cy="138" rx="19" ry="40" fill="#fb9a3c"/>'],
+  ["Tomato", "#fbe9d0", "#a82318", "Sow in February on a warm window. Talk to them.", '<path d="M66 80v22" stroke="#3d7a45" stroke-width="5"/><circle cx="66" cy="138" r="40" fill="#dd3524"/><ellipse cx="50" cy="126" rx="9" ry="13" transform="rotate(30 50 126)" fill="#f2705d"/>' + [0, 72, 144, 216, 288].map((a) => leaf(66, 104, a + 180, .55, "#3d7a45")).join("")],
+  ["Bean", "#e9b63b", "#3a2411", "Sow in May. Six beans on every pole, and one for the mouse.", '<path d="M66 192V82" stroke="#7b4d22" stroke-width="5"/><path d="M66 188q-22-14 0-32t0-34 0-34" fill="none" stroke="#2f6b36" stroke-width="4"/>' + leaf(56, 156, -70, .7, "#3d7a45") + leaf(76, 124, 70, .7, "#3d7a45") + '<path d="M80 100q18 26 6 62-6 2-8-2 6-32-6-56z" fill="#5aa04a"/><path d="M48 96q-20 26-12 60 6 4 9-1-4-32 10-54z" fill="#5aa04a"/>'],
+  ["Chili", "#1c1c20", "#ff8a6b", "Sow in January. Wash your hands. Wash them again.", '<path d="M60 96q-2-14 10-20" fill="none" stroke="#54974f" stroke-width="6" stroke-linecap="round"/><path d="M46 100q16-12 32 0c10 36-2 66-36 84 14-26 2-52 4-84z" fill="#e0301e"/><path d="M54 108q4 26-2 46" fill="none" stroke="#ff8a6b" stroke-width="4" stroke-linecap="round"/><path d="M44 102q18-16 36 0-18 8-36 0z" fill="#54974f"/>'],
+  ["Onion", "#b9d5dc", "#5a2b18", "Sow in March. Cry in September.", leaf(66, 104, -10, 1, "#6aa35e") + leaf(66, 104, 12, .9, "#4d8a4e") + '<path d="M66 96c4 14 38 22 38 48 0 22-18 32-38 32s-38-10-38-32c0-26 34-34 38-48z" fill="#c9824a"/><path d="M66 100c-10 20-22 44-6 74M66 100c10 20 22 44 6 74" fill="none" stroke="#9b5a2b" stroke-width="3"/>'],
+  ["Lettuce", "#f3c9bd", "#27502f", "Sow a little every two weeks. Not all at once, like last year.", [-64, 64, -40, 40, -18, 18, 0].map((a, i) => leaf(66, 178, a, 1.75 - i * .06, ["#3f7f42", "#3f7f42", "#5b9c4c", "#5b9c4c", "#85bb5c", "#85bb5c", "#b4d980"][i])).join("")],
+];
+const art = ([name, paper, ink, , pic]) => `<svg viewBox="0 0 132 196" aria-hidden="true"><rect width="132" height="196" fill="${paper}"/><path d="M0 0h132v9H0z" fill="${ink}" opacity=".18"/><text x="66" y="42" text-anchor="middle" font-family="Young Serif,Georgia,serif" font-size="${name.length > 8 ? 22 : 26}" fill="${ink}">${name}</text><path d="M52 53h28" stroke="${ink}" stroke-width="2"/>${pic}</svg>`;
+const N = 24, row = $("row"), P = [];
+let picked = 2, mouse = null, last = -1e9, raf = 0, prev = 0, W = 0, H = 0, w = 0, on = true;
+for (let i = 0; i < N; i++) {
+  const k = i % SEEDS.length, b = document.createElement("button");
+  b.type = "button"; b.className = "pk"; b.innerHTML = art(SEEDS[k]); b.style.zIndex = N - i;
+  b.setAttribute("aria-label", SEEDS[k][0]);
+  if (i >= SEEDS.length) { b.tabIndex = -1; b.setAttribute("aria-hidden", "true"); }
+  b.onclick = () => pick(i); row.append(b); P.push({ b, y: 0, v: 0 });
+}
+// The front packet stands at the bottom right. Each next one is a step to the left, up and back.
+const home = (i) => { const s = W < 640 ? 31 : Math.max(46, W / 19); return [W - w * 1.12 - i * s, H - (W < 640 ? 294 : 236) - i * (W < 640 ? 4 : 6.5), -i * 14]; };
+const pick = (i) => { picked = i; $("t").textContent = SEEDS[i % 12][0]; $("p").textContent = SEEDS[i % 12][3]; P.forEach((p, j) => p.b.setAttribute("aria-pressed", String(j === i))); wake(); };
+const frame = (t) => {
+  raf = 0;
+  const dt = Math.min(.05, (t - prev) / 1000 || .016); prev = t;
+  let m = mouse;
+  // Nobody is pointing: a slow wave runs along the row by itself.
+  if (!m && !calm.matches && t - last > 2500) { const [x, y] = home((Math.sin(t / 2100) + 1) / 2 * Math.min(N - 1, W / (W < 640 ? 31 : 60))); m = [x + w / 2, y + w * .7]; }
+  let busy = !!m || !calm.matches;
+  const r = w * .95;
+  P.forEach((p, i) => {
+    const [x, y, z] = home(i);
+    let goal = m ? w * .82 * Math.exp(-(((x + w * .35 - m[0]) ** 2) + ((y + w * .7 - m[1]) * .5) ** 2) / (r * r)) : 0;
+    if (i === picked) goal = Math.max(goal, w * .72);
+    if (calm.matches) { p.y = goal; p.v = 0; }
+    else for (let s = 0; s < 4; s++) { p.v += ((goal - p.y) * 70 - p.v * 12.5) * dt / 4; p.y += p.v * dt / 4; }
+    if (Math.abs(p.v) > .2) busy = true;
+    p.b.style.transform = `translate3d(${x.toFixed(1)}px,${(y - p.y).toFixed(1)}px,${(z + p.y * .3).toFixed(1)}px) rotateY(24deg) rotateX(${(-p.v * .02).toFixed(2)}deg)`;
+  });
+  if (busy && on) wake();
+};
+const wake = () => { raf ||= requestAnimationFrame(frame); };
+const size = () => { const r = stage.getBoundingClientRect(); W = r.width; H = r.height; w = W < 640 ? 104 : 132; wake(); };
+stage.addEventListener("pointermove", (e) => { const r = stage.getBoundingClientRect(); mouse = [e.clientX - r.left, e.clientY - r.top]; last = performance.now(); wake(); });
+for (const n of ["pointerleave", "pointercancel"]) stage.addEventListener(n, () => { mouse = null; wake(); });
+stage.addEventListener("pointerup", (e) => { if (e.pointerType !== "mouse") mouse = null; });
+new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on) wake(); }).observe(stage);
+addEventListener("resize", size); size(); pick(2);
+</script>
+</body>
+</html>
