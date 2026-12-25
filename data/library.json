@@ -9686,10 +9686,30 @@
    "kind": "tools",
    "title": "YouTube Automation Agent (run a YouTube channel from one dashboard)",
    "sections": {
+    "my take": {
+     "items": [],
+     "todos": [],
+     "prose": "Bryant looked at it on 2026-12-24 and decided it's **not worth using at this time**. He judged it from its documentation and did not run it. He already makes his explainer videos with [HyperFrames](https://promptkeepers.com/tools/hyperframes/) and his own AI voice, and this app mostly makes narrated slideshows, which wouldn't match that style or show detailed charts as precisely. The parts that could still help later are listed under \"Where it could help\"."
+    },
     "what it is": {
      "items": [],
      "todos": [],
-     "prose": "A self-hosted app that turns a topic, an article or a GitHub repo into a narrated YouTube video. It writes the hook, script, title, description, tags and thumbnail, adds narration, captions, music and visuals (generated images, Pexels or Pixabay stock, or AI video clips), and renders the MP4 with Chromium and FFmpeg. You review each cut scene by scene in a \"Review studio\", then approve and schedule it. It can also cut up to three Shorts from a video, dub it into 10 languages, and make export packs for TikTok, Reels, X and LinkedIn (you post those yourself). After release it reads your YouTube analytics, maps drop-offs to the script, groups comments by theme and suggests lessons for the next plan. An \"Outlier radar\" flags competitor videos with 2.5x their channel's usual views. You can run several channels, each with its own settings and schedule. Try the demo first (Node 20+, no API keys, no YouTube account): `git clone https://github.com/darkzOGx/youtube-automation-agent.git`, `cd youtube-automation-agent`, `npm ci`, `npm run demo`, then open localhost:3456. For Claude Code, point an MCP client at `mcp/server.js` in your checkout, or use the agent skill in `skills/youtube-automation-agent/`."
+     "prose": "A self-hosted app that turns a topic, an article or a GitHub repo into a narrated YouTube video. It writes the hook, script, title, description, tags and thumbnail, adds narration, captions, music and visuals (generated images, Pexels or Pixabay stock, or AI video clips), and renders the MP4 with Chromium and FFmpeg. You review each cut scene by scene in a \"Review studio\", then approve and schedule it. It can also cut up to three Shorts from a video, dub it into 10 languages, and make export packs for TikTok, Reels, X and LinkedIn (you post those yourself). After release it reads your YouTube analytics, maps drop-offs to the script, groups comments by theme and suggests lessons for the next plan. An \"Outlier radar\" flags competitor videos with 2.5x their channel's usual views. You can run several channels, each with its own settings and schedule. Try the demo first (Node.js 22.13 or newer, no API keys, no YouTube account): `git clone https://github.com/darkzOGx/youtube-automation-agent.git`, `cd youtube-automation-agent`, `npm ci`, `npm run demo`, then open localhost:3456. For Claude Code, point an MCP client at `mcp/server.js` in your checkout, or use the agent skill in `skills/youtube-automation-agent/`."
+    },
+    "where it could help": {
+     "items": [
+      "Cut a finished video into vertical Shorts, with captions.",
+      "Write YouTube titles, descriptions, tags and suggested chapters for you to edit.",
+      "Schedule uploads. Nothing publishes until you approve it.",
+      "Show where viewers stop watching, so the next video improves."
+     ],
+     "todos": [],
+     "prose": "It helps most after a video is made, not with making it."
+    },
+    "where to skip it": {
+     "items": [],
+     "todos": [],
+     "prose": "Making the videos themselves, if you already have a video setup you like. Its own videos are mostly narrated slideshows of images or stock clips, so they won't match a custom style or show detailed charts and screens as precisely."
     },
     "why it matters": {
      "items": [],
@@ -9698,11 +9718,11 @@
     },
     "watch out": {
      "items": [
-      "Cloud providers charge for text, narration, images and video clips, even when you render locally. Use **Pause automation** if you only want to make videos by hand.",
+      "The app is free, but cloud AI providers charge for text, narration, images and video clips, even when you render locally. Use **Pause automation** if you only want to make videos by hand.",
       "Publishing needs a Google Cloud project with the YouTube Data and Analytics APIs and an OAuth client. The scheduler runs on server time.",
       "AI-made videos need the synthetic media disclosure on YouTube. The app has a field for it; follow YouTube's rules.",
       "OpenAI's `gpt-4o-mini-tts` voice retires on 2027-01-06 (per the README); pick another narration provider.",
-      "MIT license, about 5.7k stars, created 2025-08-14, last updated 2026-12-11 (checked 2026-12-19). Solo builder (darkzOGx)."
+      "MIT license, about 5.8k stars, created 2025-08-14, last updated 2026-12-21 (checked 2026-12-24). Solo builder (darkzOGx)."
      ],
      "todos": [],
      "prose": ""
@@ -9731,7 +9751,7 @@
    "creator_url": "",
    "format": "",
    "added": "",
-   "status": "untried",
+   "status": "skip",
    "label": "Open-source app (self-hosted dashboard, also a CLI, an MCP server and an agent skill for Claude Code)",
    "level": "",
    "cost": "",
