@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Wet Dog: raincoats that walk to you</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+html,body{background:#dfe6e8}
+body{color:#17232b;font-family:"Bricolage Grotesque",system-ui,sans-serif}
+.stage{position:relative;height:620px;padding:0;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;background:linear-gradient(#c3d0d6,#e4eaea 52%,#b3c0c5 52.2%,#cfd8da)}
+.stage:active{cursor:grabbing}
+.stage:focus-visible{outline-offset:-4px}
+.rain{position:absolute;inset:0;pointer-events:none;z-index:120}
+.rain i{position:absolute;top:-60px;width:1.5px;height:34px;background:#ffffffb0;transform:rotate(9deg);animation:fall linear infinite}
+@keyframes fall{to{transform:translate(-105px,740px) rotate(9deg)}}
+.dog{position:absolute;left:0;top:0;width:360px;height:540px;transform-origin:0 0}
+.dog svg{display:block;width:100%;height:100%;overflow:visible}
+header{position:absolute;z-index:130;left:28px;top:20px;pointer-events:none}
+header b{font-size:18px;font-weight:700}
+header h2{margin-top:26px;font:700 clamp(38px,5.6vw,64px)/.95 "Bricolage Grotesque",sans-serif;letter-spacing:-.045em}
+.card{position:absolute;z-index:130;left:28px;bottom:26px;width:286px;padding:18px 20px 20px;background:#fff;border-radius:16px;cursor:default}
+.card h3{font-size:23px;line-height:1.1;letter-spacing:-.02em}
+.card p{margin-top:6px;min-height:3em}
+.nav{display:flex;gap:8px;margin-top:14px}
+.nav button{border-radius:24px;min-height:48px;border-color:#17232b}
+.nav button:first-child{width:52px;padding:0}
+.nav button:last-child{flex:1;background:#17232b;color:#fff}
+.nav button:last-child:hover{background:#2d404c}
+@media(max-width:640px){.stage{height:700px}header{left:16px;right:16px;top:14px}header h2{margin-top:12px;font-size:36px}.card{left:12px;right:12px;bottom:12px;width:auto}}
+</style>
+</head>
+<body>
+<main class="stage" id="stage" tabindex="0" aria-label="Dogs in raincoats. Drag, or use the left and right arrow keys.">
+<div id="line"></div>
+<div class="rain" id="rain"></div>
+<header><b>Wet Dog</b><h2>It is raining.<br>They know.</h2></header>
+<div class="card"><div aria-live="polite"><h3 id="t"></h3><p id="p"></p></div><div class="nav"><button type="button" id="back" aria-label="Previous dog">←</button><button type="button" id="next">Next dog, please</button></div></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), stage = $("stage"), calm = matchMedia("(prefers-reduced-motion: reduce)"), INK = "#17232b";
+// name, text, fur, light fur, ears, coat, second coat color, pattern, height (1 = big dog), width
+const DOGS = [
+  ["The Harbor", "Biscuit, 4. Yellow, with a hood he refuses to wear. $58", "#b5793f", "#f3dfc0", "flop", "#f6c028", "#d99a10", "plain", 1, 1],
+  ["The Little Tent", "Olive, 11. Red dots. It covers all of her, and some of the street. $39", "#8d6a4f", "#e9d7c3", "long", "#d8402f", "#fff3e4", "dots", .72, 1.12],
+  ["The Commuter", "Hector, 6. Navy stripes and four boots. He looks at the bus timetable. $71", "#3b3a3d", "#c9beb0", "point", "#24427a", "#e8edf2", "stripe", .98, .9],
+  ["The Garden Party", "Pudding, 2. Green check. She rolled in something before the photo. $52", "#efe6d8", "#ffffff", "puff", "#3f8557", "#cfe3a8", "check", .8, 1.06],
+  ["The Lighthouse", "Captain, 9. Orange and white. You can see him from the other shore. $64", "#7d7f84", "#e4e4e2", "flop", "#ee6b2d", "#fff3e4", "stripe", 1.04, 1.05],
+  ["The Quiet One", "Noodle, 3. Pink, plain and very soft. She doesn’t want to talk about it. $49", "#d3a263", "#f8ead2", "point", "#ef9fb0", "#d97e93", "plain", .84, .92],
+];
+const EARS = {
+  flop: (f) => `<path d="M58 62C30 60 24 98 34 122c12 6 24-14 30-40zM142 62c28-2 34 36 24 60-12 6-24-14-30-40z" fill="${f}" stroke="${INK}22" stroke-width="3"/>`,
+  long: (f) => `<path d="M60 60C28 66 20 120 32 158c18 8 30-34 34-70zM140 60c32 6 40 60 28 98-18 8-30-34-34-70z" fill="${f}" stroke="${INK}22" stroke-width="3"/>`,
+  point: (f) => `<path d="M58 76 50 20 92 50zM142 76l8-56-42 30z" fill="${f}"/><path d="M62 62 58 36l20 16zM138 62l4-26-20 16z" fill="#e7a99a"/>`,
+  puff: (f) => `<g fill="${f}"><circle cx="50" cy="70" r="20"/><circle cx="42" cy="94" r="18"/><circle cx="150" cy="70" r="20"/><circle cx="158" cy="94" r="18"/><circle cx="82" cy="46" r="17"/><circle cx="102" cy="40" r="18"/><circle cx="121" cy="47" r="16"/></g>`,
+};
+const dog = ([, , fur, light, ear, coat, two, pat, , wide], i) => {
+  const body = "M66 142q34-14 68 0 24 40 26 90-60 22-120 0 2-50 26-90z";
+  const fill = { plain: "", dots: Array.from({ length: 22 }, (_, k) => `<circle cx="${44 + (k % 6) * 23 + (k / 6 | 0) % 2 * 11}" cy="${158 + (k / 6 | 0) * 23}" r="6"/>`).join(""), stripe: [162, 188, 214].map((y) => `<path d="M30 ${y}q70 18 140 0v12q-70 18-140 0z"/>`).join(""), check: [150, 178, 206, 234].map((y) => `<path d="M30 ${y}h140v8H30z" opacity=".75"/>`).join("") + [54, 82, 110, 138].map((x) => `<path d="M${x} 130h8v120h-8z" opacity=".75"/>`).join("") }[pat];
+  return `<svg viewBox="0 0 200 300" aria-hidden="true"><ellipse cx="100" cy="291" rx="${62 * wide}" ry="8" fill="#17232b" opacity=".22"/><g transform="translate(${100 - 100 * wide} 0) scale(${wide} 1)">
+<path class="tail" d="M150 214q34-10 30-46" fill="none" stroke="${fur}" stroke-width="13" stroke-linecap="round"/>
+<g class="l0"><rect x="60" y="216" width="28" height="70" rx="13" fill="${fur}"/><path d="M54 280q0-14 20-14t20 14q0 10-20 10t-20-10z" fill="${i === 2 ? coat : light}"/></g>
+<g class="l1"><rect x="112" y="216" width="28" height="70" rx="13" fill="${fur}"/><path d="M106 280q0-14 20-14t20 14q0 10-20 10t-20-10z" fill="${i === 2 ? coat : light}"/></g>
+<clipPath id="c${i}"><path d="${body}"/></clipPath><path d="${body}" fill="${coat}"/><g clip-path="url(#c${i})" fill="${two}">${fill}<path d="M118 130q40 40 46 110h-24q-4-70-22-110z" fill="#000" opacity=".09"/></g>
+<path d="M100 146v92" stroke="${INK}" stroke-opacity=".35" stroke-width="2"/><g fill="${INK}"><circle cx="107" cy="172" r="4"/><circle cx="107" cy="194" r="4"/><circle cx="107" cy="216" r="4"/></g>
+<g class="hd">${ear === "point" || ear === "puff" ? EARS[ear](fur) : ""}<path d="M100 42c34 0 50 22 50 48s-20 48-50 48-50-22-50-48 16-48 50-48z" fill="${fur}"/>${ear === "flop" || ear === "long" ? EARS[ear](fur) : ""}
+<path d="M100 48c8 14 8 34 0 46-8-12-8-32 0-46z" fill="${light}"/><path d="M100 92c22 0 30 12 30 24s-12 24-30 24-30-12-30-24 8-24 30-24z" fill="${light}"/>
+<circle cx="78" cy="84" r="6.5" fill="${INK}"/><circle cx="122" cy="84" r="6.5" fill="${INK}"/><circle cx="80" cy="82" r="2" fill="#fff"/><circle cx="124" cy="82" r="2" fill="#fff"/>
+<path d="M88 102q12-6 24 0 0 12-12 14-12-2-12-14z" fill="${INK}"/>${i % 2 ? "" : '<path d="M93 124h14v10q0 9-7 9t-7-9z" fill="#ee7f86"/>'}<path d="M100 114v8q-8 8-17 3M100 122q8 8 17 3" fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="round"/></g>
+<path d="M62 146q38 20 76 0l5 13q-43 21-86 0z" fill="${two}" stroke="${INK}22"/></g></svg>`;
+};
+// One number, "at", moves everything. Depth -1 has walked past you, 0 is in front, 5 comes out of the rain.
+const N = DOGS.length, wrap = (x) => ((x % N) + N) % N;
+const X = [1.32, .72, .5, .365, .27, .2, .15], F = [1.32, .965, .79, .69, .63, .59, .565], T = [1.35, .86, .52, .35, .25, .185, .14], B = [0, 0, 1, 2.2, 3.4, 4.6, 6], O = [1, 1, 1, .95, .8, .5, 0];
+const XP = [1.6, .56, .8, .4, .66, .3, .5], FP = [1.2, .735, .53, .455, .41, .385, .37], TP = [.9, .5, .27, .19, .14, .11, .09];
+const line = $("line"), D = DOGS.map((d, i) => { const e = document.createElement("div"); e.className = "dog"; e.innerHTML = dog(d, i); line.append(e); return { e, big: d[8], legs: [e.querySelector(".l0"), e.querySelector(".l1")], hd: e.querySelector(".hd"), tail: e.querySelector(".tail") }; });
+let at = 0, goal = 0, raf = 0, prev = 0, shown = -1, down = null;
+const paint = () => {
+  const W = stage.clientWidth, H = stage.clientHeight, phone = W < 640, step = at * Math.PI * 4;
+  D.forEach((m, i) => {
+    let d = wrap(i - at); if (d > N - 1) d -= N;
+    const k = Math.max(0, Math.min(6, d + 1)), a = Math.floor(k), b = Math.min(6, a + 1), t = k - a, mix = (A) => A[a] + (A[b] - A[a]) * t;
+    const h = mix(phone ? TP : T) * H * m.big, s = h / 540, bob = Math.abs(Math.sin(step + i)) * 9 * s;
+    m.e.style.transform = `translate3d(${(mix(phone ? XP : X) * W - 180 * s).toFixed(1)}px,${(mix(phone ? FP : F) * H - h - bob).toFixed(1)}px,0) scale(${s.toFixed(4)})`;
+    const f = mix(B) / s; m.e.style.filter = f < .3 ? "none" : `blur(${f.toFixed(1)}px)`; m.e.style.opacity = mix(O).toFixed(2); m.e.style.zIndex = 100 - Math.round(d * 10);
+    m.legs.forEach((g, j) => g.setAttribute("transform", `translate(0 ${(-Math.max(0, Math.sin(step + i + j * Math.PI)) * 15).toFixed(1)})`));
+    m.hd.setAttribute("transform", `rotate(${(Math.sin(step + i) * 4).toFixed(2)} 100 130)`); m.tail.setAttribute("transform", `rotate(${(Math.sin(step * 2 + i) * 14).toFixed(1)} 150 214)`);
+  });
+  const n = wrap(Math.round(at)); if (n !== shown) { shown = n; $("t").textContent = DOGS[n][0]; $("p").textContent = DOGS[n][1]; }
+};
+const frame = (t) => { raf = 0; const dt = Math.min(50, t - prev) || 16; prev = t; at = calm.matches ? goal : at + (goal - at) * (1 - Math.exp(-dt * .0045)); if (Math.abs(goal - at) < .001) at = goal; paint(); if (at !== goal) wake(); };
+const wake = () => { raf ||= requestAnimationFrame(frame); };
+const go = (n) => { goal = Math.round(goal) + n; wake(); };
+$("next").onclick = () => go(1); $("back").onclick = () => go(-1);
+stage.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") go(1); if (e.key === "ArrowLeft") go(-1); });
+stage.addEventListener("pointerdown", (e) => { if (!e.target.closest(".card")) down = [e.clientX, goal]; });
+addEventListener("pointermove", (e) => { if (down) { goal = down[1] + (e.clientX - down[0]) / 190; wake(); } });
+for (const n of ["pointerup", "pointercancel"]) addEventListener(n, () => { if (down) { goal = Math.round(goal); down = null; wake(); } });
+$("rain").innerHTML = Array.from({ length: 46 }, (_, i) => `<i style="left:${(i * 61.8) % 112}%;animation-duration:${(.7 + (i * 7 % 10) / 16).toFixed(2)}s;animation-delay:-${(i * .37 % 1.3).toFixed(2)}s;opacity:${.35 + (i % 5) / 9}"></i>`).join("");
+addEventListener("resize", wake); paint();
+</script>
+</body>
+</html>
