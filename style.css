@@ -453,6 +453,7 @@ code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:v
 .fsearch-row,.filter-drawer{display:contents}
 .ftoggle{display:none}
 .controls2 .fsel{flex:0 1 168px;max-width:240px}
+.controls2 .fsort{flex-basis:248px;max-width:260px}
 .controls2 .fsearch{flex:1 1 220px;max-width:none}
 .controls2 .search{height:44px;min-height:44px;margin:0;grid-row:auto;padding-block:0}
 .controls2 .fstar{flex:0 0 auto}
@@ -516,7 +517,7 @@ code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:v
  .filter-drawer{display:none}
  .filter-drawer.open{display:flex;flex-wrap:wrap;align-items:end;gap:10px 12px;width:100%;padding-top:4px}
  .controls2 .fsel{flex:1 1 140px;max-width:none;min-width:0}
- .controls2 .fstar{flex:1 1 100%}
+ .controls2 .fsort,.controls2 .fstar{flex:1 1 100%;max-width:none}
  .controls2 .fstar>span{display:none}
  .controls2 .staronly{width:100%;justify-content:center}
  .card .head{gap:8px;padding:12px 12px 12px}

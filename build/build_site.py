@@ -183,7 +183,7 @@ def home_page(lib, counts, video_count):
     recent = []
     for k in ('sources', 'tutorials', 'tools', 'prompts', 'habits', 'concepts'):
         for x in lib.get(k, []):
-            if x.get('added'):
+            if k in ('sources', 'tutorials') and x.get('added'):
                 recent.append((x['added'], KIND_NAME[V_OF[k]], x['title'], page_url(x['file'])))
     recent.sort(key=lambda r: r[0], reverse=True)
     rows = ''.join(f'<li><span>{E(kind)}</span><a href="{url}">{E(t)}</a><i>{E(d)}</i></li>'
@@ -294,6 +294,14 @@ def write(rel, text):
 
 def main():
     lib = json.load(open(DATA, encoding='utf-8'))
+    # Every card needs the date it was added (the Sort menu uses it). A new card without one gets today.
+    undated = [x for cards in lib.values() for x in cards if not x.get('added')]
+    if undated:
+        for x in undated:
+            x['added'] = str(TODAY)
+        with open(DATA, 'w', encoding='utf-8') as f:
+            f.write(json.dumps(lib, indent=1, ensure_ascii=False))
+        print('Dated today:', [x['file'] for x in undated])
     counts = {sid: sum(len(lib.get(k, [])) for k in lists) for sid, _, lists, _ in SECTIONS}
     for sid, title, lists, desc in SECTIONS:
         write(f'{sid}/index.html', section_page(lib, counts, sid, title, desc, items_for(lib, lists), sid))
