@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Hush: cabins on a quiet lake</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>html,body{background:#f2f2f1}
+body{color:#1d1d1d;font-family:Inter,system-ui,sans-serif}
+.stage{--fs:13.2vw;padding:24px 32px;min-height:clamp(480px,56vw,680px);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+header,nav,footer{display:flex;align-items:center;gap:24px}
+header{justify-content:space-between;font-size:15px;color:#3a3a3a}
+nav a{color:inherit;text-decoration:none;min-height:44px;display:flex;align-items:center}
+nav a:hover{text-decoration:underline}
+h1{margin:0;display:flex;align-items:center;justify-content:center;gap:.085em;font-size:var(--fs);font-weight:800;letter-spacing:-.045em;line-height:.8}
+.pill{position:relative;flex:none;width:3.62em;height:1.81em;border-radius:1em;overflow:hidden;background:#b9c0c2}
+video{position:absolute;left:50%;top:0;height:100%;width:3.62em;transform:translateX(-50%);object-fit:cover;object-position:center 62%}
+footer{align-items:flex-end}
+footer p{font-size:15px;max-width:34ch}
+footer i{flex:1;height:1px;background:#a9a9a6;margin-bottom:22px}
+button{border-radius:99px;border-color:#1b1b1b;font-size:15px;white-space:nowrap}
+button:hover{background:#e2e2df}
+.dark{background:#1b1b1b;color:#fff}.dark:hover{background:#3a3a3a}
+@media(max-width:720px){
+.stage{--fs:30vw;padding:16px 20px 20px;gap:28px;min-height:0}
+header span{display:none}nav{gap:20px}
+h1{flex-direction:column;gap:.12em;height:calc((100vw - 40px)/1.85 + 1.84em)}
+.pill{width:calc(100vw - 40px);height:calc((100vw - 40px)/1.85)}video{width:100%}
+footer{flex-wrap:wrap;gap:12px}footer i{display:none}footer p{flex-basis:100%;max-width:none}button{flex:1}
+}</style>
+</head>
+<body>
+<main class="stage" id="stage">
+<header><nav aria-label="Hush"><a href="#cabins">Cabins</a><a href="#lake">The lake</a><a href="#getting-here">Getting here</a></nav><span>Open May to October</span></header>
+<h1 aria-label="Hush"><span class="l" aria-hidden="true">HU</span><span class="pill" id="pill"><video id="v" muted loop playsinline preload="none" poster="still-boat.jpg" aria-label="An empty rowboat on a misty lake"></video></span><span class="r" aria-hidden="true">SH</span></h1>
+<footer><p>Six cabins, one lake, no signal. Bring a book and somebody you like being quiet with.</p><i></i><button type="button" id="play">Play the lake (14 MB)</button><button type="button" id="again" class="dark">Open it again</button></footer>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), v = $("v"), calm = matchMedia("(prefers-reduced-motion: reduce)");
+let run = [];
+// A line opens into a slit, a circle, then the wide window. The page at rest is always complete.
+const open = () => {
+  run.forEach((a) => a.cancel()); run = [];
+  if (calm.matches) return;
+  const phone = innerWidth <= 720, fs = parseFloat(getComputedStyle(document.querySelector("h1")).fontSize), o = { duration: 2100, fill: "backwards" };
+  const full = $("pill").getBoundingClientRect(), side = phone ? "height" : "width", end = phone ? full.height : full.width;
+  const cut = phone ? "inset(0 50%)" : "inset(50% 0)";
+  run.push($("pill").animate([
+    { [side]: "2px", clipPath: cut, offset: 0 }, { [side]: "2px", clipPath: "inset(0)", offset: .14, easing: "cubic-bezier(.5,0,.3,1)" },
+    { [side]: fs * .16 + "px", offset: .3, easing: "cubic-bezier(.45,0,.3,1)" }, { [side]: end * .5 + "px", offset: .58, easing: "cubic-bezier(.4,0,.2,1)" },
+    { [side]: end + "px", clipPath: "inset(0)", offset: 1 }], o));
+  run.push(document.querySelector("header").animate([{ transform: "translateY(-90px)", offset: 0 }, { transform: "translateY(-90px)", offset: .5, easing: "cubic-bezier(.2,.8,.2,1)" }, { transform: "none", offset: .86 }, { transform: "none" }], o));
+  run.push(document.querySelector("footer").animate([{ transform: "translateY(160px)", offset: 0 }, { transform: "translateY(160px)", offset: .52, easing: "cubic-bezier(.2,.8,.2,1)" }, { transform: "none", offset: .9 }, { transform: "none" }], o));
+};
+$("again").onclick = open;
+$("play").onclick = async () => {
+  if (!v.paused) { v.pause(); $("play").textContent = "Play the lake"; return; }
+  if (!v.src) v.src = "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261029_082855_33e4e0ed-977a-4046-8463-3e4e2a1d12ce.mp4";
+  $("play").textContent = "Loading…";
+  try { await v.play(); $("play").textContent = "Pause the lake"; }
+  catch (_) { $("play").textContent = "The video didn’t load"; }
+};
+document.querySelectorAll("nav a").forEach((a) => a.addEventListener("click", (e) => e.preventDefault()));
+(document.fonts?.ready ?? Promise.resolve()).then(open);
+</script>
+</body>
+</html>

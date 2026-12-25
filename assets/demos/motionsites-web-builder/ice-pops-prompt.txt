@@ -1,0 +1,31 @@
+Build a one-screen landing page for Pim's Pops, a small maker of ice pops. Plain and playful, very colorful, no scrolling.
+
+IDEA TO REMEMBER
+A flavor slider. Each flavor fills the whole screen with one flat pastel color. The flavor name is a giant white word, and one ice pop stands in front of it.
+
+FLAVORS (name, background, line under the ice pop)
+- Lemon, #F3DA8A, "Sharp first, then sweet."
+- Cherry, #F2AFC0, "Real cherries. Mind your shirt."
+- Mint, #B4DCC0, "Cold, with bits of dark chocolate."
+- Berry, #C2B0DC, "Blueberries from down the road."
+
+LAYOUT
+- Top left: the name "Pim's" in Baloo 2, weight 800, 38px. Top right: the four flavors as text buttons with a 3px line under the active one.
+- Middle: the word in Poppins 700, about 28% of the screen width. The ice pop is centered in front of it, 74% of the screen height, turned 8 degrees.
+- Seven pieces of fruit around it. Two of them are large and blurred, in the bottom left and top right corners.
+- Bottom: an arrow button on each side, and the flavor line between them.
+- Small text is dark brown #2B2118, never white: white on pastel is hard to read.
+
+MOVEMENT
+- Changing the flavor wipes the old color away in 0.9 seconds: slow, fast, soft. The fruit travels farther than the word, so the picture has depth.
+- The fruit floats up and down 7px, each piece at its own speed. The ice pop stays still.
+- If the visitor has "reduce motion" on, change the flavor at once, with no movement.
+
+CONTROLS
+Arrow buttons, left and right arrow keys, swipe on a phone, and the flavor names. Every button is at least 44px high.
+
+PHONE
+Put the flavor names on a second row. Show the ice pop at 50% of the height. Hide the two blurred pieces and the piece at the far right. Nothing may scroll sideways.
+
+CHECK BEFORE YOU FINISH
+Look at the page at 1440 x 900 and at 390 x 844. The word must not be cut off, and all small text must be easy to read.
