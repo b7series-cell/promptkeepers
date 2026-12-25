@@ -34,7 +34,7 @@ function tcard(x){
  const yt=/youtube\.com\/watch|youtu\.be\//.test(link);
  const ts=s=>{const m=s.match(/^\[(\d+):(\d{2})\]\s*/);if(!m)return md(s);const sec2=(+m[1])*60+(+m[2]);const at=yt?`<a class="ts" href="${esc(link+(link.includes('?')?'&':'?')+'t='+sec2+'s')}" target="_blank" rel="noopener">${m[1]}:${m[2]}</a>`:`<span class="ts">${m[1]}:${m[2]}</span>`;return at+' '+md(s.slice(m[0].length))};
  return `<article class="card tut${isOpen(x.file)}">
- <div class="head"><div class="ttl"><h2>${ttl(x.title,link)}</h2><div class="meta"><span class="kind">${esc(x.label)}</span>${x.creator?`<span>${cu?`<a href="${esc(cu)}" target="_blank" rel="noopener">${esc(x.creator)}</a>`:esc(x.creator)}</span>`:''}${x.format?`<span>${esc(x.format)}</span>`:''}${x.level?`<span>${esc(x.level)}</span>`:''}</div></div><div class="hr"><span class="stamp g-${esc(x.status)}">${esc(stl)}</span>${shareBtn(x.file)}${starBtn(x.file)}</div></div>
+ <div class="head"><div class="ttl"><h2>${ttl(x.title,link)}</h2><div class="meta"><span class="kind">${esc(x.label)}</span>${x.creator?`<span>${cu?`<a href="${esc(cu)}" target="_blank" rel="noopener">${esc(x.creator)}</a>`:esc(x.creator)}</span>`:''}${x.format?`<span>${esc(x.format)}</span>`:''}${x.level?`<span>${esc(x.level)}</span>`:''}${x.added?`<span>Added ${esc(x.added)}</span>`:''}</div></div><div class="hr"><span class="stamp g-${esc(x.status)}">${esc(stl)}</span>${shareBtn(x.file)}${starBtn(x.file)}</div></div>
  ${fold(x.file,w.prose||steps.items[0]||'')}
  <div class="body" id="${esc(cid(x.file))}-b">
  ${w.prose?`<p class="lede">${md(w.prose)}</p>`:''}
@@ -54,7 +54,7 @@ function gcard(x){
  const w=sec(x,'what it is'),y=sec(x,'why it matters'),o=sec(x,'watch out'),t=sec(x,'things to try');
  const link=safeUrl(x.link),stl=GS[x.status]||x.status;
  return `<article class="card${isOpen(x.file)}">
- <div class="head"><div class="ttl"><h2>${ttl(x.title,link)}</h2><div class="meta"><span class="kind">${esc(x.label)}</span></div></div><div class="hr"><span class="stamp g-${esc(x.status)}">${esc(stl)}</span>${shareBtn(x.file)}${starBtn(x.file)}</div></div>
+ <div class="head"><div class="ttl"><h2>${ttl(x.title,link)}</h2><div class="meta"><span class="kind">${esc(x.label)}</span>${x.added?`<span>Added ${esc(x.added)}</span>`:''}</div></div><div class="hr"><span class="stamp g-${esc(x.status)}">${esc(stl)}</span>${shareBtn(x.file)}${starBtn(x.file)}</div></div>
  ${fold(x.file,w.prose||y.prose||'')}
  <div class="body" id="${esc(cid(x.file))}-b">
  ${w.prose?`<p class="lede">${md(w.prose)}</p>`:''}
@@ -69,7 +69,7 @@ function gcard(x){
 function pcard(p,i){
  const src=safeUrl(p.source_link);
  return `<article class="card pcard${isOpen(p.file)}">
- <div class="head"><div class="ttl"><h2>${esc(p.title)}</h2><div class="meta"><span class="kind">${esc(p.category)}</span></div></div><div class="hr"><span class="stamp r-${p.rating}">${RL[p.rating]}</span>${shareBtn(p.file)}${starBtn(p.file)}</div></div>
+ <div class="head"><div class="ttl"><h2>${esc(p.title)}</h2><div class="meta"><span class="kind">${esc(p.category)}</span>${p.added?`<span>Added ${esc(p.added)}</span>`:''}</div></div><div class="hr"><span class="stamp r-${p.rating}">${RL[p.rating]}</span>${shareBtn(p.file)}${starBtn(p.file)}</div></div>
  ${fold(p.file,p.use||p.text)}
  <div class="body" id="${esc(cid(p.file))}-b">
  <pre class="ptext">${esc(p.text)}</pre>
@@ -130,7 +130,6 @@ const types=(TYPE_ORDER[SECTION]||[...new Set(ITEMS.map(z=>z.type))].sort()).fil
 const tc={};ITEMS.forEach(z=>z.tags.forEach(t=>tc[t]=(tc[t]||0)+1));
 const topics=Object.keys(tc).filter(t=>tc[t]>=2&&tc[t]<ITEMS.length).sort((a,b)=>tc[b]-tc[a]||a.localeCompare(b)).slice(0,14).sort();
 const ratings=SECTION==='prompts'?RT.filter(r=>P.some(p=>p.rating===r)):[];
-const hasDates=ITEMS.some(z=>z.x.added);
 const S={q:'',type:'',topic:'',rate:'',star:false,sort:''};
 const $=id=>document.getElementById(id);
 const grid=$('grid'),q=$('q');
@@ -140,7 +139,7 @@ function fill(id,label,opts,all){const sel=$(id);if(!sel)return;const wrap=sel.c
 fill('fType','Type',types.map(t=>[t,t,count(z=>z.type===t)]),'All');
 fill('fTopic','Topic',topics.map(t=>[t,t.replace(/-/g,' '),tc[t]]),'All topics');
 fill('fRating','Rating',ratings.map(r=>[r,RL[r],P.filter(p=>p.rating===r).length]),'All');
-const SORTS=[...(hasDates?[['new','Newest first']]:[['default','Default order']]),['az','A to Z'],['star','Starred first']];
+const SORTS=[...(SECTION==='sources'?[]:[['default','Default order']]),['new','Date added: newest first'],['old','Date added: oldest first'],['az','A to Z'],['star','Starred first']];
 const sortsel=$('sortsel');sortsel.innerHTML=SORTS.map(([k,l])=>`<option value="${k}">${l}</option>`).join('');
 try{const k=localStorage.getItem('pk2-sort-'+SECTION);if(SORTS.some(s=>s[0]===k))S.sort=k}catch(_){}
 if(!S.sort)S.sort=SORTS[0][0];sortsel.value=S.sort;
@@ -153,9 +152,9 @@ const render1=z=>(z.v==='videos'?card(z.x):z.v==='prompts'?pcard(z.x,z.i):z.v===
 function render(){
  const ws=S.q.toLowerCase().split(/\s+/).filter(Boolean);
  let list=ITEMS.filter(z=>(!S.type||z.type===S.type)&&(!S.topic||z.tags.includes(S.topic))&&(!S.rate||z.x.rating===S.rate)&&(!S.star||isStar(z.x.file))&&ws.every(w=>z.h.includes(w)));
- const by={new:(a,b)=>String(b.x.added||'').localeCompare(String(a.x.added||'')),az:(a,b)=>a.x.title.localeCompare(b.x.title),star:(a,b)=>isStar(b.x.file)-isStar(a.x.file)}[S.sort];
+ const by={new:(a,b)=>String(b.x.added||'').localeCompare(String(a.x.added||'')),old:(a,b)=>String(a.x.added||'').localeCompare(String(b.x.added||'')),az:(a,b)=>a.x.title.localeCompare(b.x.title),star:(a,b)=>isStar(b.x.file)-isStar(a.x.file)}[S.sort];
  if(by)list=list.map(z=>z).sort((a,b)=>by(a,b)||a.i-b.i);
- const groupBy=SECTION!=='prompts'&&!S.type&&S.sort!=='az'&&S.sort!=='star'&&types.length>1&&!(SECTION==='sources'&&S.sort==='new');
+ const groupBy=SECTION!=='prompts'&&!S.type&&S.sort==='default'&&types.length>1;
  const empty=`<div class="empty">${S.star?'No starred cards here yet. Tap the star on a card to star it.':'Nothing matches. Try another word or clear the filters.'}</div>`;
  if(!list.length)grid.innerHTML=empty;
  else if(groupBy)grid.innerHTML=types.map(t=>{const g=list.filter(z=>z.type===t);return g.length?`<h2 class="grouph" id="g-${esc(t.toLowerCase().replace(/[^a-z0-9]+/g,'-'))}">${esc(t)}<b>${g.length}</b></h2>`+g.map(render1).join(''):''}).join('');
