@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Be the copycat</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>.code{list-style:none;padding:0;margin:16px 0;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden}
+.code li{margin:0;border-bottom:1px solid var(--line)}
+.code li:last-child{border:0}
+.code button{display:block;width:100%;padding:11px 14px;border:0;border-radius:0;text-align:left;font:14px/1.5 ui-monospace,Consolas,monospace}
+.code button:focus-visible{outline-offset:-3px}
+.code p{padding:0 14px 12px;font-size:15px}
+.code .fake{background:var(--warn-soft)}.code .real{background:var(--go-soft)}
+.count{font-weight:700;margin-bottom:12px}
+#say{min-height:80px;margin-bottom:16px}</style>
+</head>
+<body>
+<main>
+<div class="bar" id="mode"></div>
+<p>The app sells honey. You want its secret: <b>how it works out the discount.</b> Pick a line to read it.</p>
+<ul class="code" id="code"></ul>
+<p class="count" id="count" aria-live="polite"></p>
+<p class="say" id="say" aria-live="polite"></p>
+<button type="button" id="again">Mix the lines and start again</button>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const el = (tag, text, cls) => Object.assign(document.createElement(tag), { textContent: text, className: cls || "" });
+const REAL = ["function priceStep(jars, visits)", "Real. Ten jars, or a third visit, gives 12% off. This is the secret."];
+const PLAIN = [["function drawBasket(items)", "Real, but it only draws the basket on the screen."], ["function sendReceipt(email)", "Real, but it only sends the receipt."]];
+const FAKE = [
+  ["const DISCOUNT_KEY = 'hk_7f31c9'", "Fake key. It opens nothing."],
+  ["function discountByRegion(zip)", "Decoy. It looks right, but the app never uses it."],
+  ["function loyaltyMatrix(member, week)", "Decoy. A long table of numbers that nobody uses."],
+  ["function verifyDiscountSeal(code)", "Decoy. It checks a code that does not exist."],
+  ["function discountRuleFinal(cart)", "Decoy. The name is bait."],
+  ["function recalcMargin(cost, tier)", "Decoy. It leads to two more decoys."],
+];
+let trap = true, read, done;
+const mix = (a) => a.map((x) => [Math.random(), x]).sort((x, y) => x[0] - y[0]).map((x) => x[1]);
+const tell = () => { $("count").textContent = `Lines read: ${read}`; };
+const start = () => {
+  read = 0; done = false; tell();
+  document.querySelectorAll("#mode button").forEach((b, i) => b.setAttribute("aria-pressed", String(!i === trap)));
+  $("say").textContent = trap ? "Most of these lines were added to waste your time." : "Nothing was added. Every line is part of the app.";
+  $("code").replaceChildren(...mix([REAL, ...PLAIN, ...(trap ? FAKE : [])]).map((x) => {
+    const li = document.createElement("li"), b = el("button", x[0]); b.type = "button";
+    b.onclick = () => {
+      if (done || li.children.length > 1) return;
+      read++; tell(); li.append(el("p", x[1])); li.className = x === REAL ? "real" : FAKE.includes(x) ? "fake" : "";
+      if (x !== REAL) return;
+      done = true;
+      $("say").textContent = trap ? `You found it after ${read} ${read === 1 ? "line" : "lines"}. The traps can cost you time, but the real rule is still in the file. An AI that keeps reading finds it too.` : `You found it after ${read} ${read === 1 ? "line" : "lines"}. Now try it with the traps.`;
+    };
+    li.append(b); return li;
+  }));
+};
+["With traps", "Without traps"].forEach((t, i) => { const b = el("button", t); b.type = "button"; b.onclick = () => { trap = !i; start(); }; $("mode").append(b); });
+$("again").onclick = start;
+start();
+</script>
+</body>
+</html>

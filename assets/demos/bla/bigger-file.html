@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>What your visitors download</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>.page{padding:18px;border:1.5px solid var(--ink);border-radius:4px}
+.shop{display:grid;place-items:center;height:130px;margin-top:12px;background:var(--soft);border-radius:4px;font-weight:700;text-align:center}
+.shop.in{background:var(--go-soft);color:var(--go)}
+.t{margin-top:10px;font-weight:700;font-variant-numeric:tabular-nums}</style>
+</head>
+<body>
+<main>
+<p><b>Your visitor has:</b></p><div class="bar" id="q" style="margin-top:8px"></div>
+<div class="two"><section class="page"><h3>Without BLA</h3><p class="muted">61 KB</p><div class="shop" id="a"></div><p class="t" id="ta"></p></section>
+<section class="page"><h3>With BLA</h3><p class="muted">5 MB</p><div class="shop" id="b"></div><p class="t" id="tb"></p></section></div>
+<button type="button" id="go" style="margin-top:18px">Open the page</button>
+<p class="say" id="say" aria-live="polite" style="margin-top:18px"></p>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const el = (tag, text, cls) => Object.assign(document.createElement(tag), { textContent: text, className: cls || "" });
+// Sizes from the project's own measurement: 61,142 bytes became 5,000,060. Time = bytes * 8 / speed.
+const SIZE = [61142, 5000060], Q = [["Good home internet", 100], ["A normal phone signal", 10], ["A weak signal", 2]];
+let at = 1, raf = 0;
+const secs = (n) => (SIZE[n] * 8) / (Q[at][1] * 1e6);
+const paint = (t) => ["a", "b"].forEach((k, n) => { const s = secs(n), ok = t >= s; $(k).textContent = ok ? "The map is ready" : "Loading…"; $(k).classList.toggle("in", ok); $("t" + k).textContent = Math.min(t, s).toFixed(2) + " seconds"; });
+const rest = () => { cancelAnimationFrame(raf); ["a", "b"].forEach((k) => { $(k).textContent = "A walking map"; $(k).classList.remove("in"); $("t" + k).textContent = "0.00 seconds"; }); $("say").textContent = "Which one would you wait for?"; };
+const pick = (n) => { at = n; document.querySelectorAll("#q button").forEach((b, i) => b.setAttribute("aria-pressed", String(i === n))); rest(); };
+$("go").onclick = () => {
+  cancelAnimationFrame(raf); $("say").textContent = "Loading…";
+  const end = secs(1), t0 = performance.now(), still = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const step = (now) => { const t = still ? end : Math.max(0, (now - t0) / 1000); paint(t); if (t < end) raf = requestAnimationFrame(step); else $("say").textContent = at === 0 ? "Less than half a second. Most people won’t notice." : `${end.toFixed(0)} seconds is a long wait for one page. On a website, protect only the small part that is worth it.`; };
+  raf = requestAnimationFrame(step);
+};
+Q.forEach(([n], i) => { const b = el("button", n); b.type = "button"; b.onclick = () => pick(i); $("q").append(b); });
+pick(1);
+</script>
+</body>
+</html>

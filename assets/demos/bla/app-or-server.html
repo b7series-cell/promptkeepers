@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>In the app, or on a server?</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>.item{padding:16px 0;border-bottom:1px solid var(--line)}
+.item .bar{margin:10px 0 0}
+.item .why{margin-top:10px;font-size:15px}
+#say{margin-top:18px}</style>
+</head>
+<body>
+<main>
+<p>You are ready to release a plant care app. Where does each thing belong?</p>
+<div id="list"></div>
+<p class="say" id="say" aria-live="polite"></p>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const el = (tag, text, cls) => Object.assign(document.createElement(tag), { textContent: text, className: cls || "" });
+const PICK = ["On a server", "In the app, with traps", "In the app, as it is"];
+const ITEMS = [
+  ["The key that charges credit cards", 0, "Anyone who finds this key can use it. Traps are not enough."],
+  ["The formula that says when to water", 1, "The app needs it with no internet, and it took you a year to work out. Traps make it harder to copy."],
+  ["The colors of the buttons", 2, "Everybody can see them. Traps would only make the app bigger."],
+  ["The password for the customer list", 0, "Keep it out of the app. The server checks who is asking."],
+  ["The small AI model that names a leaf from a photo", 1, "It must run on the phone, and it is valuable. BLA can protect some AI model files."],
+  ["The help text", 2, "It is there for people to read."],
+];
+let right = 0, seen = 0;
+const tell = () => { $("say").textContent = seen < ITEMS.length ? `${seen} of ${ITEMS.length} answered.` : `${right} of ${ITEMS.length} right the first time. The rule: if it would hurt you when a stranger reads it, it goes on a server.`; };
+$("list").append(...ITEMS.map(([name, good, why]) => {
+  const box = el("div", "", "item"), bar = el("div", "", "bar"), p = el("p", "", "why"); let first = true;
+  bar.setAttribute("role", "group"); bar.setAttribute("aria-label", name); p.setAttribute("aria-live", "polite");
+  bar.append(...PICK.map((t, i) => { const b = el("button", t); b.type = "button"; b.onclick = () => {
+    bar.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    if (first) { first = false; seen++; if (i === good) right++; tell(); }
+    p.replaceChildren(el("span", i === good ? "Yes" : "Better: " + PICK[good].toLowerCase(), "tag " + (i === good ? "go" : "warn")), " " + why);
+  }; return b; }));
+  box.append(el("h3", name), bar, p); return box;
+}));
+tell();
+</script>
+</body>
+</html>
