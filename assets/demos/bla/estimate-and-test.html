@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The estimate and the test</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>.row{margin-top:18px}
+.row div{display:flex;justify-content:space-between;gap:12px}
+.row b{font-size:20px;font-variant-numeric:tabular-nums}
+.track{height:26px;margin-top:6px;background:var(--soft);border-radius:4px;overflow:hidden}
+.track i{display:block;height:100%;min-width:2px;background:var(--warn);transition:width .4s}
+.row:nth-child(2) .track i{background:var(--go)}
+#say{margin-top:22px}</style>
+</head>
+<body>
+<main>
+<p><b>The protected file:</b></p><div class="bar" id="q" style="margin-top:8px"></div>
+<div id="rows"></div>
+<p class="say" id="say" aria-live="polite"></p>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const el = (tag, text, cls) => Object.assign(document.createElement(tag), { textContent: text, className: cls || "" });
+// Estimates: the project's README, 2026-12-26. Test: github.com/qybaihe/bla/issues/319 (BLA 3.6.0, three runs per file).
+const Q = [["Game sound code", 4817.7, 2.28], ["Desktop app", 2532.3, 3.56], ["License check", 4817.7, 3.58], ["WebAssembly", 381.5, 1.86], ["SQLite database", 152.5, 1.18]];
+const rows = ["The project’s estimate", "A test with a real AI agent"].map((n) => { const r = el("div", "", "row"), top = document.createElement("div"), v = el("b", ""), t = el("div", "", "track"), i = document.createElement("i"); top.append(el("span", n), v); t.append(i); r.append(top, t); $("rows").append(r); return [v, i]; });
+const pick = (n) => {
+  const [, est, real] = Q[n];
+  document.querySelectorAll("#q button").forEach((b, i) => b.setAttribute("aria-pressed", String(i === n)));
+  [est, real].forEach((x, i) => { rows[i][0].textContent = x.toLocaleString("en-US") + " times more tokens"; rows[i][1].style.width = (x / est) * 100 + "%"; });
+  $("say").textContent = `If copying this file costs an AI $1 without BLA, the test points to about $${real.toFixed(2)} with it, not $${Math.round(est).toLocaleString("en-US")}. In the test, the AI still rebuilt the working parts in every run.`;
+};
+Q.forEach(([n], i) => { const b = el("button", n); b.type = "button"; b.onclick = () => pick(i); $("q").append(b); });
+pick(0);
+</script>
+</body>
+</html>

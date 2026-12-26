@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BLA (traps for AI that copies your app) | Tools | Prompt Keepers</title>
+<script>(function(){var t;try{t=localStorage.getItem('pk-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
+<meta name="description" content="BLA means Blind LLM Agents. When you release an app, anyone can ask an AI to take it apart and explain how it works. BLA changes the finished files first. It…">
+<link rel="canonical" href="https://promptkeepers.com/tools/bla/">
+<meta property="og:title" content="BLA (traps for AI that copies your app)">
+<meta property="og:description" content="BLA means Blind LLM Agents. When you release an app, anyone can ask an AI to take it apart and explain how it works. BLA changes the finished files first. It…">
+<meta property="og:url" content="https://promptkeepers.com/tools/bla/">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../assets/examples.css">
+</head>
+<body class="docpage cardpage sec-tools">
+<!-- pk-topbar --><div class="topbar"><div class="container tb"><a class="brand" href="../../"><b>Prompt Keepers</b><span>Claude learning library</span></a><nav class="menu" aria-label="Site"><a href="../../" aria-current=page>Library</a><a href="../../guide/">Guide</a><a href="../../blog/">Blog</a><a href="../../notes/">Notes</a><a href="../../about/">About</a><button class="theme-btn tbtheme" type="button" aria-label="Switch to the dark theme"></button></nav></div></div><!-- /pk-topbar -->
+<header class="mast"><div class="container">
+ <a class="back" href="../../tools/">Back to Tools</a>
+ <p class="kicker">Open-source command line tool + MCP server for Claude Code, also Codex, Cursor, Gemini CLI, VS Code</p>
+ <h1>BLA (traps for AI that copies your app)</h1>
+ <p class="nmeta postmeta"> <a class="btn" href="https://github.com/qybaihe/bla" target="_blank" rel="noopener">Open</a></p>
+<!-- pk-card-actions --><div class="card-actions"><button class="card-act card-share-btn" type="button" aria-haspopup="dialog" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 14.5V3M7.8 7.2L12 3l4.2 4.2M8.5 10.5H6v10h12v-10h-2.5"/></svg><span>Share pane</span></button><button class="card-act card-star-btn" type="button" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.4l2.65 5.37 5.93.86-4.29 4.18 1.01 5.9L12 16.92l-5.3 2.79 1.01-5.9-4.29-4.18 5.93-.86z"/></svg><span>Star</span></button></div><!-- /pk-card-actions -->
+</div></header>
+<section class="exs container" aria-labelledby="useTitle">
+<h2 id="useTitle">What to use it for</h2>
+<p>Use it when you give people a finished app, and it has an idea inside that took you a long time to work out.</p>
+<ul class="uses"><li><h3>Desktop apps you sell</h3><b>Yes, this is its main job</b><p>An Electron app is easy to open and read without protection.</p><a href="#find-the-rule">Be the copycat</a><a href="#estimate-and-test">The estimate and the test</a></li><li><h3>Websites</h3><b>Only for a small, valuable part</b><p>The files get much bigger, so don’t use it on a whole site.</p><a href="#bigger-file">What your visitors download</a></li><li><h3>Games</h3><b>Yes, with testing</b><p>Play the protected version from start to end before you release it.</p></li><li><h3>Phone apps</h3><b>Only in part</b><p>It can protect some Android files, but it can’t sign the finished app again for you.</p></li><li><h3>Keys and passwords</h3><b>No</b><p>Keep them on a server. A patient person or AI can still find what is in the app.</p><a href="#app-or-server">In the app, or on a server?</a></li><li><h3>Reports, videos and email</h3><b>No</b><p>There is no program to protect.</p></li></ul>
+</section>
+<section class="exs container" aria-labelledby="exsTitle">
+<h2 id="exsTitle">See what it can do</h2>
+<p>Try to steal a secret, decide what belongs in an app, and see what the protection really costs.</p>
+<section class="ex" id="find-the-rule" data-frame="../../assets/demos/bla/find-the-rule.html">
+<p class="exfor">Desktop apps you sell</p>
+<h3>Be the copycat</h3>
+<p>A honey shop has a clever discount rule in its app. Try to find it, with and without the traps.</p>
+<p class="ask"><b>What you could ask</b>This is my own app. Protect the finished build with BLA. Do a dry run first, show me which files change and how much bigger they get, and ask me before you apply it.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made up the shop and these lines to show the idea. Real decoys are much longer and harder to spot.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="app-or-server" data-frame="../../assets/demos/bla/app-or-server.html">
+<p class="exfor">Keys and passwords</p>
+<h3>In the app, or on a server?</h3>
+<p>Do this before you use any protection. Traps slow a thief down, but a server can say no.</p>
+<p class="ask"><b>What you could ask</b>List every key, password and secret rule in the files we ship. For each one, tell me if it should move to a server, and why.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">We made up the app. The advice about keys is also on BLA’s own page.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="estimate-and-test" data-frame="../../assets/demos/bla/estimate-and-test.html">
+<p class="exfor">Desktop apps you sell</p>
+<h3>The estimate and the test</h3>
+<p>The project shows very big numbers and says they are estimates. A user measured the same kinds of file with a real AI.</p>
+<p class="ask"><b>What you could ask</b>Copy my protected test app as well as you can, and tell me where you got stuck. It is my own app, and I want to know if the protection works.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">The estimates are from the project’s page. The test used BLA 3.6.0 and one AI agent, with three runs for each file, so newer versions may do better. The dollar amounts are our own simple sum.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="bigger-file" data-frame="../../assets/demos/bla/bigger-file.html">
+<p class="exfor">Websites</p>
+<h3>What your visitors download</h3>
+<p>A website for walkers shows a map. The decoys travel to every visitor, too.</p>
+<p class="ask"><b>What you could ask</b>Protect only the file with our route formula, not the whole site. Then compare the page size and loading time before and after.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">The two sizes are the project’s own measurement of a small JavaScript build. We worked out the times from the size and the speed. Most servers also compress files, so the real wait can be shorter.</p>
+<div class="exbar"></div>
+</section>
+</section>
+<section class="exs container" aria-labelledby="ideasTitle">
+<h2 id="ideasTitle">More ideas to try</h2>
+<p>Copy one, change the details, and see what you get.</p>
+<ul class="uses ideas"><li><h3>Protect a game</h3><p class="idea">Protect the finished build of my puzzle game, but leave the level files alone. Then play the first three levels in the protected version and tell me if anything changed.</p></li><li><h3>Check before release</h3><p class="idea">Every time I build a release, run a BLA dry run and add the list of files to my release checklist.</p></li><li><h3>Find what leaks</h3><p class="idea">Open my finished app the way a stranger would. Tell me what you can learn from it in ten minutes.</p></li><li><h3>Move a secret</h3><p class="idea">Our price formula is in the app. Plan how to move it to a small server, so the app only gets the answer.</p></li><li><h3>Choose if it is worth it</h3><p class="idea">My app is a free recipe timer. Is there anything in it worth protecting? Be honest if the answer is no.</p></li></ul>
+</section>
+<div class="doc container">
+<main class="post cardbody">
+
+<h2>What it is</h2>
+<p>BLA means Blind LLM Agents. When you release an app, anyone can ask an AI to take it apart and explain how it works. BLA changes the finished files first. It adds fake keys, decoy code and false trails, and it scrambles the text inside. The AI then has much more to read, and most of it is useless.</p>
+<p>You run it on the finished build, not on your own source code. It handles 26 kinds of file, such as JavaScript, Electron desktop apps, Python, WebAssembly, SQLite databases and AI model files.</p>
+<p>Look first, with nothing changed: <code>npx -y bla-agents@latest harden . --dry-run</code>. Then run it without <code>--dry-run</code> to get protected copies in a separate folder. <code>--apply</code> puts them in your build, and <code>--restore</code> brings the originals back. For Claude Code, run <code>npx -y bla-agents@latest setup</code>. It needs Node.js 22.23.4 or newer in version 22, or version 24 and up.</p>
+<p>MIT license, ~9,300 stars, first published 2026-10-25, updated almost every day (checked 2026-12-26).</p>
+<h2>How we made the examples</h2>
+<p>We didn't run BLA. The numbers come from the project's own page and from a user's published test. Claude made up the apps and the code to show the idea.</p>
+<h2>Why it matters</h2>
+<p>Taking an app apart used to need a skilled person. Tools such as <a href="https://promptkeepers.com/tools/rea/">REA</a> now let an AI do much of that work. BLA makes the job slower and more expensive, so a casual copycat may give up.</p>
+<h2>Watch out</h2>
+<p>It slows an AI down, but it doesn't stop one, and the big numbers are estimates.</p>
+<ul><li>A user tested it with a real AI agent on five protected files. On four of them it used 1.86 to 3.58 times more tokens, and on the fifth 1.18 times. It still rebuilt the working parts in every run.</li><li>Your app gets bigger and starts slower. In the project's test, 61 KB became 5 MB, and a small program started 1.16 to 1.32 times slower.</li><li><a href="https://github.com/pktq/lasik">LASIK</a>, another free tool, removes most of the traps.</li><li>Protect the app before you sign it. BLA skips programs that are already signed.</li><li>It changes the code that your users run. Test the protected version, not only the original.</li><li>Use it only on software that you own.</li></ul>
+<h2>Things to try</h2>
+<ul><li>☐ Run the <code>--dry-run</code> command on one of your own builds and read the list.</li><li>☐ Ask Claude which secrets in your app should move to a server. Do this first, with or without BLA.</li><li>☐ Protect a small app, then ask a new Claude session to explain how it works. See how far it gets.</li></ul>
+<h2>Where it comes from</h2><ul><li><a href="../../sources/2026-12-26_nick-automates_bla-traps-for-ai-copycats/">BLA Is a Free Tool That Stops AI Agents From Cloning and Reverse Engineering Your App</a></li></ul>
+</main>
+<aside class="related" aria-labelledby="relTitle"><h2 id="relTitle">More in Tools</h2><a class="relcard" href="../../tools/security-audit-skill/"><b>Security Audit (Cloudflare&#x27;s code security checker)</b><span>Community skill from Cloudflare (Claude Code and other coding agents)</span></a><a class="relcard" href="../../tools/spannercg/"><b>SpannerCG (a shared map of all your code)</b><span>Open-source command-line tool + MCP server + Claude Code plugin, from Google Cloud</span></a><a class="relcard" href="../../tools/api-anything/"><b>API Anything (call websites without a browser)</b><span>Open-source plugin (skill + MCP server) for Claude Code, also Codex, Cursor, Claude Desktop, Gemini CLI, VS Code</span></a><a class="relcard" href="../../tools/claude-bughunter/"><b>Claude BugHunter (security testing skills)</b><span>Community skill bundle (Claude Code plugin)</span></a></aside>
+</div>
+<footer class="foot-page"><div class="container"><p>Updated 2026-12-26. <a href="../">All Tools</a> · <a href="../../">Library home</a>.</p></div></footer>
+<script>
+document.addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;const t=document.querySelector('.cardbody pre code')?.textContent||'';let ok=false;
+ try{await navigator.clipboard.writeText(t);ok=true}catch(_){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{ok=document.execCommand('copy')}catch(_){}a.remove()}
+ b.textContent=ok?'Copied':'Select the text to copy';setTimeout(()=>{b.textContent='Copy prompt'},1800)});
+{const bs=document.querySelectorAll('.theme-btn'),de=document.documentElement;
+const sync=()=>{const d=de.dataset.theme==='dark';bs.forEach(b=>{b.setAttribute('aria-label',d?'Switch to the light theme':'Switch to the dark theme');b.title=d?'Switch to the light theme':'Switch to the dark theme'})};
+bs.forEach(b=>b.addEventListener('click',()=>{const n=de.dataset.theme==='dark'?'light':'dark';de.dataset.theme=n;try{localStorage.setItem('pk-theme',n)}catch(_){}sync()}));
+new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:['data-theme']});sync()}
+</script>
+<script src="../../assets/examples.js"></script>
+<!-- pk-card-js -->
+<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/bla.md","kind":"tools","title":"BLA (traps for AI that copies your app)","sections":{"what it is":{"items":[],"todos":[],"prose":"BLA means Blind LLM Agents. When you release an app, anyone can ask an AI to take it apart and explain how it works. BLA changes the finished files first. It adds fake keys, decoy code and false trails, and it scrambles the text inside. The AI then has much more to read, and most of it is useless. You run it on the finished build, not on your own source code. It handles 26 kinds of file, such as JavaScript, Electron desktop apps, Python, WebAssembly, SQLite databases and AI model files. Look first, with nothing changed: `npx -y bla-agents@latest harden . --dry-run`. Then run it without `--dry-run` to get protected copies in a separate folder. `--apply` puts them in your build, and `--restore` brings the originals back. For Claude Code, run `npx -y bla-agents@latest setup`. It needs Node.js 22.23.4 or newer in version 22, or version 24 and up. MIT license, ~9,300 stars, first published 2026-10-25, updated almost every day (checked 2026-12-26)."},"what to use it for":{"items":["See the live examples: [promptkeepers.com/tools/bla](https://promptkeepers.com/tools/bla/)","**Desktop apps you sell: yes, this is its main job.** An Electron app is easy to open and read without protection.","**Websites: only for a small, valuable part.** The files get much bigger, so don't use it on a whole site.","**Games: yes, with testing.** Play the protected version from start to end before you release it.","**Phone apps: only in part.** It can protect some Android files, but it can't sign the finished app again for you.","**Keys and passwords: no.** Keep them on a server. A patient person or AI can still find what is in the app.","**Reports, videos and email: no.** There is no program to protect."],"todos":[],"prose":"Use it when you give people a finished app, and it has an idea inside that took you a long time to work out."},"how we made the examples":{"items":[],"todos":[],"prose":"We didn't run BLA. The numbers come from the project's own page and from a user's published test. Claude made up the apps and the code to show the idea."},"why it matters":{"items":[],"todos":[],"prose":"Taking an app apart used to need a skilled person. Tools such as [REA](https://promptkeepers.com/tools/rea/) now let an AI do much of that work. BLA makes the job slower and more expensive, so a casual copycat may give up."},"watch out":{"items":["A user tested it with a real AI agent on five protected files. On four of them it used 1.86 to 3.58 times more tokens, and on the fifth 1.18 times. It still rebuilt the working parts in every run.","Your app gets bigger and starts slower. In the project's test, 61 KB became 5 MB, and a small program started 1.16 to 1.32 times slower.","[LASIK](https://github.com/pktq/lasik), another free tool, removes most of the traps.","Protect the app before you sign it. BLA skips programs that are already signed.","It changes the code that your users run. Test the protected version, not only the original.","Use it only on software that you own."],"todos":[],"prose":"It slows an AI down, but it doesn't stop one, and the big numbers are estimates."},"things to try":{"items":[],"todos":[{"done":false,"text":"Run the `--dry-run` command on one of your own builds and read the list."},{"done":false,"text":"Ask Claude which secrets in your app should move to a server. Do this first, with or without BLA."},{"done":false,"text":"Protect a small app, then ask a new Claude session to explain how it works. See how far it gets."}],"prose":""}},"link":"https://github.com/qybaihe/bla","creator":"","creator_url":"","format":"","added":"2026-12-26","status":"untried","label":"Open-source command line tool + MCP server for Claude Code, also Codex, Cursor, Gemini CLI, VS Code","level":"","cost":"","source":[{"title":"BLA Is a Free Tool That Stops AI Agents From Cloning and Reverse Engineering Your App","link":"https://www.youtube.com/shorts/XEt1e1kejvs"}],"tags":["claude-code","coding","mcp","open-source","security","tools"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/bla/"}</script>
+<script src="../../assets/share.js"></script>
+<!-- /pk-card-js -->
+</body>
+</html>

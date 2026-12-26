@@ -1,6 +1,72 @@
 {
  "sources": [
   {
+   "file": "videos/2026-12-26_nick-automates_bla-traps-for-ai-copycats.md",
+   "kind": "videos",
+   "title": "BLA Is a Free Tool That Stops AI Agents From Cloning and Reverse Engineering Your App",
+   "sections": {
+    "key takeaways": {
+     "items": [
+      "**What it protects [0:06]:** desktop apps, websites and video games.",
+      "**How you use it [0:09]:** install it and point it at your app, right before you release it. The command on screen is `npx bla-agents harden .`",
+      "**What it does [0:13]:** it adds fake keys and decoy code. The AI reads them, gets confused and uses up its tokens.",
+      "**What your users notice [0:23]:** he says they get the exact same app, with no loss of performance.",
+      "**Cost [0:26]:** free, with an MIT license. It works inside Claude Code and Codex."
+     ],
+     "todos": [],
+     "prose": "People can now ask an AI to take a finished app apart and copy it. The video shows [BLA](https://promptkeepers.com/tools/bla/) (Blind LLM Agents), a free tool that sets traps for that AI."
+    },
+    "context worth knowing": {
+     "items": [
+      "**It slows an AI down, but doesn't stop it.** In that test, the AI used about 2 to 4 times more tokens on four of the five files. It still rebuilt the working parts every time.",
+      "**The 13.5 million tokens in the video are an animation.** The project's own big numbers, such as 1,293 times more tokens, are estimates too. The project says so.",
+      "**There is a performance cost.** In the project's own test, 61 KB of code grew to 5 MB, and a small program started 1.16 to 1.32 times slower.",
+      "**There is already a tool that undoes it.** [LASIK](https://github.com/pktq/lasik) is free and removes most of BLA's traps.",
+      "**Never leave a real key in your app.** BLA says this too: keep keys and passwords on a server that you control."
+     ],
+     "todos": [],
+     "prose": "Checked 2026-12-26 against the [project's own page](https://github.com/qybaihe/bla) and a [user's test](https://github.com/qybaihe/bla/issues/319). We didn't run BLA."
+    },
+    "things to try": {
+     "items": [],
+     "todos": [
+      {
+       "done": false,
+       "text": "On an app of your own, run `npx -y bla-agents@latest harden . --dry-run`. It lists the files it would change and writes nothing."
+      },
+      {
+       "done": false,
+       "text": "Ask Claude: \"Look at the files we ship to users. Is there a key, a password or a secret rule in them that belongs on a server?\" You don't need BLA for this."
+      }
+     ],
+     "prose": ""
+    },
+    "my notes / verdict": {
+     "items": [],
+     "todos": [],
+     "prose": ""
+    }
+   },
+   "link": "https://www.youtube.com/shorts/XEt1e1kejvs",
+   "creator": "Nick Automates",
+   "creator_url": "https://www.youtube.com/@nickautomates",
+   "format": "YouTube Short (31s), posted 2026-11-23",
+   "added": "2026-12-26",
+   "status": "reviewed",
+   "label": "",
+   "level": "",
+   "cost": "",
+   "source": [],
+   "tags": [
+    "claude-code",
+    "coding",
+    "mcp",
+    "open-source",
+    "security",
+    "tools"
+   ]
+  },
+  {
    "file": "videos/2026-12-25_duncan-rogoff_25-claude-code-commands.md",
    "kind": "videos",
    "title": "25 Claude Code Commands Ranked From Beginner to Deep End",
@@ -3657,6 +3723,94 @@
     "open-source",
     "skills",
     "video"
+   ]
+  },
+  {
+   "file": "tools/bla.md",
+   "kind": "tools",
+   "title": "BLA (traps for AI that copies your app)",
+   "sections": {
+    "what it is": {
+     "items": [],
+     "todos": [],
+     "prose": "BLA means Blind LLM Agents. When you release an app, anyone can ask an AI to take it apart and explain how it works. BLA changes the finished files first. It adds fake keys, decoy code and false trails, and it scrambles the text inside. The AI then has much more to read, and most of it is useless. You run it on the finished build, not on your own source code. It handles 26 kinds of file, such as JavaScript, Electron desktop apps, Python, WebAssembly, SQLite databases and AI model files. Look first, with nothing changed: `npx -y bla-agents@latest harden . --dry-run`. Then run it without `--dry-run` to get protected copies in a separate folder. `--apply` puts them in your build, and `--restore` brings the originals back. For Claude Code, run `npx -y bla-agents@latest setup`. It needs Node.js 22.23.4 or newer in version 22, or version 24 and up. MIT license, ~9,300 stars, first published 2026-10-25, updated almost every day (checked 2026-12-26)."
+    },
+    "what to use it for": {
+     "items": [
+      "See the live examples: [promptkeepers.com/tools/bla](https://promptkeepers.com/tools/bla/)",
+      "**Desktop apps you sell: yes, this is its main job.** An Electron app is easy to open and read without protection.",
+      "**Websites: only for a small, valuable part.** The files get much bigger, so don't use it on a whole site.",
+      "**Games: yes, with testing.** Play the protected version from start to end before you release it.",
+      "**Phone apps: only in part.** It can protect some Android files, but it can't sign the finished app again for you.",
+      "**Keys and passwords: no.** Keep them on a server. A patient person or AI can still find what is in the app.",
+      "**Reports, videos and email: no.** There is no program to protect."
+     ],
+     "todos": [],
+     "prose": "Use it when you give people a finished app, and it has an idea inside that took you a long time to work out."
+    },
+    "how we made the examples": {
+     "items": [],
+     "todos": [],
+     "prose": "We didn't run BLA. The numbers come from the project's own page and from a user's published test. Claude made up the apps and the code to show the idea."
+    },
+    "why it matters": {
+     "items": [],
+     "todos": [],
+     "prose": "Taking an app apart used to need a skilled person. Tools such as [REA](https://promptkeepers.com/tools/rea/) now let an AI do much of that work. BLA makes the job slower and more expensive, so a casual copycat may give up."
+    },
+    "watch out": {
+     "items": [
+      "A user tested it with a real AI agent on five protected files. On four of them it used 1.86 to 3.58 times more tokens, and on the fifth 1.18 times. It still rebuilt the working parts in every run.",
+      "Your app gets bigger and starts slower. In the project's test, 61 KB became 5 MB, and a small program started 1.16 to 1.32 times slower.",
+      "[LASIK](https://github.com/pktq/lasik), another free tool, removes most of the traps.",
+      "Protect the app before you sign it. BLA skips programs that are already signed.",
+      "It changes the code that your users run. Test the protected version, not only the original.",
+      "Use it only on software that you own."
+     ],
+     "todos": [],
+     "prose": "It slows an AI down, but it doesn't stop one, and the big numbers are estimates."
+    },
+    "things to try": {
+     "items": [],
+     "todos": [
+      {
+       "done": false,
+       "text": "Run the `--dry-run` command on one of your own builds and read the list."
+      },
+      {
+       "done": false,
+       "text": "Ask Claude which secrets in your app should move to a server. Do this first, with or without BLA."
+      },
+      {
+       "done": false,
+       "text": "Protect a small app, then ask a new Claude session to explain how it works. See how far it gets."
+      }
+     ],
+     "prose": ""
+    }
+   },
+   "link": "https://github.com/qybaihe/bla",
+   "creator": "",
+   "creator_url": "",
+   "format": "",
+   "added": "2026-12-26",
+   "status": "untried",
+   "label": "Open-source command line tool + MCP server for Claude Code, also Codex, Cursor, Gemini CLI, VS Code",
+   "level": "",
+   "cost": "",
+   "source": [
+    {
+     "title": "BLA Is a Free Tool That Stops AI Agents From Cloning and Reverse Engineering Your App",
+     "link": "https://www.youtube.com/shorts/XEt1e1kejvs"
+    }
+   ],
+   "tags": [
+    "claude-code",
+    "coding",
+    "mcp",
+    "open-source",
+    "security",
+    "tools"
    ]
   },
   {
