@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ninety days of waiting</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Big+Shoulders+Display:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:26px 24px;background:#1b2b5e;color:#fff}.t{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}.t h2{font:800 clamp(52px,9vw,92px)/.85 "Big Shoulders Display",sans-serif}.n{display:flex;gap:26px}.n p{margin:0}.n b{display:block;font:800 44px/1 "Big Shoulders Display",sans-serif}#x{width:100%;height:44px;accent-color:#ff9d5c;margin:14px 0 6px}ul{list-style:none;padding:0}li{margin:0!important;display:grid;grid-template-columns:130px minmax(0,1fr) 190px;gap:12px;align-items:center;padding:7px 0;border-top:1px solid #42528a}.b{height:18px;background:#2b3c74;position:relative;overflow:hidden}.b i{position:absolute;top:0;bottom:0}.b u{position:absolute;top:0;bottom:0;width:3px;background:#fff}#s{font-size:18px;margin-top:14px;min-height:3em}.st{font-weight:700}
+@media(max-width:640px){main{padding:18px 14px}li{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}.b{grid-column:1/-1;grid-row:2;height:12px}}
+</style></head><body><main><div class="t"><h2 id="h"></h2><div class="n" id="n"></div></div><input type="range" id="x" min="0" max="90" value="24" aria-label="Day"><ul id="l"></ul><p id="s" aria-live="polite"></p></main>
+<script>
+const $ = (i) => document.getElementById(i), C = { t: ["Not asked yet", "#53639c"], s: ["Asked, waiting", "#ff9d5c"], y: ["Needs you", "#ffe15c"], d: ["Removed", "#6fdca3"], r: ["Back again!", "#ff6f7d"] };
+// site, then [from which day, state]
+const S = [["PeopleLamp", [[1, "s"], [6, "d"]]], ["FindAFolk", [[1, "s"], [3, "y"], [5, "s"], [15, "d"], [71, "r"], [73, "s"], [80, "d"]]], ["Old Phone Book", [[2, "s"], [47, "s"], [52, "d"]]], ["Neighbour Index", [[2, "s"], [9, "y"], [21, "s"], [38, "d"]]], ["FamilyThread", [[3, "s"], [11, "d"]]], ["WhoLivesWhere", [[3, "s"], [30, "d"]]], ["AskAboutThem", [[4, "s"], [18, "y"], [19, "s"], [49, "d"]]], ["QuickPeople", [[4, "s"]]]];
+const at = (s, d) => s[1].findLast((x) => x[0] <= d)?.[1] || "t";
+const show = () => { const d = +$("x").value, c = S.map((s) => at(s, d)), n = (k) => c.filter((x) => x === k).length; $("h").textContent = "Day " + d; $("n").innerHTML = `<p>removed<b>${n("d")}</b></p><p>waiting<b>${n("s")}</b></p><p>need you<b>${n("y") + n("r")}</b></p>`; $("l").innerHTML = S.map((s, i) => `<li><span>${s[0]}</span><span class="b">${s[1].map(([a, k], j) => (a > d ? "" : `<i style="left:${a / .9}%;width:${(Math.min(d, s[1][j + 1]?.[0] ?? 90) - a) / .9}%;background:${C[k][1]}"></i>`)).join("")}<u style="left:calc(${d / .9}% - 2px)"></u></span><span class="st" style="color:${c[i] === "t" ? "#c3cdf0" : C[c[i]][1]}">${C[c[i]][0]}</span></li>`).join(""); $("s").textContent = !d ? "Nothing is asked yet. Pull the slider to the right." : c[1] === "r" ? "FindAFolk has listed you again. This is why it checks more than once." : n("y") ? "A site wants something only you can do, like a puzzle with traffic lights or a code from your email." : d >= 46 && d < 52 ? "Day 46: Old Phone Book is late. In this story the law gave it 45 days, so a second letter goes out." : d >= 85 ? "Seven of eight are gone. QuickPeople never answered, so the next letter goes to the state’s office." : d < 12 ? "The quick ones answer within days." : "Mostly waiting now. You don’t have to do anything today."; };
+$("x").oninput = show; show();
+</script></body></html>

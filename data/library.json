@@ -5257,6 +5257,19 @@
      "todos": [],
      "prose": "A paid-ads plugin for Claude Code, Codex and claude.ai (skill ZIP). It audits ad accounts on 12 platforms (Google, Meta, TikTok and more) from your exports, finds wasted spend, and builds channel, budget and competitor plans (`/ads plan`). The video demo shows it breaking competitor ads into hook, offer and call to action. MIT license, ~11.7K stars (2026-12-13)."
     },
+    "what to use it for": {
+     "items": [
+      "**Your own ads: yes, this is its main job.** It reads the files you export and shows what to repair.",
+      "**Money for ads: yes.** It works out what a sale may cost you.",
+      "**Other people’s ads: only what is public.** Bring the ads yourself, for example from Meta’s Ad Library.",
+      "**Writing new ads: yes.** It makes ideas, texts and a plan for the picture.",
+      "**Changing live ads by itself: no.** It only reads until you allow a change.",
+      "**Seeing a rival’s budget: no.** It can’t look into an account that isn’t yours.",
+      "See the live examples: [promptkeepers.com/tools/competitor-ad-spy](https://promptkeepers.com/tools/competitor-ad-spy/)"
+     ],
+     "todos": [],
+     "prose": "Use it when you pay for ads and want to know what works, what is wasted, and what to try next."
+    },
     "why it matters": {
      "items": [],
      "todos": [],
@@ -5814,6 +5827,19 @@
      "items": [],
      "todos": [],
      "prose": "A free skill that finds your details on people-search and data-broker sites (Whitepages, Spokeo and others) and files the opt-out and legal removal requests for you. It interviews you one question at a time, can cover up to 12 family members, keeps data in a local file, and rechecks for re-listing. Use it in Claude Code by pasting the repo link and saying \"remove my data from people-search sites\". Apache-2.0, ~323 stars (2026-12-13)."
+    },
+    "what to use it for": {
+     "items": [
+      "**Taking your data off sites: yes, this is its main job.** It finds your pages and asks each site to delete them.",
+      "**Keeping track: yes.** It writes down who answered, who is late and who listed you again.",
+      "**Your family: yes, if they agree.** Each person gets their own requests and their own email.",
+      "**Doing it all alone: no.** Some steps need you: a puzzle, an ID check or a code.",
+      "**Outside the United States: only for some of it.** The page talks about US sites and state laws.",
+      "**Legal advice: no.** It says so itself. Ask a lawyer for that.",
+      "See the live examples: [promptkeepers.com/tools/footprint-eraser](https://promptkeepers.com/tools/footprint-eraser/)"
+     ],
+     "todos": [],
+     "prose": "Use it when your address or phone number is on people-search sites and you want it gone, without paying a service each year."
     },
     "why it matters": {
      "items": [],

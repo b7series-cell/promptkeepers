@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Give it, or keep it?</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Sniglet:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:26px 24px;background:#c9e265;color:#1c2410;min-height:480px}.top{display:flex;justify-content:space-between;gap:12px;font-weight:700}.c{max-width:640px;margin:18px auto 0;background:#fff;border-radius:26px;padding:28px 28px 30px;min-height:350px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}.c h2{font:800 clamp(27px,4.4vw,40px)/1.08 Sniglet,sans-serif}.c .b{display:grid;grid-template-columns:1fr 1fr;gap:12px}.c button{min-height:62px;font-size:20px;border-radius:16px;border-color:#1c2410;color:#1c2410}.c button:hover{background:#eef5cf}.c .b button:last-child{background:#1c2410;color:#fff}.c .b button:last-child:hover{background:#3c4a27}.c .r{font-size:19px}.c .r b{font:800 28px/1 Sniglet,sans-serif;display:block;margin-bottom:8px}.dt{display:flex;gap:5px;justify-content:center;margin-top:18px}.dt i{width:22px;height:10px;border-radius:5px;background:#a5bd44}.dt .y{background:#1c6b3a}.dt .n{background:#c5312a}
+@media(max-width:560px){main{padding:18px 14px}.c{padding:22px 18px}}
+</style></head><body><main><div class="top"><span>A site asks for something before it deletes you.</span><span id="k"></span></div><div class="c" id="c" aria-live="polite"></div><div class="dt" id="d"></div></main>
+<script>
+const $ = (i) => document.getElementById(i), Q = [["Your name, the way it is on their page", 1, "They need it to find you. Give it exactly as they show it, with the old spelling too."], ["Your social security number", 0, "Deleting a page never needs this. If they insist, stop and ask your state’s consumer office."], ["An email address, for the confirm link", 1, "Many need one. Use an address only for this, and you will see who shares it."], ["A photo of your passport, both sides", 0, "First ask for another way. If the law really needs proof, cover the number and the photo."], ["The link to your page on their site", 1, "This is the best thing you can give. There is no guessing, and they learn nothing new."], ["Your mother’s maiden name", 0, "That is a password question, not a way to find a page."], ["A card number, “only to check your age”", 0, "Deleting yourself is free. Close the page."], ["The city you live in", 1, "Usually fine, when three people share your name. The city is enough, not the street."]];
+let i = 0, got = [];
+const show = (r) => { $("k").textContent = `${Math.min(i + 1, 8)} of 8`; $("d").innerHTML = Q.map((_, k) => `<i class="${got[k] === undefined ? "" : got[k] ? "y" : "n"}"></i>`).join(""); if (i >= 8) { const n = got.filter(Boolean).length; $("c").innerHTML = `<h2>${n} of 8</h2><p class="r">${n === 8 ? "Perfect. You give only what helps them find the page." : "The rule behind all of them: give what helps them find your page, and nothing they don’t have yet."}</p><button type="button" id="a">Play again</button>`; $("a").onclick = () => { i = 0; got = []; show(); }; return; } const q = Q[i]; $("c").innerHTML = r === undefined ? `<h2>${q[0]}</h2><div class="b"><button type="button" data-v="1">Give it</button><button type="button" data-v="0">Keep it</button></div>` : `<h2>${q[0]}</h2><p class="r"><b>${got[i] ? "Yes." : "Better not."} ${q[1] ? "Give it" : "Keep it"}.</b>${q[2]}</p><button type="button" id="n">Next</button>`; if (r !== undefined) { $("n").onclick = () => { i++; show(); }; $("n").focus(); } };
+$("c").addEventListener("click", (e) => { const v = e.target.dataset?.v; if (v !== undefined) { got[i] = +v === Q[i][1]; show(1); } }); show();
+</script></body></html>
