@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../assets/examples.css">
 </head>
 <body class="docpage cardpage sec-tools">
 <!-- pk-topbar --><div class="topbar"><div class="container tb"><a class="brand" href="../../"><b>Prompt Keepers</b><span>Claude learning library</span></a><nav class="menu" aria-label="Site"><a href="../../" aria-current=page>Library</a><a href="../../guide/">Guide</a><a href="../../blog/">Blog</a><a href="../../notes/">Notes</a><a href="../../about/">About</a><button class="theme-btn tbtheme" type="button" aria-label="Switch to the dark theme"></button></nav></div></div><!-- /pk-topbar -->
@@ -25,18 +26,56 @@
  <p class="nmeta postmeta"> <a class="btn" href="https://github.com/pipecat-ai/pipecat" target="_blank" rel="noopener">Open</a></p>
 <!-- pk-card-actions --><div class="card-actions"><button class="card-act card-share-btn" type="button" aria-haspopup="dialog" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 14.5V3M7.8 7.2L12 3l4.2 4.2M8.5 10.5H6v10h12v-10h-2.5"/></svg><span>Share pane</span></button><button class="card-act card-star-btn" type="button" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.4l2.65 5.37 5.93.86-4.29 4.18 1.01 5.9L12 16.92l-5.3 2.79 1.01-5.9-4.29-4.18 5.93-.86z"/></svg><span>Star</span></button></div><!-- /pk-card-actions -->
 </div></header>
-<div class="cardhero container"><svg class="ch" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Pipecat (build AI voice agents, like a receptionist)"><style>.ch .o{fill:none;stroke:#1b1a19;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}.ch .f{fill:#1b1a19}
-.ch *{transform-box:fill-box}.ch .spin{transform-origin:center;animation:sp 9s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
-.ch .pulse{transform-origin:center;animation:pu 2.4s ease-in-out infinite}@keyframes pu{50%{transform:scale(1.18)}}
-.ch .bar{transform-origin:left;animation:ba 6s linear infinite}@keyframes ba{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.ch .typ1{animation:t1 5s steps(12) infinite}.ch .typ2{animation:t2 5s steps(8) infinite}.ch .caret{animation:ca 5s infinite}
-@keyframes t1{0%{width:0}30%,100%{width:120px}}@keyframes t2{0%,30%{width:0}55%,100%{width:80px}}@keyframes ca{0%,30%{transform:translateX(0)}55%,100%{transform:translateX(82px)}}
-.ch .hop{animation:ho 4s ease-in-out infinite}@keyframes ho{0%,15%{transform:translate(0,0)}33%,48%{transform:translate(58px,-40px)}66%,85%{transform:translate(116px,-80px)}100%{transform:translate(0,0)}}
-.ch .tick{stroke-dasharray:90;stroke-dashoffset:90;animation:tk 4.5s infinite}.ch .t2{animation-delay:.6s}.ch .t3{animation-delay:1.2s}@keyframes tk{15%,80%{stroke-dashoffset:0}95%,100%{stroke-dashoffset:90}}
-.ch .link{stroke-dasharray:380;animation:li 5s ease-in-out infinite}@keyframes li{0%{stroke-dashoffset:380}40%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:380}}
-.ch .n1,.ch .n2,.ch .n3{transform-origin:center;animation:pu 2.5s ease-in-out infinite}.ch .n2{animation-delay:.4s}.ch .n3{animation-delay:.8s}
-.ch .drift{animation:dr 12s ease-in-out infinite alternate}@keyframes dr{to{transform:translate(-40px,14px) rotate(-4deg)}}
-@media (prefers-reduced-motion:reduce){.ch *{animation:none!important}.ch .typ1{width:120px}.ch .typ2{width:80px}.ch .tick{stroke-dashoffset:0}}</style><rect width="1200" height="300" fill="var(--series)"/><g class="drift" opacity=".18"><rect x="760" y="30" width="300" height="200" rx="8" fill="#fff" transform="rotate(8 900 130)"/><rect x="820" y="80" width="300" height="200" rx="8" fill="#fff" transform="rotate(-6 970 180)"/></g><g transform="translate(940 50)"><g class="ic"><g class="spin"><circle cx="100" cy="100" r="42" class="o"/><path d="M100 40v-20M100 180v-20M40 100h-20M180 100h-20M58 58l-14-14M156 156l-14-14M58 142l-14 14M156 44l-14 14" class="o"/></g><circle cx="100" cy="100" r="14" class="f"/></g></g><text x="60" y="110" font-family="Cabin,system-ui,sans-serif" font-weight="700" font-size="22" letter-spacing="3" fill="#1b1a19">TOOLS</text><text x="60" y="180" font-family="Cabin Condensed,Cabin,system-ui,sans-serif" font-weight="700" font-size="56" fill="#1b1a19"></text></svg></div>
+<section class="exs container" aria-labelledby="useTitle">
+<h2 id="useTitle">What to use it for</h2>
+<p>Use it when you want to build something that listens, thinks and speaks: a phone helper, a guide, a talking toy.</p>
+<ul class="uses"><li><h3>A helper on the phone</h3><b>Yes, this is its main job</b><p>It answers, asks back and passes calls on.</p><a href="#vet-at-midnight">The vet’s phone at midnight</a></li><li><h3>Talking like a person</h3><b>Yes, with careful settings</b><p>Pauses and interruptions decide how it feels.</p><a href="#has-he-finished">Has the caller finished?</a><a href="#excuse-me">Excuse me!</a></li><li><h3>Choosing your own parts</h3><b>Yes</b><p>One tool hears, one thinks, one speaks.</p><a href="#ear-brain-mouth">Ear, brain, mouth</a></li><li><h3>Emergencies</h3><b>Only to call a person</b><p>Give people a way out at every moment.</p><a href="#vet-at-midnight">The vet’s phone at midnight</a></li><li><h3>Without code</h3><b>No</b><p>It is made for Python. Claude Code can help you.</p></li><li><h3>Without cost</h3><b>No</b><p>The code is free, but voices, AI and phone lines cost money.</p></li></ul>
+</section>
+<section class="exs container" aria-labelledby="exsTitle">
+<h2 id="exsTitle">See what it can do</h2>
+<p>Four small lessons about talking machines. You don’t need a microphone.</p>
+<section class="ex" id="has-he-finished" data-frame="../../assets/demos/pipecat/has-he-finished.html">
+<p class="exfor">Pauses</p>
+<h3>Has the caller finished?</h3>
+<p>Four people call a restaurant. How long should it wait before it answers?</p>
+<p class="ask"><b>What you could ask</b>Our callers are often old and speak slowly. Set the helper so that it doesn’t cut them off, and show me the price of that.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page. Pipecat doesn’t run in it, and the calls are invented.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="excuse-me" data-frame="../../assets/demos/pipecat/excuse-me.html">
+<p class="exfor">Interrupting</p>
+<h3>Excuse me!</h3>
+<p>A cinema helper talks and talks. Interrupt it, with and without good manners.</p>
+<p class="ask"><b>What you could ask</b>When a caller starts to speak, be quiet at once and listen. Then answer only the new question.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page. Pipecat doesn’t run in it, and the calls are invented. The words appear at the speed of a fast speaker.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="ear-brain-mouth" data-frame="../../assets/demos/pipecat/ear-brain-mouth.html">
+<p class="exfor">Speed</p>
+<h3>Ear, brain, mouth</h3>
+<p>Three steps lie between a question and an answer. See what happens when they work at the same time.</p>
+<p class="ask"><b>What you could ask</b>Measure how long each step takes: hearing, thinking, speaking. Which one should I make faster first?</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page. Pipecat doesn’t run in it, and the calls are invented. The times are examples. Real ones depend on the services you choose.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="vet-at-midnight" data-frame="../../assets/demos/pipecat/vet-at-midnight.html">
+<p class="exfor">Understanding</p>
+<h3>The vet’s phone at midnight</h3>
+<p>Five callers, from claws to chocolate. What does it write down, and when does it wake the vet?</p>
+<p class="ask"><b>What you could ask</b>Write the rules for our night phone. What may it answer alone, and when must a person take over?</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page. Pipecat doesn’t run in it, and the calls are invented. It is no advice for sick animals. Call a real vet.</p>
+<div class="exbar"></div>
+</section>
+</section>
+<section class="exs container" aria-labelledby="ideasTitle">
+<h2 id="ideasTitle">More ideas to try</h2>
+<p>Copy one, change the details, and see what you get.</p>
+<ul class="uses ideas"><li><h3>A museum that answers</h3><p class="idea">Let visitors ask a painting questions. It may only say what is in our own guide.</p></li><li><h3>Practice call</h3><p class="idea">Play a grumpy customer who wants a refund. Afterwards, tell me what I did well.</p></li><li><h3>The honest first line</h3><p class="idea">Write the first sentence of our phone helper. People must know at once that it is a machine.</p></li><li><h3>Quiz on the road</h3><p class="idea">A quiz for long drives, only by voice. Short questions, and time to think.</p></li><li><h3>Ten bad calls</h3><p class="idea">Invent ten difficult calls: noise, two people, a child, silence. What should it do in each?</p></li></ul>
+</section>
 <div class="doc container">
 <main class="post cardbody">
 
@@ -62,8 +101,9 @@ const sync=()=>{const d=de.dataset.theme==='dark';bs.forEach(b=>{b.setAttribute(
 bs.forEach(b=>b.addEventListener('click',()=>{const n=de.dataset.theme==='dark'?'light':'dark';de.dataset.theme=n;try{localStorage.setItem('pk-theme',n)}catch(_){}sync()}));
 new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:['data-theme']});sync()}
 </script>
+<script src="../../assets/examples.js"></script>
 <!-- pk-card-js -->
-<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/pipecat.md","kind":"tools","title":"Pipecat (build AI voice agents, like a receptionist)","sections":{"what it is":{"items":[],"todos":[],"prose":"A Python framework for real-time voice and multimodal AI agents, maintained by Daily and the community. It joins speech-to-text, an AI model and text-to-speech into one live conversation. BSD-2 license, ~17,800 stars."},"why it matters":{"items":[],"todos":[],"prose":"The video's idea: build an AI receptionist that answers calls for a business, and charge them for it. Pipecat supports Anthropic, so Claude can be the brain."},"watch out":{"items":[],"todos":[],"prose":"It's a developer framework, not a ready app. You still pay for the speech, AI and phone services it connects to."},"things to try":{"items":[],"todos":[{"done":false,"text":"Ask Claude Code to set up one of the pipecat-ai/pipecat-examples apps with Claude as the model and talk to it."}],"prose":""}},"link":"https://github.com/pipecat-ai/pipecat","creator":"","creator_url":"","format":"","added":"2026-12-16","status":"untried","label":"Open-source framework","level":"","cost":"","source":[{"title":"Start an AI service business with free GitHub repos (Pipecat, Firecrawl, OpenShorts, Uptime Kuma, Invoice Ninja)","link":"https://www.youtube.com/shorts/oTILvJBvtUk"},{"title":"I investigated 43 open-source GitHub repos that print $$$ (43 free repos, each with a service to sell)","link":"https://www.youtube.com/watch?v=Vp_4em-d7SE"}],"tags":["agents","business","open-source","python","voice"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/pipecat/"}</script>
+<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/pipecat.md","kind":"tools","title":"Pipecat (build AI voice agents, like a receptionist)","sections":{"what it is":{"items":[],"todos":[],"prose":"A Python framework for real-time voice and multimodal AI agents, maintained by Daily and the community. It joins speech-to-text, an AI model and text-to-speech into one live conversation. BSD-2 license, ~17,800 stars."},"what to use it for":{"items":["**A helper on the phone: yes, this is its main job.** It answers, asks back and passes calls on.","**Talking like a person: yes, with careful settings.** Pauses and interruptions decide how it feels.","**Choosing your own parts: yes.** One tool hears, one thinks, one speaks.","**Emergencies: only to call a person.** Give people a way out at every moment.","**Without code: no.** It is made for Python. Claude Code can help you.","**Without cost: no.** The code is free, but voices, AI and phone lines cost money.","See the live examples: [promptkeepers.com/tools/pipecat](https://promptkeepers.com/tools/pipecat/)"],"todos":[],"prose":"Use it when you want to build something that listens, thinks and speaks: a phone helper, a guide, a talking toy."},"why it matters":{"items":[],"todos":[],"prose":"The video's idea: build an AI receptionist that answers calls for a business, and charge them for it. Pipecat supports Anthropic, so Claude can be the brain."},"watch out":{"items":[],"todos":[],"prose":"It's a developer framework, not a ready app. You still pay for the speech, AI and phone services it connects to."},"things to try":{"items":[],"todos":[{"done":false,"text":"Ask Claude Code to set up one of the pipecat-ai/pipecat-examples apps with Claude as the model and talk to it."}],"prose":""}},"link":"https://github.com/pipecat-ai/pipecat","creator":"","creator_url":"","format":"","added":"2026-12-16","status":"untried","label":"Open-source framework","level":"","cost":"","source":[{"title":"Start an AI service business with free GitHub repos (Pipecat, Firecrawl, OpenShorts, Uptime Kuma, Invoice Ninja)","link":"https://www.youtube.com/shorts/oTILvJBvtUk"},{"title":"I investigated 43 open-source GitHub repos that print $$$ (43 free repos, each with a service to sell)","link":"https://www.youtube.com/watch?v=Vp_4em-d7SE"}],"tags":["agents","business","open-source","python","voice"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/pipecat/"}</script>
 <script src="../../assets/share.js"></script>
 <!-- /pk-card-js -->
 </body>

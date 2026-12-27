@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Cut, but don’t lose the needle</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Rampart+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:24px;background:#fefae0;color:#283618}h2{font:400 clamp(28px,4.8vw,44px)/1.15 "Rampart One",sans-serif;color:#bc6c25}.bar button{border-color:#283618;color:#283618}.bar button:hover{background:#efe8bb}.bar button[aria-pressed=true]{background:#283618;color:#fff}label{display:block;font-weight:700;margin-top:8px}input{width:100%;height:38px;accent-color:#bc6c25}.h{display:grid;grid-template-columns:repeat(40,minmax(0,1fr));gap:3px;margin-top:10px}.h i{height:24px;background:#dda15e;transition:opacity .25s}.h i.c{background:#606c38}.h i.r{background:#d00000}.h i.o{opacity:.13}#s{font-size:19px;min-height:4.6em;margin-top:12px}ul{list-style:none;padding:0;display:flex;gap:4px 18px;flex-wrap:wrap;margin-top:8px}li{margin:0!important}li::before{content:"";display:inline-block;width:13px;height:13px;background:var(--c);margin-right:6px}
+@media(max-width:600px){main{padding:18px 14px}.h{grid-template-columns:repeat(20,minmax(0,1fr))}.h i{height:19px}}
+</style></head><body><main><h2>200 lines of hay</h2><p>A long test report. One line says what broke. How would you make it shorter?</p><div class="bar" id="b" style="margin:12px 0"></div><label><span id="o"></span><input type="range" id="n" min="10" max="200" step="5" value="60"></label><div class="h" id="h" role="img" aria-label="200 lines, the kept ones are strong"></div><ul><li style="--c:#dda15e">all is fine</li><li style="--c:#606c38">a hint</li><li style="--c:#d00000">what broke</li></ul><p id="s" aria-live="polite"></p></main>
+<script>
+const $ = (i) => document.getElementById(i), N = 200, R = 133, H = [12, 47, 88, 129, 131, 132, 134, 135, 171], M = ["Keep the beginning", "Keep the end", "Keep every third or so", "Keep what is unusual"]; let k = 0; const kind = (i) => (i === R ? 2 : H.includes(i) ? 1 : 0), pick = (n) => { const a = [...Array(N).keys()]; if (k === 0) return new Set(a.slice(0, n)); if (k === 1) return new Set(a.slice(N - n)); if (k === 2) return new Set(Array.from({ length: n }, (_, i) => Math.floor(i * N / n))); return new Set(a.sort((x, y) => kind(y) - kind(x) || Math.abs(x - R) - Math.abs(y - R)).slice(0, n)); };
+$("h").innerHTML = Array.from({ length: N }, (_, i) => `<i class="${["", "c", "r"][kind(i)]}"></i>`).join(""); const show = () => { const n = +$("n").value, P = pick(n), hit = P.has(R), hn = H.filter((x) => P.has(x)).length; [...$("h").children].forEach((e, i) => e.classList.toggle("o", !P.has(i))); $("b").innerHTML = M.map((m, i) => `<button type="button" data-i="${i}" aria-pressed="${i === k}">${m}</button>`).join(""); $("o").textContent = `Keep ${n} of 200 lines`; $("s").textContent = hit ? `The red line is still there, with ${hn} of 9 hints. ${k === 3 ? n < 40 ? "Twenty lines tell the same story as two hundred." : "You could cut even more." : "This time you were lucky."}` : `The red line is gone. Claude would say “everything looks fine”. ${hn} of 9 hints are left. That is why the original should stay in a drawer, so it can be fetched.`; }; $("b").onclick = (e) => { if (e.target.dataset.i) { k = +e.target.dataset.i; show(); } }; $("n").oninput = show; show();
+</script></body></html>

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>May I use this?</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Paytone+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:0;background:#fff;color:#1f1235;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}.l{padding:24px;background:#ffb703}h2{font:400 clamp(27px,4.2vw,39px)/1.08 "Paytone One",sans-serif}.b{display:grid;gap:7px;margin-top:14px}.b button{border-color:#1f1235;color:#1f1235;text-align:left;padding:8px 14px;min-height:52px}.b button:hover{background:#ffc940}.b button[aria-pressed=true]{background:#1f1235;color:#fff}.r{padding:24px}ul{list-style:none;padding:0;margin-top:6px}ul li{margin:0!important;display:grid;grid-template-columns:86px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid #ddd6ea;font-size:18px;align-items:start}li b{padding:2px 8px;text-align:center;font-size:16px}.y b{background:#b7efc5;color:#0a3d1c}.n b{background:#ffc2c7;color:#5c0a12}.c b{background:#ffe8a1;color:#4a3500}.k{background:#f3effa;padding:14px;margin-top:12px;font-size:17px;min-height:92px;overflow-wrap:anywhere}
+@media(max-width:700px){main{grid-template-columns:minmax(0,1fr)}.l,.r{padding:18px 14px}}
+</style></head><body><main><div class="l"><h2>May I use this drum sound?</h2><p style="margin-top:6px">Look at the letters beside it.</p><div class="b" id="b"></div></div><div class="r"><ul id="u" aria-live="polite"></ul><p style="margin-top:12px"><b>What to write under your film</b></p><p class="k" id="k"></p></div></main>
+<script>
+const $ = (i) => document.getElementById(i), L = [["CC0", "A gift. Do what you like.", 0], ["CC BY 4.0", "Say who made it", 1], ["CC BY-SA 4.0", "Say who, and share the same way", 1], ["CC BY-NC 4.0", "Say who, and don’t earn money", 1], ["CC BY-ND 4.0", "Say who, and change nothing", 1]], Q = ["Use it in my holiday film", "Use it in an advert for my shop", "Make it slower and add rain", "Say nothing about the maker"], A = [["y", "y", "y", "y"], ["y", "y", "y", "n"], ["y", "y", "c", "n"], ["y", "n", "y", "n"], ["c", "c", "n", "n"]], N = { "2,2": "Yes, but you must share your new sound with the same letters.", "3,1": "An advert is for earning money.", "4,2": "You may share only the original.", "4,0": "Setting sound to moving pictures can count as a change. Ask the maker.", "4,1": "Setting sound to moving pictures can count as a change. Ask the maker.", "0,3": "You don’t have to. A thank-you is still nice.", "2,0": "Your film may have to carry the same letters. Look at the rules." }; A[2][0] = A[2][1] = "c"; N["2,1"] = N["2,0"]; let k = 1;
+const show = () => { $("b").innerHTML = L.map((l, i) => `<button type="button" data-i="${i}" aria-pressed="${i === k}"><b>${l[0]}</b><br>${l[1]}</button>`).join(""); $("u").innerHTML = Q.map((q, i) => `<li class="${A[k][i]}"><b>${{ y: "Yes", n: "No", c: "Careful" }[A[k][i]]}</b><span>${q}${N[`${k},${i}`] ? `<br><small>${N[`${k},${i}`]}</small>` : ""}</span></li>`).join(""); $("k").textContent = k ? `“Old barn drum” by Ida Example, licensed under ${L[k][0]}. https://creativecommons.org/licenses/${L[k][0].slice(3, -4).toLowerCase()}/4.0/${/ND/.test(L[k][0]) ? "" : " (made slower)"}` : "Nothing is needed. You could write: “Drum by Ida Example. Thank you!”"; }; $("b").onclick = (e) => { const b = e.target.closest("button"); if (b) { k = +b.dataset.i; show(); $("b").children[k].focus(); } }; show();
+</script></body></html>

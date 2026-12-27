@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The robot that says everything twice</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Silkscreen&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:24px;background:#80ffdb;color:#10002b}h2{font:400 clamp(22px,3.9vw,34px)/1.2 Silkscreen,monospace}.g{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.g label,.g b{display:block;font-weight:700}textarea,pre{width:100%;height:320px;margin:6px 0 0;border:0;background:#10002b;color:#b8f2e6;padding:12px;font:14px/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow:auto;overflow-wrap:anywhere;border-radius:0;resize:none}pre u{text-decoration:none;color:#ffd60a}pre em{font-style:normal;background:#ff4d6d;color:#1a0006}.m{height:26px;background:#fff;margin-top:14px}.m i{display:block;height:100%;background:#5a189a;transition:width .3s}#s{font-size:19px;min-height:3em;margin-top:10px}.bar button{border-color:#10002b;color:#10002b}.bar button:hover{background:#b2ffea}
+@media(max-width:600px){main{padding:18px 14px}.g{grid-template-columns:minmax(0,1fr)}textarea,pre{height:220px}}
+</style></head><body><main><h2>The vacuum robot writes a diary</h2><div class="g"><label>All of it (you can change it)<textarea id="a" spellcheck="false"></textarea></label><div><b>What Claude has to read</b><pre id="b" tabindex="0"></pre></div></div><div class="m" aria-hidden="true"><i id="i"></i></div><p id="s" aria-live="polite"></p><div class="bar"><button type="button" id="w">Add a week</button><button type="button" id="r">Start again</button></div></main>
+<script>
+const $ = (i) => document.getElementById(i), day = (d) => { const o = []; for (let i = 0; i < 7; i++) o.push(`${d} 09:0${i} rolling, battery ${98 - i * 3}%`); o.push(`${d} 09:08 rolling, battery 74%`, `${d} 09:09 dust box 41% full`); return o; }, base = () => [...day("Mon"), "Tue 09:00 rolling, battery 98%", "Tue 09:01 rolling, battery 95%", "Tue 09:02 WARNING: eaten a sock", "Tue 09:03 rolling, battery 88%", "Tue 09:04 rolling, battery 85%", ...day("Wed")].join("\n");
+// Lines that are the same apart from their numbers become one line with a count.
+const squeeze = (t) => { const L = t.split("\n").filter((x) => x.trim()), G = new Map(); for (const l of L) { const k = l.replace(/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun)\s*/i, "").replace(/\d+/g, "#"); if (!G.has(k)) G.set(k, []); G.get(k).push(l); } return [...G.values()]; }, esc = (s) => s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
+const show = () => { const t = $("a").value, G = squeeze(t), out = G.map((g) => (g.length < 3 ? g.join("\n") : `${g.length}× ${g[0]}\n   … ${g.at(-1)}`)); const plain = out.join("\n"); $("b").innerHTML = G.map((g, i) => { const w = /warn|error|fail/i.test(g[0]); return w ? `<em>${esc(out[i])}</em>` : g.length > 2 ? `<u>${g.length}×</u>${esc(out[i].slice(`${g.length}×`.length))}` : esc(out[i]); }).join("\n"); const p = t.length ? plain.length / t.length : 1; $("i").style.width = Math.min(1, p) * 100 + "%"; $("s").textContent = `${t.length.toLocaleString("en-US")} letters became ${plain.length.toLocaleString("en-US")}, ${Math.max(0, Math.round((1 - p) * 100))}% less. ${/sock/.test(plain) ? "The sock is still there, and it is the only news." : ""}`; }; $("w").onclick = () => { $("a").value += "\n" + ["Thu", "Fri", "Sat", "Sun", "Mon", "Tue", "Wed"].flatMap(day).join("\n"); show(); }; $("r").onclick = () => { $("a").value = base(); show(); }; $("a").oninput = show; $("a").value = base(); show();
+</script></body></html>

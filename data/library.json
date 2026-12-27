@@ -6590,6 +6590,19 @@
      "todos": [],
      "prose": "A compressor that sits between your agent and the model. It shrinks tool outputs, logs, JSON, files and old conversation before they reach Claude, and keeps the originals on your computer so Claude can fetch the full text if it needs it. For Claude Code: `uv tool install --python 3.13 \"headroom-ai[all]\"`, then `headroom wrap claude` (undo with `headroom unwrap claude`). Check it with `headroom doctor`; `headroom dashboard` shows live savings. Also works as `headroom proxy --port 8787`, as an MCP server, or as a Python/TypeScript library in your own app."
     },
+    "what to use it for": {
+     "items": [
+      "**Logs that repeat: yes, this is its main job.** A thousand equal lines become one.",
+      "**Big tables and lists: yes.** The headings are sent once, not a thousand times.",
+      "**Long chats: yes.** Old parts get shorter, and there is room again.",
+      "**Normal text: hardly.** A letter or a story is already short.",
+      "**When every letter counts: be careful.** Contracts and code that you change should stay whole.",
+      "**Secret data: read first how it works.** Everything that you send to Claude goes through it.",
+      "See the live examples: [promptkeepers.com/tools/headroom](https://promptkeepers.com/tools/headroom/)"
+     ],
+     "todos": [],
+     "prose": "Use it when Claude reads long reports, big tables or endless logs, and your limit is used up too soon."
+    },
     "why it matters": {
      "items": [],
      "todos": [],
@@ -8680,6 +8693,19 @@
      "todos": [],
      "prose": "A free search engine for openly licensed images and audio, run as an open-source project. Its API (api.openverse.org) lets Claude search sounds by word and license (for example CC0 only) and download them itself."
     },
+    "what to use it for": {
+     "items": [
+      "**Pictures for pages and posts: yes, this is its main job.** Search with simple words for what you would see.",
+      "**Sounds for films: yes.** Real recordings, often better than made ones.",
+      "**Work that earns money: only with the right letters.** Look at the licence of each single file.",
+      "**Changing a picture: usually yes.** Not if the letters say ND.",
+      "**Pictures of real people or brands: be careful.** A free photo doesn’t mean that the person said yes.",
+      "**Making new pictures: no.** It finds what people have already made.",
+      "See the live examples: [promptkeepers.com/tools/openverse](https://promptkeepers.com/tools/openverse/)"
+     ],
+     "todos": [],
+     "prose": "Use it when you need a picture or a sound that you may really use, and you don’t want to pay for it."
+    },
     "why it matters": {
      "items": [],
      "todos": [],
@@ -8789,6 +8815,19 @@
      "items": [],
      "todos": [],
      "prose": "A Python framework for real-time voice and multimodal AI agents, maintained by Daily and the community. It joins speech-to-text, an AI model and text-to-speech into one live conversation. BSD-2 license, ~17,800 stars."
+    },
+    "what to use it for": {
+     "items": [
+      "**A helper on the phone: yes, this is its main job.** It answers, asks back and passes calls on.",
+      "**Talking like a person: yes, with careful settings.** Pauses and interruptions decide how it feels.",
+      "**Choosing your own parts: yes.** One tool hears, one thinks, one speaks.",
+      "**Emergencies: only to call a person.** Give people a way out at every moment.",
+      "**Without code: no.** It is made for Python. Claude Code can help you.",
+      "**Without cost: no.** The code is free, but voices, AI and phone lines cost money.",
+      "See the live examples: [promptkeepers.com/tools/pipecat](https://promptkeepers.com/tools/pipecat/)"
+     ],
+     "todos": [],
+     "prose": "Use it when you want to build something that listens, thinks and speaks: a phone helper, a guide, a talking toy."
     },
     "why it matters": {
      "items": [],
