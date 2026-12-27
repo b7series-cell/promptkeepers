@@ -10865,6 +10865,19 @@
      "todos": [],
      "prose": "A free tool that turns a video tutorial, a playlist or a whole course into an Agent Skill that Claude can load later. It reads the captions or speech, looks at key frames and on-screen text, then writes a skill folder: a short `SKILL.md`, chapters, exercises, playbooks and a few checked screenshots, plus `sources.md` with timestamps for every claim. Long or mixed videos are split into several focused skills. It works with YouTube, Bilibili, other sites that yt-dlp supports, and local video or audio files. It has two modes: Install (from the README): `npx skills add Lum1104/video-to-skill --skill video-to-skill --global --agent claude-code --yes`, or ask Claude Code \"Install video-to-skill globally from https://github.com/Lum1104/video-to-skill and verify its private runtime.\" Start a new session after. For the MCP server: `claude mcp add video-to-skill -- video-to-skill mcp`."
     },
+    "what to use it for": {
+     "items": [
+      "**A video or a course: yes, this is its main job.** It keeps the steps, with the minute each one came from.",
+      "**Practising: yes.** The skill can hold exercises and check you.",
+      "**Being stuck in an app: yes.** It looks for one step in several videos and shows a small card.",
+      "**Your own recordings: yes.** It takes video and sound files from your computer too.",
+      "**Making a video: no.** It reads videos. It doesn’t make them.",
+      "**Other people’s paid courses: only with permission.** Use only what you have the right to copy and share.",
+      "See the live examples: [promptkeepers.com/tools/video-to-skill](https://promptkeepers.com/tools/video-to-skill/)"
+     ],
+     "todos": [],
+     "prose": "Use it when a video teaches you something and you want to use that lesson again later, with Claude next to you."
+    },
     "why it matters": {
      "items": [],
      "todos": [],
