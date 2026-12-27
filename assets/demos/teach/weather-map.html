@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Read a weather map by Sunday</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Fredoka:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:0}.m{background:#cfe6f5}.m svg{display:block;width:100%;height:clamp(150px,34vw,360px)}.g{padding:20px 24px 24px}.g h2{font:600 26px/1.15 Fredoka,sans-serif}#l{list-style:none;padding:0;margin-top:14px}#l li{margin:0;border-top:1px solid var(--line)}#l button{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;padding:12px 4px;cursor:pointer;align-items:center}#l button:hover{background:var(--soft)}#l button:focus-visible{outline:3px solid var(--blue)}#l i{width:26px;height:26px;border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700}#l [aria-pressed=true]{background:none;color:var(--muted)}#l [aria-pressed=true] i{background:var(--go);color:var(--bg);border-color:var(--go)}.off{opacity:.12}#v g{transition:opacity .4s}
+</style>
+</head>
+<body>
+<main><div class="m"><svg id="v" viewBox="0 0 900 330" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A weather map. Each part appears with the lesson that explains it."><path d="M0 330V230Q200 180 430 215T900 200V330z" fill="#b8d49a"/>
+<g fill="none" stroke="#3a5876" stroke-width="3"><ellipse cx="240" cy="130" rx="60" ry="44"/><ellipse cx="240" cy="130" rx="115" ry="84"/><ellipse cx="240" cy="130" rx="172" ry="122"/><ellipse cx="690" cy="150" rx="80" ry="56"/><ellipse cx="690" cy="150" rx="150" ry="108"/></g><g font-family="Fredoka" font-size="56" text-anchor="middle"><text x="240" y="150" fill="#c22f1d">L</text><text x="690" y="170" fill="#1c4fb8">H</text></g>
+<g stroke="#22334a" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M120 60q-50 60-20 130M88 172l12 20 18-14M360 220q60-50 40-120M386 116l14-18 16 16"/></g>
+<g><path d="M250 176Q340 210 380 316" fill="none" stroke="#1c4fb8" stroke-width="6"/><path d="M290 194l30-12-2 30zM333 228l34-4-14 28zM362 268l34 4-20 24z" fill="#1c4fb8"/></g><g><path d="M280 160Q400 150 500 210" fill="none" stroke="#c22f1d" stroke-width="6"/><path d="M330 154a18 18 0 0 1 36 0zM400 162a18 18 0 0 1 35 12z" fill="#c22f1d"/></g>
+<g stroke="#2a78b8" stroke-width="5" stroke-linecap="round"><path d="M400 236l-8 22M424 226l-8 22M448 240l-8 22M412 268l-8 22M440 276l-8 22M470 262l-8 22"/></g></svg></div>
+<div class="g"><h2 id="h" aria-live="polite"></h2><p class="muted">Select what you already know. The plan gets shorter, and the map shows what you can read.</p><ul id="l"></ul></div></main>
+<script>
+const $ = (i) => document.getElementById(i), L = [["The lines", "They join places with the same air pressure."], ["The letters L and H", "Low often brings clouds. High often brings sun."], ["Where the wind goes", "In the north of the world, it turns around L against the clock."], ["The blue line with teeth", "Cold air is coming. Short, strong rain, then a clear sky."], ["The red line with half circles", "Warm air is coming. Long, light rain."], ["Will it rain at our lake?", "You put it all together with a real map."]], K = new Set([1]);
+const show = () => { const n = L.length - K.size; $("h").textContent = n ? `${n} ${n === 1 ? "lesson" : "lessons"} of 10 minutes, and you can read it by ${["", "tonight", "tomorrow", "Thursday", "Friday", "Saturday", "Sunday"][n]}.` : "You can read the whole map."; $("l").innerHTML = L.map(([a, b], i) => `<li><button type="button" data-i="${i}" aria-pressed="${K.has(i)}"><i>${K.has(i) ? "✓" : i + 1}</i><span><b>${a}</b><br>${b}</span><span>${K.has(i) ? "known" : "10 min"}</span></button></li>`).join(""); [...$("v").querySelectorAll(":scope>g")].forEach((g, i) => g.setAttribute("class", K.has(i) ? "" : "off")); };
+$("l").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; const i = +b.dataset.i; K.has(i) ? K.delete(i) : K.add(i); show(); $("l").querySelector(`[data-i="${i}"]`).focus(); }; show();
+</script>
+</body>
+</html>

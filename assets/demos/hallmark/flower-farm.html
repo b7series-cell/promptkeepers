@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>One farm, three materials</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Rubik+Mono+One&family=Rubik:wght@400;600&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Special+Elite&family=Caveat+Brush&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:0}.bar{padding:16px 20px;margin:0}.p{height:540px;position:relative;overflow:hidden}.p svg{position:absolute;inset:0;width:100%;height:100%}.p .t{position:absolute;z-index:1}.p .b{display:inline-block;padding:12px 18px;margin-top:16px;font-weight:600}#s{padding:16px 22px 22px;min-height:5em}
+.k0{background:#f6e7c1;color:#3a2a12;font-family:"Special Elite",monospace}.k0 .t{left:28px;top:30px;width:min(54%,440px)}.k0 h2{font:400 clamp(30px,4.8vw,54px)/1.05 "Special Elite",monospace}.k0 .b{border:2px dashed #3a2a12}.k0 p{margin-top:14px}
+.k1{background:#ff4f2e;color:#1a0b3d;font-family:Rubik,sans-serif}.k1 .t{left:24px;right:24px;top:26px}.k1 h2{font:400 clamp(38px,9.2vw,108px)/.92 "Rubik Mono One",sans-serif;letter-spacing:-.05em}.k1 .u{position:absolute;z-index:1;left:24px;bottom:26px;max-width:250px;font-size:18px;font-weight:600}.k1 .b{background:#1a0b3d;color:#fff}
+.k2{background:#101c18;color:#eef4e6;font-family:Rubik,sans-serif}.k2 .t{right:32px;bottom:34px;width:min(56%,430px)}.k2 h2{font:500 clamp(36px,5.6vw,66px)/.98 "Cormorant Garamond",serif}.k2 .b{background:#eef4e6;color:#101c18}.k2 p{margin-top:12px}
+@media(max-width:560px){.k0 .t{width:86%}.k0 svg{top:40%;height:60%}.k1 svg{height:46%;top:22%}.k1 .u{bottom:16px}.k2 svg{height:54%}.k2 .t{bottom:24px}.k2 .t{width:auto;left:24px;right:24px}}
+</style>
+</head>
+<body>
+<main><div class="bar" id="k"></div><div id="o"></div><p id="s" aria-live="polite"></p></main>
+<script>
+const petals = (n, r, w, l, c) => Array.from({ length: n }, (_, i) => `<ellipse cy="${-r}" rx="${w}" ry="${l}" fill="${c}" transform="rotate(${i * 360 / n})"/>`).join("");
+const A = `<svg viewBox="0 0 900 540" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><g transform="translate(690 270) rotate(7)"><rect x="-150" y="-225" width="300" height="450" fill="#fffaf0"/><path d="M-150-225h300v90h-300z" fill="#2f6b4a"/><text y="-168" font-family="Special Elite" font-size="34" fill="#fffaf0" text-anchor="middle">Dahlia No. 7</text><path d="M0 190C-8 110 10 60 0 20M-2 130q-60-10-70-50 60-4 70 50zM2 110q56-14 62-54-56 0-62 54z" fill="#4c8a5c" stroke="#4c8a5c" stroke-width="7"/><g transform="translate(0 -20)">${petals(14, 56, 15, 38, "#b8324a")}${petals(12, 34, 12, 28, "#d95a6c")}${petals(8, 15, 8, 16, "#f0a0a8")}</g><path d="M-150 205h300" stroke="#3a2a12" stroke-width="2" stroke-dasharray="6 6"/></g></svg>`;
+const B = `<svg viewBox="0 0 900 540" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">${[[700, 350, 1.5, "#ffc400"], [470, 450, .8, "#ffd9e6"]].map(([x, y, s, c]) => `<g transform="translate(${x} ${y}) scale(${s})">${petals(8, 78, 38, 62, c)}<circle r="46" fill="#1a0b3d"/><circle r="20" fill="#ff4f2e"/></g>`).join("")}</svg>`;
+const C = `<svg viewBox="0 0 900 540" preserveAspectRatio="xMinYMid slice" aria-hidden="true"><g fill="none" stroke-width="2">${[[210, 210, 1.5], [400, 90, .7], [90, 440, .8]].map(([x, y, s]) => `<g transform="translate(${x} ${y}) scale(${s})">${Array.from({ length: 30 }, (_, i) => `<path d="M0 0Q${34} ${-62} 0 ${-124}T0 0" stroke="${["#f0c8d8", "#d88aa8", "#8fb89a"][i % 3]}" transform="rotate(${i * 12})"/>`).join("")}<circle r="13" fill="#f0d68a" stroke="none"/></g>`).join("")}</g></svg>`;
+const K = [["Seed packet", "k0", A, "<h2>Cut your own, Saturday from 7</h2><p>40 kinds of dahlias. Bring a bucket. One full bucket costs $12.</p><span class='b'>How to find the field</span>", "", "Paper, stamps and a typewriter. It feels like the shed of the farm."], ["Market poster", "k1", B, "<h2>Fill a bucket</h2>", "<div class='u'>Saturday from 7. One bucket, $12. Bring your own scissors.<br><span class='b'>How to find the field</span></div>", "Big, loud and cheerful. You can read it from across the street."], ["Field at night", "k2", C, "<h2>They open at sunrise. So do we.</h2><p>Cut your own dahlias on Saturday from 7. One full bucket costs $12.</p><span class='b'>How to find the field</span>", "", "Dark and quiet, with thin lines. Good if you also sell flowers for weddings."]];
+const $ = (i) => document.getElementById(i), pick = (i) => { const k = K[i]; $("o").innerHTML = `<div class="p ${k[1]}">${k[2]}<div class="t">${k[3]}</div>${k[4]}</div>`; $("s").textContent = k[5]; [...$("k").children].forEach((b, j) => b.setAttribute("aria-pressed", String(i === j))); };
+K.forEach(([n], i) => { const b = document.createElement("button"); b.type = "button"; b.textContent = n; b.onclick = () => pick(i); $("k").append(b); }); pick(1);
+</script>
+</body>
+</html>

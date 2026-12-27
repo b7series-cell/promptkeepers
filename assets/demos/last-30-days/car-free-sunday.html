@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>What people say about the car-free Sunday</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Newsreader:opsz,wght@6..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}.l{padding:26px 24px}.l h2{font:600 clamp(26px,3.6vw,36px)/1.12 Newsreader,serif;margin-bottom:14px}.l button{all:unset;cursor:pointer;display:block;box-sizing:border-box;width:100%;padding:12px 14px;font-size:18px;line-height:1.45;border-top:1px solid var(--line)}.l button:hover{background:var(--soft)}.l button[aria-pressed=true]{background:#ffe27a;color:#1b1a19}.l button:focus-visible{outline:3px solid var(--blue)}.l sup{font-weight:700}
+.r{background:var(--soft);padding:22px 20px}.q{background:var(--bg);padding:12px 14px;margin-top:10px;border-left:6px solid var(--k);transition:opacity .25s}.q.o{opacity:.25}.q small{display:flex;justify-content:space-between;gap:8px}
+@media(max-width:720px){main{grid-template-columns:minmax(0,1fr)}}@media(prefers-reduced-motion:reduce){.q{transition:none}}
+</style>
+</head>
+<body>
+<main><div class="l"><h2>Car-free Sunday: most people like it, but not on the hill</h2><div id="b"></div><p class="muted" style="margin-top:14px">Select a sentence to see where it comes from.</p></div><div class="r"><b id="n" aria-live="polite"></b><div id="p"></div></div></main>
+<script>
+const $ = (i) => document.getElementById(i), C = { Reddit: "#e4572e", YouTube: "#c22f4f", X: "#4a5568", TikTok: "#0f9d94" };
+const Q = [["Reddit", "I heard birds on Main Street. Birds!", "412 votes", 6], ["TikTok", "My kids learned to ride a bike in the middle of the road.", "8,300 likes", 11], ["Reddit", "Nice for you. My mother lives on the hill and needs her car.", "287 votes", 5], ["X", "The shuttle bus came once an hour. That isn’t a bus, that is a rumor.", "190 likes", 4], ["YouTube", "I sold more ice cream in one day than in all of April.", "95 likes", 9], ["X", "Two of my regulars couldn’t park and went home.", "61 likes", 9]];
+const B = [["Many people enjoyed the quiet and the space for children.", [0, 1]], ["People on the hill felt forgotten. They want a better bus, not the end of the idea.", [2, 3]], ["Shops don’t agree. Food places did well, and others lost customers.", [4, 5]], ["Nobody talked about the air. The city’s main reason didn’t reach people.", []]]; let s = -1;
+const show = () => { const on = s < 0 ? Q.map((_, i) => i) : B[s][1]; $("b").innerHTML = B.map(([t, q], i) => `<button type="button" data-i="${i}" aria-pressed="${i === s}">${t} <sup>${q.map((x) => x + 1).join(", ")}</sup></button>`).join(""); $("n").textContent = s < 0 ? "Six of the posts it read" : on.length ? `${on.length} posts behind this sentence` : "No posts. It says what is missing, too."; $("p").innerHTML = Q.map(([w, t, v, d], i) => `<div class="q ${on.includes(i) ? "" : "o"}" style="--k:${C[w]}"><b>${i + 1}.</b> ${t}<small><span>${w}, ${v}</span><span>${d} days ago</span></small></div>`).join(""); };
+$("b").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; s = s === +b.dataset.i ? -1 : +b.dataset.i; const i = b.dataset.i; show(); $("b").querySelector(`[data-i="${i}"]`).focus({ preventScroll: true }); }; show();
+</script>
+</body>
+</html>

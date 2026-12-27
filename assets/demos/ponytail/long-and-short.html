@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Long and short, same result</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+textarea,.in{font:16px/1.4 Cabin,sans-serif;width:100%;box-sizing:border-box;padding:10px;border:1px solid var(--ink);border-radius:4px;background:var(--bg);color:var(--ink)}.two{margin-top:18px}.c>div{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;gap:8px}.c b{font:700 22px "Cabin Condensed",sans-serif}.c pre{min-height:0}.o{margin-top:10px;padding:12px 14px;border:2px solid var(--line);min-height:50px}#s{margin-top:16px;font-weight:700}
+</style>
+</head>
+<body>
+<main><div class="bar" id="k"></div><label><b id="q"></b><textarea class="in" id="t" rows="2" style="margin-top:6px"></textarea></label><div class="two"><div class="c"><div><b>Long</b><span id="n1"></span></div><pre id="a"></pre><div class="o" id="oa"></div></div><div class="c"><div><b>Short</b><span id="n2"></span></div><pre id="b"></pre><div class="o" id="ob"></div></div></div><p id="s" aria-live="polite"></p></main>
+<script>
+const $ = (i) => document.getElementById(i), list = (t) => t.split(",").map((x) => x.trim()).filter(Boolean);
+const K = [["No doubles", "Guests, with commas", "Ana, Ben, Ana, Chloe, Ben, Dev", function (names) {
+  const result = [];
+  for (let i = 0; i < names.length; i++) {
+    let found = false;
+    for (let j = 0; j < result.length; j++) {
+      if (result[j] === names[i]) {
+        found = true;
+      }
+    }
+    if (!found) {
+      result.push(names[i]);
+    }
+  }
+  return result;
+}, (names) => [...new Set(names)], (r) => r.join(", ")],
+["Most votes first", "Pizza votes, with commas", "Olives 4, Mushrooms 9, Ham 12, Corn 7", function (votes) {
+  const copy = votes.slice();
+  let swapped = true;
+  while (swapped) {
+    swapped = false;
+    for (let i = 0; i < copy.length - 1; i++) {
+      const a = Number(copy[i].split(" ").pop());
+      const b = Number(copy[i + 1].split(" ").pop());
+      if (a < b) {
+        const keep = copy[i];
+        copy[i] = copy[i + 1];
+        copy[i + 1] = keep;
+        swapped = true;
+      }
+    }
+  }
+  return copy;
+}, (votes) => votes.toSorted((a, b) => b.split(" ").pop() - a.split(" ").pop()), (r) => r.join(", ")],
+["A price people can read", "A number", "1234567.5", function (list) {
+  const parts = Number(list[0]).toFixed(2).split(".");
+  let text = "";
+  let count = 0;
+  for (let i = parts[0].length - 1; i >= 0; i--) {
+    text = parts[0][i] + text;
+    count++;
+    if (count % 3 === 0 && i > 0) {
+      text = "," + text;
+    }
+  }
+  return "$" + text + "." + parts[1];
+}, (list) => Number(list[0]).toLocaleString("en-US", { style: "currency", currency: "USD" }), String]]; let i = 1;
+const src = (f) => f.toString(), run = () => { const v = list($("t").value), go = (f) => { try { return K[i][5](f(v.slice())); } catch { return "It stopped with an error"; } }, a = go(K[i][3]), b = go(K[i][4]); $("oa").textContent = a; $("ob").textContent = b; $("s").textContent = a === b ? "Both give the same answer. Change the text above and test it." : "They don’t agree here. This is why it writes a small test."; };
+const pick = (n) => { i = n; $("q").textContent = K[i][1]; $("t").value = K[i][2]; for (const [p, c, f] of [["a", "n1", K[i][3]], ["b", "n2", K[i][4]]]) { $(p).textContent = src(f); const l = src(f).split("\n").length; $(c).textContent = l + (l === 1 ? " line" : " lines"); } [...$("k").children].forEach((b, j) => b.setAttribute("aria-pressed", String(i === j))); run(); };
+K.forEach(([n], j) => { const b = document.createElement("button"); b.type = "button"; b.textContent = n; b.onclick = () => pick(j); $("k").append(b); }); $("t").oninput = run; pick(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Nine posts, three stories</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Archivo:wght@500;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:0;background:#23264d;color:#fff}.h{padding:24px 24px 0;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}.h h2{font:800 clamp(24px,3.4vw,34px)/1.1 Archivo,sans-serif}.h button{border-color:#fff}.h button:hover{background:#3a3e74}#b{position:relative;height:480px;margin:18px 24px 0}.p{position:absolute;width:31.5%;height:138px;padding:12px;box-sizing:border-box;color:#1a1c38;background:var(--k);font:500 16px/1.3 Archivo,sans-serif;transition:left .6s,top .6s,transform .6s;overflow:hidden}.p small{display:block;color:#1a1c38;font-weight:800;margin-bottom:4px}#s{padding:0 24px 26px;font-size:18px;min-height:5em}
+@media(max-width:620px){#b{height:760px}.p{width:48.5%;height:140px;font-size:15px;line-height:1.25}}@media(prefers-reduced-motion:reduce){.p{transition:none}}
+</style>
+</head>
+<body>
+<main><div class="h"><h2 id="t"></h2><button type="button" id="g"></button></div><div id="b"></div><p id="s" aria-live="polite"></p></main>
+<script>
+const $ = (i) => document.getElementById(i), K = ["#ffcf5a", "#8fe0c8", "#ffa9b8"], N = ["The zoo has a baby otter, and it needs a name", "The new ticket app doesn’t work on old phones", "The night tour is sold out until June"];
+const P = [[0, "Reddit", "Baby otter!!! Name ideas here"], [1, "X", "The zoo app crashed at the gate again"], [2, "TikTok", "POV: a lion roars in the dark"], [0, "YouTube", "Feeding the baby otter (4K)"], [1, "Reddit", "Any way to buy zoo tickets on paper?"], [0, "TikTok", "This otter holds its own tail"], [2, "Reddit", "Night tour is full. Is there a list?"], [1, "YouTube", "How to fix the zoo app"], [0, "X", "Vote for “Pickle”. You know I’m right."]]; let on = false;
+$("b").innerHTML = P.map(([k, w, t]) => `<div class="p" style="--k:${K[k]}"><small>${w}</small><span>${t}</span></div>`).join("");
+const show = () => { const small = innerWidth <= 620, c = small ? 2 : 3; $("b").style.height = on && !small ? "300px" : ""; const seen = [0, 0, 0]; [...$("b").children].forEach((e, i) => { const k = P[i][0], j = seen[k]++; if (on) { e.style.left = small ? `${j * 5}%` : `${k * 34.2 + j * .9}%`; e.style.top = small ? `${k * 205 + j * 14}px` : `${70 + j * 22}px`; e.style.zIndex = 9 - j; e.style.transform = `rotate(${j ? (j % 2 ? 2 : -2) : 0}deg)`; if (small) e.style.width = "78%"; } else { e.style.left = `${(i % c) * (100 / c + .6)}%`; e.style.top = `${Math.floor(i / c) * 152}px`; e.style.zIndex = 1; e.style.transform = ""; e.style.width = ""; } e.querySelector("span").textContent = on && !j ? N[k] : P[i][2]; e.querySelector("small").textContent = on && !j ? `${P.filter((p) => p[0] === k).length} posts` : P[i][1]; }); $("t").textContent = on ? "Three stories" : "Nine posts about the zoo"; $("g").textContent = on ? "Spread them out" : "Put them together"; $("s").textContent = on ? "Now you see what people really talk about. The otter is on four different sites, so it comes first." : "Every site shows its own piece. It looks like nine different things."; };
+$("g").onclick = () => { on = !on; show(); }; addEventListener("resize", show); show();
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Six questions before any code</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}.l{padding:24px;background:var(--soft)}.l .k{display:grid;gap:8px;margin-top:14px}.l button{text-align:left;padding:10px 14px;background:var(--bg)}.l button[aria-pressed=true]{background:var(--ink)}.r{padding:24px}.r ol{list-style:none;padding:0}.r li{margin:0;padding:11px 14px;display:flex;justify-content:space-between;gap:12px;border-left:8px solid var(--line);opacity:.35;transition:opacity .25s,background .25s}.r li.no{opacity:1;border-color:#b9b3a6}.r li.yes{opacity:1;border-color:#2f9e6b;background:var(--go-soft);font-weight:700}#a{margin-top:18px;min-height:6.5em;font-size:18px}
+@media(max-width:680px){main{grid-template-columns:minmax(0,1fr)}}@media(prefers-reduced-motion:reduce){.r li{transition:none}}
+</style>
+</head>
+<body>
+<main><div class="l"><h2>You ask for</h2><div class="k" id="k"></div></div><div class="r"><ol id="o"></ol><div id="a" aria-live="polite"></div></div></main>
+<script>
+const $ = (i) => document.getElementById(i), Q = ["Do we need it at all?", "Is it already in the project?", "Can the browser do it?", "Can something installed do it?", "Is one line enough?", "Write the smallest version"];
+const K = [["A button that scrolls to the top", 0, "The page is two screens long. Nobody needs the button. Lines written: 0."], ["Show prices with two decimals", 1, "The invoice page has a function for that. Use it. Lines written: 1."], ["A pop-up that asks “Are you sure?”", 2, "The browser has a dialog element. It handles the keyboard, too. Lines written: 6."], ["Send a mail when an order comes in", 3, "The shop already uses a mail library for passwords. Lines written: 4."], ["Remove double names from a list", 4, "[...new Set(names)] and it is done. Lines written: 1."], ["Seats in a cinema, no single seat left empty", 5, "No shortcut here. It writes 24 lines and one small test, because this rule is easy to get wrong."]]; let t = 0;
+const pick = (i) => { clearTimeout(t); [...$("k").children].forEach((b, j) => b.setAttribute("aria-pressed", String(i === j))); const li = [...$("o").children]; li.forEach((e) => { e.className = ""; e.lastChild.textContent = ""; }); $("a").textContent = ""; let q = 0; const go = () => { const end = q === K[i][1]; li[q].className = end ? "yes" : "no"; li[q].lastChild.textContent = q === 5 ? "stop" : q === 0 ? (end ? "no, stop" : "yes") : end ? "yes, stop" : "no"; if (end) { $("a").textContent = K[i][2]; return; } q++; matchMedia("(prefers-reduced-motion:reduce)").matches ? go() : (t = setTimeout(go, 380)); }; go(); };
+$("o").innerHTML = Q.map((q) => `<li><span>${q}</span><span></span></li>`).join(""); K.forEach(([n], i) => { const b = document.createElement("button"); b.type = "button"; b.textContent = n; b.onclick = () => pick(i); $("k").append(b); }); pick(2);
+</script>
+</body>
+</html>

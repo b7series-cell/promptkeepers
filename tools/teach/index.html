@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../assets/examples.css">
 </head>
 <body class="docpage cardpage sec-tools">
 <!-- pk-topbar --><div class="topbar"><div class="container tb"><a class="brand" href="../../"><b>Prompt Keepers</b><span>Claude learning library</span></a><nav class="menu" aria-label="Site"><a href="../../" aria-current=page>Library</a><a href="../../guide/">Guide</a><a href="../../blog/">Blog</a><a href="../../notes/">Notes</a><a href="../../about/">About</a><button class="theme-btn tbtheme" type="button" aria-label="Switch to the dark theme"></button></nav></div></div><!-- /pk-topbar -->
@@ -25,18 +26,56 @@
  <p class="nmeta postmeta"> <a class="btn" href="https://github.com/mattpocock/skills/tree/main/skills/productivity/teach" target="_blank" rel="noopener">Open</a></p>
 <!-- pk-card-actions --><div class="card-actions"><button class="card-act card-share-btn" type="button" aria-haspopup="dialog" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 14.5V3M7.8 7.2L12 3l4.2 4.2M8.5 10.5H6v10h12v-10h-2.5"/></svg><span>Share pane</span></button><button class="card-act card-star-btn" type="button" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.4l2.65 5.37 5.93.86-4.29 4.18 1.01 5.9L12 16.92l-5.3 2.79 1.01-5.9-4.29-4.18 5.93-.86z"/></svg><span>Star</span></button></div><!-- /pk-card-actions -->
 </div></header>
-<div class="cardhero container"><svg class="ch" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Teach skill"><style>.ch .o{fill:none;stroke:#1b1a19;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}.ch .f{fill:#1b1a19}
-.ch *{transform-box:fill-box}.ch .spin{transform-origin:center;animation:sp 9s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
-.ch .pulse{transform-origin:center;animation:pu 2.4s ease-in-out infinite}@keyframes pu{50%{transform:scale(1.18)}}
-.ch .bar{transform-origin:left;animation:ba 6s linear infinite}@keyframes ba{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.ch .typ1{animation:t1 5s steps(12) infinite}.ch .typ2{animation:t2 5s steps(8) infinite}.ch .caret{animation:ca 5s infinite}
-@keyframes t1{0%{width:0}30%,100%{width:120px}}@keyframes t2{0%,30%{width:0}55%,100%{width:80px}}@keyframes ca{0%,30%{transform:translateX(0)}55%,100%{transform:translateX(82px)}}
-.ch .hop{animation:ho 4s ease-in-out infinite}@keyframes ho{0%,15%{transform:translate(0,0)}33%,48%{transform:translate(58px,-40px)}66%,85%{transform:translate(116px,-80px)}100%{transform:translate(0,0)}}
-.ch .tick{stroke-dasharray:90;stroke-dashoffset:90;animation:tk 4.5s infinite}.ch .t2{animation-delay:.6s}.ch .t3{animation-delay:1.2s}@keyframes tk{15%,80%{stroke-dashoffset:0}95%,100%{stroke-dashoffset:90}}
-.ch .link{stroke-dasharray:380;animation:li 5s ease-in-out infinite}@keyframes li{0%{stroke-dashoffset:380}40%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:380}}
-.ch .n1,.ch .n2,.ch .n3{transform-origin:center;animation:pu 2.5s ease-in-out infinite}.ch .n2{animation-delay:.4s}.ch .n3{animation-delay:.8s}
-.ch .drift{animation:dr 12s ease-in-out infinite alternate}@keyframes dr{to{transform:translate(-40px,14px) rotate(-4deg)}}
-@media (prefers-reduced-motion:reduce){.ch *{animation:none!important}.ch .typ1{width:120px}.ch .typ2{width:80px}.ch .tick{stroke-dashoffset:0}}</style><rect width="1200" height="300" fill="var(--series)"/><g class="drift" opacity=".18"><rect x="760" y="30" width="300" height="200" rx="8" fill="#fff" transform="rotate(8 900 130)"/><rect x="820" y="80" width="300" height="200" rx="8" fill="#fff" transform="rotate(-6 970 180)"/></g><g transform="translate(940 50)"><g class="ic"><g class="spin"><circle cx="100" cy="100" r="42" class="o"/><path d="M100 40v-20M100 180v-20M40 100h-20M180 100h-20M58 58l-14-14M156 156l-14-14M58 142l-14 14M156 44l-14 14" class="o"/></g><circle cx="100" cy="100" r="14" class="f"/></g></g><text x="60" y="110" font-family="Cabin,system-ui,sans-serif" font-weight="700" font-size="22" letter-spacing="3" fill="#1b1a19">TOOLS</text><text x="60" y="180" font-family="Cabin Condensed,Cabin,system-ui,sans-serif" font-weight="700" font-size="56" fill="#1b1a19">Teach skill</text></svg></div>
+<section class="exs container" aria-labelledby="useTitle">
+<h2 id="useTitle">What to use it for</h2>
+<p>Use it when you want to learn something over many days, and not only read one answer.</p>
+<ul class="uses"><li><h3>Learning a skill</h3><b>Yes, this is its main job</b><p>Small lessons, one after the other, with something to do in each one.</p><a href="#first-chord">Your first piano chord</a><a href="#weather-map">Read a weather map by Sunday</a></li><li><h3>Languages</h3><b>Yes</b><p>It can bring back the words that you forgot.</p><a href="#words-come-back">The words you forget come back sooner</a></li><li><h3>Cheat sheets</h3><b>Yes</b><p>One page to print or keep on your phone.</p><a href="#bread-sheet">Cheat sheet: bread by numbers</a></li><li><h3>Training new people</h3><b>Yes</b><p>Give it your own rules and documents, and let it teach them.</p><a href="#weather-map">Read a weather map by Sunday</a></li><li><h3>A quick answer</h3><b>No</b><p>Just ask Claude. A lesson takes longer.</p></li><li><h3>School grades</h3><b>No</b><p>It helps you to learn, but nobody checks what it says. Compare it with your book.</p></li></ul>
+</section>
+<section class="exs container" aria-labelledby="exsTitle">
+<h2 id="exsTitle">See what it can do</h2>
+<p>Four small lessons that you can try: music, baking, a language and the weather.</p>
+<section class="ex" id="first-chord" data-frame="../../assets/demos/teach/first-chord.html">
+<p class="exfor">Music</p>
+<h3>Your first piano chord</h3>
+<p>Four steps and a small piano with sound. In the last step, the yellow keys are gone.</p>
+<p class="ask"><b>What you could ask</b>Teach me to play my first song on the piano. I have never played. One small step each evening, and check me at the end.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this lesson with its own code. We didn’t run the skill, so its own lessons look different.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="weather-map" data-frame="../../assets/demos/teach/weather-map.html">
+<p class="exfor">Planning</p>
+<h3>Read a weather map by Sunday</h3>
+<p>Select what you know, and the plan gets shorter. The map shows what you can read already.</p>
+<p class="ask"><b>What you could ask</b>I want to read a weather map before we sail on Sunday. First ask what I know, then plan only the lessons that I need.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this lesson with its own code. We didn’t run the skill, so its own lessons look different. The map is drawn and shows no real day.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="words-come-back" data-frame="../../assets/demos/teach/words-come-back.html">
+<p class="exfor">Languages</p>
+<h3>The words you forget come back sooner</h3>
+<p>Eight Italian words. What you know waits for a week. What you forgot is back tomorrow.</p>
+<p class="ask"><b>What you could ask</b>Teach me 40 Italian words for a restaurant. Remember which ones I forget, and ask me those again first.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this lesson with its own code. We didn’t run the skill, so its own lessons look different. It starts again when you reload the page. The real skill keeps your progress in files.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="bread-sheet" data-frame="../../assets/demos/teach/bread-sheet.html">
+<p class="exfor">Baking</p>
+<h3>Cheat sheet: bread by numbers</h3>
+<p>One rule on one page. Change the flour and the water, and see what bread you get.</p>
+<p class="ask"><b>What you could ask</b>Make a cheat sheet about baker’s percentages for my kitchen wall. One page, big numbers, and what more water does.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this lesson with its own code. We didn’t run the skill, so its own lessons look different. The amounts are common ones for bread with dry yeast. Your flour may need a little more or less water.</p>
+<div class="exbar"></div>
+</section>
+</section>
+<section class="exs container" aria-labelledby="ideasTitle">
+<h2 id="ideasTitle">More ideas to try</h2>
+<p>Copy one, change the details, and see what you get.</p>
+<ul class="uses ideas"><li><h3>Fix my bike</h3><p class="idea">Teach me to repair a flat tire. I have the bike in front of me, so give me one step at a time.</p></li><li><h3>My daughter’s test</h3><p class="idea">She has a test about volcanoes on Friday. Plan three short evenings, and end each one with five questions.</p></li><li><h3>First day at the café</h3><p class="idea">Make a lesson from our own rules for a new person: the coffee machine, the money and closing time.</p></li><li><h3>Where did we stop?</h3><p class="idea">Look at my last lessons. Tell me what I am still weak at, and start there.</p></li><li><h3>Explain it back</h3><p class="idea">I will explain it to you now. Tell me where I am wrong, but don’t give me the answer at once.</p></li></ul>
+</section>
 <div class="doc container">
 <main class="post cardbody">
 
@@ -62,8 +101,9 @@ const sync=()=>{const d=de.dataset.theme==='dark';bs.forEach(b=>{b.setAttribute(
 bs.forEach(b=>b.addEventListener('click',()=>{const n=de.dataset.theme==='dark'?'light':'dark';de.dataset.theme=n;try{localStorage.setItem('pk-theme',n)}catch(_){}sync()}));
 new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:['data-theme']});sync()}
 </script>
+<script src="../../assets/examples.js"></script>
 <!-- pk-card-js -->
-<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/teach.md","kind":"tools","title":"Teach skill","sections":{"what it is":{"items":[],"todos":[],"prose":"Claude becomes a personal tutor: writes lessons and cheat sheets and remembers where you left off."},"why it matters":{"items":[],"todos":[],"prose":"Fits this project directly: learning Claude with progress tracking."},"watch out":{"items":[],"todos":[],"prose":"Not built into Claude, and the video doesn't say where to get it. The link goes to Matt Pocock's version, which does the same job, but we can't confirm it's the one in the video. It comes with his skill pack (own card: Matt Pocock's skills)."},"things to try":{"items":[],"todos":[{"done":false,"text":"Read the instructions at the link, then run `/teach` in an empty folder on one Claude topic."}],"prose":""}},"link":"https://github.com/mattpocock/skills/tree/main/skills/productivity/teach","creator":"","creator_url":"","format":"","added":"2026-12-05","status":"untried","label":"Community skill","level":"","cost":"","source":[{"title":"Claude Skills Spotlight: Five Lesser-Known AI Tools","link":"https://www.youtube.com/shorts/7kBE9YUsnnU"}],"tags":["learning","skills"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/teach/"}</script>
+<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/teach.md","kind":"tools","title":"Teach skill","sections":{"what it is":{"items":[],"todos":[],"prose":"Claude becomes a personal tutor: writes lessons and cheat sheets and remembers where you left off."},"what to use it for":{"items":["**Learning a skill: yes, this is its main job.** Small lessons, one after the other, with something to do in each one.","**Languages: yes.** It can bring back the words that you forgot.","**Cheat sheets: yes.** One page to print or keep on your phone.","**Training new people: yes.** Give it your own rules and documents, and let it teach them.","**A quick answer: no.** Just ask Claude. A lesson takes longer.","**School grades: no.** It helps you to learn, but nobody checks what it says. Compare it with your book.","See the live examples: [promptkeepers.com/tools/teach](https://promptkeepers.com/tools/teach/)"],"todos":[],"prose":"Use it when you want to learn something over many days, and not only read one answer."},"why it matters":{"items":[],"todos":[],"prose":"Fits this project directly: learning Claude with progress tracking."},"watch out":{"items":[],"todos":[],"prose":"Not built into Claude, and the video doesn't say where to get it. The link goes to Matt Pocock's version, which does the same job, but we can't confirm it's the one in the video. It comes with his skill pack (own card: Matt Pocock's skills)."},"things to try":{"items":[],"todos":[{"done":false,"text":"Read the instructions at the link, then run `/teach` in an empty folder on one Claude topic."}],"prose":""}},"link":"https://github.com/mattpocock/skills/tree/main/skills/productivity/teach","creator":"","creator_url":"","format":"","added":"2026-12-05","status":"untried","label":"Community skill","level":"","cost":"","source":[{"title":"Claude Skills Spotlight: Five Lesser-Known AI Tools","link":"https://www.youtube.com/shorts/7kBE9YUsnnU"}],"tags":["learning","skills"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/teach/"}</script>
 <script src="../../assets/share.js"></script>
 <!-- /pk-card-js -->
 </body>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Old opinions can be wrong</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+#v{display:block;width:100%;height:auto;touch-action:pan-y}#v text{font:600 16px Cabin,sans-serif;fill:var(--muted)}@media(max-width:560px){#v text{font-size:28px}}.r{display:flex;flex-wrap:wrap;gap:12px 40px;margin:16px 0}.r b{display:block;font:700 44px/1 "Cabin Condensed",sans-serif}input{display:block;width:100%;height:44px;accent-color:var(--ink)}.k{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px}label{font-weight:700}#s{min-height:3em}
+</style>
+</head>
+<body>
+<main><div class="bar" id="b"></div><svg id="v" viewBox="0 0 900 300" role="img" aria-label="Posts about a robot vacuum over six months. Unhappy posts are at the bottom and on the left, happy posts at the top and on the right."></svg><div class="r"><span><b id="h"></b>are happy with it</span><span><b id="n"></b>posts counted</span></div><p id="s" aria-live="polite"></p><p class="muted"><span class="k" style="background:#2f8f6b"></span>happy &nbsp; <span class="k" style="background:#d9593f"></span>unhappy</p></main>
+<script>
+const $ = (i) => document.getElementById(i); let seed = 5; const R = () => (seed = (seed * 16807) % 2147483647) / 2147483647, D = Array.from({ length: 190 }, () => { const d = Math.floor(R() * 180), ok = R() < (d < 62 ? .84 : .24); return { d, ok, y: (ok ? 90 : 198) + (R() - .5) * 86 }; }); let days = 180;
+const show = () => { const x = (d) => 880 - d * 4.8, on = D.filter((p) => p.d < days), h = Math.round(on.filter((p) => p.ok).length / on.length * 100); $("v").innerHTML = `<rect x="${x(days)}" y="34" width="${days * 4.8 + 10}" height="224" fill="var(--tint)"/><path d="M${x(62)} 34V258" stroke="var(--ink)" stroke-width="2.5" stroke-dasharray="7 6"/><text x="${x(62) - 10}" y="22" text-anchor="end" style="fill:var(--ink)">The maker fixes the software</text><path d="M16 258H890" stroke="var(--line)" stroke-width="2"/>` + D.map((p) => `<circle cx="${x(p.d)}" cy="${p.y}" r="6" fill="${p.ok ? "#2f8f6b" : "#d9593f"}" opacity="${p.d < days ? .9 : .16}"/>`).join("") + '<text x="16" y="284">6 months ago</text><text x="884" y="284" text-anchor="end">today</text>'; $("h").textContent = h + "%"; $("n").textContent = on.length; $("s").textContent = days === 180 ? "Six months together say: don’t buy it. But most of these complaints are old." : days === 90 ? "Three months still mix two different machines: the one before the repair and the one after it." : "The last 30 days say something else. The problem is gone, and people are happy."; [...$("b").children].forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.d === days))); };
+for (const [t, d] of [["Last 6 months", 180], ["Last 3 months", 90], ["Last 30 days", 30]]) { const b = document.createElement("button"); b.type = "button"; b.dataset.d = d; b.textContent = t; b.onclick = () => { days = d; show(); }; $("b").append(b); } show();
+</script>
+</body>
+</html>

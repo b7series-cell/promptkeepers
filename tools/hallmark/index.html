@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../assets/examples.css">
 </head>
 <body class="docpage cardpage sec-tools">
 <!-- pk-topbar --><div class="topbar"><div class="container tb"><a class="brand" href="../../"><b>Prompt Keepers</b><span>Claude learning library</span></a><nav class="menu" aria-label="Site"><a href="../../" aria-current=page>Library</a><a href="../../guide/">Guide</a><a href="../../blog/">Blog</a><a href="../../notes/">Notes</a><a href="../../about/">About</a><button class="theme-btn tbtheme" type="button" aria-label="Switch to the dark theme"></button></nav></div></div><!-- /pk-topbar -->
@@ -25,18 +26,56 @@
  <p class="nmeta postmeta"> <a class="btn" href="https://github.com/Nutlope/hallmark" target="_blank" rel="noopener">Open</a></p>
 <!-- pk-card-actions --><div class="card-actions"><button class="card-act card-share-btn" type="button" aria-haspopup="dialog" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 14.5V3M7.8 7.2L12 3l4.2 4.2M8.5 10.5H6v10h12v-10h-2.5"/></svg><span>Share pane</span></button><button class="card-act card-star-btn" type="button" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.4l2.65 5.37 5.93.86-4.29 4.18 1.01 5.9L12 16.92l-5.3 2.79 1.01-5.9-4.29-4.18 5.93-.86z"/></svg><span>Star</span></button></div><!-- /pk-card-actions -->
 </div></header>
-<div class="cardhero container"><svg class="ch" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Hallmark (anti-AI-slop design skill)"><style>.ch .o{fill:none;stroke:#1b1a19;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}.ch .f{fill:#1b1a19}
-.ch *{transform-box:fill-box}.ch .spin{transform-origin:center;animation:sp 9s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
-.ch .pulse{transform-origin:center;animation:pu 2.4s ease-in-out infinite}@keyframes pu{50%{transform:scale(1.18)}}
-.ch .bar{transform-origin:left;animation:ba 6s linear infinite}@keyframes ba{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.ch .typ1{animation:t1 5s steps(12) infinite}.ch .typ2{animation:t2 5s steps(8) infinite}.ch .caret{animation:ca 5s infinite}
-@keyframes t1{0%{width:0}30%,100%{width:120px}}@keyframes t2{0%,30%{width:0}55%,100%{width:80px}}@keyframes ca{0%,30%{transform:translateX(0)}55%,100%{transform:translateX(82px)}}
-.ch .hop{animation:ho 4s ease-in-out infinite}@keyframes ho{0%,15%{transform:translate(0,0)}33%,48%{transform:translate(58px,-40px)}66%,85%{transform:translate(116px,-80px)}100%{transform:translate(0,0)}}
-.ch .tick{stroke-dasharray:90;stroke-dashoffset:90;animation:tk 4.5s infinite}.ch .t2{animation-delay:.6s}.ch .t3{animation-delay:1.2s}@keyframes tk{15%,80%{stroke-dashoffset:0}95%,100%{stroke-dashoffset:90}}
-.ch .link{stroke-dasharray:380;animation:li 5s ease-in-out infinite}@keyframes li{0%{stroke-dashoffset:380}40%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:380}}
-.ch .n1,.ch .n2,.ch .n3{transform-origin:center;animation:pu 2.5s ease-in-out infinite}.ch .n2{animation-delay:.4s}.ch .n3{animation-delay:.8s}
-.ch .drift{animation:dr 12s ease-in-out infinite alternate}@keyframes dr{to{transform:translate(-40px,14px) rotate(-4deg)}}
-@media (prefers-reduced-motion:reduce){.ch *{animation:none!important}.ch .typ1{width:120px}.ch .typ2{width:80px}.ch .tick{stroke-dashoffset:0}}</style><rect width="1200" height="300" fill="var(--series)"/><g class="drift" opacity=".18"><rect x="760" y="30" width="300" height="200" rx="8" fill="#fff" transform="rotate(8 900 130)"/><rect x="820" y="80" width="300" height="200" rx="8" fill="#fff" transform="rotate(-6 970 180)"/></g><g transform="translate(940 50)"><g class="ic"><g class="spin"><circle cx="100" cy="100" r="42" class="o"/><path d="M100 40v-20M100 180v-20M40 100h-20M180 100h-20M58 58l-14-14M156 156l-14-14M58 142l-14 14M156 44l-14 14" class="o"/></g><circle cx="100" cy="100" r="14" class="f"/></g></g><text x="60" y="110" font-family="Cabin,system-ui,sans-serif" font-weight="700" font-size="22" letter-spacing="3" fill="#1b1a19">TOOLS</text><text x="60" y="180" font-family="Cabin Condensed,Cabin,system-ui,sans-serif" font-weight="700" font-size="56" fill="#1b1a19"></text></svg></div>
+<section class="exs container" aria-labelledby="useTitle">
+<h2 id="useTitle">What to use it for</h2>
+<p>Use it when you want a website that looks like your business, and works for the person who visits it.</p>
+<ul class="uses"><li><h3>New websites</h3><b>Yes, this is its main job</b><p>It starts with the visitor, then chooses one of 50 looks.</p><a href="#ferry-visitors">What did they come for?</a><a href="#flower-farm">One farm, three materials</a></li><li><h3>An old website</h3><b>Yes</b><p>It makes a new design and keeps your text and links.</p><a href="#driving-school">A driving school, before and after</a></li><li><h3>Checking a page</h3><b>Yes</b><p>It lists what is wrong and changes nothing.</p><a href="#every-screen">One page on every screen</a></li><li><h3>Phones</h3><b>Yes</b><p>It tests the page at eight widths.</p><a href="#every-screen">One page on every screen</a></li><li><h3>Dashboards</h3><b>Only for the look</b><p>It is made for pages with a story and one next step.</p></li><li><h3>Logos and print</h3><b>No</b><p>It makes web pages.</p></li></ul>
+</section>
+<section class="exs container" aria-labelledby="exsTitle">
+<h2 id="exsTitle">See what it can do</h2>
+<p>Four pages for four small businesses, all of them made up.</p>
+<section class="ex" id="driving-school" data-frame="../../assets/demos/hallmark/driving-school.html">
+<p class="exfor">Redesign</p>
+<h3>A driving school, before and after</h3>
+<p>Pull the handle. The same school, first like every other page, then like a driving school.</p>
+<p class="ask"><b>What you could ask</b>Redesign the page of my driving school. Keep the facts, remove numbers we can’t prove, and say what happens in the first hour.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this with its own code, after the rules on the skill’s page. We didn’t run the skill. The business and the prices are made up.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="ferry-visitors" data-frame="../../assets/demos/hallmark/ferry-visitors.html">
+<p class="exfor">Visitors</p>
+<h3>What did they come for?</h3>
+<p>One ferry and three visitors. The page changes with the reason for the visit.</p>
+<p class="ask"><b>What you could ask</b>Before you design, tell me the three people who open our page most, and what each of them wants in the first ten seconds.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this with its own code, after the rules on the skill’s page. We didn’t run the skill. The business and the prices are made up.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="flower-farm" data-frame="../../assets/demos/hallmark/flower-farm.html">
+<p class="exfor">Looks</p>
+<h3>One farm, three materials</h3>
+<p>A seed packet, a market poster and a field at night. The facts stay the same.</p>
+<p class="ask"><b>What you could ask</b>Show the first screen of my flower farm in three very different looks. Same facts, same button, and no beige.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this with its own code, after the rules on the skill’s page. We didn’t run the skill. The business and the prices are made up. These three looks are Claude’s own, and not from the skill’s list.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="every-screen" data-frame="../../assets/demos/hallmark/every-screen.html">
+<p class="exfor">Phones</p>
+<h3>One page on every screen</h3>
+<p>A swimming pool page on eight screens. See where the first version breaks.</p>
+<p class="ask"><b>What you could ask</b>Check my page at eight widths. Tell me at which width something falls off the screen, and fix only that.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this with its own code, after the rules on the skill’s page. We didn’t run the skill. The business and the prices are made up. The check on this page is real: it measures the text and the button.</p>
+<div class="exbar"></div>
+</section>
+</section>
+<section class="exs container" aria-labelledby="ideasTitle">
+<h2 id="ideasTitle">More ideas to try</h2>
+<p>Copy one, change the details, and see what you get.</p>
+<ul class="uses ideas"><li><h3>Only look</h3><p class="idea">Audit my page and change nothing. Give me the three worst things first.</p></li><li><h3>A page for one job</h3><p class="idea">My visitors only want to know if we are open. Make a page that answers that before anything else.</p></li><li><h3>Take the look from a thing</h3><p class="idea">Here is a photo of our old shop sign. Use its colors and letters for the whole website.</p></li><li><h3>Prove it</h3><p class="idea">Mark every number and every promise on my page that has no source.</p></li><li><h3>Without the mouse</h3><p class="idea">Go through my page with the keyboard only, and tell me where you get stuck.</p></li></ul>
+</section>
 <div class="doc container">
 <main class="post cardbody">
 
@@ -62,8 +101,9 @@ const sync=()=>{const d=de.dataset.theme==='dark';bs.forEach(b=>{b.setAttribute(
 bs.forEach(b=>b.addEventListener('click',()=>{const n=de.dataset.theme==='dark'?'light':'dark';de.dataset.theme=n;try{localStorage.setItem('pk-theme',n)}catch(_){}sync()}));
 new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:['data-theme']});sync()}
 </script>
+<script src="../../assets/examples.js"></script>
 <!-- pk-card-js -->
-<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/hallmark.md","kind":"tools","title":"Hallmark (anti-AI-slop design skill)","sections":{"what it is":{"items":[],"todos":[],"prose":"A design skill for Claude Code, Codex, Cursor and OpenCode, made by Together AI, that tries to stop pages looking AI-generated. It picks from 50 themes, builds the page around what the visitor came to do, then lints it in a real browser for AI \"tells\" (an eyebrow label above every heading, one coloured word in a headline, invented facts). A fresh-context reviewer checks it last. Also `/hallmark redesign <path>` and `/hallmark audit <path>`. MIT license, ~72K stars (2026-12-23)."},"why it matters":{"items":[],"todos":[],"prose":"Same goal as Taste Skill and Impeccable: websites that look designer-made. Its \"Floor\" rules (contrast, focus, reduced motion, no invented facts, working phone layout) are a good checklist even without the skill."},"watch out":{"items":[],"todos":[],"prose":"Third-party skill that runs scripts (Node 18+; browser checks need puppeteer-core and Chrome). Install: `npx skills add nutlope/hallmark -g`, or in Claude Code `/plugin marketplace add nutlope/hallmark` then `/plugin install hallmark@hallmark`. Read the SKILL.md first."},"things to try":{"items":[],"todos":[{"done":false,"text":"Run `/hallmark audit` on a copy of a page and see what it flags."},{"done":false,"text":"Build one throwaway landing page with Hallmark and one with Taste Skill and compare."}],"prose":""}},"link":"https://github.com/Nutlope/hallmark","creator":"","creator_url":"","format":"","added":"2026-12-09","status":"untried","label":"Community skill / Claude Code plugin","level":"","cost":"","source":[{"title":"4 free GitHub repos replacing paid apps (HyperFrames, Hallmark, REA, VoiceStudio)","link":"https://www.youtube.com/shorts/OzaPbZOYOX0"},{"title":"7 Claude skills that gained the most GitHub stars in 30 days (Security Audit, Matt Pocock's skills, Ponytail, Impeccable, ECC, Anatomy, Hallmark)","link":"https://www.youtube.com/shorts/Pu0aY6GgaIA"}],"tags":["claude-code","design","open-source","skills","websites"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/hallmark/"}</script>
+<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/hallmark.md","kind":"tools","title":"Hallmark (anti-AI-slop design skill)","sections":{"what it is":{"items":[],"todos":[],"prose":"A design skill for Claude Code, Codex, Cursor and OpenCode, made by Together AI, that tries to stop pages looking AI-generated. It picks from 50 themes, builds the page around what the visitor came to do, then lints it in a real browser for AI \"tells\" (an eyebrow label above every heading, one coloured word in a headline, invented facts). A fresh-context reviewer checks it last. Also `/hallmark redesign <path>` and `/hallmark audit <path>`. MIT license, ~72K stars (2026-12-23)."},"what to use it for":{"items":["**New websites: yes, this is its main job.** It starts with the visitor, then chooses one of 50 looks.","**An old website: yes.** It makes a new design and keeps your text and links.","**Checking a page: yes.** It lists what is wrong and changes nothing.","**Phones: yes.** It tests the page at eight widths.","**Dashboards: only for the look.** It is made for pages with a story and one next step.","**Logos and print: no.** It makes web pages.","See the live examples: [promptkeepers.com/tools/hallmark](https://promptkeepers.com/tools/hallmark/)"],"todos":[],"prose":"Use it when you want a website that looks like your business, and works for the person who visits it."},"why it matters":{"items":[],"todos":[],"prose":"Same goal as Taste Skill and Impeccable: websites that look designer-made. Its \"Floor\" rules (contrast, focus, reduced motion, no invented facts, working phone layout) are a good checklist even without the skill."},"watch out":{"items":[],"todos":[],"prose":"Third-party skill that runs scripts (Node 18+; browser checks need puppeteer-core and Chrome). Install: `npx skills add nutlope/hallmark -g`, or in Claude Code `/plugin marketplace add nutlope/hallmark` then `/plugin install hallmark@hallmark`. Read the SKILL.md first."},"things to try":{"items":[],"todos":[{"done":false,"text":"Run `/hallmark audit` on a copy of a page and see what it flags."},{"done":false,"text":"Build one throwaway landing page with Hallmark and one with Taste Skill and compare."}],"prose":""}},"link":"https://github.com/Nutlope/hallmark","creator":"","creator_url":"","format":"","added":"2026-12-09","status":"untried","label":"Community skill / Claude Code plugin","level":"","cost":"","source":[{"title":"4 free GitHub repos replacing paid apps (HyperFrames, Hallmark, REA, VoiceStudio)","link":"https://www.youtube.com/shorts/OzaPbZOYOX0"},{"title":"7 Claude skills that gained the most GitHub stars in 30 days (Security Audit, Matt Pocock's skills, Ponytail, Impeccable, ECC, Anatomy, Hallmark)","link":"https://www.youtube.com/shorts/Pu0aY6GgaIA"}],"tags":["claude-code","design","open-source","skills","websites"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/hallmark/"}</script>
 <script src="../../assets/share.js"></script>
 <!-- /pk-card-js -->
 </body>

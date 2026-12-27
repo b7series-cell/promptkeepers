@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>A driving school, before and after</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Poppins:wght@400;600;700&family=Overpass:wght@600;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:0}.c{position:relative;height:560px;overflow:hidden;user-select:none}.c>section{position:absolute;inset:0}.a{background:linear-gradient(120deg,#eef2ff,#fdf2f8);font-family:Poppins,sans-serif;color:#1f2937;text-align:center;padding:44px 24px}.a small{letter-spacing:.2em;color:#6366f1;font-weight:600;font-size:13px}.a h2{font:700 clamp(30px,5vw,52px)/1.12 Poppins,sans-serif;margin:12px auto;max-width:13em}.a h2 em{font-style:normal;color:#6366f1}.a p{margin:0 auto}.a .b{display:inline-block;background:#6366f1;color:#fff;border-radius:99px;padding:12px 26px;margin:20px 0 26px;font-weight:600}.a .t{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:760px;margin:auto}.a .t div{background:#fff;border-radius:18px;padding:16px;box-shadow:0 8px 24px rgba(99,102,241,.12)}.a .t b{display:block;font-size:24px}
+.z{background:#0a6b3b;color:#fff;font-family:Overpass,sans-serif;clip-path:inset(0 0 0 var(--x))}.z svg{position:absolute;inset:0;width:100%;height:100%}.z div{position:absolute;left:clamp(50px,8%,76px);top:26px;right:24px}.z h2{font:900 clamp(38px,7.4vw,84px)/.98 Overpass,sans-serif;max-width:9em}.z p{font-size:19px;font-weight:600;max-width:19em;margin-top:14px}.z .b{position:static;display:inline-block;background:#ffd400;color:#111;font-weight:900;padding:14px 20px;margin-top:18px;font-size:19px}
+.h{position:absolute;top:0;bottom:0;left:var(--x);width:4px;margin-left:-2px;background:#111;pointer-events:none}.h::after{content:"‹ ›";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:#111;color:#fff;display:grid;place-items:center;font:700 22px Cabin,sans-serif}
+.c input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}.c:focus-within .h::after{outline:3px solid #ffd400}.f{padding:16px 22px 20px}@media(max-width:560px){.a .t div{padding:10px 4px;font-size:14px}}
+</style>
+</head>
+<body>
+<main><div class="c" id="c" style="--x:3%"><section class="a"><small>DRIVING SCHOOL</small><h2>Your journey to <em>freedom</em> starts here</h2><p>We offer modern driving lessons tailored to your needs.</p><span class="b">Get started</span><div class="t"><div><b>98%</b>Happy students</div><div><b>24/7</b>Support</div><div><b>#1</b>In the region</div></div></section>
+<section class="z"><svg viewBox="0 0 1000 560" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><g transform="translate(0 90) scale(1 .84)"><path d="M430 200L-80 560H1080L570 200z" fill="#33363a"/><path d="M430 200L-80 560H-20L442 200zM570 200L1080 560H1020L558 200z" fill="#fff"/><path d="M497 220h6l2 34h-10zM493 282h14l4 54h-22zM486 372h28l8 92h-44zM474 500h52l6 60h-64z" fill="#fff"/></g><g transform="translate(700 330)"><path d="M0 60L18 14Q22 0 40 0H130Q148 0 152 14L170 60z" fill="#f04e23"/><path d="M26 54L38 20Q40 14 48 14H122Q130 14 132 20L144 54z" fill="#bfe6f5"/><path d="M-12 60H182V128H-12z" fill="#f04e23"/><rect x="6" y="122" width="34" height="30" rx="5" fill="#111"/><rect x="130" y="122" width="34" height="30" rx="5" fill="#111"/><circle cx="16" cy="84" r="11" fill="#ffe9a8"/><circle cx="154" cy="84" r="11" fill="#ffe9a8"/><rect x="54" y="-26" width="62" height="24" rx="3" fill="#ffd400"/><path d="M79-23v18h14" fill="none" stroke="#111" stroke-width="6"/></g></svg><div><h2>The first hour is on an empty parking lot.</h2><p>45 minutes cost $48. Your teacher has a brake pedal, too.</p><span class="b">Choose your first hour</span></div></section>
+<div class="h"></div><input type="range" min="0" max="100" value="3" id="i" aria-label="Move between before and after"></div><p class="f" id="s"></p></main>
+<script>
+const i = document.getElementById("i"), show = () => { document.getElementById("c").style.setProperty("--x", i.value + "%"); document.getElementById("s").textContent = i.value > 80 ? "Before: a small label above the title, one colored word, and three numbers that nobody can prove." : i.value < 15 ? "After: it says what happens in the first hour, what it costs, and what to do next." : "Pull the handle to the left and to the right."; }; i.oninput = show; show();
+</script>
+</body>
+</html>
