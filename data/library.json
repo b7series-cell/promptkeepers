@@ -8463,6 +8463,19 @@
      "todos": [],
      "prose": "Open-source project management: tasks, boards, Gantt charts, time tracking. GPL-3.0 license."
     },
+    "what to use it for": {
+     "items": [
+      "**Plans with many steps: yes, this is its main job.** Bars on a calendar show what must wait for what.",
+      "**Boards: yes.** See what is open, and don’t start everything at once.",
+      "**Writing down hours: yes.** Your next guess gets better.",
+      "**Sharing work fairly: yes.** See who has too much before that person tells you.",
+      "**Your own shopping list: no.** It is much too big for that.",
+      "**Without a server: not by yourself.** Your own copy needs a machine that runs all day, and updates.",
+      "See the live examples: [promptkeepers.com/tools/openproject](https://promptkeepers.com/tools/openproject/)"
+     ],
+     "todos": [],
+     "prose": "Use it when several people work on something for weeks, and nobody knows any more who waits for whom."
+    },
     "why it matters": {
      "items": [],
      "todos": [],
@@ -8514,6 +8527,19 @@
      "items": [],
      "todos": [],
      "prose": "An open-source SEO tool: rank tracking, backlinks, keyword research and site audits. MIT license."
+    },
+    "what to use it for": {
+     "items": [
+      "**Finding the right words: yes.** Small words that you can win are better than big ones.",
+      "**Checking your own site: yes.** It looks for mistakes, page by page.",
+      "**Watching your place: yes.** See if you go up or down, and ask why.",
+      "**Titles that people click: yes, with Claude.** Two lines decide whether somebody comes.",
+      "**Without any cost: no.** The program is free, but the search data comes from a paid service.",
+      "**First place next week: no.** No tool can promise that.",
+      "See the live examples: [promptkeepers.com/tools/openseo](https://promptkeepers.com/tools/openseo/)"
+     ],
+     "todos": [],
+     "prose": "Use it when people should find your website in a search, and the well-known tools cost too much."
     },
     "why it matters": {
      "items": [],
@@ -8801,6 +8827,19 @@
      "items": [],
      "todos": [],
      "prose": "A voice-to-text dictation app with local models (Whisper, Parakeet) or cloud models with your own key. MIT license."
+    },
+    "what to use it for": {
+     "items": [
+      "**Requests to Claude: yes.** Spoken requests are longer, and longer is often better.",
+      "**Letters and notes: yes, this is its main job.** Speak, and look over it once.",
+      "**Private things: yes, with a local model.** Then nothing leaves your computer. With a cloud model it does.",
+      "**Names and special words: only with a list.** Your family name isn’t in its dictionary.",
+      "**A loud room: only with care.** First close the door, then try a bigger model.",
+      "**Two apps for the same job: no.** Handy does almost the same. Try both, and keep one.",
+      "See the live examples: [promptkeepers.com/tools/openwhispr](https://promptkeepers.com/tools/openwhispr/)"
+     ],
+     "todos": [],
+     "prose": "Use it when you think faster than you type, and your words should stay on your own computer."
     },
     "why it matters": {
      "items": [],

@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Was it the new title?</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Righteous&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:24px;background:#3d1a78;color:#fff}h2{font:400 clamp(27px,4.6vw,42px)/1.1 Righteous,sans-serif}.k{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:10px}.k label{display:flex;gap:9px;align-items:center;min-height:44px;font-weight:700;cursor:pointer}.k input{width:22px;height:22px;accent-color:#f9c80e}svg{display:block;width:100%;height:auto;background:#fff;margin-top:6px}svg text{font:600 17px Cabin,sans-serif;fill:#2a1158}#s{font-size:19px;min-height:4.6em;margin-top:12px}.bar button{border-color:#fff}.bar button:hover{background:#5a2fa3}
+@media(max-width:600px){main{padding:18px 14px}svg text{font-size:31px}}
+</style></head><body><main><h2>Was it the new title?</h2><p>A costume shop changed the title of its pirate page in week 5. Then more people came. Did the title do it?</p><div class="k"><label><input type="checkbox" id="a">Show last year</label><label><input type="checkbox" id="b">Show the ghost page (nothing changed)</label></div><svg viewBox="0 0 900 390" id="g" role="img" aria-label="Visitors for each week"></svg><p id="s" aria-live="polite"></p></main>
+<script>
+const $ = (i) => document.getElementById(i), P = [40, 44, 41, 46, 50, 68, 90, 118, 150, 170], L = [38, 40, 42, 43, 45, 57, 74, 92, 112, 125], G = [60, 62, 61, 66, 68, 84, 107, 132, 163, 182], X = (i) => 92 + i * 86, Y = (v) => 330 - v * 1.5, ln = (A, c, d) => `<path d="M${A.map((v, i) => X(i) + " " + Y(v)).join("L")}" fill="none" stroke="${c}" stroke-width="6"${d ? ` stroke-dasharray="${d}"` : ""} stroke-linejoin="round"/>`, sm = (A) => A.slice(5).reduce((x, y) => x + y) / A.slice(0, 5).reduce((x, y) => x + y); const show = () => { const a = $("a").checked, b = $("b").checked; $("g").innerHTML = [0, 100, 200].map((v) => `<path d="M78 ${Y(v)}H880" stroke="#e4dcf3" stroke-width="2"/><text x="68" y="${Y(v) + 6}" text-anchor="end">${v}</text>`).join("") + [0, 4, 9].map((i) => `<text x="${X(i)}" y="372" text-anchor="${i ? i > 8 ? "end" : "middle" : "start"}">week ${i + 1}</text>`).join("") + `<path d="M${X(4)} 26V330" stroke="#ea3546" stroke-width="4" stroke-dasharray="10 8"/><text x="${X(4) - 10}" y="50" text-anchor="end">new title</text>` + (a ? ln(L, "#9d8cc4", "4 12") + `<text x="${X(8)}" y="${Y(98)}">last year</text>` : "") + (b ? ln(G, "#f9a03f", "18 8") + `<text x="${X(6) - 14}" y="${Y(136)}" text-anchor="end">ghost page</text>` : "") + ln(P, "#3d1a78"); const f = (x) => x.toFixed(1); $("s").textContent = !a && !b ? "After the change, more than twice as many people came. It looks wonderful. But look at the other lines before you celebrate." : a && b ? `Pirates grew ${f(sm(P))} times, last year ${f(sm(L))} times, and the ghost page ${f(sm(G))} times without any change. It is mostly carnival season. The title may have helped a little.` : a ? `Last year the page grew ${f(sm(L))} times in the same weeks, without a new title. This year it was ${f(sm(P))} times.` : `Nobody touched the ghost page, and it grew ${f(sm(G))} times. So something else brings the people.`; }; $("a").onchange = $("b").onchange = show; show();
+</script></body></html>

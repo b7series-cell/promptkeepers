@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Guess the hours</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Shrikhand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:24px;background:#e76f51;color:#fff}h2{font:400 clamp(28px,4.8vw,44px)/1.05 Shrikhand,serif}.q{background:#fff;color:#33150b;margin-top:14px;padding:8px 14px}.q div{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 150px;gap:14px;align-items:center;border-top:1px solid #f1d9d1;min-height:58px}.q div:first-child{border:0}.q input{width:100%;height:38px;accent-color:#e76f51}.q b{text-align:right}.bar{margin-top:14px}.bar button{border-color:#fff}.bar button:hover{background:#ef9079}.big{font:400 30px/1.15 Shrikhand,serif;margin-top:14px}#s{font-size:18px;min-height:3em}
+@media(max-width:600px){main{padding:18px 14px}.q div{grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:8px 0}.q input{grid-column:1/-1;grid-row:2}}
+</style></head><body><main><h2>How long does a dragon take?</h2><p>A costume for four people, for the summer parade. Guess, then look at what the makers wrote down.</p><div class="q" id="q"></div><div class="bar"><button type="button" id="g">Show the real hours</button></div><p class="big" id="b" aria-live="polite"></p><p id="s"></p></main>
+<script>
+const $ = (i) => document.getElementById(i), T = [["Draw it", 2, 3], ["Buy cloth and wire", 2, 5], ["Build the head", 6, 11], ["Sew 212 scales", 5, 14], ["Teach four people to walk", 2, 6]]; let open = false; const V = T.map((t) => t[1]);
+$("q").innerHTML = T.map((t, i) => `<div><span>${t[0]}</span><input type="range" min="1" max="20" value="${V[i]}" data-i="${i}" aria-label="${t[0]}, hours"><b></b></div>`).join(""); const show = () => { [...$("q").children].forEach((d, i) => { d.lastChild.textContent = open ? `${V[i]} h, real ${T[i][2]} h` : `${V[i]} hours`; }); const a = V.reduce((x, y) => x + y), r = T.reduce((x, t) => x + t[2], 0); $("b").textContent = open ? `You said ${a} hours. It was ${r}.` : `Your guess: ${a} hours`; const f = r / a, w = T.map((t, i) => [t[2] / V[i], t[0], i]).sort((x, y) => y[0] - x[0])[0]; $("s").textContent = !open ? "Be honest. Nobody is looking." : Math.abs(f - 1) < .1 ? "You have made a dragon before." : f > 1 ? `Take your next guess times ${f.toFixed(1)}. The biggest surprise was “${w[1].toLowerCase()}”: people forget what goes wrong.` : `You were careful. The makers were faster than you thought, by ${a - r} hours.`; $("g").textContent = open ? "Guess again" : "Show the real hours"; }; $("q").oninput = (e) => { V[+e.target.dataset.i] = +e.target.value; show(); }; $("g").onclick = () => { open = !open; show(); }; show();
+</script></body></html>
