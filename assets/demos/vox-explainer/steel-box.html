@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The box that made things cheap</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Schibsted+Grotesk:wght@900&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:0}#film{display:block;width:100%;aspect-ratio:16/9;background:#e8e3d3}.player{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:14px 20px}.player button:first-child{background:var(--ink);color:var(--bg);min-width:88px}.player button:last-child{display:none}.player input{flex:1 1 120px;min-width:0;height:44px;accent-color:var(--ink)}#film text{font-family:"Schibsted Grotesk",sans-serif;font-weight:900;letter-spacing:-.02em;fill:#151515}#film .n{font-family:"DM Serif Display",serif;font-weight:400}
+</style>
+<script src="motion.js"></script>
+</head>
+<body>
+<main>
+<svg id="film" role="img" aria-label="A paper collage film. Workers carry sacks, a red steel box arrives, a ship sails from Newark to Houston with 58 boxes, and the price of loading falls from 5.86 dollars to 16 cents a ton."></svg></main>
+<script>
+const man = (x, y, c) => `<g transform="translate(${x} ${y})">${cut("M-26 0L-20-96-34-150Q-30-178 0-180 30-178 34-150L22-96 32 0H8L2-70-6 0z", c, 1)}${cut("M-62-240q0-34 62-34t62 34-62 34-62-34z", "#d9b45b", 1)}<circle cx="6" cy="-190" r="21" fill="#b98663"/></g>`;
+const box = (x, y, s = 1, c = "#e2301f") => `<g transform="translate(${x} ${y}) scale(${s})">${cut("M0 0H520V220H0z", c)}${Array.from({ length: 16 }, (_, i) => `<path d="M${22 + i * 32} 16V204" stroke="#000" opacity=".18" stroke-width="9"/>`).join("")}</g>`;
+const hi = (id, x, y, w, h = 66) => `<g transform="translate(${x} ${y})"><g id="${id}"><path d="M0 6L${w} 0 ${w - 8} ${h} 6 ${h - 4}z" fill="#ffe100"/></g></g>`;
+$("film").innerHTML = PAPER + `<rect x="-1500" y="-1200" width="10500" height="4200" fill="#e8e3d3"/><rect x="-1500" y="-1200" width="10500" height="4200" fill="url(#grid)"/>
+<path d="M-300 700H1500V1300H-300z" fill="#9aa39b"/><path d="M-300 700H1500V1300H-300z" fill="url(#dots)" opacity=".16"/>
+<g id="m0">${man(250, 740, "#5a6d7c")}</g><g id="m1">${man(530, 760, "#7c4b3a")}</g><g id="m2">${man(810, 740, "#49624f")}</g><g id="pile">${[[0, 0], [150, 6], [300, 0], [74, -78], [226, -74], [150, -150]].map(([x, y]) => cut(`M${1040 + x} ${744 + y}q-14-74 66-76t68 76z`, "#cda56a", 1)).join("")}</g>
+${hi("h1", 124, 162, 520)}<text x="140" y="140" font-size="78">Until 1956, people</text><text x="140" y="218" font-size="78">carried it all.</text>
+<g id="bx">${box(0, 0, 1.35)}</g><text id="t2" x="2100" y="150" font-size="84">Then someone said:</text><g id="t3">${hi("h2", 2090, 712, 660, 90)}<text x="2110" y="790" font-size="92">put it in a box.</text></g>
+<path d="M3700 520Q4300 380 5700 540V1300H3700z" fill="#5fa9c4"/><path d="M3700 520Q4300 380 5700 540V1300H3700z" fill="url(#dots)" opacity=".13"/><path id="way" d="M3960 640C4400 820 4900 420 5440 640" fill="none" stroke="#fff" stroke-width="11" stroke-dasharray="26 20"/><g font-size="44"><circle cx="3960" cy="640" r="17" fill="#e2301f"/><circle cx="5440" cy="640" r="17" fill="#e2301f"/><text x="3880" y="720">Newark</text><text x="5360" y="720">Houston</text></g>
+<g id="ship">${[0, 1, 2, 3, 4, 5].map((i) => box(-300 + i * 92, -128, .165, ["#e2301f", "#ffe100", "#2b57a7"][i % 3]) + box(-300 + i * 92, -88, .165, ["#2b57a7", "#e2301f", "#ffe100"][i % 3])).join("")}${cut("M-380-44H380L330 60H-320z", "#23262b", 1)}${cut("M268-150H350V-46H268z", "#fff", 1)}</g>
+${hi("h3", 4146, 120, 385)}<text x="4160" y="178" font-size="84">58 boxes on one ship</text><text x="4160" y="250" class="n" font-size="54">April 26, 1956</text>
+<text x="6300" y="120" font-size="70">To load one ton</text><g id="b1">${cut("M6340 760V200H6620V760z", "#8d9389", 1)}<text x="6480" y="300" text-anchor="middle" font-size="96" class="n" style="fill:#fff">$5.86</text><text x="6480" y="826" text-anchor="middle" font-size="44">by hand</text></g><g id="b2">${cut("M6860 760V744H7140V760z", "#e2301f")}<text x="7000" y="700" text-anchor="middle" font-size="190" class="n">16¢</text><text x="7000" y="826" text-anchor="middle" font-size="44">in a box</text></g>`;
+const draw = (t) => {
+  for (let i = 0; i < 3; i++) at("m" + i, `translate(${span(t, 0, 4) * 150 + jit(t, i) * 4} ${-Math.abs(jit(t, i + 4)) * 9})`); at("pile", `translate(${jit(t, 9) * 2} 0)`); mark("h1", t, .7);
+  const k = out(t, 4.1, 4.8); at("bx", `translate(2170 ${200 - 900 * (1 - k)}) rotate(${-2 + jit(t, 2) * .4})`); see("t2", t > 3.6 ? 1 : 0); see("t3", t > 5.1 ? 1 : 0); mark("h2", t, 5.2);
+  const s = span(t, 7.2, 11), x = 3960 + 1480 * (.12 + .7 * s); at("ship", `translate(${x} ${610 + Math.sin(x / 210) * 40 + jit(t, 3) * 3}) rotate(${jit(t, 5) * .8})`); mark("h3", t, 7.6);
+  drop("b1", t, 11.7, 0, 0, 0); drop("b2", t, 13, 0, 0, 2);
+};
+film({ dur: 16, poster: 5.9, draw, world: [0, 0, 1600, 900], cam: [[0, 700, 450, 1500], [3.3, 760, 450, 1420], [4.1, 2520, 450, 1500], [6.6, 2520, 450, 1380], [7.4, 4600, 440, 1550], [10.6, 4760, 440, 1450], [11.5, 6720, 480, 1660], [16, 6740, 475, 1590]] });
+</script>
+</body>
+</html>

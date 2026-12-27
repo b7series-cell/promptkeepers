@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Fair, or a trick?</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Alfa+Slab+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:0}.c{min-height:290px;padding:34px 26px;background:#0b6e6e;color:#fff;display:grid;place-items:center;text-align:center}.c.f{background:#1f7a3d}.c.t{background:#a82a4b}.c h2{font:400 clamp(26px,4.4vw,46px)/1.12 "Alfa Slab One",serif;max-width:17em}.c p{margin:12px auto 0;max-width:34em}.a{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;padding:20px}.a button{min-width:140px;min-height:52px;font-size:18px}
+.w{padding:0 26px 24px;min-height:132px;text-align:center}.w p{margin:0 auto}.w p+p{margin-top:8px}.n{display:flex;justify-content:center;gap:6px;padding-bottom:20px}.n i{width:26px;height:8px;background:var(--line)}.n i.g{background:#3f9a68}.n i.b{background:#d9594a}
+</style>
+</head>
+<body>
+<main><div class="c" id="c"></div><div class="a" id="a"></div><div class="w" id="w" aria-live="polite"></div><div class="n" id="n"></div></main>
+<script>
+const Q = [["“Only 6 seats left”", "A pottery class with 6 real free seats.", 1, "The number is true, and it helps people decide.", ""], ["“Offer ends in 09:59”", "The clock starts again for every new visitor.", 0, "There is no end. The clock is only there to rush people.", "Write the real date: “This price ends on May 31.”"], ["“No thanks, I like to waste money”", "The text on the button that closes a window.", 0, "It makes people feel bad for saying no.", "Write “No thanks.” That is enough."], ["“Most families choose the Saturday tour”", "A boat company counted its bookings from last year.", 1, "It is a true fact that helps people who can’t decide.", ""], ["“4.9 stars”", "They asked only the customers who had already said thank you.", 0, "The number is real, but it hides everybody else.", "Ask every customer, and show how many answered."], ["“We will remind you 3 days before your trial ends”", "A gym with a free month.", 1, "People try more easily when they aren’t afraid of a surprise.", ""], ["“Free delivery”", "Two dollars of it are now inside the price of each item.", 0, "Somebody pays, and they don’t know it.", "“Delivery is included in the price” is true, and it still sounds good."]];
+const $ = (i) => document.getElementById(i); let i = 0, res = [];
+const btn = (t, f) => { const b = document.createElement("button"); b.type = "button"; b.textContent = t; b.onclick = f; $("a").append(b); };
+const show = () => {
+  $("a").innerHTML = ""; $("w").innerHTML = ""; $("n").innerHTML = Q.map((_, j) => `<i class="${res[j] === undefined ? "" : res[j] ? "g" : "b"}"></i>`).join("");
+  if (i === Q.length) { $("c").className = "c"; $("c").innerHTML = `<div><h2>${res.filter(Boolean).length} of ${Q.length}</h2><p>One question works for all of them: would you still do it if the customer could see how it works?</p></div>`; btn("Play again", () => { i = 0; res = []; show(); }); return; }
+  $("c").className = "c"; $("c").innerHTML = `<div><h2>${Q[i][0]}</h2><p>${Q[i][1]}</p></div>`; btn("Fair", () => ans(1)); btn("A trick", () => ans(0));
+};
+const ans = (v) => { const q = Q[i]; res[i] = v === q[2]; show(); $("c").className = "c " + (q[2] ? "f" : "t"); $("w").innerHTML = `<p><b>${res[i] ? "Yes. " : "Not quite. "}${q[2] ? "It is fair." : "It is a trick."}</b> ${q[3]}</p>${q[4] ? `<p>Better: ${q[4]}</p>` : ""}`; $("a").innerHTML = ""; btn(i === Q.length - 1 ? "See the result" : "Next", () => { i++; show(); }); };
+show();
+</script>
+</body>
+</html>

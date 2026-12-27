@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Test your script first</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+textarea{display:block;width:100%;box-sizing:border-box;min-height:180px;padding:14px;font:18px/1.5 Cabin,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--ink);border-radius:4px;resize:vertical}label{font-weight:700;display:block;margin-bottom:8px}
+.n{display:flex;flex-wrap:wrap;gap:8px 40px;margin:20px 0}.n b{display:block;font:700 40px/1 "Cabin Condensed",sans-serif}.t{display:flex;height:54px;gap:3px}.t button{all:unset;cursor:pointer;min-width:0;overflow:hidden;box-sizing:border-box;background:#ffd84a;color:#1b1a19;font-weight:700;display:grid;place-items:center}.t button.l{background:#e4572e;color:#fff}.t button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}#d{margin-top:16px;min-height:5em}
+</style>
+</head>
+<body>
+<main><label for="s">Your script</label><textarea id="s">Every morning, millions of people wake up to the same small bean. But coffee started in one place: the hills of Ethiopia. People say that a goat found it first. That is probably only a nice story, but what we do know is that people in Yemen were drinking it more than five hundred years ago, and that they used it to stay awake through long nights of prayer. Then the ships came. Today, a cup crosses an ocean before it gets to you.</textarea>
+<div class="n"><span><b id="sec"></b>seconds of speech</span><span><b id="bt"></b>pictures</span><span><b id="pr"></b>rough cost</span></div><div class="t" id="t"></div><p id="d" aria-live="polite"></p></main>
+<script>
+const $ = (i) => document.getElementById(i); let sel = -1, L = [];
+const show = () => { $("t").innerHTML = L.map((b, i) => `<button type="button" data-i="${i}" class="${b.s > 9 ? "l" : ""}" style="flex:${b.s} 1 0" aria-pressed="${i === sel}" aria-label="Sentence ${i + 1}, ${b.s.toFixed(1)} seconds">${L.length > 16 ? "" : i + 1}</button>`).join(""); const b = L[sel]; $("d").textContent = !L.length ? "Write a sentence to begin." : b ? `“${b.x}” takes about ${Math.round(b.s) || 1} seconds. ${b.s > 9 ? "That is too long for one picture. Cut it into two sentences." : b.s < 2 ? "Very short. Good for a surprise, but use it only once or twice." : "One clear picture is enough here."}` : L.some((q) => q.s > 9) ? "Red sentences are too long for one picture. Select one to see it." : "Each part has room for one picture. Select a part to read it."; };
+const count = () => { L = ($("s").value.match(/[^.!?]+[.!?]*/g) || []).map((x) => x.trim()).filter(Boolean).map((x) => ({ x, s: x.split(/\s+/).length / 2.5 })); sel = -1; const s = L.reduce((a, b) => a + b.s, 0); $("sec").textContent = Math.round(s); $("bt").textContent = L.length; $("pr").textContent = s ? `$${(s / 60 * 3).toFixed(2)} to $${(s / 60 * 8).toFixed(2)}` : "$0"; show(); };
+$("s").oninput = count; $("t").onclick = (e) => { const b = e.target.closest("button"); if (b) { sel = +b.dataset.i; show(); } }; count();
+</script>
+</body>
+</html>

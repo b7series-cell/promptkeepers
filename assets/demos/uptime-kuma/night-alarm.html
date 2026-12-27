@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Something breaks at night</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:0;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}.l{padding:24px}.n{background:#17325c;color:#fff;padding:24px;min-height:520px;position:relative}
+.m{display:grid;grid-template-columns:78px minmax(0,1fr);gap:4px 14px;align-items:center;padding:13px 0;border-top:1px solid var(--line)}.m:first-of-type{border:0}.m b{font-size:17px}.m .tag{text-align:center}.bt{grid-column:2;display:flex;gap:3px;height:24px}.bt i{flex:1;border-radius:3px;background:#3f9a68}.bt i.d{background:#d9594a}.bt i.p{background:#f0c03f}
+.go{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.ck{font:700 54px/1 "Cabin Condensed",sans-serif;text-align:center;margin-top:8px}.ph{max-width:300px;margin:0 auto}.msg{background:#fff;color:#1b1a19;border-radius:14px;padding:12px 16px;margin-top:12px}.msg b{display:block}.ph .q{opacity:.85;text-align:center;margin-top:24px}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}.n{min-height:270px;order:-1}.ph .q{margin-top:12px}}
+</style>
+</head>
+<body>
+<main><div class="l"><h2>Things to watch</h2><div id="m" style="margin-top:10px"></div><div class="go" id="go"></div></div>
+<div class="n"><div class="ph"><div class="ck" id="ck"></div><div id="ms" aria-live="polite"></div></div></div></main>
+<script>
+const $ = (i) => document.getElementById(i), N = 28;
+const M = [["Shop website", "Opens the page every 60 seconds"], ["Checkout", "Looks for the words “Pay now”"], ["Booking calendar", "Asks for the list of free tables"], ["Night backup", "The backup must report by 3:00"]].map(([n, h]) => ({ n, h, s: "Up", b: Array(N).fill("") }));
+let clock = 134, timer = 0; const time = () => `${Math.floor(clock / 60)}:${String(clock % 60).padStart(2, "0")}`;
+const show = () => { $("ck").textContent = time(); $("m").innerHTML = M.map((m) => `<div class="m"><span class="tag ${{ Up: "go", Down: "stop", Check: "warn" }[m.s]}">${m.s === "Check" ? "Trying" : m.s}</span><b>${m.n}</b><span class="bt" role="img" aria-label="Last ${N} checks">${m.b.map((c) => `<i class="${c}"></i>`).join("")}</span><small style="grid-column:2">${m.h}</small></div>`).join(""); };
+const say = (h, t) => { const d = document.createElement("div"); d.className = "msg"; const b = document.createElement("b"); b.textContent = h; d.append(b, t, " ", Object.assign(document.createElement("small"), { textContent: time() })); $("ms").prepend(d); };
+const quiet = () => { $("ms").innerHTML = '<p class="q">Your phone is quiet. Break something.</p>'; };
+const S = [["", "p", "Check"], ["", "p", "Check"], ["down", "d", "Down"], ["", "d", "Down"], ["", "d", "Down"], ["", "d", "Down"], ["up", "", "Up"], ["", "", "Up"]];
+const crash = (k) => {
+  clearInterval(timer); clock = 134; M.forEach((m) => { m.b.fill(""); m.s = "Up"; }); quiet(); let i = 0;
+  const step = () => { const [w, c, s] = S[i++]; clock++; M.forEach((m, j) => { m.b.shift(); m.b.push(j === k ? c : ""); }); M[k].s = s; if (i === 1) $("ms").innerHTML = '<p class="q">One check failed. It tries again first, so a short hiccup doesn’t wake you.</p>'; if (w === "down") { $("ms").innerHTML = ""; say(M[k].n + " is down", "Three checks failed."); } if (w === "up") say(M[k].n + " is back", "It was down for 4 minutes."); show(); if (i === S.length) clearInterval(timer); };
+  step(); timer = setInterval(step, 1300);
+};
+M.slice(0, 3).forEach((m, k) => { const b = document.createElement("button"); b.type = "button"; b.textContent = "Break the " + m.n.toLowerCase(); b.onclick = () => crash(k); $("go").append(b); });
+quiet(); show();
+</script>
+</body>
+</html>

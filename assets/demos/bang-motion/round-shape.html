@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>One round shape</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Gambarino&family=Young+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:0}#film{display:block;width:100%;aspect-ratio:16/9}.player{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:14px 20px}.player button:first-child{background:var(--ink);color:var(--bg);min-width:88px}.player input{flex:1 1 120px;min-width:0;height:44px;accent-color:var(--ink)}
+#film text{font-family:"Young Serif",Georgia,serif}</style>
+<script src="motion.js"></script>
+</head>
+<body>
+<main>
+<svg id="film" role="img" aria-label="One round shape becomes a ball of clay, a bowl, a plate, a sun and the letter O in the name Oona"><rect id="bg" x="-3000" y="-3000" width="7600" height="7000"/><g id="rays"></g><ellipse id="wheel" cx="800" cy="668" rx="300" ry="34" fill="#3b2219"/><path id="s"/><path id="in"/><g id="rings" fill="none" stroke="#f8efe2" stroke-width="7"></g><g id="nm" font-size="330" fill="#fbf3e6"><text x="985" y="565">ona</text></g><text id="tag" x="800" y="730" font-size="52" text-anchor="middle" fill="#fbf3e6">Pots made slowly</text></svg></main>
+<script>
+// Every form is 72 distances from the middle, so any form can turn into any other one.
+const N = 72, A = Array.from({ length: N }, (_, i) => i / N * Math.PI * 2);
+const edge = (f) => A.map((a) => { const c = Math.cos(a), s = Math.sin(a); let lo = 0, hi = 500; for (let i = 0; i < 20; i++) { const r = (lo + hi) / 2; f(c * r, s * r) ? (lo = r) : (hi = r); } return lo; });
+const round = (r) => A.map(() => r), clay = A.map((a) => 150 + 14 * Math.sin(a * 3 + 1) + 9 * Math.sin(a * 5));
+const bowl = edge((x, y) => y > -90 && y < 150 && Math.abs(x) < (y < 120 ? 235 * Math.sqrt(Math.max(0, 1 - ((y + 90) / 262) ** 2.2)) : 88));
+const F = [[0, round(26), "#b4472e", "#f3d9b8"], [1.2, clay, "#b4472e", "#f3d9b8"], [3, clay, "#b4472e", "#f3d9b8"], [4.4, bowl, "#b4472e", "#f3d9b8"], [5.6, bowl, "#1f6f78", "#f3d9b8"], [6.8, round(300), "#1f6f78", "#e9b949"], [8.2, round(300), "#1f6f78", "#e9b949"], [9.4, round(210), "#ffcf4a", "#d9542f"], [10.8, round(210), "#ffcf4a", "#d9542f"], [12, round(118), "#fbf3e6", "#1f3f46"], [14, round(118), "#fbf3e6", "#1f3f46"]];
+$("rings").innerHTML = [250, 190, 130, 70].map((r) => `<circle r="${r}"/>`).join(""); $("rays").innerHTML = Array.from({ length: 24 }, (_, i) => `<path d="M-13-250L0-${i % 2 ? 330 : 390} 13-250z" transform="rotate(${i * 15})" fill="#ffcf4a"/>`).join("");
+const path = (r) => "M" + A.map((a, i) => `${(Math.cos(a) * r[i]).toFixed(1)} ${(Math.sin(a) * r[i]).toFixed(1)}`).join("L") + "z";
+const draw = (t) => {
+  let i = F.findIndex(([a]) => a > t); if (i < 1) i = F.length - 1; const p = F[i - 1], q = F[i], k = span(t, p[0], q[0]);
+  const spin = span(t, 1.6, 3.4) * (1 - span(t, 4, 4.6)), r = p[1].map((v, j) => { const n = q[1][j]; return v + (n - v) * k + Math.sin(A[j] * 3 + t * 22) * 5 * spin; });
+  const x = 800 - 110 * span(t, 10.9, 12), y = 450 + 40 * span(t, 1, 1.6) * (1 - span(t, 6, 7)) - (t < 1 ? 700 * (1 - out(t, 0, 1)) : 0); $("s").setAttribute("d", path(r)); at("s", `translate(${x} ${y})`);
+  $("s").setAttribute("fill", mix(p[2], q[2], k)); $("bg").setAttribute("fill", mix(p[3], q[3], k));
+  const hole = span(t, 11.2, 12); $("in").setAttribute("d", path(round(62 * hole + .1))); $("in").setAttribute("fill", "#1f3f46"); at("in", `translate(${x} ${y}) scale(.82 1)`);
+  see("wheel", span(t, 1, 1.5) * (1 - span(t, 5.8, 6.4))); see("rings", span(t, 6.6, 7.2) * (1 - span(t, 8.3, 9))); at("rings", `translate(800 450) rotate(${t * 40}) scale(${out(t, 6.5, 7.6)})`);
+  const ry = span(t, 8.8, 9.8) * (1 - span(t, 10.7, 11.3)); see("rays", ry); at("rays", `translate(800 450) rotate(${t * 14}) scale(${.6 + ry * .4})`);
+  const n = out(t, 11.6, 12.6); see("nm", clamp((t - 11.6) * 3)); at("nm", `translate(${-170 - 100 * (1 - n)} 0)`); see("tag", span(t, 12.3, 12.9));
+};
+film({ dur: 14, poster: 10.2, draw, world: [-400, -225, 2400, 1350], cam: [[0, 800, 450, 1300], [1.2, 800, 470, 1100], [3, 800, 480, 900], [4.6, 800, 480, 1100], [6.8, 800, 450, 1250], [8.2, 800, 450, 860], [9.6, 800, 450, 1500], [11, 800, 450, 1400], [12.6, 830, 500, 1350], [14, 830, 500, 1290]] });
+</script>
+</body>
+</html>

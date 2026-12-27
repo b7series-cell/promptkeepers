@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Who watches the watcher?</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+@media(max-width:560px){svg text{font-size:25px!important}}
+svg{display:block;width:100%;max-height:360px;background:#e9e3f6;border-radius:4px}svg text{font:700 17px Cabin,sans-serif;fill:#2b2145}#say{margin-top:16px;min-height:4.6em}.dead rect.b{fill:#8d8799}.dead .led{fill:#4a4658}
+</style>
+</head>
+<body>
+<main>
+<div class="bar" id="k"></div>
+<svg viewBox="0 0 760 330" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Computers, a website, the watcher and your phone"><g id="v"></g></svg>
+<div class="bar" style="margin:16px 0 0"><button type="button" id="cut">Pull the plug</button></div><p class="say" id="say" aria-live="polite"></p>
+</main>
+<script>
+const $ = (i) => document.getElementById(i); let far = 0, cut = false;
+const pc = (x, dead, t) => `<g class="${dead ? "dead" : ""}"><rect class="b" x="${x}" y="70" width="210" height="190" rx="10" fill="#5b45a0"/><path d="M${x + 60} 260v20h90v-20" fill="#3d2e70"/><circle class="led" cx="${x + 186}" cy="92" r="6" fill="#7be0a0"/><text x="${x + 105}" y="308" text-anchor="middle">${t}</text></g>`;
+const card = (x, y, t, dead, eye) => `<rect x="${x}" y="${y}" width="170" height="56" rx="6" fill="${dead ? "#b9b4c4" : "#fff"}"/>${eye ? `<circle cx="${x + 27}" cy="${y + 28}" r="13" fill="${dead ? "#8d8799" : "#5cb87a"}"/><path d="${dead ? `M${x + 21} ${y + 28}h12` : `M${x + 21} ${y + 28}l4 5 8-10`}" stroke="#fff" stroke-width="3" fill="none"/>` : `<rect x="${x + 14}" y="${y + 18}" width="26" height="20" rx="2" fill="${dead ? "#8d8799" : "#f0a63a"}"/>`}<text x="${x + 50}" y="${y + 34}">${t}</text>`;
+const show = () => {
+  const dead2 = cut && !far, ring = cut && far;
+  $("v").innerHTML = pc(30, cut, "Computer at home") + card(50, 100, "Website", cut) + (far ? pc(300, false, "Small rented one") + card(320, 170, "Watcher", false, 1) + `<path d="M318 190Q260 180 224 136" fill="none" stroke="${cut ? "#c8452f" : "#2f8a5b"}" stroke-width="4" stroke-dasharray="8 7"/>` : card(50, 172, "Watcher", dead2, 1))
+   + `<rect x="600" y="50" width="120" height="220" rx="18" fill="#2b2145"/><rect x="609" y="64" width="102" height="190" rx="6" fill="${ring ? "#ffd9d2" : "#fff"}"/>` + (ring ? `<text x="660" y="140" text-anchor="middle" style="fill:#a3281c">Website</text><text x="660" y="162" text-anchor="middle" style="fill:#a3281c">is down</text>` : `<text x="660" y="164" text-anchor="middle" style="fill:#6b6580;font-weight:400">${cut ? "nothing" : "quiet"}</text>`) + `<text x="660" y="308" text-anchor="middle">You</text>`
+   + `<path d="M${far ? 516 : 246} 200H590" fill="none" stroke="${dead2 ? "#b9b4c4" : ring ? "#c8452f" : "#2f8a5b"}" stroke-width="4" stroke-dasharray="8 7"/>`;
+  $("say").textContent = !cut ? (far ? "The watcher lives on a different computer. It looks at the website from outside, like a visitor." : "The website and the watcher share one computer. It costs nothing extra, and it looks fine.") : far ? "The website is gone, but the watcher isn’t. You get a message within a few minutes." : "Everything went dark at once, and the watcher too. Nobody tells you. You hear it from a customer.";
+  $("cut").textContent = cut ? "Plug it in again" : "Pull the plug"; [...$("k").children].forEach((b, i) => b.setAttribute("aria-pressed", String(i === far)));
+};
+["On the same computer", "On another computer"].forEach((n, i) => { const b = document.createElement("button"); b.type = "button"; b.textContent = n; b.onclick = () => { far = i; cut = false; show(); }; $("k").append(b); });
+$("cut").onclick = () => { cut = !cut; show(); }; show();
+</script>
+</body>
+</html>

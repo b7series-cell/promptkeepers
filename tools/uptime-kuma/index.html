@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../assets/examples.css">
 </head>
 <body class="docpage cardpage sec-tools">
 <!-- pk-topbar --><div class="topbar"><div class="container tb"><a class="brand" href="../../"><b>Prompt Keepers</b><span>Claude learning library</span></a><nav class="menu" aria-label="Site"><a href="../../" aria-current=page>Library</a><a href="../../guide/">Guide</a><a href="../../blog/">Blog</a><a href="../../notes/">Notes</a><a href="../../about/">About</a><button class="theme-btn tbtheme" type="button" aria-label="Switch to the dark theme"></button></nav></div></div><!-- /pk-topbar -->
@@ -25,18 +26,56 @@
  <p class="nmeta postmeta"> <a class="btn" href="https://github.com/louislam/uptime-kuma" target="_blank" rel="noopener">Open</a></p>
 <!-- pk-card-actions --><div class="card-actions"><button class="card-act card-share-btn" type="button" aria-haspopup="dialog" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 14.5V3M7.8 7.2L12 3l4.2 4.2M8.5 10.5H6v10h12v-10h-2.5"/></svg><span>Share pane</span></button><button class="card-act card-star-btn" type="button" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.4l2.65 5.37 5.93.86-4.29 4.18 1.01 5.9L12 16.92l-5.3 2.79 1.01-5.9-4.29-4.18 5.93-.86z"/></svg><span>Star</span></button></div><!-- /pk-card-actions -->
 </div></header>
-<div class="cardhero container"><svg class="ch" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Uptime Kuma (website monitoring)"><style>.ch .o{fill:none;stroke:#1b1a19;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}.ch .f{fill:#1b1a19}
-.ch *{transform-box:fill-box}.ch .spin{transform-origin:center;animation:sp 9s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
-.ch .pulse{transform-origin:center;animation:pu 2.4s ease-in-out infinite}@keyframes pu{50%{transform:scale(1.18)}}
-.ch .bar{transform-origin:left;animation:ba 6s linear infinite}@keyframes ba{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.ch .typ1{animation:t1 5s steps(12) infinite}.ch .typ2{animation:t2 5s steps(8) infinite}.ch .caret{animation:ca 5s infinite}
-@keyframes t1{0%{width:0}30%,100%{width:120px}}@keyframes t2{0%,30%{width:0}55%,100%{width:80px}}@keyframes ca{0%,30%{transform:translateX(0)}55%,100%{transform:translateX(82px)}}
-.ch .hop{animation:ho 4s ease-in-out infinite}@keyframes ho{0%,15%{transform:translate(0,0)}33%,48%{transform:translate(58px,-40px)}66%,85%{transform:translate(116px,-80px)}100%{transform:translate(0,0)}}
-.ch .tick{stroke-dasharray:90;stroke-dashoffset:90;animation:tk 4.5s infinite}.ch .t2{animation-delay:.6s}.ch .t3{animation-delay:1.2s}@keyframes tk{15%,80%{stroke-dashoffset:0}95%,100%{stroke-dashoffset:90}}
-.ch .link{stroke-dasharray:380;animation:li 5s ease-in-out infinite}@keyframes li{0%{stroke-dashoffset:380}40%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:380}}
-.ch .n1,.ch .n2,.ch .n3{transform-origin:center;animation:pu 2.5s ease-in-out infinite}.ch .n2{animation-delay:.4s}.ch .n3{animation-delay:.8s}
-.ch .drift{animation:dr 12s ease-in-out infinite alternate}@keyframes dr{to{transform:translate(-40px,14px) rotate(-4deg)}}
-@media (prefers-reduced-motion:reduce){.ch *{animation:none!important}.ch .typ1{width:120px}.ch .typ2{width:80px}.ch .tick{stroke-dashoffset:0}}</style><rect width="1200" height="300" fill="var(--series)"/><g class="drift" opacity=".18"><rect x="760" y="30" width="300" height="200" rx="8" fill="#fff" transform="rotate(8 900 130)"/><rect x="820" y="80" width="300" height="200" rx="8" fill="#fff" transform="rotate(-6 970 180)"/></g><g transform="translate(940 50)"><g class="ic"><g class="spin"><circle cx="100" cy="100" r="42" class="o"/><path d="M100 40v-20M100 180v-20M40 100h-20M180 100h-20M58 58l-14-14M156 156l-14-14M58 142l-14 14M156 44l-14 14" class="o"/></g><circle cx="100" cy="100" r="14" class="f"/></g></g><text x="60" y="110" font-family="Cabin,system-ui,sans-serif" font-weight="700" font-size="22" letter-spacing="3" fill="#1b1a19">TOOLS</text><text x="60" y="180" font-family="Cabin Condensed,Cabin,system-ui,sans-serif" font-weight="700" font-size="56" fill="#1b1a19">Uptime Kuma (website monitoring)</text></svg></div>
+<section class="exs container" aria-labelledby="useTitle">
+<h2 id="useTitle">What to use it for</h2>
+<p>Use it when something must stay online, and you want to know about a problem before your visitors do.</p>
+<ul class="uses"><li><h3>Websites</h3><b>Yes, this is its main job</b><p>It opens your page again and again, and tells you when that fails.</p><a href="#night-alarm">Something breaks at night</a><a href="#what-to-watch">Six things it can watch</a></li><li><h3>Online stores</h3><b>Yes</b><p>It can look for a word such as “Pay now”, not only for a page that opens.</p><a href="#night-alarm">Something breaks at night</a><a href="#what-to-watch">Six things it can watch</a></li><li><h3>News for customers</h3><b>Yes</b><p>Show a simple page that says what works and what doesn’t.</p><a href="#status-page">Is the bakery online?</a></li><li><h3>Backups and other jobs</h3><b>Yes</b><p>The job reports when it is done. If no report comes, you get a message.</p><a href="#what-to-watch">Six things it can watch</a></li><li><h3>Visitor numbers</h3><b>No</b><p>It knows if your site is up. It doesn’t count people.</p></li><li><h3>A computer that sleeps</h3><b>No</b><p>It must run day and night on a computer that stays on.</p><a href="#where-to-run">Who watches the watcher?</a></li></ul>
+</section>
+<section class="exs container" aria-labelledby="exsTitle">
+<h2 id="exsTitle">See what it can do</h2>
+<p>Four small models of what Uptime Kuma does. Break things here, where it costs nothing.</p>
+<section class="ex" id="night-alarm" data-frame="../../assets/demos/uptime-kuma/night-alarm.html">
+<p class="exfor">Online stores</p>
+<h3>Something breaks at night</h3>
+<p>Break one of the parts and watch your phone. One failed check isn’t an alarm yet.</p>
+<p class="ask"><b>What you could ask</b>Set up Uptime Kuma on my small server. Watch the shop, the checkout and the booking page, try again twice, then send me a Telegram message.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this model. It isn’t the real Uptime Kuma screen, which looks different, and nothing is being watched. The time runs faster here.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="status-page" data-frame="../../assets/demos/uptime-kuma/status-page.html">
+<p class="exfor">News for customers</p>
+<h3>Is the bakery online?</h3>
+<p>A page that customers can read. Select a day in the row, or see how a bad day looks.</p>
+<p class="ask"><b>What you could ask</b>Make a status page for my bakery. Use plain words, not server names, and say when we will write again.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this model. It isn’t the real Uptime Kuma screen, which looks different, and nothing is being watched. You can change the colors of a real status page with your own CSS. The bakery is made up.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="where-to-run" data-frame="../../assets/demos/uptime-kuma/where-to-run.html">
+<p class="exfor">Before you install</p>
+<h3>Who watches the watcher?</h3>
+<p>Pull the plug, then move the watcher to another computer and try again.</p>
+<p class="ask"><b>What you could ask</b>I run my website at home. Where should Uptime Kuma run, so it still works when my power is out? Give me the cheapest answer.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this model. It isn’t the real Uptime Kuma screen, which looks different, and nothing is being watched.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="what-to-watch" data-frame="../../assets/demos/uptime-kuma/what-to-watch.html">
+<p class="exfor">Ideas</p>
+<h3>Six things it can watch</h3>
+<p>It isn’t only for websites. Choose one to see the setting and when it calls you.</p>
+<p class="ask"><b>What you could ask</b>Look at everything we have online. Suggest what to watch, which kind of check to use, and what to leave out.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">The kinds of check are from the project’s page. Claude wrote the examples, and the addresses are made up.</p>
+<div class="exbar"></div>
+</section>
+</section>
+<section class="exs container" aria-labelledby="ideasTitle">
+<h2 id="ideasTitle">More ideas to try</h2>
+<p>Copy one, change the details, and see what you get.</p>
+<ul class="uses ideas"><li><h3>Fewer alarms</h3><p class="idea">My phone gets ten alarms a week, and most are nothing. Help me change the settings so that only real problems wake me.</p></li><li><h3>A weekly summary</h3><p class="idea">Every Monday, tell me in three sentences how our websites did last week.</p></li><li><h3>When we work on the site</h3><p class="idea">We change the server on Sunday from 8 to 10. Pause the alarms, and put a friendly note on the status page.</p></li><li><h3>A plan for the night</h3><p class="idea">Write a short list for the person who gets the alarm: what to check first, second and third, and who to call.</p></li><li><h3>A service for clients</h3><p class="idea">I build websites for small shops. Write an offer for watching their site, with a simple price and what is not included.</p></li></ul>
+</section>
 <div class="doc container">
 <main class="post cardbody">
 
@@ -62,8 +101,9 @@ const sync=()=>{const d=de.dataset.theme==='dark';bs.forEach(b=>{b.setAttribute(
 bs.forEach(b=>b.addEventListener('click',()=>{const n=de.dataset.theme==='dark'?'light':'dark';de.dataset.theme=n;try{localStorage.setItem('pk-theme',n)}catch(_){}sync()}));
 new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:['data-theme']});sync()}
 </script>
+<script src="../../assets/examples.js"></script>
 <!-- pk-card-js -->
-<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/uptime-kuma.md","kind":"tools","title":"Uptime Kuma (website monitoring)","sections":{"what it is":{"items":[],"todos":[],"prose":"A self-hosted tool that checks your websites every few seconds and alerts you when one goes down, with a status dashboard. MIT, ~95,600 stars."},"why it matters":{"items":[],"todos":[],"prose":"The video's idea: charge businesses to watch their sites and tell them when they go down. It's also handy for your own site (promptkeepers.com)."},"watch out":{"items":[],"todos":[],"prose":"It needs a server that stays on. If it runs on the same machine as the site, it can't warn you when that machine dies."},"things to try":{"items":[],"todos":[{"done":false,"text":"Ask Claude for the simplest way to run Uptime Kuma (Docker) and point it at promptkeepers.com."}],"prose":""}},"link":"https://github.com/louislam/uptime-kuma","creator":"","creator_url":"","format":"","added":"2026-12-16","status":"untried","label":"Open-source app","level":"","cost":"","source":[{"title":"Start an AI service business with free GitHub repos (Pipecat, Firecrawl, OpenShorts, Uptime Kuma, Invoice Ninja)","link":"https://www.youtube.com/shorts/oTILvJBvtUk"},{"title":"I investigated 43 open-source GitHub repos that print $$$ (43 free repos, each with a service to sell)","link":"https://www.youtube.com/watch?v=Vp_4em-d7SE"}],"tags":["business","monitoring","open-source","self-hosted","websites"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/uptime-kuma/"}</script>
+<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/uptime-kuma.md","kind":"tools","title":"Uptime Kuma (website monitoring)","sections":{"what it is":{"items":[],"todos":[],"prose":"A self-hosted tool that checks your websites every few seconds and alerts you when one goes down, with a status dashboard. MIT, ~95,600 stars."},"what to use it for":{"items":["**Websites: yes, this is its main job.** It opens your page again and again, and tells you when that fails.","**Online stores: yes.** It can look for a word such as “Pay now”, not only for a page that opens.","**News for customers: yes.** Show a simple page that says what works and what doesn’t.","**Backups and other jobs: yes.** The job reports when it is done. If no report comes, you get a message.","**Visitor numbers: no.** It knows if your site is up. It doesn’t count people.","**A computer that sleeps: no.** It must run day and night on a computer that stays on.","See the live examples: [promptkeepers.com/tools/uptime-kuma](https://promptkeepers.com/tools/uptime-kuma/)"],"todos":[],"prose":"Use it when something must stay online, and you want to know about a problem before your visitors do."},"why it matters":{"items":[],"todos":[],"prose":"The video's idea: charge businesses to watch their sites and tell them when they go down. It's also handy for your own site (promptkeepers.com)."},"watch out":{"items":[],"todos":[],"prose":"It needs a server that stays on. If it runs on the same machine as the site, it can't warn you when that machine dies."},"things to try":{"items":[],"todos":[{"done":false,"text":"Ask Claude for the simplest way to run Uptime Kuma (Docker) and point it at promptkeepers.com."}],"prose":""}},"link":"https://github.com/louislam/uptime-kuma","creator":"","creator_url":"","format":"","added":"2026-12-16","status":"untried","label":"Open-source app","level":"","cost":"","source":[{"title":"Start an AI service business with free GitHub repos (Pipecat, Firecrawl, OpenShorts, Uptime Kuma, Invoice Ninja)","link":"https://www.youtube.com/shorts/oTILvJBvtUk"},{"title":"I investigated 43 open-source GitHub repos that print $$$ (43 free repos, each with a service to sell)","link":"https://www.youtube.com/watch?v=Vp_4em-d7SE"}],"tags":["business","monitoring","open-source","self-hosted","websites"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/uptime-kuma/"}</script>
 <script src="../../assets/share.js"></script>
 <!-- /pk-card-js -->
 </body>

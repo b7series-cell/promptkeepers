@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Color and type for the job</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Rye&family=Libre+Franklin:wght@400;700&family=Unbounded:wght@800&family=Outfit:wght@400;600&family=Marcellus&family=Mulish:wght@400;700&family=Chango&family=Nunito:wght@400;800&family=Saira+Extra+Condensed:wght@800&family=Saira:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:0}.bar{padding:16px 20px;margin:0}.p{min-height:470px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.l{padding:44px 28px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:18px}.l h2{line-height:1.02}.l p{font-size:18px}.l span{padding:12px 20px;font-weight:700}.r svg{display:block;width:100%;height:100%;min-height:260px}
+.w{display:grid;grid-template-columns:repeat(4,56px) minmax(0,1fr);gap:0;align-items:stretch}.w i{min-height:66px}.w p{padding:12px 20px;max-width:none}
+@media(max-width:680px){.p{grid-template-columns:minmax(0,1fr)}.w{grid-template-columns:repeat(4,1fr)}.w i{min-height:36px}.w p{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<main><div class="bar" id="k"></div><div id="o"></div></main>
+<script>
+const S = (b) => `<svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${b}</svg>`;
+const K = [["Climbing hall", ["#232323", "#ff7a00", "#19c2b0", "#f3f3ee"], ["Unbounded", 800, 44], "Outfit", "Fall off. Try again.", "42 routes, new ones every second Monday. Shoes are included.", "Come and try", "Loud, wide letters and the colors of the holds on the wall.", (c) => `<rect width="400" height="400" fill="${c[3]}"/><path d="M0 400L90 0H400V400z" fill="#d9d8cf"/>${[[150, 330, 34, 1], [250, 280, 26, 2], [170, 220, 30, 2], [300, 180, 36, 1], [210, 130, 24, 1], [320, 80, 30, 2], [180, 50, 20, 0], [330, 330, 24, 0]].map(([x, y, r, i]) => `<path d="M${x - r} ${y}q0-${r} ${r}-${r}t${r * 1.1} ${r * .8}-${r * .7} ${r}-${r * 1.4}-${r * .8}z" fill="${c[i]}"/><circle cx="${x}" cy="${y}" r="4" fill="#fff"/>`).join("")}`],
+ ["Tailor", ["#1d2a44", "#c9a24b", "#8e2f3c", "#e9e4da"], ["Marcellus", 400, 56], "Mulish", "Bring your grandfather’s suit", "We take it apart and make it fit you. Two visits, about four weeks.", "Book the first visit", "Dark wool, thread and lining. The letters have thin and thick parts, like chalk lines.", (c) => `<rect width="400" height="400" fill="${c[0]}"/><g stroke="#33456b" stroke-width="2">${Array.from({ length: 21 }, (_, i) => `<path d="M${i * 20} 0V400"/>`).join("")}</g><path d="M200 60L70 400H-10V0H150z" fill="#26375a"/><path d="M200 60L330 400H410V0H250z" fill="#26375a"/><path d="M150 0L200 60 160 190 100 120zM250 0l-50 60 40 130 60-70z" fill="${c[2]}"/><g fill="${c[1]}"><circle cx="200" cy="250" r="11"/><circle cx="200" cy="320" r="11"/></g><path d="M290 220h60" stroke="${c[3]}" stroke-width="5" stroke-dasharray="12 8"/>`],
+ ["Ice cream van", ["#ff8fb3", "#3fc7e8", "#fff3b8", "#6b2a1a"], ["Chango", 400, 50], "Nunito", "Listen for the bell", "On your street between two and five. Pistachio sells out first.", "Where is the van?", "Sweet colors, but brown text, because pink on white can’t be read.", (c) => `<rect width="400" height="400" fill="${c[1]}"/><path d="M130 210h140l-70 170z" fill="#e8a44c"/><path d="M150 212l74 108M200 212l40 66M250 212l-74 108M200 212l-40 66" stroke="#b8742a" stroke-width="6"/><circle cx="160" cy="180" r="56" fill="${c[0]}"/><circle cx="240" cy="180" r="56" fill="${c[2]}"/><circle cx="200" cy="112" r="56" fill="#9adf9a"/><circle cx="200" cy="52" r="16" fill="#d9263a"/>`],
+ ["Motorbike garage", ["#111", "#e8e13a", "#8a8f94", "#f4f4f2"], ["Saira Extra Condensed", 800, 82], "Saira", "It should start the first time", "Bring it before nine and ride it home after five. We call before we spend more than $200.", "Bring your bike", "Narrow letters like the numbers on a race bike, and the yellow of a warning label.", (c) => `<rect width="400" height="400" fill="${c[1]}"/><circle cx="200" cy="200" r="150" fill="${c[0]}"/><circle cx="200" cy="200" r="112" fill="${c[1]}"/><g fill="${c[0]}">${Array.from({ length: 10 }, (_, i) => `<path d="M195 210L186 86h28l-9 124z" transform="rotate(${i * 36} 200 200)"/>`).join("")}<circle cx="200" cy="200" r="40"/></g><circle cx="200" cy="200" r="15" fill="${c[2]}"/>`]];
+const $ = (i) => document.getElementById(i), pick = (i) => { const [, c, [f, w, s], b, h, t, a, y, art] = K[i], dark = i !== 2; $("o").innerHTML = `<div class="p" style="background:${dark ? c[0] : c[2]};color:${dark ? c[3] : c[3]};font-family:'${b}',sans-serif"><div class="l"><h2 style="font:${w} clamp(${Math.round(s * .66)}px,${(s / 10.4).toFixed(1)}vw,${s}px)/1.04 '${f}',sans-serif">${h}</h2><p>${t}</p><span style="background:${i === 2 ? c[3] : c[1]};color:${i === 2 ? c[2] : "#111"}">${a}</span></div><div class="r">${S(art(c))}</div></div><div class="w">${c.map((x) => `<i style="background:${x}"></i>`).join("")}<p><b>${f} and ${b}.</b> ${y}</p></div>`; [...$("k").children].forEach((q, j) => q.setAttribute("aria-pressed", String(i === j))); };
+K.forEach(([n], i) => { const b = document.createElement("button"); b.type = "button"; b.textContent = n; b.onclick = () => pick(i); $("k").append(b); }); pick(0);
+</script>
+</body>
+</html>
