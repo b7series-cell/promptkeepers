@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../assets/examples.css">
 </head>
 <body class="docpage cardpage sec-tools">
 <!-- pk-topbar --><div class="topbar"><div class="container tb"><a class="brand" href="../../"><b>Prompt Keepers</b><span>Claude learning library</span></a><nav class="menu" aria-label="Site"><a href="../../" aria-current=page>Library</a><a href="../../guide/">Guide</a><a href="../../blog/">Blog</a><a href="../../notes/">Notes</a><a href="../../about/">About</a><button class="theme-btn tbtheme" type="button" aria-label="Switch to the dark theme"></button></nav></div></div><!-- /pk-topbar -->
@@ -25,18 +26,56 @@
  <p class="nmeta postmeta"><span class="tag">Open-source tool (also a hosted service)</span> <a class="btn" href="https://github.com/firecrawl/firecrawl" target="_blank" rel="noopener">Open</a></p>
 <!-- pk-card-actions --><div class="card-actions"><button class="card-act card-share-btn" type="button" aria-haspopup="dialog" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 14.5V3M7.8 7.2L12 3l4.2 4.2M8.5 10.5H6v10h12v-10h-2.5"/></svg><span>Share pane</span></button><button class="card-act card-star-btn" type="button" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.4l2.65 5.37 5.93.86-4.29 4.18 1.01 5.9L12 16.92l-5.3 2.79 1.01-5.9-4.29-4.18 5.93-.86z"/></svg><span>Star</span></button></div><!-- /pk-card-actions -->
 </div></header>
-<div class="cardhero container"><svg class="ch" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Firecrawl (turn websites into clean text for AI)"><style>.ch .o{fill:none;stroke:#1b1a19;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}.ch .f{fill:#1b1a19}
-.ch *{transform-box:fill-box}.ch .spin{transform-origin:center;animation:sp 9s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
-.ch .pulse{transform-origin:center;animation:pu 2.4s ease-in-out infinite}@keyframes pu{50%{transform:scale(1.18)}}
-.ch .bar{transform-origin:left;animation:ba 6s linear infinite}@keyframes ba{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.ch .typ1{animation:t1 5s steps(12) infinite}.ch .typ2{animation:t2 5s steps(8) infinite}.ch .caret{animation:ca 5s infinite}
-@keyframes t1{0%{width:0}30%,100%{width:120px}}@keyframes t2{0%,30%{width:0}55%,100%{width:80px}}@keyframes ca{0%,30%{transform:translateX(0)}55%,100%{transform:translateX(82px)}}
-.ch .hop{animation:ho 4s ease-in-out infinite}@keyframes ho{0%,15%{transform:translate(0,0)}33%,48%{transform:translate(58px,-40px)}66%,85%{transform:translate(116px,-80px)}100%{transform:translate(0,0)}}
-.ch .tick{stroke-dasharray:90;stroke-dashoffset:90;animation:tk 4.5s infinite}.ch .t2{animation-delay:.6s}.ch .t3{animation-delay:1.2s}@keyframes tk{15%,80%{stroke-dashoffset:0}95%,100%{stroke-dashoffset:90}}
-.ch .link{stroke-dasharray:380;animation:li 5s ease-in-out infinite}@keyframes li{0%{stroke-dashoffset:380}40%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:380}}
-.ch .n1,.ch .n2,.ch .n3{transform-origin:center;animation:pu 2.5s ease-in-out infinite}.ch .n2{animation-delay:.4s}.ch .n3{animation-delay:.8s}
-.ch .drift{animation:dr 12s ease-in-out infinite alternate}@keyframes dr{to{transform:translate(-40px,14px) rotate(-4deg)}}
-@media (prefers-reduced-motion:reduce){.ch *{animation:none!important}.ch .typ1{width:120px}.ch .typ2{width:80px}.ch .tick{stroke-dashoffset:0}}</style><rect width="1200" height="300" fill="var(--series)"/><g class="drift" opacity=".18"><rect x="760" y="30" width="300" height="200" rx="8" fill="#fff" transform="rotate(8 900 130)"/><rect x="820" y="80" width="300" height="200" rx="8" fill="#fff" transform="rotate(-6 970 180)"/></g><g transform="translate(940 50)"><g class="ic"><g class="spin"><circle cx="100" cy="100" r="42" class="o"/><path d="M100 40v-20M100 180v-20M40 100h-20M180 100h-20M58 58l-14-14M156 156l-14-14M58 142l-14 14M156 44l-14 14" class="o"/></g><circle cx="100" cy="100" r="14" class="f"/></g></g><text x="60" y="110" font-family="Cabin,system-ui,sans-serif" font-weight="700" font-size="22" letter-spacing="3" fill="#1b1a19">TOOLS</text><text x="60" y="180" font-family="Cabin Condensed,Cabin,system-ui,sans-serif" font-weight="700" font-size="56" fill="#1b1a19"></text></svg></div>
+<section class="exs container" aria-labelledby="useTitle">
+<h2 id="useTitle">What to use it for</h2>
+<p>Use it when Claude should read real websites: one page, a whole site, or the same page again every week.</p>
+<ul class="uses"><li><h3>Reading a web page</h3><b>Yes, this is its main job</b><p>You get the text without menus and adverts.</p><a href="#goat-cheese">Take the noise off a web page</a></li><li><h3>A whole website</h3><b>Yes, with a limit</b><p>Say how deep it may go and what to skip.</p><a href="#zoo-website">How deep should it dig?</a></li><li><h3>Watching for changes</h3><b>Yes</b><p>Prices, opening hours, new jobs.</p><a href="#since-monday">What changed since Monday?</a></li><li><h3>Comparing</h3><b>Yes</b><p>Many pages become one table.</p><a href="#swim-table">Four pages become one table</a></li><li><h3>Pages behind a login</h3><b>Usually no</b><p>Read the rules of the site first.</p></li><li><h3>Without extra cost</h3><b>Only on your own server</b><p>The hosted service has paid plans.</p></li></ul>
+</section>
+<section class="exs container" aria-labelledby="exsTitle">
+<h2 id="exsTitle">See what it can do</h2>
+<p>Four ways to turn websites into something you can use. The sites are made up.</p>
+<section class="ex" id="goat-cheese" data-frame="../../assets/demos/firecrawl/goat-cheese.html">
+<p class="exfor">Reading</p>
+<h3>Take the noise off a web page</h3>
+<p>One article about goats, wrapped in cookies, shoes and newsletters. Peel it.</p>
+<p class="ask"><b>What you could ask</b>Read this article and give me only the text. No menu, no adverts, no “you may also like”.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page. Firecrawl wasn’t run for it, and no real site was read. The words are really counted.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="since-monday" data-frame="../../assets/demos/firecrawl/since-monday.html">
+<p class="exfor">Watching</p>
+<h3>What changed since Monday?</h3>
+<p>Two copies of an ice cream price list. Edit one and the note writes itself.</p>
+<p class="ask"><b>What you could ask</b>Look at this price page every Friday. Write to me only if something changed, and say what it could mean.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page. Firecrawl wasn’t run for it, and no real site was read. The page really compares the two texts. A big rewrite can confuse it.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="zoo-website" data-frame="../../assets/demos/firecrawl/zoo-website.html">
+<p class="exfor">Crawling</p>
+<h3>How deep should it dig?</h3>
+<p>A zoo with 61 pages, and many of them are an empty calendar. Choose how far to go.</p>
+<p class="ask"><b>What you could ask</b>Read this zoo’s website two clicks deep. Skip the calendar and the jobs. How many pages is that?</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page. Firecrawl wasn’t run for it, and no real site was read.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="swim-table" data-frame="../../assets/demos/firecrawl/swim-table.html">
+<p class="exfor">Comparing</p>
+<h3>Four pages become one table</h3>
+<p>Swimming lessons from four pools. Every cell shows where it came from.</p>
+<p class="ask"><b>What you could ask</b>Compare these four pools: price for one lesson, size of the group, water. If a page doesn’t say it, write a question mark.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page. Firecrawl wasn’t run for it, and no real site was read.</p>
+<div class="exbar"></div>
+</section>
+</section>
+<section class="exs container" aria-labelledby="ideasTitle">
+<h2 id="ideasTitle">More ideas to try</h2>
+<p>Copy one, change the details, and see what you get.</p>
+<ul class="uses ideas"><li><h3>My village in one page</h3><p class="idea">Read the websites of our five clubs and make one calendar for the whole village.</p></li><li><h3>Is my own page clear?</h3><p class="idea">Read my website as a stranger. What do I sell, what does it cost, and what is missing?</p></li><li><h3>Recipes without the story</h3><p class="idea">Take these ten recipe pages and keep only what I need in the kitchen.</p></li><li><h3>Broken promises</h3><p class="idea">Which pages of my site still talk about last year?</p></li><li><h3>The small print</h3><p class="idea">Compare the return rules of these six shops in one table, with the sentence behind each cell.</p></li></ul>
+</section>
 <div class="doc container">
 <main class="post cardbody">
 
@@ -62,8 +101,9 @@ const sync=()=>{const d=de.dataset.theme==='dark';bs.forEach(b=>{b.setAttribute(
 bs.forEach(b=>b.addEventListener('click',()=>{const n=de.dataset.theme==='dark'?'light':'dark';de.dataset.theme=n;try{localStorage.setItem('pk-theme',n)}catch(_){}sync()}));
 new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:['data-theme']});sync()}
 </script>
+<script src="../../assets/examples.js"></script>
 <!-- pk-card-js -->
-<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/firecrawl.md","kind":"tools","title":"Firecrawl (turn websites into clean text for AI)","sections":{"what it is":{"items":[],"todos":[],"prose":"Turns any website into clean text an AI can read: scrape, crawl, search and watch pages for changes. AGPL-3.0, ~221,000 stars. There's an official MCP server ([firecrawl/firecrawl-mcp-server](https://github.com/firecrawl/firecrawl-mcp-server)) so Claude can use it directly."},"why it matters":{"items":[],"todos":[],"prose":"The video's idea: sell a weekly competitor digest. Watch 20 to 30 rival pages daily and have Claude write what changed and why it matters, so the buyer sees price changes, new offers and new hires early."},"watch out":{"items":[],"todos":[],"prose":"Self-hosting is free; the hosted service has paid plans (the video shows $16/mo). Respect each site's terms when scraping."},"things to try":{"items":[],"todos":[{"done":false,"text":"Add the Firecrawl MCP server to Claude and ask it to summarize one competitor's pricing page."}],"prose":""}},"link":"https://github.com/firecrawl/firecrawl","creator":"","creator_url":"","format":"","added":"2026-12-16","status":"untried","label":"Open-source tool (also a hosted service)","level":"","cost":"","source":[{"title":"Start an AI service business with free GitHub repos (Pipecat, Firecrawl, OpenShorts, Uptime Kuma, Invoice Ninja)","link":"https://www.youtube.com/shorts/oTILvJBvtUk"},{"title":"I investigated 43 open-source GitHub repos that print $$$ (43 free repos, each with a service to sell)","link":"https://www.youtube.com/watch?v=Vp_4em-d7SE"}],"tags":["business","mcp","open-source","research","scraping","web"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/firecrawl/"}</script>
+<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/firecrawl.md","kind":"tools","title":"Firecrawl (turn websites into clean text for AI)","sections":{"what it is":{"items":[],"todos":[],"prose":"Turns any website into clean text an AI can read: scrape, crawl, search and watch pages for changes. AGPL-3.0, ~221,000 stars. There's an official MCP server ([firecrawl/firecrawl-mcp-server](https://github.com/firecrawl/firecrawl-mcp-server)) so Claude can use it directly."},"what to use it for":{"items":["**Reading a web page: yes, this is its main job.** You get the text without menus and adverts.","**A whole website: yes, with a limit.** Say how deep it may go and what to skip.","**Watching for changes: yes.** Prices, opening hours, new jobs.","**Comparing: yes.** Many pages become one table.","**Pages behind a login: usually no.** Read the rules of the site first.","**Without extra cost: only on your own server.** The hosted service has paid plans.","See the live examples: [promptkeepers.com/tools/firecrawl](https://promptkeepers.com/tools/firecrawl/)"],"todos":[],"prose":"Use it when Claude should read real websites: one page, a whole site, or the same page again every week."},"why it matters":{"items":[],"todos":[],"prose":"The video's idea: sell a weekly competitor digest. Watch 20 to 30 rival pages daily and have Claude write what changed and why it matters, so the buyer sees price changes, new offers and new hires early."},"watch out":{"items":[],"todos":[],"prose":"Self-hosting is free; the hosted service has paid plans (the video shows $16/mo). Respect each site's terms when scraping."},"things to try":{"items":[],"todos":[{"done":false,"text":"Add the Firecrawl MCP server to Claude and ask it to summarize one competitor's pricing page."}],"prose":""}},"link":"https://github.com/firecrawl/firecrawl","creator":"","creator_url":"","format":"","added":"2026-12-16","status":"untried","label":"Open-source tool (also a hosted service)","level":"","cost":"","source":[{"title":"Start an AI service business with free GitHub repos (Pipecat, Firecrawl, OpenShorts, Uptime Kuma, Invoice Ninja)","link":"https://www.youtube.com/shorts/oTILvJBvtUk"},{"title":"I investigated 43 open-source GitHub repos that print $$$ (43 free repos, each with a service to sell)","link":"https://www.youtube.com/watch?v=Vp_4em-d7SE"}],"tags":["business","mcp","open-source","research","scraping","web"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/firecrawl/"}</script>
 <script src="../../assets/share.js"></script>
 <!-- /pk-card-js -->
 </body>

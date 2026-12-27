@@ -4398,6 +4398,19 @@
      "todos": [],
      "prose": "An open-source screen recorder that makes shareable video links. The video lists it as AGPL-3.0."
     },
+    "what to use it for": {
+     "items": [
+      "**Showing how something works: yes, this is its main job.** One short film saves a long letter.",
+      "**Questions and answers: yes.** Others can comment at the right second.",
+      "**Cutting a film: only simple cuts.** For more, use a real video editor.",
+      "**Private screens: be careful.** Look at your screen first. A link is quickly passed on.",
+      "**Films with actors: no.** It records screens and your camera, not a movie set.",
+      "**Without cost: partly.** Check what is free on your own server and what needs their paid cloud.",
+      "See the live examples: [promptkeepers.com/tools/cap](https://promptkeepers.com/tools/cap/)"
+     ],
+     "todos": [],
+     "prose": "Use it when showing is easier than writing: record your screen, send a link, and get questions back."
+    },
     "why it matters": {
      "items": [],
      "todos": [],
@@ -4503,6 +4516,19 @@
      "items": [],
      "todos": [],
      "prose": "A family of text-to-speech models from Resemble AI. Give it a short clip of a voice and it reads any script in that voice, on your own computer. Models include Turbo (English, fast), Nano (runs on CPU) and Multilingual V3 (23+ languages). Install with `pip install chatterbox-tts`. MIT license, ~29K stars (2026-12-12)."
+    },
+    "what to use it for": {
+     "items": [
+      "**Voices for films: yes, this is its main job.** Make sure that the words fit the length first.",
+      "**Stories to listen to: yes.** The pauses matter as much as the words.",
+      "**Your own voice: yes.** It needs only a short recording.",
+      "**Other people’s voices: only with their yes.** Ask before you copy, also in the family.",
+      "**Something with a button: no.** You need a little Python. VoiceStudio is the easier choice.",
+      "**A project for many years: be careful.** Its page says that it gets no more updates since August 2026.",
+      "See the live examples: [promptkeepers.com/tools/chatterbox](https://promptkeepers.com/tools/chatterbox/)"
+     ],
+     "todos": [],
+     "prose": "Use it when a text needs a voice: a film, a story or a phone message, made on your own computer."
     },
     "why it matters": {
      "items": [],
@@ -5244,6 +5270,19 @@
      "todos": [],
      "prose": "Not a skill, mainly an app. It reads the session files that Claude Code, Codex, Cursor and many other agents already save on your computer, prices every token, and breaks your spend down by tool, model, project, git branch and task (coding, debugging, planning). Run it with `npx codeburn` (no account). There is also a desktop app (Mac; Windows from the Microsoft Store), a menu bar or tray readout, and `codeburn web` for a browser view. In Claude Code: `/plugin install codeburn --marketplace getagentseal/codeburn` adds the MCP server and `/codeburn:cost`. Or `claude mcp add codeburn -- npx -y codeburn mcp`. Useful commands: `codeburn optimize` lists what wastes tokens (files re-read every turn, MCP servers you never call, a long CLAUDE.md), and `--apply` fixes them with an undo. `codeburn plan set claude-max` + `codeburn quota` show how much of your plan is left. `codeburn guard install` adds hooks that warn at $5 and stop a session at $15 (you can change the limits)."
     },
+    "what to use it for": {
+     "items": [
+      "**Finding the expensive project: yes, this is its main job.** It cuts the same money by project, work and model.",
+      "**Finding waste: yes.** Files read again and again, and tools that nobody uses.",
+      "**Setting a limit: yes.** It can warn you first and then stop a chat.",
+      "**A flat plan: yes, but read it right.** It shows what the work would cost at normal prices, not your bill.",
+      "**Changing your settings: only after you read it.** Look at each change before you say yes.",
+      "**Better answers: no.** It counts. It doesn’t judge the work.",
+      "See the live examples: [promptkeepers.com/tools/codeburn](https://promptkeepers.com/tools/codeburn/)"
+     ],
+     "todos": [],
+     "prose": "Use it when your AI bill or your weekly limit surprises you, and you want to know which project or habit eats it."
+    },
     "why it matters": {
      "items": [],
      "todos": [],
@@ -5833,6 +5872,19 @@
      "items": [],
      "todos": [],
      "prose": "Turns any website into clean text an AI can read: scrape, crawl, search and watch pages for changes. AGPL-3.0, ~221,000 stars. There's an official MCP server ([firecrawl/firecrawl-mcp-server](https://github.com/firecrawl/firecrawl-mcp-server)) so Claude can use it directly."
+    },
+    "what to use it for": {
+     "items": [
+      "**Reading a web page: yes, this is its main job.** You get the text without menus and adverts.",
+      "**A whole website: yes, with a limit.** Say how deep it may go and what to skip.",
+      "**Watching for changes: yes.** Prices, opening hours, new jobs.",
+      "**Comparing: yes.** Many pages become one table.",
+      "**Pages behind a login: usually no.** Read the rules of the site first.",
+      "**Without extra cost: only on your own server.** The hosted service has paid plans.",
+      "See the live examples: [promptkeepers.com/tools/firecrawl](https://promptkeepers.com/tools/firecrawl/)"
+     ],
+     "todos": [],
+     "prose": "Use it when Claude should read real websites: one page, a whole site, or the same page again every week."
     },
     "why it matters": {
      "items": [],
@@ -6427,6 +6479,19 @@
      "items": [],
      "todos": [],
      "prose": "Its own desktop app for Windows, macOS and Linux. Press a keyboard shortcut, speak, and Handy types what you said into whatever app is open. It runs fully on your computer (Whisper or Parakeet models), so no audio goes to the cloud. MIT license, ~42K stars (2026-12-12). Install from the releases page or handy.computer (also `brew install --cask handy` or `winget install cjpais.Handy`)."
+    },
+    "what to use it for": {
+     "items": [
+      "**Long questions to Claude: yes, this is its best use.** You explain more when you speak.",
+      "**Letters and chats: yes.** The words land where your cursor is, in any program.",
+      "**Private things: yes.** It works on your computer, and no sound goes online.",
+      "**Loud places: only with a near microphone.** Distance matters more than a loud voice.",
+      "**Tidy text: not by itself.** It writes what you said. Let Claude tidy it.",
+      "**Your phone: no.** It is made for Windows, Mac and Linux.",
+      "See the live examples: [promptkeepers.com/tools/handy](https://promptkeepers.com/tools/handy/)"
+     ],
+     "todos": [],
+     "prose": "Use it when speaking is easier than typing: long questions to Claude, letters, notes, or tired hands."
     },
     "why it matters": {
      "items": [],
@@ -8157,6 +8222,19 @@
      "items": [],
      "todos": [],
      "prose": "Downloads and runs open AI models (DeepSeek, Qwen, Gemma, Llama, Mistral, gpt-oss and more) on your own computer, with a simple chat app and a local API other tools can use. Works on macOS, Windows and Linux, and offline once a model is downloaded. MIT license, ~190K stars (2026-12-12)."
+    },
+    "what to use it for": {
+     "items": [
+      "**Private texts: yes, this is its main strength.** The words stay on your computer.",
+      "**Big piles of easy work: yes.** Sorting, naming and short summaries, with no bill.",
+      "**Working offline: yes, after one download.** It also works on a train or in a cabin.",
+      "**Hard thinking: no.** Models at home are much weaker than Claude.",
+      "**An old laptop: only small models.** Look at your memory first.",
+      "**Other tools: yes.** Many open tools can use it as their free model.",
+      "See the live examples: [promptkeepers.com/tools/ollama](https://promptkeepers.com/tools/ollama/)"
+     ],
+     "todos": [],
+     "prose": "Use it when you want an AI that runs on your own computer: for private notes, for simple jobs in large numbers, or with no internet."
     },
     "why it matters": {
      "items": [],

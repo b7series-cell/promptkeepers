@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../assets/examples.css">
 </head>
 <body class="docpage cardpage sec-tools">
 <!-- pk-topbar --><div class="topbar"><div class="container tb"><a class="brand" href="../../"><b>Prompt Keepers</b><span>Claude learning library</span></a><nav class="menu" aria-label="Site"><a href="../../" aria-current=page>Library</a><a href="../../guide/">Guide</a><a href="../../blog/">Blog</a><a href="../../notes/">Notes</a><a href="../../about/">About</a><button class="theme-btn tbtheme" type="button" aria-label="Switch to the dark theme"></button></nav></div></div><!-- /pk-topbar -->
@@ -25,18 +26,56 @@
  <p class="nmeta postmeta"> <a class="btn" href="https://github.com/getagentseal/codeburn" target="_blank" rel="noopener">Open</a></p>
 <!-- pk-card-actions --><div class="card-actions"><button class="card-act card-share-btn" type="button" aria-haspopup="dialog" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 14.5V3M7.8 7.2L12 3l4.2 4.2M8.5 10.5H6v10h12v-10h-2.5"/></svg><span>Share pane</span></button><button class="card-act card-star-btn" type="button" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.4l2.65 5.37 5.93.86-4.29 4.18 1.01 5.9L12 16.92l-5.3 2.79 1.01-5.9-4.29-4.18 5.93-.86z"/></svg><span>Star</span></button></div><!-- /pk-card-actions -->
 </div></header>
-<div class="cardhero container"><svg class="ch" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="CodeBurn (see where your tokens and money go)"><style>.ch .o{fill:none;stroke:#1b1a19;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}.ch .f{fill:#1b1a19}
-.ch *{transform-box:fill-box}.ch .spin{transform-origin:center;animation:sp 9s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
-.ch .pulse{transform-origin:center;animation:pu 2.4s ease-in-out infinite}@keyframes pu{50%{transform:scale(1.18)}}
-.ch .bar{transform-origin:left;animation:ba 6s linear infinite}@keyframes ba{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.ch .typ1{animation:t1 5s steps(12) infinite}.ch .typ2{animation:t2 5s steps(8) infinite}.ch .caret{animation:ca 5s infinite}
-@keyframes t1{0%{width:0}30%,100%{width:120px}}@keyframes t2{0%,30%{width:0}55%,100%{width:80px}}@keyframes ca{0%,30%{transform:translateX(0)}55%,100%{transform:translateX(82px)}}
-.ch .hop{animation:ho 4s ease-in-out infinite}@keyframes ho{0%,15%{transform:translate(0,0)}33%,48%{transform:translate(58px,-40px)}66%,85%{transform:translate(116px,-80px)}100%{transform:translate(0,0)}}
-.ch .tick{stroke-dasharray:90;stroke-dashoffset:90;animation:tk 4.5s infinite}.ch .t2{animation-delay:.6s}.ch .t3{animation-delay:1.2s}@keyframes tk{15%,80%{stroke-dashoffset:0}95%,100%{stroke-dashoffset:90}}
-.ch .link{stroke-dasharray:380;animation:li 5s ease-in-out infinite}@keyframes li{0%{stroke-dashoffset:380}40%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:380}}
-.ch .n1,.ch .n2,.ch .n3{transform-origin:center;animation:pu 2.5s ease-in-out infinite}.ch .n2{animation-delay:.4s}.ch .n3{animation-delay:.8s}
-.ch .drift{animation:dr 12s ease-in-out infinite alternate}@keyframes dr{to{transform:translate(-40px,14px) rotate(-4deg)}}
-@media (prefers-reduced-motion:reduce){.ch *{animation:none!important}.ch .typ1{width:120px}.ch .typ2{width:80px}.ch .tick{stroke-dashoffset:0}}</style><rect width="1200" height="300" fill="var(--series)"/><g class="drift" opacity=".18"><rect x="760" y="30" width="300" height="200" rx="8" fill="#fff" transform="rotate(8 900 130)"/><rect x="820" y="80" width="300" height="200" rx="8" fill="#fff" transform="rotate(-6 970 180)"/></g><g transform="translate(940 50)"><g class="ic"><g class="spin"><circle cx="100" cy="100" r="42" class="o"/><path d="M100 40v-20M100 180v-20M40 100h-20M180 100h-20M58 58l-14-14M156 156l-14-14M58 142l-14 14M156 44l-14 14" class="o"/></g><circle cx="100" cy="100" r="14" class="f"/></g></g><text x="60" y="110" font-family="Cabin,system-ui,sans-serif" font-weight="700" font-size="22" letter-spacing="3" fill="#1b1a19">TOOLS</text><text x="60" y="180" font-family="Cabin Condensed,Cabin,system-ui,sans-serif" font-weight="700" font-size="56" fill="#1b1a19"></text></svg></div>
+<section class="exs container" aria-labelledby="useTitle">
+<h2 id="useTitle">What to use it for</h2>
+<p>Use it when your AI bill or your weekly limit surprises you, and you want to know which project or habit eats it.</p>
+<ul class="uses"><li><h3>Finding the expensive project</h3><b>Yes, this is its main job</b><p>It cuts the same money by project, work and model.</p><a href="#december">The same money, cut three ways</a></li><li><h3>Finding waste</h3><b>Yes</b><p>Files read again and again, and tools that nobody uses.</p><a href="#evening-receipt">The receipt for one evening</a><a href="#snowball">The snowball in your chat</a></li><li><h3>Setting a limit</h3><b>Yes</b><p>It can warn you first and then stop a chat.</p><a href="#in-circles">The night the robot went in circles</a></li><li><h3>A flat plan</h3><b>Yes, but read it right</b><p>It shows what the work would cost at normal prices, not your bill.</p></li><li><h3>Changing your settings</h3><b>Only after you read it</b><p>Look at each change before you say yes.</p></li><li><h3>Better answers</h3><b>No</b><p>It counts. It doesn’t judge the work.</p></li></ul>
+</section>
+<section class="exs container" aria-labelledby="exsTitle">
+<h2 id="exsTitle">See what it can do</h2>
+<p>Four pictures of where the money goes. All numbers are made up.</p>
+<section class="ex" id="december" data-frame="../../assets/demos/codeburn/december.html">
+<p class="exfor">One month</p>
+<h3>The same money, cut three ways</h3>
+<p>By project, by kind of work, by model. Each cut tells another story.</p>
+<p class="ask"><b>What you could ask</b>Show me last month’s cost by project, by kind of work and by model. What surprises you?</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page with made-up numbers. CodeBurn wasn’t run for it.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="evening-receipt" data-frame="../../assets/demos/codeburn/evening-receipt.html">
+<p class="exfor">One evening</p>
+<h3>The receipt for one evening</h3>
+<p>Seven lines for a recipe website. Tap them and repair the silly ones.</p>
+<p class="ask"><b>What you could ask</b>Write a receipt for today’s chat: what cost the most, and which lines were for nothing?</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page with made-up numbers. CodeBurn wasn’t run for it.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="snowball" data-frame="../../assets/demos/codeburn/snowball.html">
+<p class="exfor">Long chats</p>
+<h3>The snowball in your chat</h3>
+<p>Each question brings all the old ones along. Start fresh sometimes and see the difference.</p>
+<p class="ask"><b>What you could ask</b>Sum up this chat in ten lines so that I can start a fresh one. Leave out what is finished.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page with made-up numbers. CodeBurn wasn’t run for it. It counts one page for each question and three at the start. Claude often keeps old pages in a cheaper memory, so the real cost grows more slowly.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="in-circles" data-frame="../../assets/demos/codeburn/in-circles.html">
+<p class="exfor">At night</p>
+<h3>The night the robot went in circles</h3>
+<p>Set a warning and a stop, then say good night.</p>
+<p class="ask"><b>What you could ask</b>Work on this tonight. If the same test fails three times, stop and write down what you tried.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page with made-up numbers. CodeBurn wasn’t run for it. CodeBurn’s own first settings are a warning at $5 and a stop at $15.</p>
+<div class="exbar"></div>
+</section>
+</section>
+<section class="exs container" aria-labelledby="ideasTitle">
+<h2 id="ideasTitle">More ideas to try</h2>
+<p>Copy one, change the details, and see what you get.</p>
+<ul class="uses ideas"><li><h3>Before and after</h3><p class="idea">I made CLAUDE.md shorter on Monday. Did my chats really get cheaper?</p></li><li><h3>The right size</h3><p class="idea">Which jobs last week could a smaller model have done just as well?</p></li><li><h3>Tidy my tools</h3><p class="idea">Which of my connected tools did I not use in the last month? Don’t switch anything off yet.</p></li><li><h3>What is it worth?</h3><p class="idea">Compare what each project cost with what it gave me. Be honest about the choir website.</p></li><li><h3>One habit</h3><p class="idea">Look at my last twenty chats. Tell me one habit that costs the most, and nothing else.</p></li></ul>
+</section>
 <div class="doc container">
 <main class="post cardbody">
 
@@ -64,8 +103,9 @@ const sync=()=>{const d=de.dataset.theme==='dark';bs.forEach(b=>{b.setAttribute(
 bs.forEach(b=>b.addEventListener('click',()=>{const n=de.dataset.theme==='dark'?'light':'dark';de.dataset.theme=n;try{localStorage.setItem('pk-theme',n)}catch(_){}sync()}));
 new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:['data-theme']});sync()}
 </script>
+<script src="../../assets/examples.js"></script>
 <!-- pk-card-js -->
-<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/codeburn.md","kind":"tools","title":"CodeBurn (see where your tokens and money go)","sections":{"what it is":{"items":[],"todos":[],"prose":"Not a skill, mainly an app. It reads the session files that Claude Code, Codex, Cursor and many other agents already save on your computer, prices every token, and breaks your spend down by tool, model, project, git branch and task (coding, debugging, planning). Run it with `npx codeburn` (no account). There is also a desktop app (Mac; Windows from the Microsoft Store), a menu bar or tray readout, and `codeburn web` for a browser view. In Claude Code: `/plugin install codeburn --marketplace getagentseal/codeburn` adds the MCP server and `/codeburn:cost`. Or `claude mcp add codeburn -- npx -y codeburn mcp`. Useful commands: `codeburn optimize` lists what wastes tokens (files re-read every turn, MCP servers you never call, a long CLAUDE.md), and `--apply` fixes them with an undo. `codeburn plan set claude-max` + `codeburn quota` show how much of your plan is left. `codeburn guard install` adds hooks that warn at $5 and stop a session at $15 (you can change the limits)."},"why it matters":{"items":[],"todos":[],"prose":"Your bill shows one monthly total. This shows which project, model or habit costs the most, and whether a change you made actually saved anything."},"watch out":{"items":["`optimize --apply` and `guard install` change your Claude config. It backs files up first, but read the change before you say yes.","Reads data on your disk. Prompts, code and file names are not sent anywhere (per its README); it fetches model prices once a day.","If you are on a flat plan (Pro or Max), \"cost\" is what the tokens would cost at API prices.","MIT license, about 12k stars, created 2026-04-13 (checked 2026-12-14)."],"todos":[],"prose":""},"things to try":{"items":[],"todos":[{"done":false,"text":"Run `npx codeburn` and see which project used the most this week."},{"done":false,"text":"Run `codeburn optimize` (without --apply) and read the list."}],"prose":""}},"link":"https://github.com/getagentseal/codeburn","creator":"","creator_url":"","format":"","added":"2026-12-14","status":"untried","label":"Open-source tracker: command-line tool + desktop app, also a Claude Code plugin and MCP server","level":"","cost":"","source":[{"title":"Added directly by Bryant (2026-12-14)","link":""}],"tags":["claude-code","cost","mcp","open-source","plugins","tokens","tools"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/codeburn/"}</script>
+<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/codeburn.md","kind":"tools","title":"CodeBurn (see where your tokens and money go)","sections":{"what it is":{"items":[],"todos":[],"prose":"Not a skill, mainly an app. It reads the session files that Claude Code, Codex, Cursor and many other agents already save on your computer, prices every token, and breaks your spend down by tool, model, project, git branch and task (coding, debugging, planning). Run it with `npx codeburn` (no account). There is also a desktop app (Mac; Windows from the Microsoft Store), a menu bar or tray readout, and `codeburn web` for a browser view. In Claude Code: `/plugin install codeburn --marketplace getagentseal/codeburn` adds the MCP server and `/codeburn:cost`. Or `claude mcp add codeburn -- npx -y codeburn mcp`. Useful commands: `codeburn optimize` lists what wastes tokens (files re-read every turn, MCP servers you never call, a long CLAUDE.md), and `--apply` fixes them with an undo. `codeburn plan set claude-max` + `codeburn quota` show how much of your plan is left. `codeburn guard install` adds hooks that warn at $5 and stop a session at $15 (you can change the limits)."},"what to use it for":{"items":["**Finding the expensive project: yes, this is its main job.** It cuts the same money by project, work and model.","**Finding waste: yes.** Files read again and again, and tools that nobody uses.","**Setting a limit: yes.** It can warn you first and then stop a chat.","**A flat plan: yes, but read it right.** It shows what the work would cost at normal prices, not your bill.","**Changing your settings: only after you read it.** Look at each change before you say yes.","**Better answers: no.** It counts. It doesn’t judge the work.","See the live examples: [promptkeepers.com/tools/codeburn](https://promptkeepers.com/tools/codeburn/)"],"todos":[],"prose":"Use it when your AI bill or your weekly limit surprises you, and you want to know which project or habit eats it."},"why it matters":{"items":[],"todos":[],"prose":"Your bill shows one monthly total. This shows which project, model or habit costs the most, and whether a change you made actually saved anything."},"watch out":{"items":["`optimize --apply` and `guard install` change your Claude config. It backs files up first, but read the change before you say yes.","Reads data on your disk. Prompts, code and file names are not sent anywhere (per its README); it fetches model prices once a day.","If you are on a flat plan (Pro or Max), \"cost\" is what the tokens would cost at API prices.","MIT license, about 12k stars, created 2026-04-13 (checked 2026-12-14)."],"todos":[],"prose":""},"things to try":{"items":[],"todos":[{"done":false,"text":"Run `npx codeburn` and see which project used the most this week."},{"done":false,"text":"Run `codeburn optimize` (without --apply) and read the list."}],"prose":""}},"link":"https://github.com/getagentseal/codeburn","creator":"","creator_url":"","format":"","added":"2026-12-14","status":"untried","label":"Open-source tracker: command-line tool + desktop app, also a Claude Code plugin and MCP server","level":"","cost":"","source":[{"title":"Added directly by Bryant (2026-12-14)","link":""}],"tags":["claude-code","cost","mcp","open-source","plugins","tokens","tools"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/codeburn/"}</script>
 <script src="../../assets/share.js"></script>
 <!-- /pk-card-js -->
 </body>

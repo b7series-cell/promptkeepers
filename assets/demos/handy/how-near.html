@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>How near is the microphone?</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Rammetto+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:0;background:#b8f2e6;color:#22223b}.t{padding:24px 22px 0}.t h2{font:400 clamp(21px,3.5vw,32px)/1.15 "Rammetto One",sans-serif}.bar{margin:14px 0 0}.bar button{border-color:#22223b;color:#22223b}.bar button:hover{background:#8fe0d0}.bar button[aria-pressed=true]{background:#22223b;color:#fff}svg{display:block;width:100%;height:auto}.b{background:#22223b;color:#fff;padding:16px 22px 22px}.b label{font-weight:700}.b input{width:100%;height:38px;accent-color:#ffa69e}.b .x{font-size:22px;font-weight:700;min-height:3.9em;line-height:1.3;max-width:none}#s{color:#cfd0e6;min-height:3em}
+@media(max-width:600px){.t{padding:18px 14px 0}.b{padding:14px}.b .x{font-size:19px;min-height:5.2em}}
+</style></head><body><main><div class="t"><h2>Say it to the phone</h2><div class="bar" id="b"></div></div><svg viewBox="0 0 900 280" id="g" role="img" aria-label="A head that speaks, noise dots and a phone"></svg><div class="b"><label><span id="o"></span><input type="range" id="d" min="5" max="200" step="5" value="40"></label><p class="x" id="x" aria-live="polite"></p><p id="s"></p></div></main>
+<script>
+const $ = (i) => document.getElementById(i), N = [["Library", 38], ["Kitchen", 55], ["Street café", 66], ["Train station", 74]], T = "please buy two lemons and a bag of flour and ask the lady at the till about the blue cups".split(" "), Z = { two: "new", lemons: "lemmings", bag: "bug", flour: "flowers", ask: "mask", lady: "ladder", till: "hill", blue: "glue", cups: "pups", buy: "bye", please: "peas", and: "hand" }; let k = 1;
+// A voice is about 62 decibels at one metre. Half as far is 6 decibels louder.
+const show = () => { const d = +$("d").value, v = 62 - 20 * Math.log10(d / 100), r = v - N[k][1], err = Math.max(0, Math.min(1, (14 - r) / 26)); $("b").innerHTML = N.map((n, i) => `<button type="button" data-i="${i}" aria-pressed="${i === k}">${n[0]}</button>`).join(""); const px = 190 + d * 2.9; let o = '<rect width="900" height="280" fill="#b8f2e6"/>'; const c = Math.max(0, (N[k][1] - 30) * 3); for (let i = 0; i < c; i++) { const x = (i * 197.3) % 900, y = (i * 83.7) % 270; o += `<circle cx="${x}" cy="${y}" r="${3 + (i % 4)}" fill="#ffa69e" opacity=".8"/>`; } for (let i = 1; i < 14; i++) { const R = i * 50; if (170 + R > px + 20) break; o += `<path d="M${165 + R * .87} ${140 - R * .5}A${R} ${R} 0 0 1 ${165 + R * .87} ${140 + R * .5}" fill="none" stroke="#22223b" stroke-width="${Math.max(1, 13 / Math.sqrt(i) / 1.4)}" opacity="${Math.max(.15, 1 / i ** .6)}"/>`; } o += `<path d="M60 280V230C20 190 20 90 90 70C150 55 178 90 176 124L190 150 174 158V176L160 184C158 210 140 208 124 206V280Z" fill="#5e548e"/><circle cx="142" cy="118" r="6" fill="#fff"/><rect x="${px}" y="92" width="52" height="98" rx="9" fill="#22223b"/><rect x="${px + 5}" y="102" width="42" height="72" fill="#fff"/>`; $("g").innerHTML = o; $("o").textContent = `${d} cm away`; let n = 0; const w = T.map((x, i) => (((i * 7) % 18) / 18 < err ? (n++, Z[x] || "…") : x)); const j = w.join(" "); $("x").textContent = "“" + j[0].toUpperCase() + j.slice(1) + ".”"; $("s").textContent = n === 0 ? "Every word is right." : n < 5 ? `${n} wrong. Go a little nearer.` : `${n} of ${T.length} are wrong. ${d > 30 ? "Go nearer, that helps more than shouting." : "Even near it is too loud here. Find a quiet corner."}`; }; $("b").onclick = (e) => { if (e.target.dataset.i) { k = +e.target.dataset.i; show(); } }; $("d").oninput = show; show();
+</script></body></html>

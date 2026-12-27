@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The night the robot went in circles</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Bowlby+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:26px 24px;background:#240046;color:#fff}h2{font:400 clamp(24px,4.2vw,38px)/1.12 "Bowlby One",sans-serif}svg{display:block;width:100%;height:auto;margin-top:12px}svg text{font:700 18px Cabin,sans-serif;fill:#e0c3fc}.c{display:grid;grid-template-columns:1fr 1fr;gap:6px 26px;margin-top:6px}.c label{font-weight:700}.c input{width:100%;height:38px;accent-color:#ff9e00}.bar{margin:8px 0 0}.bar button{background:#ff9e00;border-color:#ff9e00;color:#240046}#s{font-size:19px;min-height:4.6em;margin-top:10px}
+@media(max-width:600px){main{padding:18px 14px}.c{grid-template-columns:minmax(0,1fr)}svg text{font-size:31px}}
+</style></head><body><main><h2>You sleep. The same test fails 200 times.</h2><svg viewBox="0 0 900 340" id="g" role="img" aria-label="Cost over the night"></svg><div class="c"><label><span id="o"></span><input type="range" id="w" min="1" max="30" value="5"></label><label><span id="p"></span><input type="range" id="x" min="2" max="41" value="15"></label></div><div class="bar"><button type="button" id="b">Good night</button></div><p id="s" aria-live="polite"></p></main>
+<script>
+const $ = (i) => document.getElementById(i), cost = (h) => (h < 2 ? h * 2 : 4 + (h - 2) * 6), when = (c) => (c <= 4 ? c / 2 : 2 + (c - 4) / 6), clk = (h) => { const m = Math.round(h * 60), H = (23 + Math.floor(m / 60)) % 24; return `${String(H).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`; }; let t = 0, raf = 0, l = 0; const X = (h) => 60 + h / 8 * 820, Y = (c) => 300 - c / 42 * 270;
+const lim = () => { const x = +$("x").value; return x > 40 ? 1e9 : x; }, draw = () => { const L = lim(), w = +$("w").value, end = Math.min(t, when(L)), P = []; for (let h = 0; h <= end; h += .05) P.push(`${X(h)} ${Y(cost(h))}`); P.push(`${X(end)} ${Y(cost(end))}`); $("g").innerHTML = `<rect x="${X(2)}" y="20" width="${X(8) - X(2)}" height="280" fill="#3c096c"/><text x="${X(8) - 12}" y="${innerWidth < 600 ? 292 : 290}" text-anchor="end">going in circles</text><path d="M60 300H880" stroke="#9d4edd" stroke-width="2"/>${[0, 2, 4, 6, 8].map((h) => `<text x="${X(h)}" y="332" text-anchor="${h === 8 ? "end" : "middle"}">${clk(h).slice(0, 2)}h</text>`).join("")}<path d="M60 ${Y(w)}H880" stroke="#ffd60a" stroke-width="3" stroke-dasharray="10 8"/>${L < 99 ? `<path d="M60 ${Y(L)}H880" stroke="#ff4d6d" stroke-width="5"/>` : ""}<path d="M${P.join("L")}" fill="none" stroke="#fff" stroke-width="6"/><circle cx="${X(end)}" cy="${Y(cost(end))}" r="10" fill="#ff9e00"/>`; $("o").textContent = `Warn me at $${w}`; $("p").textContent = L > 99 ? "Never stop" : `Stop at $${L}`; };
+const tell = () => { const L = lim(), w = +$("w").value; $("s").textContent = t < 8 ? "Set the two lines and go to bed." : L > 99 ? `Seven in the morning: $${cost(8).toFixed(0)}, and the test still fails.` : `${w > L ? "The warning was set above the stop, so it never came." : `It warned you at ${clk(when(w))}, but you were asleep.`} ${L > 40 ? "" : `At ${clk(when(L))} it stopped, at $${L}.`} ${L < 4 ? "That was too early. The good work was not finished." : `You kept $${(40 - L).toFixed(0)}. The useful part cost only $4.`}`; };
+const loop = (n) => { t = Math.min(8, t + Math.min(.1, (n - l) / 1000) * 2.4); l = n; draw(); if (t < 8) raf = requestAnimationFrame(loop); else tell(); }; $("b").onclick = () => { cancelAnimationFrame(raf); if (matchMedia("(prefers-reduced-motion:reduce)").matches) { t = 8; draw(); tell(); return; } t = 0; $("s").textContent = "zzz…"; l = performance.now(); raf = requestAnimationFrame(loop); }; $("w").oninput = $("x").oninput = () => { cancelAnimationFrame(raf); if (t && t < 8) t = 8; draw(); tell(); }; draw(); tell();
+</script></body></html>

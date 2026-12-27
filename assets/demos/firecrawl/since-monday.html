@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>What changed since Monday?</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Lilita+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:26px 24px;background:#ffc6d9;color:#3b0a24}h2{font:400 clamp(28px,4.8vw,44px)/1.05 "Lilita One",sans-serif}.g{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}.g label{font-weight:700;display:block}textarea{display:block;width:100%;height:208px;margin-top:6px;background:#fff;border:0;border-radius:4px;color:#3b0a24;padding:14px;font:17px/1.6 Cabin,sans-serif;resize:vertical}.o{background:#3b0a24;color:#fff;padding:18px 20px;min-height:220px}.o li{margin:0;list-style:none;padding:7px 0;border-top:1px solid #6e2b4e}.o ul{padding:0;margin-top:8px}.o del{color:#ffa3b1}.o ins{color:#a0f0c0;text-decoration:none;font-weight:700}
+@media(max-width:600px){main{padding:18px 14px}.g{grid-template-columns:minmax(0,1fr)}textarea{height:190px}}
+</style></head><body><main><h2>The ice cream shop across the street</h2><p style="margin-top:6px">Two copies of its price page. Change a line on the right and see the note change.</p><div class="g"><label>Monday<textarea id="a" spellcheck="false"></textarea></label><label>Friday<textarea id="b" spellcheck="false"></textarea></label></div><div class="o"><h3 id="h"></h3><ul id="l" aria-live="polite"></ul></div></main>
+<script>
+const $ = (i) => document.getElementById(i), esc = (s) => s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
+$("a").value = "One scoop 2.50\nThree scoops 6.50\nBanana split 9.00\nWaffle 5.00\nOpen until 8\nLemon, vanilla, chocolate"; $("b").value = "One scoop 2.50\nThree scoops 5.90\nWaffle 5.00\nOpen until 10\nLemon, vanilla, chocolate, black sesame\nWe are looking for two helpers";
+const W = (s) => s.toLowerCase().match(/[a-z]+/g) || [], sim = (x, y) => { const a = new Set(W(x)), b = new Set(W(y)), n = [...a].filter((w) => b.has(w)).length; return n / Math.max(1, Math.min(a.size, b.size)); };
+const show = () => { let A = $("a").value.split("\n").map((s) => s.trim()).filter(Boolean), B = $("b").value.split("\n").map((s) => s.trim()).filter(Boolean); const same = A.filter((x) => B.includes(x)); A = A.filter((x) => !same.includes(x)); B = B.filter((x) => !same.includes(x)); const R = []; for (const x of A) { const m = B.map((y) => [sim(x, y), y]).sort((p, q) => q[0] - p[0])[0]; if (m && m[0] > .6) { B = B.filter((y) => y !== m[1]); const p = +(x.match(/\d+[.,]\d+/) || [])[0], q = +(m[1].match(/\d+[.,]\d+/) || [])[0]; R.push([`<del>${esc(x)}</del> is now <ins>${esc(m[1])}</ins>`, p && q ? (q < p ? `Cheaper by ${Math.round((1 - q / p) * 100)}%.` : `Dearer by ${Math.round((q / p - 1) * 100)}%.`) : /open|until/i.test(x) ? "Different hours." : ""]); } else R.push([`Gone: <del>${esc(x)}</del>`, ""]); } for (const y of B) R.push([`New: <ins>${esc(y)}</ins>`, /look|help|job|hir/i.test(y) ? "They may be growing." : ""]); $("h").textContent = R.length ? `${R.length} thing${R.length > 1 ? "s" : ""} changed, ${same.length} stayed the same` : "Nothing changed. No letter this week."; $("l").innerHTML = R.map((r) => `<li>${r[0]}. ${r[1]}</li>`).join(""); }; $("a").oninput = $("b").oninput = show; show();
+</script></body></html>

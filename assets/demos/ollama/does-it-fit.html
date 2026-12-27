@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Does it fit on your computer?</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Dela+Gothic+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:26px 24px;background:#f4d35e;color:#1b1b3a}h2{font:400 clamp(26px,4.4vw,42px)/1.08 "Dela Gothic One",sans-serif}.c{display:grid;grid-template-columns:1fr 1fr;gap:6px 26px;margin:16px 0}.c label{font-weight:700}.c input{width:100%;height:38px;accent-color:#1b1b3a}.bx{position:relative;background:#fff;border:4px solid #1b1b3a;height:190px;overflow:hidden}.bx i{position:absolute;left:0;right:0;bottom:0;background:#ee964b;transition:height .4s;display:grid;place-items:center;font-style:normal;font-weight:700;overflow:hidden}.bx i.no{background:repeating-linear-gradient(45deg,#d62839 0 14px,#f0506a 14px 28px);color:#fff}.bx b{position:absolute;left:0;right:0;border-top:3px dashed #1b1b3a;padding:3px 10px;font-size:15px;top:0}#s{font-size:19px;margin-top:14px;min-height:4.6em}
+@media(max-width:600px){main{padding:18px 14px}.c{grid-template-columns:minmax(0,1fr)}}
+</style></head><body><main><h2>Pour a model into your memory</h2><div class="c"><label><span id="o"></span><input type="range" id="m" min="0" max="6" value="2"></label><label><span id="p"></span><input type="range" id="z" min="0" max="6" value="2"></label></div><div class="bx"><i id="i"></i><b id="u"></b></div><p id="s" aria-live="polite"></p></main>
+<script>
+const $ = (i) => document.getElementById(i), M = [4, 8, 16, 24, 32, 64, 128], Z = [[1, "a tiny one"], [4, "a small one"], [8, "a middle one"], [14, "a bigger one"], [32, "a large one"], [70, "a very large one"], [120, "a giant"]], T = ["Quick and a little silly. Fine for sorting words.", "Good for short summaries and simple questions.", "A nice daily helper for letters and notes.", "Better answers, but give it time.", "Strong. It wants a powerful graphics card.", "Close to the good ones, and slow at home.", "For people with a server in the cellar."];
+// About half a byte for each number in the model, and a fifth more to work with.
+const show = () => { const m = M[+$("m").value], k = +$("z").value, [b, n] = Z[k], need = b * .5 * 1.2, free = m - Math.min(4, m * .4), r = need / free; $("o").textContent = `Your computer: ${m} GB of memory`; $("p").textContent = `The model: ${n}, ${b} billion numbers`; $("i").style.height = Math.min(100, r * 100) + "%"; $("i").className = r > 1 ? "no" : ""; $("i").textContent = need < 1.5 ? "" : `${need.toFixed(need < 10 ? 1 : 0)} GB`; $("u").textContent = r > 1 ? "Overflow!" : `${free.toFixed(0)} GB free after the computer took its share`; $("s").textContent = r > 1 ? `It needs about ${need.toFixed(0)} GB, and only ${free.toFixed(0)} are free. Take a smaller one, or it will crawl.` : `It fits${need < 1.5 ? ` and needs only ${need.toFixed(1)} GB` : ""}. ${T[k]}${r > .8 ? " Close your other programs first." : r < .15 ? " You have room for a better one." : ""}`; }; $("m").oninput = $("z").oninput = show; show();
+</script></body></html>

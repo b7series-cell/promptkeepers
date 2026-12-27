@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Fingers against mouth</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Racing+Sans+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:26px 24px;background:#e63946;color:#fff}h2{font:400 clamp(30px,5vw,50px)/1.02 "Racing Sans One",sans-serif}.q{background:#fff;color:#1d1d2b;padding:18px;font-size:20px;line-height:1.5;margin:14px 0 0;max-width:none}.q .d{color:#2a7f4f}.q .b{background:#ffc9cd}textarea{width:100%;height:92px;border:0;background:#1d1d2b;color:#fff;padding:14px 18px;font:19px/1.5 Cabin,sans-serif;display:block;resize:none}.r{margin-top:16px;display:grid;gap:8px}.r div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;align-items:center;font-weight:700}.r span{display:block;height:34px;background:#b1202c;position:relative}.r i{position:absolute;inset:0 auto 0 0;width:0;background:#ffd166}#s{font-size:19px;min-height:3em;margin-top:12px}.bar button{border-color:#fff}.bar button:hover{background:#c22a37}
+@media(max-width:600px){main{padding:18px 14px}.r div{grid-template-columns:70px minmax(0,1fr)}textarea{height:130px}}
+</style></head><body><main><h2>Type it. The mouth starts when you do.</h2><p class="q" id="q"></p><textarea id="t" aria-label="Type the text here" placeholder="Start typing here" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea><div class="r"><div>Fingers<span><i id="a"></i></span></div><div>Mouth<span><i id="b"></i></span></div></div><p id="s" aria-live="polite"></p><div class="bar"><button type="button" id="n">Another text</button></div></main>
+<script>
+const $ = (i) => document.getElementById(i), X = ["Please write to the piano teacher. We are late today because the cat is sitting on the car.", "Remind me on Friday to buy candles, a card and something soft for the new baby next door.", "The best part of the trip was the small train that stopped only because a cow wanted to look at us."]; let k = 0, t0 = 0, raf = 0, end = 0; const W = 150;
+const words = () => X[k].split(" ").length, need = () => words() / W * 60;
+const mark = () => { const v = $("t").value, x = X[k]; let g = 0; while (g < v.length && v[g]?.toLowerCase() === x[g]?.toLowerCase()) g++; $("q").innerHTML = `<span class="d">${x.slice(0, g)}</span><span class="b">${x.slice(g, Math.max(g, v.length))}</span>${x.slice(Math.max(g, v.length))}`; return g; };
+const tick = () => { const s = (performance.now() - t0) / 1000; $("b").style.width = Math.min(100, s / need() * 100) + "%"; if (s < need()) raf = requestAnimationFrame(tick); }; $("t").oninput = () => { if (end) return; if (!t0) { t0 = performance.now(); tick(); $("s").textContent = "Go!"; } const g = mark(); $("a").style.width = g / X[k].length * 100 + "%"; if (g === X[k].length) { end = (performance.now() - t0) / 1000; const w = Math.round(words() / end * 60); $("s").textContent = `You: ${end.toFixed(1)} seconds, ${w} words a minute. A calm voice needs ${need().toFixed(1)} seconds. ${end > need() ? `A long page of 500 words would take you ${(500 / w).toFixed(0)} minutes to type and 3 and a half to say.` : "You are faster than a voice. Keep typing!"}`; } };
+const reset = () => { cancelAnimationFrame(raf); t0 = end = 0; $("t").value = ""; $("a").style.width = $("b").style.width = 0; mark(); $("s").textContent = `${words()} words. Capital letters don’t matter.`; }; $("n").onclick = () => { k = (k + 1) % X.length; reset(); $("t").focus(); }; reset();
+</script></body></html>

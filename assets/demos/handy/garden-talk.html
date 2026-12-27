@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>From talking to a list</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Caprasimo&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:0;background:#fefae0;color:#283618;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.l{padding:24px;background:#dda15e}.l h2,.r h2{font:400 clamp(24px,3.6vw,34px)/1.1 Caprasimo,serif}.l p{font-size:19px;line-height:1.65;margin-top:12px;max-width:none}.l mark{background:none;color:inherit;transition:background .3s}.l mark.h{background:#fefae0}.r{padding:24px}.bar button{border-color:#283618;color:#283618}.bar button:hover{background:#f0e6b8}.bar button[aria-pressed=true]{background:#283618;color:#fff}.o{min-height:300px;margin-top:6px}.o ul{padding:0;list-style:none}.o li{margin:0;padding:10px 6px;border-top:1px solid #c9c29a;cursor:default;font-size:18px}.o li:hover,.o li:focus{background:#f3e8b5;outline:0}
+@media(max-width:700px){main{grid-template-columns:minmax(0,1fr)}.l,.r{padding:18px 14px}}
+</style></head><body><main><div class="l"><h2>What the gardener said</h2><p id="l"></p></div><div class="r"><h2>What Claude makes of it</h2><div class="bar" id="b" style="margin-top:12px"></div><div class="o" id="o" aria-live="polite"></div></div></main>
+<script>
+const $ = (i) => document.getElementById(i), S = ["So we need to, uh, cut the hedge at the school,", "but not before Thursday because of the birds, no wait, Friday, the man said Friday.", "And the big mower is broken again, somebody has to call the shop.", "Oh, and Lena is on holiday from Monday.", "What else… the tulips! Two hundred, they are in the shed, they must go in before it freezes.", "And I still think a pond would be lovely, but well, that’s for another year."], F = [["To do", [["Call the shop about the big mower. Today.", [2]], ["Plant 200 tulips before it freezes. They are in the shed.", [4]], ["Cut the hedge at the school. Not before Friday, because of the birds.", [0, 1]]]], ["Letter", [["Dear school, we will cut your hedge on Friday at the earliest. The birds need a little more time.", [0, 1]], ["Please tell the children to stay on the other side that day.", []]]], ["Questions", [["Who calls the shop?", [2]], ["Who plants the tulips if Lena is away from Monday?", [3, 4]], ["Is it Friday this week or next week?", [1]], ["Shall I keep the pond in a list for next year?", [5]]]]]; let k = 0;
+$("l").innerHTML = S.map((x, i) => `<mark data-s="${i}">${x}</mark>`).join(" "); const hi = (a) => document.querySelectorAll("mark").forEach((m) => m.classList.toggle("h", a.includes(+m.dataset.s))), show = () => { $("b").innerHTML = F.map((f, i) => `<button type="button" data-i="${i}" aria-pressed="${i === k}">${f[0]}</button>`).join(""); $("o").innerHTML = `<ul>${F[k][1].map((x, i) => `<li tabindex="0" data-x="${i}">${x[0]}${x[1].length ? "" : " <b>(Claude added this. Did you say it?)</b>"}</li>`).join("")}</ul><p style="margin-top:10px">Tap a line to see where it comes from.</p>`; hi([]); }; $("b").onclick = (e) => { if (e.target.dataset.i) { k = +e.target.dataset.i; show(); } }; const at = (e) => { const l = e.target.closest?.("li"); if (l) hi(F[k][1][+l.dataset.x][1]); }; $("o").onclick = $("o").onmouseover = at; $("o").addEventListener("focusin", at); show(); hi([0, 1]);
+</script></body></html>

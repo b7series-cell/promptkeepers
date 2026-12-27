@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The snowball in your chat</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Sigmar+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:26px 24px;background:#caf0f8;color:#03045e}h2{font:400 clamp(24px,4.2vw,38px)/1.12 "Sigmar One",sans-serif}svg{display:block;width:100%;height:auto;margin-top:12px}svg text{font:700 18px Cabin,sans-serif;fill:#03045e}.c{display:grid;grid-template-columns:1fr 1fr;gap:6px 26px;margin-top:10px}.c label{font-weight:700}.c input{width:100%;height:38px;accent-color:#0077b6}#s{font-size:19px;min-height:4.6em;margin-top:8px}
+@media(max-width:600px){main{padding:18px 14px}.c{grid-template-columns:minmax(0,1fr)}svg text{font-size:31px}}
+</style></head><body><main><h2>Every question rolls the whole chat along</h2><svg viewBox="0 0 900 330" id="g" role="img" aria-label="Pages read for each question"></svg><div class="c"><label><span id="o"></span><input type="range" id="n" min="5" max="60" value="40"></label><label><span id="p"></span><input type="range" id="f" min="0" max="5" value="0"></label></div><p id="s" aria-live="polite"></p></main>
+<script>
+const $ = (i) => document.getElementById(i), F = [0, 30, 20, 15, 10, 5], show = () => { const n = +$("n").value, f = F[+$("f").value], start = 3; let sum = 0, plain = 0, B = []; for (let i = 0; i < n; i++) { const c = start + (f ? i % f : i) + 1; B.push(c); sum += c; plain += start + i + 1; } const w = 880 / n, max = start + n; $("g").innerHTML = B.map((c, i) => { const ph = (start + i + 1) / max * 270, h = c / max * 270, nw = f && i % f === 0 && i; return `<rect x="${10 + i * w}" y="${300 - ph}" width="${w - 1.5}" height="${ph}" fill="#90e0ef"/><rect x="${10 + i * w}" y="${300 - h}" width="${w - 1.5}" height="${h}" fill="#0077b6"/>${nw ? `<circle cx="${10 + i * w + w / 2}" cy="${300 - h - 14}" r="7" fill="#fb5607"/>` : ""}`; }).join("") + `<text x="10" y="325">question 1</text><text x="890" y="325" text-anchor="end">question ${n}</text>`; $("o").textContent = `${n} questions`; $("p").textContent = f ? `A fresh chat after every ${f}` : "One long chat"; $("s").textContent = f && f < n ? `${sum.toLocaleString("en-US")} pages read instead of ${plain.toLocaleString("en-US")}. That is ${Math.round((1 - sum / plain) * 100)}% less.${f === 5 ? " But every fifth time you must explain everything again." : " Take a short summary with you each time."}` : `You wrote ${n} pages, and Claude read ${sum.toLocaleString("en-US")}. It reads the old ones again with every question.`; }; $("n").oninput = $("f").oninput = show; show();
+</script></body></html>
