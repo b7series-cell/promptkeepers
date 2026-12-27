@@ -3693,6 +3693,19 @@
      "todos": [],
      "prose": "An agent skill that makes Claude act like a motion designer: openers, promos, product demos, kinetic text and explainers with a moving camera. Each result is one index.html that plays like a video, with an optional frame-by-frame MP4 export. Works with Claude Code, Codex, Gemini CLI and Cursor. MIT, ~3,800 stars (2026-12-16)."
     },
+    "what to use it for": {
+     "items": [
+      "**Videos: yes, this is its main job.** Openers, adverts, tours and short lessons, wide or tall.",
+      "**App and product tours: yes.** The camera goes where the finger goes.",
+      "**Websites: yes, as a moving part.** The result is one web page file that plays by itself.",
+      "**Teaching: yes.** Show how a thing works in one scene, without a cut.",
+      "**Editing real film: not its job.** It draws everything. For your own footage, use a video editor such as HyperFrames.",
+      "**Reports and email: no.** A still picture or a short text is better there.",
+      "See the live examples: [promptkeepers.com/tools/bang-motion](https://promptkeepers.com/tools/bang-motion/)"
+     ],
+     "todos": [],
+     "prose": "Use it when you want a video that moves like a film, and not like slides."
+    },
     "why it matters": {
      "items": [],
      "todos": [],
