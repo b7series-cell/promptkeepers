@@ -1,6 +1,73 @@
 {
  "sources": [
   {
+   "file": "videos/2026-12-27_hamza-shabbir_flying-game-six-prompts.md",
+   "kind": "videos",
+   "title": "Claude coded this flying game, six prompts apart",
+   "sections": {
+    "key takeaways": {
+     "items": [
+      "**Erosion noise [0:07]:** the cones become real mountains with gullies.",
+      "**PBR materials [0:10]:** bare rock on the cliffs and worn metal on the jet.",
+      "**Wave shader [0:14]:** the flat blue floor becomes a sea.",
+      "**Atmospheric scattering [0:20]:** a low sun and haze fill the valley. Before this step it still looks like a toy, because there is no air in it.",
+      "**Volumetric clouds [0:23]:** clouds with a real inside, so there is something to fly through.",
+      "**Motion blur and color grading [0:25]:** the film finish, always last."
+     ],
+     "todos": [],
+     "prose": "The same jet game is shown twice: first with green cones and a flat blue floor, then like a scene from a film. Asking Claude to \"make it look better\" didn't get it there. Asking for six things by name did. Try the steps yourself: [a small flying example, with a button for each step](https://promptkeepers.com/prompts/real-looking-3d-game/)."
+    },
+    "context worth knowing": {
+     "items": [
+      "**You need a game first.** The prompts improve a three.js game or scene that already runs. They don't make the game.",
+      "**The video looks better than live play.** The page says the clip was rendered frame by frame, with 10 to 20 samples for each frame. A game that you play in real time won't look exactly the same.",
+      "**There are two extra prompts.** One comes first and tells Claude to leave the controls alone and check its work with screenshots. One comes at the end and makes the game fast again.",
+      "**The page also sells something.** The prompts are free. His kit for making videos like this costs money, and you don't need it for this."
+     ],
+     "todos": [],
+     "prose": "Checked 2026-12-27 on the creator's own page: [the six prompts](https://www.itsflxkzy.com/free/jet-prompts/?s=yt-jet). The video says to comment JET, but the page is open to everyone and asks for no email address."
+    },
+    "things to try": {
+     "items": [],
+     "todos": [
+      {
+       "done": false,
+       "text": "Click through the six steps in our example and see which one changes the most."
+      },
+      {
+       "done": false,
+       "text": "Take something you made that looks plain. Ask Claude for the names of five techniques that would help, then ask for them one at a time."
+      }
+     ],
+     "prose": ""
+    },
+    "my notes / verdict": {
+     "items": [],
+     "todos": [],
+     "prose": ""
+    }
+   },
+   "link": "https://www.youtube.com/shorts/yX46otdY6KE",
+   "creator": "Hamza Shabbir",
+   "creator_url": "https://www.youtube.com/@itsflxkzy",
+   "format": "YouTube Short (33s), posted 2026-12-26",
+   "added": "2026-12-27",
+   "status": "reviewed",
+   "label": "",
+   "level": "",
+   "cost": "",
+   "source": [],
+   "tags": [
+    "3d",
+    "claude-code",
+    "design",
+    "games",
+    "graphics",
+    "prompting",
+    "websites"
+   ]
+  },
+  {
    "file": "videos/2026-12-27_gittrend_spool-one-shared-team.md",
    "kind": "videos",
    "title": "Spool: turn your coding agents into one shared team",
@@ -3044,6 +3111,27 @@
    "source_title": "Power words sharpen video storytelling (build a word bank with Claude)",
    "source_link": "https://www.youtube.com/shorts/752ENi-hEsM",
    "added": "2026-12-24"
+  },
+  {
+   "file": "prompts/real-looking-3d-game.md",
+   "title": "Real-looking 3D game: six steps from toy to film",
+   "text": "My 3D game in this folder works, but it looks like a toy. Make it look real in six steps.\n\nMY GAME\nWhat it is: [A SEAPLANE OVER A FJORD]. Built with: [THREE.JS].\nThe look I want: [LATE SUN, CALM WATER, SNOW ON THE PEAKS].\n\nRULES\n- Do not change the controls, the camera or how the game plays.\n- Do one step, then stop. Take a screenshot, look at it, and fix what looks wrong. Show me the picture and wait for my OK.\n- Skip a step if my game has nothing to use it on, and tell me.\n\nTHE STEPS\n1. Land: replace simple shapes with one height map. Use ridged noise, then hydraulic erosion, so water cuts the gullies. Make it once and save it as a file.\n2. Surfaces: use physically based (PBR) materials. Rock on steep slopes, grass on gentle ones, snow only up high, and wear on the metal parts. One sun with soft shadows.\n3. Water: use a wave shader that sums many waves of different lengths. Add Fresnel reflection, lighter water where it is shallow, and foam at the shore.\n4. Air: use atmospheric scattering for the sky, with a low sun. Far things fade into the sky color. Mountains block the sun and leave shafts of shadow.\n5. Clouds: use ray-marched volumetric clouds. Put a broken layer up high and a few where the player goes.\n6. Film finish: add motion blur, bloom only on very bright things, a filmic tone curve and light color grading.\n\nAT THE END\nMeasure how long each effect takes per frame and show me a list. Then make the slowest ones cheaper until the game runs at 60 frames per second on a normal laptop.",
+   "category": "creative",
+   "rating": "untested",
+   "source": "videos/2026-12-27_hamza-shabbir_flying-game-six-prompts.md",
+   "added": "2026-12-27",
+   "tags": [
+    "3d",
+    "animation",
+    "claude-code",
+    "games",
+    "graphics",
+    "websites"
+   ],
+   "use": "You have a 3D game or scene that already runs, and it looks plain. Use it in Claude Code, in the folder of the game. The steps also work for a 3D scene on a website.",
+   "notes": "We wrote this prompt from the idea in the video. It isn't a copy of his prompts: those are free on [his own page](https://www.itsflxkzy.com/free/jet-prompts/?s=yt-jet), one for each step, and they go into more detail. Do one step at a time. Each step builds on the one before, so a mistake in step 2 gets harder to see in step 5. If something looks wrong, send a screenshot and say what is wrong, for example \"there is snow on the vertical rock\". See it work: [a flying example with a button for each step](https://promptkeepers.com/prompts/real-looking-3d-game/).",
+   "source_title": "Claude coded this flying game, six prompts apart",
+   "source_link": "https://www.youtube.com/shorts/yX46otdY6KE"
   },
   {
    "file": "prompts/scaffold.md",
@@ -11482,6 +11570,68 @@
     "claude-code",
     "memory",
     "workflow"
+   ]
+  },
+  {
+   "file": "habits/name-the-technique.md",
+   "kind": "habits",
+   "title": "Name the technique, not the feeling",
+   "sections": {
+    "what it is": {
+     "items": [],
+     "todos": [],
+     "prose": "\"Make it look better\" tells Claude how you feel, not what to do. Ask for a technique by its name instead: \"add atmospheric scattering\", \"use a two-column grid\", \"open with the result\". If you don't know the names, ask Claude for them first."
+    },
+    "why it matters": {
+     "items": [],
+     "todos": [],
+     "prose": "A name points to a known way of working, with known steps. You also get one clear change that you can look at and accept or undo. In the video, the same game goes from plain cones to a film look with six named steps."
+    },
+    "watch out": {
+     "items": [],
+     "todos": [],
+     "prose": "A name is not a goal. Say what you want to see, too, or you can get a correct effect that doesn't fit. Ask for one technique at a time, so you know which one helped."
+    },
+    "things to try": {
+     "items": [],
+     "todos": [
+      {
+       "done": false,
+       "text": "Ask: \"This page looks plain. Name five design techniques that would help, say in one line what each one does, and put the most useful one first.\" Then ask for the first one only."
+      },
+      {
+       "done": false,
+       "text": "Do the same for a text: ask which editing techniques would make it clearer, and use them by name."
+      },
+      {
+       "done": false,
+       "text": "Keep a short list of the names that worked for you."
+      }
+     ],
+     "prose": ""
+    }
+   },
+   "link": "https://www.youtube.com/shorts/yX46otdY6KE",
+   "creator": "",
+   "creator_url": "",
+   "format": "",
+   "added": "2026-12-27",
+   "status": "untried",
+   "label": "Prompting habit",
+   "level": "",
+   "cost": "",
+   "source": [
+    {
+     "title": "Claude coded this flying game, six prompts apart",
+     "link": "https://www.youtube.com/shorts/yX46otdY6KE"
+    }
+   ],
+   "tags": [
+    "design",
+    "games",
+    "prompting",
+    "workflow",
+    "writing"
    ]
   },
   {
