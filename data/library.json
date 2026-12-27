@@ -3995,6 +3995,19 @@
      "todos": [],
      "prose": "An open-source workspace for notes, docs, wikis and project boards, with AI features. AGPL-3.0 license."
     },
+    "what to use it for": {
+     "items": [
+      "**Notes and pages: yes, this is its main job.** A page is made of blocks that you can change and move.",
+      "**Plans and boards: yes.** One list can be a board, a table or a calendar.",
+      "**A small wiki: yes.** Pages that link to each other, for a house, a club or a team.",
+      "**AI beside your notes: yes.** Also with a model that runs on your own computer.",
+      "**Moving over from Notion: mostly.** Not everything looks the same. Try a few pages first.",
+      "**Big sums: no.** For real calculations, take a spreadsheet.",
+      "See the live examples: [promptkeepers.com/tools/appflowy](https://promptkeepers.com/tools/appflowy/)"
+     ],
+     "todos": [],
+     "prose": "Use it when notes, plans and lists lie in five different places, and you want one place that belongs to you."
+    },
     "why it matters": {
      "items": [],
      "todos": [],
@@ -4596,6 +4609,19 @@
      "todos": [],
      "prose": "Open-source customer support inbox: website live chat, email and other channels in one place. The video lists the license as \"MIT core\"."
     },
+    "what to use it for": {
+     "items": [
+      "**All messages in one place: yes, this is its main job.** Website chat, email and other channels end up in one list.",
+      "**Ready answers: yes.** Save the facts once, and add a sentence of your own.",
+      "**Sharing work in a team: yes.** Rules send each message to the right person.",
+      "**Seeing how long people wait: yes.** Look at the worst hour, not only at the average.",
+      "**Answers by AI: only with care.** Check which parts are free, and let people reach a person.",
+      "**Running it at home: only with a server.** It must be on all day, or messages wait at the door.",
+      "See the live examples: [promptkeepers.com/tools/chatwoot](https://promptkeepers.com/tools/chatwoot/)"
+     ],
+     "todos": [],
+     "prose": "Use it when customers write to you in many places, and answers get lost or come twice."
+    },
     "why it matters": {
      "items": [],
      "todos": [],
@@ -5064,6 +5090,19 @@
      "items": [],
      "todos": [],
      "prose": "A Claude feature that turns your text, charts, shapes and images into an animated video by writing code, not by using a video generation model. Start it from Output, then Motion in the message box, or from a Motion template in the Artifacts tab. Export as MP4. Beta since 2026-10-08, Team and Enterprise plans only."
+    },
+    "what to use it for": {
+     "items": [
+      "**Explaining how something works: yes.** Shapes and arrows that move at the right moment.",
+      "**Numbers that move: yes.** A race of bars is easier to follow than a table.",
+      "**Invitations and posts: yes.** Short, square or tall, and ready as an MP4.",
+      "**Titles for a film or a play: yes.** Big words, good timing.",
+      "**Real people and places: no.** It draws and moves things. It doesn’t film.",
+      "**With every Claude plan: no.** It is a beta for Team and Enterprise plans, as of December 2026.",
+      "See the live examples: [promptkeepers.com/tools/claude-motion](https://promptkeepers.com/tools/claude-motion/)"
+     ],
+     "todos": [],
+     "prose": "Use it when a short animated film explains or invites better than a page of text, and you have no film tools."
     },
     "why it matters": {
      "items": [],

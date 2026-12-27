@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../assets/examples.css">
 </head>
 <body class="docpage cardpage sec-tools">
 <!-- pk-topbar --><div class="topbar"><div class="container tb"><a class="brand" href="../../"><b>Prompt Keepers</b><span>Claude learning library</span></a><nav class="menu" aria-label="Site"><a href="../../" aria-current=page>Library</a><a href="../../guide/">Guide</a><a href="../../blog/">Blog</a><a href="../../notes/">Notes</a><a href="../../about/">About</a><button class="theme-btn tbtheme" type="button" aria-label="Switch to the dark theme"></button></nav></div></div><!-- /pk-topbar -->
@@ -25,18 +26,56 @@
  <p class="nmeta postmeta"> <a class="btn" href="https://github.com/chatwoot/chatwoot" target="_blank" rel="noopener">Open</a></p>
 <!-- pk-card-actions --><div class="card-actions"><button class="card-act card-share-btn" type="button" aria-haspopup="dialog" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 14.5V3M7.8 7.2L12 3l4.2 4.2M8.5 10.5H6v10h12v-10h-2.5"/></svg><span>Share pane</span></button><button class="card-act card-star-btn" type="button" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.4l2.65 5.37 5.93.86-4.29 4.18 1.01 5.9L12 16.92l-5.3 2.79 1.01-5.9-4.29-4.18 5.93-.86z"/></svg><span>Star</span></button></div><!-- /pk-card-actions -->
 </div></header>
-<div class="cardhero container"><svg class="ch" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Chatwoot (replaces Intercom)"><style>.ch .o{fill:none;stroke:#1b1a19;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}.ch .f{fill:#1b1a19}
-.ch *{transform-box:fill-box}.ch .spin{transform-origin:center;animation:sp 9s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
-.ch .pulse{transform-origin:center;animation:pu 2.4s ease-in-out infinite}@keyframes pu{50%{transform:scale(1.18)}}
-.ch .bar{transform-origin:left;animation:ba 6s linear infinite}@keyframes ba{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.ch .typ1{animation:t1 5s steps(12) infinite}.ch .typ2{animation:t2 5s steps(8) infinite}.ch .caret{animation:ca 5s infinite}
-@keyframes t1{0%{width:0}30%,100%{width:120px}}@keyframes t2{0%,30%{width:0}55%,100%{width:80px}}@keyframes ca{0%,30%{transform:translateX(0)}55%,100%{transform:translateX(82px)}}
-.ch .hop{animation:ho 4s ease-in-out infinite}@keyframes ho{0%,15%{transform:translate(0,0)}33%,48%{transform:translate(58px,-40px)}66%,85%{transform:translate(116px,-80px)}100%{transform:translate(0,0)}}
-.ch .tick{stroke-dasharray:90;stroke-dashoffset:90;animation:tk 4.5s infinite}.ch .t2{animation-delay:.6s}.ch .t3{animation-delay:1.2s}@keyframes tk{15%,80%{stroke-dashoffset:0}95%,100%{stroke-dashoffset:90}}
-.ch .link{stroke-dasharray:380;animation:li 5s ease-in-out infinite}@keyframes li{0%{stroke-dashoffset:380}40%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:380}}
-.ch .n1,.ch .n2,.ch .n3{transform-origin:center;animation:pu 2.5s ease-in-out infinite}.ch .n2{animation-delay:.4s}.ch .n3{animation-delay:.8s}
-.ch .drift{animation:dr 12s ease-in-out infinite alternate}@keyframes dr{to{transform:translate(-40px,14px) rotate(-4deg)}}
-@media (prefers-reduced-motion:reduce){.ch *{animation:none!important}.ch .typ1{width:120px}.ch .typ2{width:80px}.ch .tick{stroke-dashoffset:0}}</style><rect width="1200" height="300" fill="var(--series)"/><g class="drift" opacity=".18"><rect x="760" y="30" width="300" height="200" rx="8" fill="#fff" transform="rotate(8 900 130)"/><rect x="820" y="80" width="300" height="200" rx="8" fill="#fff" transform="rotate(-6 970 180)"/></g><g transform="translate(940 50)"><g class="ic"><g class="spin"><circle cx="100" cy="100" r="42" class="o"/><path d="M100 40v-20M100 180v-20M40 100h-20M180 100h-20M58 58l-14-14M156 156l-14-14M58 142l-14 14M156 44l-14 14" class="o"/></g><circle cx="100" cy="100" r="14" class="f"/></g></g><text x="60" y="110" font-family="Cabin,system-ui,sans-serif" font-weight="700" font-size="22" letter-spacing="3" fill="#1b1a19">TOOLS</text><text x="60" y="180" font-family="Cabin Condensed,Cabin,system-ui,sans-serif" font-weight="700" font-size="56" fill="#1b1a19">Chatwoot (replaces Intercom)</text></svg></div>
+<section class="exs container" aria-labelledby="useTitle">
+<h2 id="useTitle">What to use it for</h2>
+<p>Use it when customers write to you in many places, and answers get lost or come twice.</p>
+<ul class="uses"><li><h3>All messages in one place</h3><b>Yes, this is its main job</b><p>Website chat, email and other channels end up in one list.</p><a href="#one-rosi">Four doors, one Rosi</a></li><li><h3>Ready answers</h3><b>Yes</b><p>Save the facts once, and add a sentence of your own.</p><a href="#puppet-answers">Ready answers with a heart</a></li><li><h3>Sharing work in a team</h3><b>Yes</b><p>Rules send each message to the right person.</p><a href="#zoo-post">Who should answer?</a></li><li><h3>Seeing how long people wait</h3><b>Yes</b><p>Look at the worst hour, not only at the average.</p><a href="#cheese-queue">The queue before the feast</a></li><li><h3>Answers by AI</h3><b>Only with care</b><p>Check which parts are free, and let people reach a person.</p></li><li><h3>Running it at home</h3><b>Only with a server</b><p>It must be on all day, or messages wait at the door.</p></li></ul>
+</section>
+<section class="exs container" aria-labelledby="exsTitle">
+<h2 id="exsTitle">See what it can do</h2>
+<p>Four little shops with too much post.</p>
+<section class="ex" id="one-rosi" data-frame="../../assets/demos/chatwoot/one-rosi.html">
+<p class="exfor">One inbox</p>
+<h3>Four doors, one Rosi</h3>
+<p>Five messages from strangers. Tick the box, and look who they are.</p>
+<p class="ask"><b>What you could ask</b>These messages come from different places. Which ones are probably from the same person? Show me why before you put them together.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page. It isn’t Chatwoot itself, and all the people and messages are invented.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="puppet-answers" data-frame="../../assets/demos/chatwoot/puppet-answers.html">
+<p class="exfor">Ready answers</p>
+<h3>Ready answers with a heart</h3>
+<p>Three people write to a puppet theatre. Take a ready answer and make it personal.</p>
+<p class="ask"><b>What you could ask</b>Write ready answers for our ten most common questions. Leave a place for the name and for one sentence of my own.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page. It isn’t Chatwoot itself, and all the people and messages are invented. Your answer is only checked for the name, the facts and a word from the question.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="zoo-post" data-frame="../../assets/demos/chatwoot/zoo-post.html">
+<p class="exfor">Rules</p>
+<h3>Who should answer?</h3>
+<p>Three people work at the zoo. Change their words until every message is in the right hands.</p>
+<p class="ask"><b>What you could ask</b>Read our last 200 messages. Suggest rules for who gets what, and show me the ones that fit nowhere.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page. It isn’t Chatwoot itself, and all the people and messages are invented. The rules on the left really work on the eight messages.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="cheese-queue" data-frame="../../assets/demos/chatwoot/cheese-queue.html">
+<p class="exfor">Waiting</p>
+<h3>The queue before the feast</h3>
+<p>Every dot is a customer. Add a second person, or write a better help page.</p>
+<p class="ask"><b>What you could ask</b>How long do people wait for our answer, hour by hour? What helps more: a second person at noon or a better help page?</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page. It isn’t Chatwoot itself, and all the people and messages are invented. The sums are real, for one made-up day with 76 messages.</p>
+<div class="exbar"></div>
+</section>
+</section>
+<section class="exs container" aria-labelledby="ideasTitle">
+<h2 id="ideasTitle">More ideas to try</h2>
+<p>Copy one, change the details, and see what you get.</p>
+<ul class="uses ideas"><li><h3>The question behind it</h3><p class="idea">Read these 50 messages. Which three questions come up again and again, and which page should answer them?</p></li><li><h3>Answer an angry one</h3><p class="idea">This customer is angry, and partly right. Write a short answer: say sorry once, say what happens now.</p></li><li><h3>While we sleep</h3><p class="idea">Write the message people get at night. Say when we are back and what they can do until then.</p></li><li><h3>Hand over</h3><p class="idea">Sum up this long chat in four lines for my colleague: who, what, what we tried, what is next.</p></li><li><h3>Good news too</h3><p class="idea">Collect the nice things that customers wrote this month. I want to read them out on Friday.</p></li></ul>
+</section>
 <div class="doc container">
 <main class="post cardbody">
 
@@ -62,8 +101,9 @@ const sync=()=>{const d=de.dataset.theme==='dark';bs.forEach(b=>{b.setAttribute(
 bs.forEach(b=>b.addEventListener('click',()=>{const n=de.dataset.theme==='dark'?'light':'dark';de.dataset.theme=n;try{localStorage.setItem('pk-theme',n)}catch(_){}sync()}));
 new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:['data-theme']});sync()}
 </script>
+<script src="../../assets/examples.js"></script>
 <!-- pk-card-js -->
-<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/chatwoot.md","kind":"tools","title":"Chatwoot (replaces Intercom)","sections":{"what it is":{"items":[],"todos":[],"prose":"Open-source customer support inbox: website live chat, email and other channels in one place. The video lists the license as \"MIT core\"."},"why it matters":{"items":[],"todos":[],"prose":"A free alternative to Intercom and Zendesk for talking with leads and clients."},"watch out":{"items":[],"todos":[],"prose":"Check which features are in the free core. Self-hosting needs a server."},"things to try":{"items":[],"todos":[{"done":false,"text":"Ask Claude to read the README and list the setup steps and costs before installing."}],"prose":""}},"link":"https://github.com/chatwoot/chatwoot","creator":"","creator_url":"","format":"","added":"2026-12-06","status":"untried","label":"Open-source app","level":"","cost":"","source":[{"title":"9 GitHub Repos That Replace Expensive Paid Software","link":"https://www.facebook.com/reel/1848611732875032"},{"title":"I investigated 43 open-source GitHub repos that print $$$ (43 free repos, each with a service to sell)","link":"https://www.youtube.com/watch?v=Vp_4em-d7SE"}],"tags":["business","chat","open-source","support"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/chatwoot/"}</script>
+<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/chatwoot.md","kind":"tools","title":"Chatwoot (replaces Intercom)","sections":{"what it is":{"items":[],"todos":[],"prose":"Open-source customer support inbox: website live chat, email and other channels in one place. The video lists the license as \"MIT core\"."},"what to use it for":{"items":["**All messages in one place: yes, this is its main job.** Website chat, email and other channels end up in one list.","**Ready answers: yes.** Save the facts once, and add a sentence of your own.","**Sharing work in a team: yes.** Rules send each message to the right person.","**Seeing how long people wait: yes.** Look at the worst hour, not only at the average.","**Answers by AI: only with care.** Check which parts are free, and let people reach a person.","**Running it at home: only with a server.** It must be on all day, or messages wait at the door.","See the live examples: [promptkeepers.com/tools/chatwoot](https://promptkeepers.com/tools/chatwoot/)"],"todos":[],"prose":"Use it when customers write to you in many places, and answers get lost or come twice."},"why it matters":{"items":[],"todos":[],"prose":"A free alternative to Intercom and Zendesk for talking with leads and clients."},"watch out":{"items":[],"todos":[],"prose":"Check which features are in the free core. Self-hosting needs a server."},"things to try":{"items":[],"todos":[{"done":false,"text":"Ask Claude to read the README and list the setup steps and costs before installing."}],"prose":""}},"link":"https://github.com/chatwoot/chatwoot","creator":"","creator_url":"","format":"","added":"2026-12-06","status":"untried","label":"Open-source app","level":"","cost":"","source":[{"title":"9 GitHub Repos That Replace Expensive Paid Software","link":"https://www.facebook.com/reel/1848611732875032"},{"title":"I investigated 43 open-source GitHub repos that print $$$ (43 free repos, each with a service to sell)","link":"https://www.youtube.com/watch?v=Vp_4em-d7SE"}],"tags":["business","chat","open-source","support"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/chatwoot/"}</script>
 <script src="../../assets/share.js"></script>
 <!-- /pk-card-js -->
 </body>
