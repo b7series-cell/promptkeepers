@@ -3627,6 +3627,19 @@
      "todos": [],
      "prose": "A collection of 130+ DESIGN.md files, each describing the look of a well-known brand's site (colors, type, spacing, rules). Drop one in your project and tell Claude \"build a page that looks like this\". MIT license, ~136K stars."
     },
+    "what to use it for": {
+     "items": [
+      "**Websites: yes, this is its main job.** Put one DESIGN.md in the project. Every new page follows it.",
+      "**Print and signs: yes.** The same rules work for a poster, a price tag or a menu.",
+      "**Email: yes, for colors and letters.** Many email apps ignore special fonts, so name a common second one.",
+      "**Reports and slides: yes.** Give Claude the file and ask for charts in the same colors.",
+      "**Videos: only for the look.** It sets colors and letters. It says little about movement.",
+      "**Copying a brand: no.** Use a famous site’s file to learn. Then change it, or write your own.",
+      "See the live examples: [promptkeepers.com/tools/awesome-design-md](https://promptkeepers.com/tools/awesome-design-md/)"
+     ],
+     "todos": [],
+     "prose": "Use it when Claude makes more than one page for you, and they should all look like yours."
+    },
     "why it matters": {
      "items": [],
      "todos": [],
