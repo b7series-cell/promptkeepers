@@ -6099,6 +6099,19 @@
      "todos": [],
      "prose": "HeyGen's open-source AI video editor: edit your own footage, or create a video from a plain-English description and your photos, with Claude Code, Codex or the free Studio app. It writes HTML and renders MP4. Apache-2.0, ~98K stars (2026-12-09). Site: hyperframes.studio."
     },
+    "what to use it for": {
+     "items": [
+      "**Videos: yes, this is its main job.** Social clips, launch films, explainers and captions on your own footage.",
+      "**Reports: yes, as a short film.** Turn the five numbers people should remember into 15 seconds.",
+      "**Websites: yes, for a video on the page.** It saves an MP4. For the page itself, use a web design skill.",
+      "**Email: only as a link.** Most email apps don’t play video. Link a picture to it.",
+      "**Real actors and places: only with your own footage.** The free tool edits what you give it. It doesn’t film anything.",
+      "**Phone apps: no.** Use it for the advert, not for the app.",
+      "See the live examples: [promptkeepers.com/tools/hyperframes](https://promptkeepers.com/tools/hyperframes/)"
+     ],
+     "todos": [],
+     "prose": "Use it for short videos made of words, drawings, photos and numbers."
+    },
     "why it matters": {
      "items": [],
      "todos": [],

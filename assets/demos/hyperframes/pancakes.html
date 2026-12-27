@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>A pancake video, 9:16</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;600;700&family=Rubik:wght@500;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<script src="player.js"></script>
+<style>
+main{padding:0}
+.player{display:flex;align-items:center;gap:14px;padding:14px 20px}.player button{min-width:88px;background:var(--ink);color:var(--bg)}.player input{flex:1;min-width:0;height:44px;accent-color:var(--ink)}.player span{font-variant-numeric:tabular-nums;white-space:nowrap}
+.v{position:relative;overflow:hidden;container-type:size;margin:0 auto}.v [data-start],.v .full{position:absolute;inset:0}
+@keyframes up{from{opacity:0;transform:translateY(6cqh)}}@keyframes out{to{opacity:0}}@keyframes pop{0%{transform:scale(0)}60%{transform:scale(1.14)}100%{transform:scale(1)}}@keyframes draw{from{stroke-dashoffset:1}}
+.v{aspect-ratio:9/16;height:min(640px,150vw);background:#ffcf3f;font-family:Rubik,sans-serif;color:#3a1c0c}
+.cap{position:absolute;left:7cqw;right:7cqw;top:9cqh;font:900 13.5cqw/.98 Rubik,sans-serif;letter-spacing:-.03em;margin:0}
+.cap span{display:inline-block;animation:up .35s both cubic-bezier(.2,.9,.3,1.2)}
+.cap.list span{display:block}
+.sub{position:absolute;left:7cqw;right:7cqw;bottom:8cqh;font:500 6.2cqw/1.25 Rubik,sans-serif;animation:up .5s .5s both}
+svg{position:absolute;left:0;bottom:16cqh;width:100%}
+.drop{animation:fall .7s both cubic-bezier(.5,0,.6,1.5)}@keyframes fall{from{transform:translateY(-120px);opacity:0}}
+.whisk{transform-origin:50px 0;animation:wh .5s 5 alternate ease-in-out both}@keyframes wh{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}
+.flip{transform-box:fill-box;transform-origin:center;animation:fl 2.2s both cubic-bezier(.4,0,.6,1)}@keyframes fl{0%,15%{transform:none}50%{transform:translateY(-190px) rotate(180deg)}85%,100%{transform:rotate(360deg)}}
+.st{animation:fall .45s both cubic-bezier(.4,0,.6,1.4)}.syr{animation:pour 1s 2s both}@keyframes pour{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+</style>
+</head>
+<body>
+<main>
+<div class="v" data-composition-id="pancakes" data-width="1080" data-height="1920" data-duration="14" data-poster="13">
+<div data-start="0" data-duration="2.5" data-track-index="0" style="background:#e5482d;color:#fff4d6"><p class="cap" style="top:26cqh;font-size:17cqw"><span>Three</span> <span style="animation-delay:.25s">things.</span> <span style="animation-delay:.8s">One</span> <span style="animation-delay:1.05s">pan.</span></p><p class="sub">Pancakes for a slow Sunday</p></div>
+<div data-start="2.5" data-duration="3.5" data-track-index="0"><p class="cap list"><span>2 bananas</span> <span style="animation-delay:.8s">3 eggs</span> <span style="animation-delay:1.6s">oats</span></p>
+<svg viewBox="0 0 270 210"><g class="drop"><path d="M22 60c10 60 60 78 104 58-8 24-110 44-120-54z" fill="#fff0a0" stroke="#3a1c0c" stroke-width="4"/></g><g class="drop" style="animation-delay:.8s"><ellipse cx="160" cy="66" rx="24" ry="31" fill="#fff" stroke="#3a1c0c" stroke-width="4"/><ellipse cx="208" cy="82" rx="24" ry="31" fill="#f3c79a" stroke="#3a1c0c" stroke-width="4"/><ellipse cx="172" cy="104" rx="24" ry="31" fill="#e8ae7a" stroke="#3a1c0c" stroke-width="4"/></g><g class="drop" style="animation-delay:1.6s"><path d="M70 140h90l-10 56H80z" fill="#fff4d6" stroke="#3a1c0c" stroke-width="4"/><path d="M74 140c10-20 70-20 82 0" fill="#d9a35c" stroke="#3a1c0c" stroke-width="4"/></g></svg><p class="sub">A handful of oats is enough.</p></div>
+<div data-start="6" data-duration="2.5" data-track-index="0" style="background:#7cc6c3"><p class="cap"><span>Mash.</span> <span style="animation-delay:.5s">Whisk.</span></p>
+<svg viewBox="0 0 270 210"><g transform="translate(90 10)"><g class="whisk"><path d="M46-20h8V60h-8z" fill="#3a1c0c"/><path d="M50 60c-34 40-22 74 0 80 22-6 34-40 0-80zM50 60c-14 40-10 70 0 80 10-10 14-40 0-80z" fill="none" stroke="#3a1c0c" stroke-width="4"/></g></g><path d="M40 110h190c0 60-40 90-95 90s-95-30-95-90z" fill="#fff4d6" stroke="#3a1c0c" stroke-width="4"/></svg><p class="sub">Small lumps are fine.</p></div>
+<div data-start="8.5" data-duration="2.5" data-track-index="0" style="background:#3a1c0c;color:#ffcf3f"><p class="cap"><span>Flip</span> <span style="animation-delay:.4s">it once.</span></p>
+<svg viewBox="0 0 270 210" style="overflow:visible"><g class="flip"><ellipse cx="112" cy="140" rx="66" ry="15" fill="#e09a3e"/><ellipse cx="112" cy="135" rx="66" ry="14" fill="#f7cf82"/></g><path d="M30 146h164l-14 32H44z" fill="#777"/><path d="M190 150l74-14v14l-76 14z" fill="#e5482d"/></svg><p class="sub">Wait for the little holes first.</p></div>
+<div data-start="11" data-duration="3" data-track-index="0"><p class="cap"><span>Eat</span> <span style="animation-delay:.2s">them</span> <span style="animation-delay:.4s">hot.</span></p>
+<svg viewBox="0 0 270 210"><ellipse cx="135" cy="190" rx="118" ry="14" fill="#fff"/><g stroke="#3a1c0c" stroke-width="3.5"><rect class="st" x="56" y="160" width="158" height="24" rx="12" fill="#e09a3e"/><rect class="st" style="animation-delay:.25s" x="62" y="136" width="150" height="24" rx="12" fill="#eeb35a"/><rect class="st" style="animation-delay:.5s" x="54" y="112" width="156" height="24" rx="12" fill="#e09a3e"/><rect class="st" style="animation-delay:.75s" x="64" y="88" width="144" height="24" rx="12" fill="#eeb35a"/><path class="syr" d="M80 86c30-14 90-14 112 0 6 10-2 26-8 26s-4-14-12-14-4 52-14 52-4-46-14-46-6 24-14 24-4-24-14-24-4 40-13 40-5-40-11-40-10 10-12-18z" fill="#8a3d12"/><rect class="st" style="animation-delay:1.3s" x="118" y="70" width="34" height="18" rx="3" fill="#fff0a0"/></g></svg><p class="sub">Save this for Sunday.</p></div>
+</div>
+</main>
+</body>
+</html>

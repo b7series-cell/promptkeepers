@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>A lamp comes out of the dark</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;600;700&family=Syne:wght@600;800&family=Manrope:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<script src="player.js"></script>
+<style>
+main{padding:0}
+.player{display:flex;align-items:center;gap:14px;padding:14px 20px}.player button{min-width:88px;background:var(--ink);color:var(--bg)}.player input{flex:1;min-width:0;height:44px;accent-color:var(--ink)}.player span{font-variant-numeric:tabular-nums;white-space:nowrap}
+.v{position:relative;overflow:hidden;container-type:size;margin:0 auto}.v [data-start],.v .full{position:absolute;inset:0}
+@keyframes up{from{opacity:0;transform:translateY(6cqh)}}@keyframes out{to{opacity:0}}@keyframes pop{0%{transform:scale(0)}60%{transform:scale(1.14)}100%{transform:scale(1)}}@keyframes draw{from{stroke-dashoffset:1}}
+.v{aspect-ratio:16/9;width:100%;background:#15110f;color:#ffe9c9;font-family:Manrope,sans-serif}
+.w{position:absolute;inset:0;display:grid;place-items:center;margin:0;text-align:center;font:800 9cqw/1 Syne,sans-serif;letter-spacing:-.04em}.w span{animation:up .5s both,out .3s 1.3s forwards}
+.glow{position:absolute;left:73%;top:47%;width:90cqw;height:90cqw;margin:-45cqw;border-radius:50%;background:radial-gradient(#ffd48a 0,#f09a3c99 18%,#a8481f55 38%,transparent 66%);animation:lit var(--l,2.4s) .8s both cubic-bezier(.3,0,.2,1)}@keyframes lit{from{opacity:0;transform:scale(.3)}}
+.lamp{position:absolute;left:73%;top:50%;width:34cqw;transform:translate(-50%,-50%);overflow:visible}
+.slat{transform-box:fill-box;transform-origin:center;animation:open 1.6s 1.4s both cubic-bezier(.3,0,.1,1)}@keyframes open{from{transform:translateX(var(--x))}}
+.line{position:absolute;left:6cqw;top:26cqh;margin:0;font:800 5.2cqw/1 Syne,sans-serif;letter-spacing:-.035em;color:#fff6e6;animation:up .7s 2s both}.line2{position:absolute;left:6cqw;top:56cqh;width:38cqw;margin:0;font-size:max(12px,1.9cqw);line-height:1.45;color:#ffe9c9;animation:up .7s 2.4s both}
+</style>
+</head>
+<body>
+<main>
+<div class="v" data-composition-id="lamp-launch" data-width="1920" data-height="1080" data-duration="13" data-poster="8.6">
+<div data-start="0" data-duration="1.7" data-track-index="0"><p class="w"><span>It gets dark</span></p></div>
+<div data-start="1.7" data-duration="1.7" data-track-index="0"><p class="w"><span>at half past four.</span></p></div>
+<div data-start="3.4" data-duration="6.6" data-track-index="0"><div class="glow"></div><svg class="lamp" id="lamp" viewBox="0 0 300 330" role="img" aria-label="A round wooden lamp with open slats"></svg><p class="line">So we made<br>a small sun.</p><p class="line2">Turn the ring. The wood opens, and the light comes out.</p></div>
+<div data-start="10" data-duration="3" data-track-index="0" style="background:#ffb347;color:#2a1608"><p class="w" style="font-size:22cqw;inset:-8cqh 0 0"><span style="animation:up .6s both">Sol</span></p><p class="line2" style="left:0;right:0;width:auto;top:74cqh;text-align:center;color:#2a1608;font-size:max(13px,2.4cqw);animation-delay:.5s">The lamp that opens. From 3 March.</p></div>
+</div>
+</main>
+<script>
+const n = 11, half = (x) => Math.sqrt(1 - x * x) * 140; // slats of a ball, each as tall as the ball is there
+document.getElementById("lamp").innerHTML = `<ellipse cx="150" cy="318" rx="70" ry="8" fill="#000" opacity=".35"/><rect x="132" y="286" width="36" height="30" fill="#3a2013"/><circle cx="150" cy="150" r="112" fill="#fff1c9"/>` + Array.from({ length: n }, (_, i) => { const x = (i - 5) / 5.6, h = half(x), px = 150 + x * 140; return `<rect class="slat" style="--x:${-x * 34}px" x="${px - 8}" y="${150 - h}" width="16" height="${h * 2}" rx="8" fill="${i % 2 ? "#a7602f" : "#8d4d24"}"/>`; }).join("") + `<rect x="92" y="274" width="116" height="14" rx="7" fill="#5a3219"/><rect x="104" y="12" width="92" height="12" rx="6" fill="#5a3219"/>`;
+</script>
+</body>
+</html>
