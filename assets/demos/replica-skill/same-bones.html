@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Same bones, new page</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Lora:wght@600&family=Russo+One&family=Bowlby+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:0;background:#fff;color:#1a1a1a}.b{padding:18px 22px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.b button{border-color:#1a1a1a;color:#1a1a1a}.b button:hover{background:#eee}.b button[aria-pressed=true]{background:#1a1a1a;color:#fff}#s{flex:1 1 100%;font-size:18px;min-height:3em}.bn .pg,.bn .pg *{background:#fff!important;color:#fff0!important;border-color:#bbb!important;box-shadow:none}.bn .pg [data-w]{outline:2px solid #1a1a1a;outline-offset:-2px;background:repeating-linear-gradient(45deg,#fff 0 9px,#e8e8e8 9px 11px)!important}.bn .pg svg{visibility:hidden}
+</style><link rel="stylesheet" href="tea.css"><script src="tea.js"></script></head><body><main id="m"><div class="b"><button type="button" data-k="tea">Tea house</button><button type="button" data-k="ski">Ski school</button><button type="button" data-k="disc">Record shop</button><button type="button" id="x" aria-pressed="false">Only the bones</button><p id="s" aria-live="polite"></p></div><div class="pg" id="g"></div></main>
+<script>
+const $ = (i) => document.getElementById(i), S = { tea: "The page you studied. A name, one promise, one button, three short choices.", ski: "The order of things stayed. Words, colours, letters and picture are new.", disc: "Same bones again, turned around. Nobody would guess where it started." };
+const show = (k) => { document.querySelectorAll("[data-k]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.k === k))); $("g").className = "pg " + k; $("g").innerHTML = TEA(PAGES[k]); $("s").textContent = S[k]; }; document.querySelectorAll("[data-k]").forEach((b) => (b.onclick = () => show(b.dataset.k))); $("x").onclick = () => $("x").setAttribute("aria-pressed", String($("m").classList.toggle("bn"))); show("tea");
+</script></body></html>

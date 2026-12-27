@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../assets/examples.css">
 </head>
 <body class="docpage cardpage sec-tools">
 <!-- pk-topbar --><div class="topbar"><div class="container tb"><a class="brand" href="../../"><b>Prompt Keepers</b><span>Claude learning library</span></a><nav class="menu" aria-label="Site"><a href="../../" aria-current=page>Library</a><a href="../../guide/">Guide</a><a href="../../blog/">Blog</a><a href="../../notes/">Notes</a><a href="../../about/">About</a><button class="theme-btn tbtheme" type="button" aria-label="Switch to the dark theme"></button></nav></div></div><!-- /pk-topbar -->
@@ -25,18 +26,56 @@
  <p class="nmeta postmeta"><span class="tag">Community skill / Claude Code plugin (+ local Python service)</span> <a class="btn" href="https://github.com/guillaumemeyer/watermarks-remover" target="_blank" rel="noopener">Open</a></p>
 <!-- pk-card-actions --><div class="card-actions"><button class="card-act card-share-btn" type="button" aria-haspopup="dialog" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 14.5V3M7.8 7.2L12 3l4.2 4.2M8.5 10.5H6v10h12v-10h-2.5"/></svg><span>Share pane</span></button><button class="card-act card-star-btn" type="button" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.4l2.65 5.37 5.93.86-4.29 4.18 1.01 5.9L12 16.92l-5.3 2.79 1.01-5.9-4.29-4.18 5.93-.86z"/></svg><span>Star</span></button></div><!-- /pk-card-actions -->
 </div></header>
-<div class="cardhero container"><svg class="ch" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Hidden Text Scrubber (watermarks-remover)"><style>.ch .o{fill:none;stroke:#1b1a19;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}.ch .f{fill:#1b1a19}
-.ch *{transform-box:fill-box}.ch .spin{transform-origin:center;animation:sp 9s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
-.ch .pulse{transform-origin:center;animation:pu 2.4s ease-in-out infinite}@keyframes pu{50%{transform:scale(1.18)}}
-.ch .bar{transform-origin:left;animation:ba 6s linear infinite}@keyframes ba{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.ch .typ1{animation:t1 5s steps(12) infinite}.ch .typ2{animation:t2 5s steps(8) infinite}.ch .caret{animation:ca 5s infinite}
-@keyframes t1{0%{width:0}30%,100%{width:120px}}@keyframes t2{0%,30%{width:0}55%,100%{width:80px}}@keyframes ca{0%,30%{transform:translateX(0)}55%,100%{transform:translateX(82px)}}
-.ch .hop{animation:ho 4s ease-in-out infinite}@keyframes ho{0%,15%{transform:translate(0,0)}33%,48%{transform:translate(58px,-40px)}66%,85%{transform:translate(116px,-80px)}100%{transform:translate(0,0)}}
-.ch .tick{stroke-dasharray:90;stroke-dashoffset:90;animation:tk 4.5s infinite}.ch .t2{animation-delay:.6s}.ch .t3{animation-delay:1.2s}@keyframes tk{15%,80%{stroke-dashoffset:0}95%,100%{stroke-dashoffset:90}}
-.ch .link{stroke-dasharray:380;animation:li 5s ease-in-out infinite}@keyframes li{0%{stroke-dashoffset:380}40%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:380}}
-.ch .n1,.ch .n2,.ch .n3{transform-origin:center;animation:pu 2.5s ease-in-out infinite}.ch .n2{animation-delay:.4s}.ch .n3{animation-delay:.8s}
-.ch .drift{animation:dr 12s ease-in-out infinite alternate}@keyframes dr{to{transform:translate(-40px,14px) rotate(-4deg)}}
-@media (prefers-reduced-motion:reduce){.ch *{animation:none!important}.ch .typ1{width:120px}.ch .typ2{width:80px}.ch .tick{stroke-dashoffset:0}}</style><rect width="1200" height="300" fill="var(--series)"/><g class="drift" opacity=".18"><rect x="760" y="30" width="300" height="200" rx="8" fill="#fff" transform="rotate(8 900 130)"/><rect x="820" y="80" width="300" height="200" rx="8" fill="#fff" transform="rotate(-6 970 180)"/></g><g transform="translate(940 50)"><g class="ic"><g class="spin"><circle cx="100" cy="100" r="42" class="o"/><path d="M100 40v-20M100 180v-20M40 100h-20M180 100h-20M58 58l-14-14M156 156l-14-14M58 142l-14 14M156 44l-14 14" class="o"/></g><circle cx="100" cy="100" r="14" class="f"/></g></g><text x="60" y="110" font-family="Cabin,system-ui,sans-serif" font-weight="700" font-size="22" letter-spacing="3" fill="#1b1a19">TOOLS</text><text x="60" y="180" font-family="Cabin Condensed,Cabin,system-ui,sans-serif" font-weight="700" font-size="56" fill="#1b1a19"></text></svg></div>
+<section class="exs container" aria-labelledby="useTitle">
+<h2 id="useTitle">What to use it for</h2>
+<p>Use it when copied text behaves strangely, or when you want to know what is hidden in your own files before you share them.</p>
+<ul class="uses"><li><h3>Copied text</h3><b>Yes, this is its main job</b><p>It finds characters that you can’t see.</p><a href="#looks-clean">See what is hiding in a text</a><a href="#same-word-twice">The code that doesn’t work</a></li><li><h3>Your own photos</h3><b>Yes</b><p>It takes out the notes inside the file, such as the place.</p><a href="#cat-photo">What a photo tells about you</a></li><li><h3>Forms and codes</h3><b>Yes</b><p>One invisible character can stop a code from working.</p><a href="#same-word-twice">The code that doesn’t work</a></li><li><h3>Emoji and other languages</h3><b>Only with care</b><p>Some hidden characters are needed.</p><a href="#too-clean">Clean too much, and it breaks</a></li><li><h3>Hiding that AI helped</h3><b>No</b><p>Not when a teacher, client or reader has the right to know.</p><a href="#cat-photo">What a photo tells about you</a></li><li><h3>Other people’s files</h3><b>No</b><p>Use it only on what is yours.</p></li></ul>
+</section>
+<section class="exs container" aria-labelledby="exsTitle">
+<h2 id="exsTitle">See what it can do</h2>
+<p>Four examples about things you can’t see. The first one works with your own text.</p>
+<section class="ex" id="looks-clean" data-frame="../../assets/demos/hidden-text-scrubber/looks-clean.html">
+<p class="exfor">A small tool</p>
+<h3>See what is hiding in a text</h3>
+<p>Paste a text, and every hidden character gets a pink label. Then clean it.</p>
+<p class="ask"><b>What you could ask</b>Check this invitation for hidden characters. Show me each one, and don’t change a single word.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page. We didn’t run the skill for it. It really works, and your text stays on this page. It only finds hidden characters, not watermarks in the choice of words.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="same-word-twice" data-frame="../../assets/demos/hidden-text-scrubber/same-word-twice.html">
+<p class="exfor">Bakery</p>
+<h3>The code that doesn’t work</h3>
+<p>Two codes that look the same. One of them fails.</p>
+<p class="ask"><b>What you could ask</b>Why does this code not work in our shop? It looks right. Check for characters that I can’t see.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page. We didn’t run the skill for it. The bakery is made up, but the hidden character is real.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="cat-photo" data-frame="../../assets/demos/hidden-text-scrubber/cat-photo.html">
+<p class="exfor">Your photos</p>
+<h3>What a photo tells about you</h3>
+<p>A cat on a wall, and six notes inside the file. Decide what stays.</p>
+<p class="ask"><b>What you could ask</b>Take the place, the time and the serial number out of my own photos. Leave my name in the rights line.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page. We didn’t run the skill for it. The photo is a drawing and its notes are made up.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="too-clean" data-frame="../../assets/demos/hidden-text-scrubber/too-clean.html">
+<p class="exfor">Languages and emoji</p>
+<h3>Clean too much, and it breaks</h3>
+<p>Take out everything, and a family splits up. See what a careful cleaner leaves alone.</p>
+<p class="ask"><b>What you could ask</b>Clean this text, but keep the characters that emoji and Persian need. Tell me which ones you kept.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page. We didn’t run the skill for it. How the emoji look depends on your device.</p>
+<div class="exbar"></div>
+</section>
+</section>
+<section class="exs container" aria-labelledby="ideasTitle">
+<h2 id="ideasTitle">More ideas to try</h2>
+<p>Copy one, change the details, and see what you get.</p>
+<ul class="uses ideas"><li><h3>The list that won’t sort</h3><p class="idea">My list of names sorts wrong. Are there odd spaces in front of some of them?</p></li><li><h3>Before I send my CV</h3><p class="idea">Which notes are inside this file? Is my old name or a comment still in there?</p></li><li><h3>Two files, one difference</h3><p class="idea">These two texts look the same, but the computer says they aren’t. Show me why.</p></li><li><h3>Whole folder</h3><p class="idea">Look through my holiday photos and tell me how many of them know where I live. Don’t change anything.</p></li><li><h3>Spaces in a table</h3><p class="idea">Find the no-break spaces in this price list, and tell me which cells they are in.</p></li></ul>
+</section>
 <div class="doc container">
 <main class="post cardbody">
 
@@ -66,5 +105,6 @@ new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:['data-th
 <script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/hidden-text-scrubber.md","kind":"tools","title":"Hidden Text Scrubber (watermarks-remover)","sections":{"what it is":{"items":[],"todos":[],"prose":"A skill plus a small local service that strips AI \"provenance marks\" from text and files you own: invisible Unicode characters and odd spaces, statistical text watermarks (by rewriting), and file metadata (C2PA, EXIF, document properties). Install in Claude Code with `/plugin marketplace add guillaumemeyer/watermarks-remover` then `/plugin install watermarks-remover@watermarks-remover`; the service must run locally. MIT license, ~30K stars (2026-12-13)."},"why it matters":{"items":[],"todos":[],"prose":"Stray hidden characters from AI tools can break code, forms and formatting. This cleans them."},"watch out":{"items":[],"todos":[],"prose":"Removing AI marks to pass text off as human can break school rules, platform terms or client agreements. The creator's guide also notes these tools may not reliably remove everything they claim. Use it for clean-up, not to hide AI use from someone who has a right to know."},"things to try":{"items":[],"todos":[{"done":false,"text":"Paste some AI text into it and check what hidden characters it finds."}],"prose":""}},"link":"https://github.com/guillaumemeyer/watermarks-remover","creator":"","creator_url":"","format":"","added":"2026-12-13","status":"untried","label":"Community skill / Claude Code plugin (+ local Python service)","level":"","cost":"","source":[{"title":"6 Claude Skills That Feel Like They Shouldn't Be Allowed","link":"https://www.youtube.com/shorts/PejX0K9-N0Y"}],"tags":["claude-code","open-source","plugins","privacy","skills","writing"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/hidden-text-scrubber/"}</script>
 <script src="../../assets/share.js"></script>
 <!-- /pk-card-js -->
+<script src="../../assets/examples.js"></script>
 </body>
 </html>

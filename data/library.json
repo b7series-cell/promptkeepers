@@ -6514,6 +6514,19 @@
      "todos": [],
      "prose": "A skill plus a small local service that strips AI \"provenance marks\" from text and files you own: invisible Unicode characters and odd spaces, statistical text watermarks (by rewriting), and file metadata (C2PA, EXIF, document properties). Install in Claude Code with `/plugin marketplace add guillaumemeyer/watermarks-remover` then `/plugin install watermarks-remover@watermarks-remover`; the service must run locally. MIT license, ~30K stars (2026-12-13)."
     },
+    "what to use it for": {
+     "items": [
+      "**Copied text: yes, this is its main job.** It finds characters that you can’t see.",
+      "**Your own photos: yes.** It takes out the notes inside the file, such as the place.",
+      "**Forms and codes: yes.** One invisible character can stop a code from working.",
+      "**Emoji and other languages: only with care.** Some hidden characters are needed.",
+      "**Hiding that AI helped: no.** Not when a teacher, client or reader has the right to know.",
+      "**Other people’s files: no.** Use it only on what is yours.",
+      "See the live examples: [promptkeepers.com/tools/hidden-text-scrubber](https://promptkeepers.com/tools/hidden-text-scrubber/)"
+     ],
+     "todos": [],
+     "prose": "Use it when copied text behaves strangely, or when you want to know what is hidden in your own files before you share them."
+    },
     "why it matters": {
      "items": [],
      "todos": [],
@@ -7151,6 +7164,19 @@
      "items": [],
      "todos": [],
      "prose": "A Claude Code skill. Type `/lead-finder yourwebsite.com` and Claude reads your site to work out what you sell and who buys it. Then it scrolls TikTok, YouTube, Instagram and Facebook in your own browser (Claude in Chrome or the desktop app's built-in browser) for public posts and comments where people say they need something like it. For each person you get their biggest problem, what they wish they had and what stops them buying, quoted word for word with a link to the post, plus a personal message written from their own words. You get a list page (`lead-list.html`, with \"Open their post\" and \"Copy message\" buttons) and a spreadsheet (`lead-list.csv`), saved in a `lead-finder` folder. A Python script checks every quote against the page text before the list is made. To install, open the Code tab in the Claude desktop app and paste: `Install the lead-finder skill from https://github.com/maverickmaltin/lead-finder`. It ends up in `~/.claude/skills/lead-finder/`."
+    },
+    "what to use it for": {
+     "items": [
+      "**Finding customers: yes, this is its main job.** It makes a list of people, with what they said and a link.",
+      "**Learning what people want: yes.** Use their words on your page.",
+      "**A first message: yes, but you send it.** It writes from what the person said.",
+      "**Trusting the list: yes.** A script checks that each quote is really on the page.",
+      "**Writing to hundreds: no.** That is spam, and it can be against the law.",
+      "**Private groups and messages: no.** It is for public posts and comments.",
+      "See the live examples: [promptkeepers.com/tools/lead-finder](https://promptkeepers.com/tools/lead-finder/)"
+     ],
+     "todos": [],
+     "prose": "Use it when you sell something and want to find people who say in public that they need it."
     },
     "why it matters": {
      "items": [],
@@ -9323,6 +9349,19 @@
      "items": [],
      "todos": [],
      "prose": "A project template with a `/clone-website <url>` skill. Give Claude Code a website and it inspects the page in a browser and rebuilds the design as a clean Next.js app. Also works with Codex, Cursor and OpenCode. Needs Node.js 24+. MIT license, ~41K stars (2026-12-13)."
+    },
+    "what to use it for": {
+     "items": [
+      "**Your own old website: yes, the best use.** The words and pictures are already yours.",
+      "**Learning web design: yes.** Take a good page apart and measure it.",
+      "**Starting a new page: yes.** Keep the order, and make everything else new.",
+      "**Checking a copy: yes.** The first copy is never perfect. Look closely.",
+      "**Someone else’s brand: no.** Don’t copy their logo, words or pictures.",
+      "**Login and shop parts: no.** You get the look, not what happens behind it.",
+      "See the live examples: [promptkeepers.com/tools/replica-skill](https://promptkeepers.com/tools/replica-skill/)"
+     ],
+     "todos": [],
+     "prose": "Use it when you want to learn how a web page is built, or rebuild an old page of your own."
     },
     "why it matters": {
      "items": [],

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>See what is hiding in a text</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Chivo+Mono:wght@500&family=Alfa+Slab+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:26px 24px;background:#101010;color:#fff}h2{font:400 clamp(28px,4.8vw,46px)/1.05 "Alfa Slab One",serif}.bar{margin:16px 0 12px}.bar button{border-color:#fff}.bar button:hover{background:#333}textarea{width:100%;min-height:120px;background:#222;color:#fff;border:2px solid #777;border-radius:4px;padding:12px;font:500 17px/1.6 "Chivo Mono",monospace;resize:vertical}.o{background:#fff;color:#111;padding:16px;margin:12px 0;min-height:120px;font:500 17px/1.9 "Chivo Mono",monospace;white-space:pre-wrap}.o b{background:#ff3d81;color:#fff;padding:2px 6px;font-weight:500;font-size:13px;border-radius:3px;margin:0 1px}.o b.k{background:#1f6b45}#s{font-size:19px;min-height:3em}.go{background:#ff3d81;border-color:#ff3d81!important;color:#111}.go:hover{background:#ff79a8!important}
+@media(max-width:560px){main{padding:18px 14px}}
+</style></head><body><main><h2>This text looks clean</h2><div class="bar" id="b"></div><textarea id="t" aria-label="Text to check" spellcheck="false"></textarea><div class="o" id="o" aria-label="The same text with the hidden characters shown"></div><p id="s" aria-live="polite"></p><div class="bar" style="margin-bottom:0"><button type="button" class="go" id="c">Clean it</button><button type="button" id="y">Copy</button></div></main>
+<script>
+const $ = (i) => document.getElementById(i), H = { "\u200b": "zero-width space", "\u2060": "word joiner", "\ufeff": "byte order mark", "\u00ad": "soft hyphen", "\u00a0": "no-break space", "\u202f": "narrow space", "\u200e": "direction mark", "\u200f": "direction mark", "\u200c": "non-joiner", "\u200d": "joiner" };
+const E = [["An invitation", "Dear\u00a0all,\n\nthe sum\u200bmer party is on Sat\u00adurday at 6\u202fpm.\u200b\nPlease bring a chair,\u00a0a story and one\u2060 thing to eat.\ufeff"], ["A recipe", "250\u00a0g flour\n2\u202feggs\n1 pin\u200bch of salt\nMix. Wait.\u200b\u200b Bake at 180\u00a0°C."], ["Already clean", "Nothing is hiding here.\nNot even a cat."]], esc = (c) => (c === "<" ? "&lt;" : c === "&" ? "&amp;" : c);
+// A joiner between two emoji, or in scripts such as Persian and Hindi, has a job, so it stays.
+const job = (a, i) => { const p = a[i - 1] || "", n = a[i + 1] || ""; return (a[i] === "\u200d" || a[i] === "\u200c") && (/[\u0600-\u06ff\u0900-\u0dff]/.test(p) || (/\p{Extended_Pictographic}|\ufe0f|\p{Emoji_Modifier}/u.test(p) && /\p{Extended_Pictographic}/u.test(n))); };
+const show = (m) => { const a = [...$("t").value], c = {}; let n = 0; $("o").innerHTML = a.map((x, i) => { if (!H[x]) return esc(x); if (job(a, i)) return `<b class="k">keep: ${H[x]}</b>`; n++; c[H[x]] = (c[H[x]] || 0) + 1; return `<b>${H[x]}</b>`; }).join(""); $("s").textContent = m || (n ? `${n} hidden: ${Object.entries(c).map(([k, v]) => `${v} × ${k}`).join(", ")}.` : a.length ? "Nothing hidden. You can also paste your own text. It stays on this page." : "Paste a text here. It stays on this page."); };
+$("b").innerHTML = E.map((e, i) => `<button type="button" data-i="${i}">${e[0]}</button>`).join(""); $("b").onclick = (e) => { const i = e.target.dataset.i; if (i !== undefined) { $("t").value = E[i][1]; show(); } }; $("t").oninput = () => show();
+$("c").onclick = () => { const a = [...$("t").value]; let n = 0; $("t").value = a.map((x, i) => { if (!H[x] || job(a, i)) return x; n++; return x === "\u00a0" || x === "\u202f" ? " " : ""; }).join(""); show(n ? `${n} gone. The odd spaces became normal spaces, and every word is the same as before.` : "There was nothing to clean."); };
+$("y").onclick = async () => { try { await navigator.clipboard.writeText($("t").value); show("Copied."); } catch (_) { $("t").select(); show("It is selected. Copy it with your keyboard."); } }; $("t").value = E[0][1]; show();
+</script></body></html>

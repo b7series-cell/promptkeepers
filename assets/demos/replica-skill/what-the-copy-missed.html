@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Spot what the copy missed</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Lora:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:0;background:#26382c;color:#fff}.t{padding:18px 22px;display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}.t h2{font-size:28px}.two2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;padding:0 12px}.two2 p{font-weight:700;margin:0 0 6px}.pg{container-type:inline-size}.two2 .pg header{padding:14px 16px}.two2 .pg nav{font-size:14px;gap:10px}.two2 .pg .hero{padding:10px 16px 18px;gap:10px}.two2 .pg h1{font-size:clamp(20px,2.9vw,30px)}.two2 .pg p{font-size:15px;margin:8px 0 12px}.two2 .pg .btn{padding:9px 16px;font-size:15px}.two2 .pg .cards div{padding:12px 14px}.two2 .pg .cards h2{font-size:18px}#c [data-d]{cursor:pointer}#c .f{outline:4px solid #ff2e88;outline-offset:3px}
+.pg.cp .btn{border-radius:4px}.pg.cp h1{font-weight:400;font-family:Georgia,"DejaVu Serif",serif}.cp .cards div:nth-child(2) p{color:#a9b3a0}.cp nav{gap:4px!important}#s{padding:14px 22px 22px;font-size:18px;min-height:5.4em}.t button{border-color:#fff}.t button:hover{background:#41584a}
+@media(max-width:680px){.two2{grid-template-columns:minmax(0,1fr)}.two2 .pg h1{font-size:25px}}
+</style><link rel="stylesheet" href="tea.css"><script src="tea.js"></script></head><body><main><div class="t"><h2>Six things are different</h2><b id="n"></b><button type="button" id="h">Give me a hint</button></div><div class="two2"><div><p>The real page</p><div class="pg" id="r"></div></div><div><p>The first copy. Tap here</p><div class="pg cp" id="c"></div></div></div><p id="s" aria-live="polite"></p></main>
+<script>
+const $ = (i) => document.getElementById(i), P = PAGES.tea; $("r").innerHTML = TEA(P); $("c").innerHTML = TEA({ ...P, nav: ["Teas", "Visit", "Book"], text: "A small tea house by the canal. Twelve teas, two cakes, no music.", art: ART.tea.replace(/<path d="M110[^>]*>/, "") });
+const D = [["h1", "The headline uses other letters. It looks close, but not the same."], [".btn", "The button lost its round ends."], ["nav", "The words in the menu stand too close. Hard to hit with a thumb."], [".hero p", "Eleven teas became twelve. A copy must not invent facts."], [".art", "The steam is gone, so the tea looks cold."], [".cards div:nth-child(2)", "These words are too pale to read."]], got = new Set(); D.forEach(([q], i) => { const e = $("c").querySelector(q); e.dataset.d = i; e.tabIndex = 0; e.setAttribute("role", "button"); });
+const show = (t) => { $("n").textContent = `${got.size} of 6`; $("s").textContent = t; }; const tap = (e) => { if (e.key && e.key !== "Enter" && e.key !== " ") return; if (e.key) e.preventDefault(); const d = e.target.closest("[data-d]"); if (!d) return show("That part is right. Compare again."); d.classList.add("f"); got.add(+d.dataset.d); show(D[+d.dataset.d][1] + (got.size === 6 ? " That was the last one. Now send this list back to Claude." : "")); }; $("c").onclick = $("c").onkeydown = tap;
+$("h").onclick = () => { const i = D.findIndex((_, k) => !got.has(k)); show(i < 0 ? "You found all six." : ["Look at the biggest words.", "Look at the corners.", "Look at the top right.", "Read the small text twice.", "Is the tea hot?", "Look at the three teas at the bottom."][i]); }; show("Look from left to right, and tap on the copy.");
+</script></body></html>

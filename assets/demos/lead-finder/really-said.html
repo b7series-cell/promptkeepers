@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Did they really say that?</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Zilla+Slab:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:26px 24px;background:#cfe8dc;color:#12332a}h2{font:700 clamp(28px,4.4vw,42px)/1.05 "Zilla Slab",serif}.pg{background:#fff;padding:18px 20px;margin:16px 0}.pg p{padding:9px 0;border-top:1px solid #d5e5dd;margin:0;max-width:none}.pg p:first-child{border:0}.pg mark{background:#ffe27a;color:inherit}label{font-weight:700;display:block;margin-top:12px}.q{display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:10px;align-items:center;margin-top:4px}.q input{min-height:48px;border:2px solid #12332a;border-radius:4px;background:#fff;color:#12332a;padding:0 12px;width:100%}.q input.bad{border-color:#b3261e;background:#fdeceb}.q b.ok{color:#14593a}.q b.no{color:#a3281c}.bar{margin:16px 0 0}.bar button{border-color:#12332a;color:#12332a}.bar button:hover{background:#b4d8c7}#s{font-size:18px;min-height:3em;margin-top:12px}
+@media(max-width:560px){main{padding:18px 14px}.q{grid-template-columns:minmax(0,1fr)}}
+</style></head><body><main><h2>Did they really say that?</h2><p style="margin-top:8px">The post, as it stands on the page:</p><div class="pg" id="p"></div><p>Four quotes from the list. One was made nicer than it was.</p><div id="f"></div><div class="bar"><button type="button" id="c">Check every quote</button><button type="button" id="r">Start again</button></div><p id="s" aria-live="polite"></p></main>
+<script>
+const $ = (i) => document.getElementById(i), T = ["Our allotment shed was broken into again. Third time since spring.", "Neighbour here. They took my grandfather’s spade. The lock was a joke, I admit it.", "I looked at alarms but I don’t want something that calls the police because of a hedgehog.", "Is there anything that works without electricity? We have none out there.", "I would pay for something simple, honestly. Just not an app."], Q = ["Third time since spring.", "They took my grandfather’s spade.", "I would happily pay for a simple app.", "Is there anything that works without electricity?"], esc = (s) => s.replace(/[&<>]/g, (c) => "&#" + c.charCodeAt(0) + ";"), n = (s) => s.toLowerCase().replace(/[’‘]/g, "'").replace(/\s+/g, " ").trim();
+const page = (m) => ($("p").innerHTML = T.map((t) => { let h = esc(t); for (const q of m) { const i = n(t).indexOf(n(q)); if (i >= 0 && n(q)) { h = esc(t.slice(0, i)) + "<mark>" + esc(t.slice(i, i + n(q).length)) + "</mark>" + esc(t.slice(i + n(q).length)); } } return `<p>${h}</p>`; }).join("")), form = () => { $("f").innerHTML = Q.map((q, i) => `<label for="q${i}">Quote ${i + 1}</label><div class="q"><input id="q${i}" value="${q}"><b></b></div>`).join(""); page([]); $("s").textContent = "You can change a quote too, and see if it still passes."; };
+$("c").onclick = () => { const v = [...$("f").querySelectorAll("input")]; let bad = 0; v.forEach((x) => { const ok = n(x.value).length > 2 && T.some((t) => n(t).includes(n(x.value))); if (!ok) bad++; x.classList.toggle("bad", !ok); const b = x.nextElementSibling; b.className = ok ? "ok" : "no"; b.textContent = ok ? "Word for word" : "Not on the page"; }); page(v.map((x) => x.value)); $("s").textContent = bad ? `${bad} thrown out. ${v[2].classList.contains("bad") ? "The real sentence was “I would pay for something simple, honestly. Just not an app.” That is the opposite!" : "It has to be on the page, word for word."}` : "All four are on the page, word for word. Now you can write to them."; }; $("r").onclick = form; form();
+</script></body></html>

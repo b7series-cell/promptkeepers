@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Their words, not yours</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Bitter:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:0;background:#fff4e4;color:#33210f;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}.a{padding:26px 24px}.a h2{font:800 clamp(27px,4vw,38px)/1.08 Bitter,serif}.w{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin-top:20px}.w button{border:0;padding:0 2px;min-height:44px;color:#33210f;border-radius:0;font:800 var(--z)/1.1 Bitter,serif}.w button:hover{background:#ffe1b0}.w button.on{background:#d8431f;color:#fff;padding:0 8px}.b{background:#d8431f;color:#fff;padding:26px 24px}.b h3{font-size:18px}.hd{font:800 clamp(30px,4.6vw,44px)/1.08 Bitter,serif;margin:8px 0 22px;min-height:3.3em}.b li{margin:0;padding:10px 0;border-top:1px solid #f0937a}.b ul{list-style:none;padding:0}.b mark{background:#ffe08a;color:#33210f}
+@media(max-width:700px){main{grid-template-columns:minmax(0,1fr)}.a,.b{padding:20px 14px}}
+</style></head><body><main><div class="a"><h2>Forty comments about sore feet</h2><p style="margin-top:8px">A shoemaker listens. The bigger a phrase, the more people said it.</p><div class="w" id="w"></div></div><div class="b"><h3>What the shoemaker wrote</h3><p style="font-size:19px;margin:4px 0 18px">“Premium orthopaedic footwear solutions”</p><h3>With the customers’ words</h3><p class="hd" id="h" aria-live="polite"></p><h3 id="n"></h3><ul id="l" style="margin-top:8px"></ul></div></main>
+<script>
+const $ = (i) => document.getElementById(i), P = [["by lunch they hurt", 14, "Shoes that still feel good after lunch.", ["Cute shoes, but by lunch they hurt and I walk like a duck.", "New job, on my feet all day. By lunch they hurt."]], ["look like grandma’s", 9, "Good for your feet. Not grandma’s shoes.", ["Why does every comfy shoe look like grandma’s?", "They feel great but look like grandma’s. I’m 31."]], ["wide feet", 8, "Made wide, from the start.", ["I have wide feet and one shop in town.", "Wide feet here. Buying a size up is not the answer!"]], ["sent back three pairs", 5, "Tell us about your feet first. Then we send one pair.", ["Sent back three pairs this month, I give up.", "Sent back three pairs. The post office knows my name."]], ["too expensive", 4, "One pair for five years. Repairs included.", ["Too expensive if they last one summer.", "I’d pay it if they can be repaired. Else too expensive."]]]; let k = 0;
+const show = () => { const p = P[k]; $("w").innerHTML = P.map((x, i) => `<button type="button" data-i="${i}" class="${i === k ? "on" : ""}" aria-pressed="${i === k}" style="--z:${16 + x[1] * 1.5}px">${x[0]}</button>`).join(""); $("h").textContent = p[2]; $("n").textContent = `${p[1]} of 40 said it. Two of them:`; $("l").innerHTML = p[3].map((q) => `<li>“${q.replace(new RegExp(p[0], "i"), (m) => `<mark>${m}</mark>`)}”</li>`).join(""); }; $("w").onclick = (e) => { const i = e.target.dataset.i; if (i !== undefined) { k = +i; show(); $("w").querySelector(".on").focus(); } }; show();
+</script></body></html>
