@@ -4391,6 +4391,19 @@
      "todos": [],
      "prose": "A Claude Code skill plus a small painting library: Claude paints a picture in code, stage by stage, in 83 styles (ink wash, watercolour, oil, ukiyo-e, stained glass, pixel art and more). It can save every stage as a \"draw-on\" GIF. MIT, ~680 stars (2026-12-16)."
     },
+    "what to use it for": {
+     "items": [
+      "**Websites and blogs: yes.** Make a picture for the top of a post, in one style for the whole site.",
+      "**Books and gifts: yes.** Paint a page of a children’s book, or a pattern to frame.",
+      "**Posters and invitations: yes.** It can paint the words too. Check the spelling before you print.",
+      "**Videos: only as short GIFs.** It saves the steps, so you can show the picture as it grows.",
+      "**Real photos and faces: no.** Everything is drawn with shapes and strokes. Use a photo tool.",
+      "**Reports: no.** It paints pictures. For charts and boxes, use a diagram tool.",
+      "See the live examples: [promptkeepers.com/tools/claude-drawing](https://promptkeepers.com/tools/claude-drawing/)"
+     ],
+     "todos": [],
+     "prose": "Use it when you want one picture with a clear style, and you like to see how it was made."
+    },
     "why it matters": {
      "items": [],
      "todos": [],

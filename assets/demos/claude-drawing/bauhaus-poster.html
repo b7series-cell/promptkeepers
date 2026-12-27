@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Bauhaus poster: four strings</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;600;700&family=Jost:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<script src="paint.js"></script>
+<style>
+main{padding:0}canvas{display:block;width:100%;height:auto;aspect-ratio:3/2}
+.go,.steps{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:16px 20px 0}.steps{padding-bottom:20px}
+.go button:first-child{background:var(--ink);color:var(--bg)}
+.steps button{border-color:var(--line);font-weight:400}.steps button[aria-pressed=true]{border-color:var(--ink);font-weight:700}
+</style>
+</head>
+<body>
+<main></main>
+<script>
+const RED = "#d8321f", BLUE = "#1f4fa3", YEL = "#f2b21b", INK = "#191817", PAPER = "#ece2cc";
+const disc = (c, x, y, r, k, a = 0, b = 7) => { c.fillStyle = k; c.beginPath(); c.moveTo(x, y); c.arc(x, y, r, a, b); c.fill(); };
+painting({ label: "A Bauhaus poster for a string quartet, with a cello made of circles and bars", font: ['800 176px Jost', "four"], stages: [
+  ["Paper", (c, R) => { c.fillStyle = PAPER; c.fillRect(0, 0, W, H); grain(c, R, .05); }],
+  ["Big shapes", (c) => { c.translate(760, 400); c.rotate(-.42); c.fillStyle = YEL; c.fillRect(-900, 60, 2200, 130); c.rotate(.42); disc(c, 60, 40, 300, RED); c.globalCompositeOperation = "multiply"; disc(c, -104, -290, 128, BLUE); }],
+  ["The cello", (c) => { c.translate(820, 440); c.rotate(.3); disc(c, 0, 130, 150, INK); disc(c, 0, -60, 112, INK); disc(c, -128, 30, 46, RED); disc(c, 128, 30, 46, RED); c.fillStyle = INK; c.fillRect(-20, -420, 40, 420); disc(c, 0, -430, 34, INK); c.fillStyle = PAPER; c.fillRect(-52, 116, 104, 14); disc(c, -64, 60, 17, PAPER, 1.57, 4.71); disc(c, 64, 60, 17, PAPER, -1.57, 1.57); }],
+  ["Strings and bow", (c) => { c.save(); c.translate(820, 440); c.rotate(.3); c.strokeStyle = PAPER; [-13, -4.5, 4.5, 13].forEach((x, i) => { c.lineWidth = 4 - i * .7; c.beginPath(); c.moveTo(x, -400); c.lineTo(x * 1.7, 210); c.stroke(); }); c.restore(); c.translate(820, 440); c.rotate(-.42); c.fillStyle = INK; c.fillRect(-330, -14, 700, 13); c.fillStyle = PAPER; c.fillRect(-330, 1, 660, 5); c.fillStyle = INK; c.fillRect(300, 0, 44, 22); }],
+  ["Letters", (c, R) => { c.fillStyle = INK; c.font = '800 176px Jost,"Century Gothic",sans-serif'; c.letterSpacing = "-6px"; c.fillText("four", 52, 190); c.fillText("strings", 52, 340); c.letterSpacing = "0px"; c.fillRect(60, 384, 330, 16); c.font = '700 44px Jost,"Century Gothic",sans-serif'; c.fillText("a quartet plays", 60, 462); c.fillText("in the old laundry", 60, 514); c.fillStyle = RED; c.font = '800 118px Jost,"Century Gothic",sans-serif'; c.fillText("8 may", 54, 738); grain(c, R, .07, 60000); }],
+] });
+</script>
+</body>
+</html>
