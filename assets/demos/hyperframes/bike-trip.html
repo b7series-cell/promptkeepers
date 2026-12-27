@@ -17,7 +17,7 @@ main{padding:0}
 .v{aspect-ratio:16/9;width:100%;background:#0e6e7c;color:#fff;font-family:Barlow,sans-serif}
 .big{position:absolute;margin:0;font:900 9cqw/.88 "Big Shoulders Display",sans-serif;text-transform:uppercase;left:5cqw}
 .big span{display:block;animation:up .6s both cubic-bezier(.2,.8,.2,1)}
-.map{position:absolute;inset:0;width:100%;height:100%;transform-origin:62% 90%;animation:cam 11s both cubic-bezier(.45,0,.3,1)}@keyframes cam{0%{transform:scale(1.9) translate(0,-12%)}24%{transform:scale(1.9) translate(0,-14%)}48%{transform:scale(1.9) translate(0,17%)}72%,100%{transform:none}}
+.map{overflow:visible;position:absolute;inset:0;width:100%;height:100%;transform-origin:62% 90%;animation:cam 11s both cubic-bezier(.45,0,.3,1)}@keyframes cam{0%{transform:scale(1.9) translate(0,-12%)}24%{transform:scale(1.9) translate(0,-14%)}48%{transform:scale(1.9) translate(0,17%)}72%,100%{transform:none}}
 .way{stroke-dasharray:1;animation:draw 8s 1s both cubic-bezier(.4,0,.5,1)}.bike{offset-path:path("M590 418C560 380 610 350 580 312S540 260 566 222 610 170 574 130 560 80 584 52");offset-rotate:0deg;animation:ride 8s 1s both cubic-bezier(.4,0,.5,1)}@keyframes ride{from{offset-distance:0}to{offset-distance:100%}}
 .pin{transform-box:fill-box;transform-origin:center;animation:pop .5s both}.lab{font:600 15px Barlow,sans-serif;fill:#0d3037;animation:up .5s both}
 .day{position:absolute;left:5cqw;bottom:7cqh;font:900 7cqw/.9 "Big Shoulders Display",sans-serif;text-transform:uppercase}.day small{display:block;color:#ffe27a;font:600 max(13px,2.2cqw)/1.3 Barlow,sans-serif;text-transform:none;margin-bottom:.4em}.day div{animation:up .5s both}
