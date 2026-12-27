@@ -4346,6 +4346,19 @@
      "todos": [],
      "prose": "Cal.com's free community edition: booking pages and scheduling that sync with Google and Outlook calendars. MIT license."
     },
+    "what to use it for": {
+     "items": [
+      "**A booking page: yes, this is its main job.** People see your free times and choose one.",
+      "**Guests in other countries: yes.** Everybody sees the time on their own clock.",
+      "**Finding a date for a group: partly.** For friends, a small table is often enough.",
+      "**Your look and your words: yes.** It is open, so you can change the pages.",
+      "**Ready in five minutes: no.** You run it on your own server and connect the calendars.",
+      "**Emergencies: no.** Give people a phone number for that.",
+      "See the live examples: [promptkeepers.com/tools/cal-diy](https://promptkeepers.com/tools/cal-diy/)"
+     ],
+     "todos": [],
+     "prose": "Use it when people should book a time with you by themselves, without ten messages back and forth."
+    },
     "why it matters": {
      "items": [],
      "todos": [],
@@ -6224,6 +6237,19 @@
      "todos": [],
      "prose": "A Claude Code command that keeps Claude working until a goal is met or a turn limit is reached. An evaluator checks the goal each time Claude tries to stop."
     },
+    "what to use it for": {
+     "items": [
+      "**Work with a number at the end: yes, this is its main job.** Under 2 seconds, no failed tests, 12 lines.",
+      "**Trying many ways: yes.** It looks at the result and tries again.",
+      "**Matters of taste: only with a judge.** Say who gives the points, and for what.",
+      "**Vague wishes: no.** “Make it nicer” has no end.",
+      "**Without a limit: no.** Always say when it should give up.",
+      "**Chat apps and phones: no.** It is a command in Claude Code.",
+      "See the live examples: [promptkeepers.com/tools/goal](https://promptkeepers.com/tools/goal/)"
+     ],
+     "todos": [],
+     "prose": "Use it when you know exactly what “done” looks like, and Claude should try again until it gets there."
+    },
     "why it matters": {
      "items": [],
      "todos": [],
@@ -7418,6 +7444,19 @@
      "items": [],
      "todos": [],
      "prose": "Claude Code commands that repeat a task on a timer. /loop runs on your computer; /schedule runs it as a routine in the cloud."
+    },
+    "what to use it for": {
+     "items": [
+      "**Watching something: yes, this is their main job.** Prices, parcels, a build, a page.",
+      "**A daily or weekly job: yes, with /schedule.** It also runs when your laptop is off.",
+      "**A short watch at your desk: yes, with /loop.** It ends when your computer sleeps.",
+      "**Reports: yes.** Ask for news only, or you will stop reading.",
+      "**Alarms for real danger: no.** Use a real alarm for smoke, water or health.",
+      "**Every few seconds: no.** Looking too often costs money and finds nothing.",
+      "See the live examples: [promptkeepers.com/tools/loop-and-schedule](https://promptkeepers.com/tools/loop-and-schedule/)"
+     ],
+     "todos": [],
+     "prose": "Use them when Claude should look at something again and again, so that you don’t have to."
     },
     "why it matters": {
      "items": [],

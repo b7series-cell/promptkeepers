@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>How often do you lift the lid?</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Chango&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:26px 24px;background:#f4a261;color:#2a1408}h2{font:400 clamp(25px,4.3vw,40px)/1.12 Chango,sans-serif}.bar{margin:14px 0 6px}.bar button{border-color:#2a1408;color:#2a1408}.bar button:hover{background:#f8bf92}.bar button[aria-pressed=true]{background:#2a1408;color:#fff}svg{display:block;width:100%;height:auto}svg text{font:700 17px Cabin,sans-serif;fill:#2a1408}label{font-weight:700;display:block}input{width:100%;height:38px;accent-color:#2a1408}.n{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}.n div{background:#2a1408;color:#fff;padding:12px 16px}.n b{display:block;font:400 34px/1.1 Chango,sans-serif;color:#f4a261}#s{font-size:19px;min-height:3em;margin-top:12px}
+@media(max-width:600px){main{padding:18px 14px}svg text{font-size:31px}.n b{font-size:25px}.n div{padding:10px}}
+</style></head><body><main><h2>How often do you lift the lid?</h2><div class="bar" id="b"></div><svg viewBox="0 0 900 190" id="g" role="img" aria-label="Looks and changes over eight hours"></svg><label><span id="o"></span><input type="range" id="r" min="0" max="8" value="2"></label><div class="n"><div><b id="a"></b>looks for nothing</div><div><b id="c"></b>until you hear about it, at worst</div></div><p id="s" aria-live="polite"></p></main>
+<script>
+const $ = (i) => document.getElementById(i), R = [1, 2, 5, 10, 15, 30, 60, 120, 240], K = [["Soup", [52, 131, 207, 288, 361, 442], "It boils over quickly, and somebody must be near.", 5], ["Parcel", [95, 260, 415], "It moves a few times a day.", 60], ["Bread dough", [170, 395], "It takes hours to rise. Leave it alone.", 120], ["Plane to Oslo", [18, 44, 97, 118, 163, 199, 236, 271, 318, 356, 402, 455], "The gate changes a lot.", 15]]; let k = 0; const say = (m) => (m < 60 ? m + " min" : +(m / 60).toFixed(1) + " h");
+const show = () => { const [n, E, t, good] = K[k], r = R[+$("r").value]; let hit = new Set(), worst = 0; for (const e of E) { const at = Math.ceil(e / r) * r; if (at <= 480) hit.add(at); worst = Math.max(worst, Math.min(at, 480) - e); } const all = Math.floor(480 / r), waste = all - hit.size, X = (m) => 20 + m / 480 * 860; let d = ""; for (let i = 1; i <= all; i++) if (!hit.has(i * r)) d += `M${X(i * r)} 108V146`; $("b").innerHTML = K.map((x, i) => `<button type="button" data-i="${i}" aria-pressed="${i === k}">${x[0]}</button>`).join(""); $("g").innerHTML = `<path d="M20 108H880" stroke="#2a1408" stroke-width="4"/>${E.map((e) => `<path d="M${X(e)} 104L${X(e) - 11} 74H${X(e) + 11}Z" fill="#9b2226"/>`).join("")}<path d="${d}" stroke="#fff" stroke-width="${Math.min(6, Math.max(1.2, r / 3))}"/>${[...hit].map((m) => `<path d="M${X(m)} 108V152" stroke="#2a1408" stroke-width="7"/>`).join("")}<text x="20" y="50">something changes</text><text x="20" y="184">Claude looks</text><text x="880" y="184" text-anchor="end">8 hours</text>`; $("o").textContent = `Look every ${say(r)}`; $("a").textContent = `${waste} of ${all}`; $("c").textContent = say(worst); const x = R.indexOf(r) - R.indexOf(good); $("s").textContent = t + (x < -1 ? " This is far too often." : x > 1 ? " You will hear old news." : " This looks about right."); }; $("b").onclick = (e) => { if (e.target.dataset.i) { k = +e.target.dataset.i; show(); } }; $("r").oninput = show; show();
+</script></body></html>

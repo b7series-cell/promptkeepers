@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>What time is that for you?</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Monoton&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:26px 24px;background:#0b132b;color:#fff}h2{font:400 clamp(25px,4.6vw,44px)/1.15 Monoton,sans-serif;color:#6fffe9}label{font-weight:700;display:block;margin-top:12px}input{width:100%;height:40px;accent-color:#6fffe9}.r{display:grid;gap:7px;margin-top:12px}.r div{display:grid;grid-template-columns:150px minmax(0,1fr) 128px;gap:12px;align-items:center}.r b{font-size:18px;line-height:1.15}.r b small{display:block;font-weight:500;color:#a9b8d8}.b{position:relative;height:40px;background:#1c2541;overflow:hidden}.b i{position:absolute;top:0;bottom:0;background:#6fffe9}.b i.e{background:#3a506b}.b u{position:absolute;top:0;bottom:0;width:4px;margin-left:-2px;background:#ff5a5f}.r span{font:700 19px Cabin,sans-serif;text-align:right}.r .n span{color:#ff9b9e}#s{font-size:19px;min-height:3em;margin-top:14px}
+@media(max-width:600px){main{padding:18px 14px}.r div{grid-template-columns:minmax(0,1fr) auto;gap:3px 8px}.b{grid-row:2;grid-column:1/-1;height:26px}.r b small{display:inline;margin-left:6px}}
+</style></head><body><main><h2>One call, five kitchens</h2><p>A family wants to cook together on video. Green is a friendly hour, grey is early or late.</p><label><span id="o"></span><input type="range" id="t" min="0" max="47" value="30"></label><div class="r" id="r"></div><p id="s" aria-live="polite"></p><div class="bar"><button type="button" id="f" style="border-color:#6fffe9;color:#6fffe9">Find the best hour</button></div></main>
+<script>
+const $ = (i) => document.getElementById(i), P = [["Aunt Mei", "Asia/Singapore", "Singapore"], ["Ravi", "Asia/Kolkata", "Mumbai"], ["Nora", "Europe/Oslo", "Oslo"], ["Tiago", "America/Sao_Paulo", "São Paulo"], ["June", "America/Chicago", "Chicago"]], n = new Date(), day = Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate() + 1), FM = P.map((p) => new Intl.DateTimeFormat("en-GB", { timeZone: p[1], hour: "2-digit", minute: "2-digit", weekday: "short", hourCycle: "h23" }));
+const at = (i, s) => { const o = Object.fromEntries(FM[i].formatToParts(new Date(day + s * 18e5)).map((x) => [x.type, x.value])); return { h: +o.hour + o.minute / 60, t: `${o.weekday} ${o.hour}:${o.minute}` }; }, q = (h) => (h >= 9 && h < 21 ? 2 : h >= 7 && h < 23 ? 1 : 0), sc = (s) => P.reduce((a, _, i) => a + [-10, 1, 2][q(at(i, s).h)], 0);
+const show = () => { const s = +$("t").value, A = P.map((_, i) => at(i, s)), w = P.filter((_, i) => q(A[i].h) === 0); $("r").innerHTML = P.map((p, i) => { let d = "", st = 0; for (let k = 1; k <= 48; k++) if (k === 48 || q(at(i, k).h) !== q(at(i, st).h)) { const v = q(at(i, st).h); if (v) d += `<i class="${v === 1 ? "e" : ""}" style="left:${st / 48 * 100}%;width:${(k - st) / 48 * 100}%"></i>`; st = k; } return `<div class="${q(A[i].h) ? "" : "n"}"><b>${p[0]}<small>${p[2]}</small></b><p class="b" style="margin:0;max-width:none">${d}<u style="left:${(s + .5) / 48 * 100}%"></u></p><span>${A[i].t}</span></div>`; }).join(""); $("o").textContent = `Call at ${String(Math.floor(s / 2)).padStart(2, "0")}:${s % 2 ? "30" : "00"} world time (UTC)`; $("s").textContent = w.length ? `${w.map((p) => p[0]).join(" and ")} would cook in pyjamas.` : A.every((a) => q(a.h) === 2) ? "A good hour for all five." : "It works. Somebody has breakfast while others have dinner."; }; $("t").oninput = show; $("f").onclick = () => { let b = 0; for (let s = 1; s < 48; s++) if (sc(s) > sc(b)) b = s; $("t").value = b; show(); }; show();
+</script></body></html>
