@@ -4769,6 +4769,19 @@
      "todos": [],
      "prose": "A contract-review skill for Claude Code, Codex, Cursor and other Agent Skills tools. Tell it which side you are on (for example \"I'm the receiving party\") and it rates each risk (critical, important, acceptable), compares terms with market norms, lists missing clauses and writes replacement wording. Built on the CUAD dataset (41 risk types from 510 real contracts). MIT license, ~535 stars (2026-12-13)."
     },
+    "what to use it for": {
+     "items": [
+      "**Contracts and leases: yes, this is its main job.** It marks the risky parts and writes other words that you can ask for.",
+      "**Business deals: yes, for a first look.** It compares numbers with what is usual in the United States.",
+      "**Plans with friends or family: yes.** It can tell you what nobody wrote down.",
+      "**Final legal advice: no.** It makes mistakes, and laws differ from place to place. Ask a lawyer when much is at risk.",
+      "**Writing a new contract: not its job.** It reads and repairs. To start from nothing, use a template or a lawyer.",
+      "**Websites, videos and email: no.** It only reads agreements.",
+      "See the live examples: [promptkeepers.com/tools/contract-reader](https://promptkeepers.com/tools/contract-reader/)"
+     ],
+     "todos": [],
+     "prose": "Use it for a first look at a contract, before you sign it or pay a lawyer to read it."
+    },
     "why it matters": {
      "items": [],
      "todos": [],

@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../assets/examples.css">
 </head>
 <body class="docpage cardpage sec-tools">
 <!-- pk-topbar --><div class="topbar"><div class="container tb"><a class="brand" href="../../"><b>Prompt Keepers</b><span>Claude learning library</span></a><nav class="menu" aria-label="Site"><a href="../../" aria-current=page>Library</a><a href="../../guide/">Guide</a><a href="../../blog/">Blog</a><a href="../../notes/">Notes</a><a href="../../about/">About</a><button class="theme-btn tbtheme" type="button" aria-label="Switch to the dark theme"></button></nav></div></div><!-- /pk-topbar -->
@@ -25,18 +26,56 @@
  <p class="nmeta postmeta"><span class="tag">Community skill (Agent Skill)</span> <a class="btn" href="https://github.com/evolsb/claude-legal-skill" target="_blank" rel="noopener">Open</a></p>
 <!-- pk-card-actions --><div class="card-actions"><button class="card-act card-share-btn" type="button" aria-haspopup="dialog" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 14.5V3M7.8 7.2L12 3l4.2 4.2M8.5 10.5H6v10h12v-10h-2.5"/></svg><span>Share pane</span></button><button class="card-act card-star-btn" type="button" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.4l2.65 5.37 5.93.86-4.29 4.18 1.01 5.9L12 16.92l-5.3 2.79 1.01-5.9-4.29-4.18 5.93-.86z"/></svg><span>Star</span></button></div><!-- /pk-card-actions -->
 </div></header>
-<div class="cardhero container"><svg class="ch" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Contract Reader (contract review skill)"><style>.ch .o{fill:none;stroke:#1b1a19;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}.ch .f{fill:#1b1a19}
-.ch *{transform-box:fill-box}.ch .spin{transform-origin:center;animation:sp 9s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
-.ch .pulse{transform-origin:center;animation:pu 2.4s ease-in-out infinite}@keyframes pu{50%{transform:scale(1.18)}}
-.ch .bar{transform-origin:left;animation:ba 6s linear infinite}@keyframes ba{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.ch .typ1{animation:t1 5s steps(12) infinite}.ch .typ2{animation:t2 5s steps(8) infinite}.ch .caret{animation:ca 5s infinite}
-@keyframes t1{0%{width:0}30%,100%{width:120px}}@keyframes t2{0%,30%{width:0}55%,100%{width:80px}}@keyframes ca{0%,30%{transform:translateX(0)}55%,100%{transform:translateX(82px)}}
-.ch .hop{animation:ho 4s ease-in-out infinite}@keyframes ho{0%,15%{transform:translate(0,0)}33%,48%{transform:translate(58px,-40px)}66%,85%{transform:translate(116px,-80px)}100%{transform:translate(0,0)}}
-.ch .tick{stroke-dasharray:90;stroke-dashoffset:90;animation:tk 4.5s infinite}.ch .t2{animation-delay:.6s}.ch .t3{animation-delay:1.2s}@keyframes tk{15%,80%{stroke-dashoffset:0}95%,100%{stroke-dashoffset:90}}
-.ch .link{stroke-dasharray:380;animation:li 5s ease-in-out infinite}@keyframes li{0%{stroke-dashoffset:380}40%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:380}}
-.ch .n1,.ch .n2,.ch .n3{transform-origin:center;animation:pu 2.5s ease-in-out infinite}.ch .n2{animation-delay:.4s}.ch .n3{animation-delay:.8s}
-.ch .drift{animation:dr 12s ease-in-out infinite alternate}@keyframes dr{to{transform:translate(-40px,14px) rotate(-4deg)}}
-@media (prefers-reduced-motion:reduce){.ch *{animation:none!important}.ch .typ1{width:120px}.ch .typ2{width:80px}.ch .tick{stroke-dashoffset:0}}</style><rect width="1200" height="300" fill="var(--series)"/><g class="drift" opacity=".18"><rect x="760" y="30" width="300" height="200" rx="8" fill="#fff" transform="rotate(8 900 130)"/><rect x="820" y="80" width="300" height="200" rx="8" fill="#fff" transform="rotate(-6 970 180)"/></g><g transform="translate(940 50)"><g class="ic"><g class="spin"><circle cx="100" cy="100" r="42" class="o"/><path d="M100 40v-20M100 180v-20M40 100h-20M180 100h-20M58 58l-14-14M156 156l-14-14M58 142l-14 14M156 44l-14 14" class="o"/></g><circle cx="100" cy="100" r="14" class="f"/></g></g><text x="60" y="110" font-family="Cabin,system-ui,sans-serif" font-weight="700" font-size="22" letter-spacing="3" fill="#1b1a19">TOOLS</text><text x="60" y="180" font-family="Cabin Condensed,Cabin,system-ui,sans-serif" font-weight="700" font-size="56" fill="#1b1a19"></text></svg></div>
+<section class="exs container" aria-labelledby="useTitle">
+<h2 id="useTitle">What to use it for</h2>
+<p>Use it for a first look at a contract, before you sign it or pay a lawyer to read it.</p>
+<ul class="uses"><li><h3>Contracts and leases</h3><b>Yes, this is its main job</b><p>It marks the risky parts and writes other words that you can ask for.</p><a href="#lease">The same lease, two sides</a><a href="#redline">Change four sentences</a></li><li><h3>Business deals</h3><b>Yes, for a first look</b><p>It compares numbers with what is usual in the United States.</p><a href="#normal-numbers">Is that number normal?</a></li><li><h3>Plans with friends or family</h3><b>Yes</b><p>It can tell you what nobody wrote down.</p><a href="#missing">Five things nobody wrote down</a></li><li><h3>Final legal advice</h3><b>No</b><p>It makes mistakes, and laws differ from place to place. Ask a lawyer when much is at risk.</p></li><li><h3>Writing a new contract</h3><b>Not its job</b><p>It reads and repairs. To start from nothing, use a template or a lawyer.</p></li><li><h3>Websites, videos and email</h3><b>No</b><p>It only reads agreements.</p></li></ul>
+</section>
+<section class="exs container" aria-labelledby="exsTitle">
+<h2 id="exsTitle">See what it can do</h2>
+<p>Four agreements from normal life. First tell Claude which side you are on, because that changes the answer.</p>
+<section class="ex" id="lease" data-frame="../../assets/demos/contract-reader/lease.html">
+<p class="exfor">Renting a home</p>
+<h3>The same lease, two sides</h3>
+<p>Choose who you are, then select a sentence. A rule that is bad for the tenant can also be bad for the owner.</p>
+<p class="ask"><b>What you could ask</b>Review this lease. I’m the tenant. Show me the three sentences I should talk about before I sign.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">We made up this agreement, and Claude wrote the review in the way the skill describes. We didn’t run the skill. This isn’t legal advice.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="redline" data-frame="../../assets/demos/contract-reader/redline.html">
+<p class="exfor">Freelance work</p>
+<h3>Change four sentences</h3>
+<p>A designer gets a contract from a café. Take each change, or keep the old words.</p>
+<p class="ask"><b>What you could ask</b>Review this design contract. I’m the designer. Write new words for each risky part, and explain each one in a sentence.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">We made up this agreement, and Claude wrote the review in the way the skill describes. We didn’t run the skill. This isn’t legal advice.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="normal-numbers" data-frame="../../assets/demos/contract-reader/normal-numbers.html">
+<p class="exfor">Business</p>
+<h3>Is that number normal?</h3>
+<p>Move a number, and see when it goes from standard to a red flag.</p>
+<p class="ask"><b>What you could ask</b>Compare every number in this contract with what is usual. I’m the customer. Put the worst one first.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">The color limits come from the table on the skill’s page, which is about the United States. Claude wrote the explanations. This isn’t legal advice.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="missing" data-frame="../../assets/demos/contract-reader/missing.html">
+<p class="exfor">Weddings and events</p>
+<h3>Five things nobody wrote down</h3>
+<p>A short agreement can look fine and still leave out the important part. Add the missing sentences.</p>
+<p class="ask"><b>What you could ask</b>What is missing from this agreement with our wedding photographer? Give me one short sentence for each gap.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">We made up this agreement, and Claude wrote the review in the way the skill describes. We didn’t run the skill. This isn’t legal advice.</p>
+<div class="exbar"></div>
+</section>
+</section>
+<section class="exs container" aria-labelledby="ideasTitle">
+<h2 id="ideasTitle">More ideas to try</h2>
+<p>Copy one, change the details, and see what you get.</p>
+<ul class="uses ideas"><li><h3>Before you click Agree</h3><p class="idea">Read the terms of this app. Tell me what they may do with my photos, and how I can leave.</p></li><li><h3>Two offers</h3><p class="idea">Compare these two gym contracts. Which one is easier to end, and what does it cost to leave early?</p></li><li><h3>Find the contradictions</h3><p class="idea">Check this contract for parts that don’t agree with each other, and for words that are never explained.</p></li><li><h3>Questions for a lawyer</h3><p class="idea">I have 30 minutes with a lawyer. Write the five questions that matter most in this contract.</p></li><li><h3>Say it simply</h3><p class="idea">Explain this contract to my parents in ten short sentences. Keep every date and every amount.</p></li></ul>
+</section>
 <div class="doc container">
 <main class="post cardbody">
 
@@ -66,5 +105,6 @@ new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:['data-th
 <script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/contract-reader.md","kind":"tools","title":"Contract Reader (contract review skill)","sections":{"what it is":{"items":[],"todos":[],"prose":"A contract-review skill for Claude Code, Codex, Cursor and other Agent Skills tools. Tell it which side you are on (for example \"I'm the receiving party\") and it rates each risk (critical, important, acceptable), compares terms with market norms, lists missing clauses and writes replacement wording. Built on the CUAD dataset (41 risk types from 510 real contracts). MIT license, ~535 stars (2026-12-13)."},"why it matters":{"items":[],"todos":[],"prose":"A fast first pass before you sign something. Install: `git clone https://github.com/evolsb/claude-legal-skill ~/.claude/skills/contract-review`, then ask \"Review this NDA - I'm the receiving party\"."},"watch out":{"items":[],"todos":[],"prose":"It is not legal advice. Have a lawyer check anything with real money or risk. The creator's guide points to Anthropic's own **legal** plugin instead ([anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins), made for Cowork, also works in Claude Code: `claude plugin marketplace add anthropics/knowledge-work-plugins` then `claude plugin install legal@knowledge-work-plugins`). That one is official, so try it first."},"things to try":{"items":[],"todos":[{"done":false,"text":"Run it on a contract you already signed and see what it flags."},{"done":false,"text":"Compare its output with Anthropic's legal plugin on the same contract."}],"prose":""}},"link":"https://github.com/evolsb/claude-legal-skill","creator":"","creator_url":"","format":"","added":"2026-12-13","status":"untried","label":"Community skill (Agent Skill)","level":"","cost":"","source":[{"title":"6 Claude Skills That Feel Like They Shouldn't Be Allowed","link":"https://www.youtube.com/shorts/PejX0K9-N0Y"}],"tags":["claude-code","legal","open-source","skills"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/contract-reader/"}</script>
 <script src="../../assets/share.js"></script>
 <!-- /pk-card-js -->
+<script src="../../assets/examples.js"></script>
 </body>
 </html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>A lease, read from two sides</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px}.top{grid-column:1/-1;margin:0}
+.paper{background:#fffdf7;color:#23201b;padding:clamp(18px,3vw,36px);font-family:"Source Serif 4",Georgia,serif;box-shadow:0 2px 14px #0002;align-self:start}.paper h2{font:600 25px/1.2 "Source Serif 4",serif;margin-bottom:16px}
+.cl{display:block;width:100%;min-height:0;text-align:left;font:inherit;font-weight:400;border:0;border-radius:0;padding:10px 12px;margin:0 -12px;width:calc(100% + 24px);color:#23201b;background:var(--m)}.cl:hover{background:var(--m);outline:1px solid #23201b}.cl[aria-pressed=true]{background:var(--m);color:#23201b;outline:2.5px solid #23201b}
+.r{--m:#fbd9d3}.y{--m:#fdeeb9}.g{--m:transparent}.box{position:sticky;top:0}.box h3{margin:10px 0 6px;font-size:21px}.box blockquote{margin:14px 0 0;padding:14px 16px;background:var(--go-soft);border-radius:4px}.sum{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<main>
+<div class="bar top" id="side"></div>
+<div class="paper"><h2>Lease for 14 Alder Street, apartment 3</h2><div id="p"></div></div>
+<div class="box"><div id="out" aria-live="polite"></div><div class="sum" id="sum"></div></div>
+</main>
+<script>
+const $ = (i) => document.getElementById(i), W = { r: ["stop", "Critical"], y: ["warn", "Important"], g: ["go", "Acceptable"] };
+const C = [
+ ["Rent is $1,450 a month, paid on the first day.", ["g", "Clear and normal", "One amount and one date. Nothing to change."], ["g", "Clear and normal", "One amount and one date."]],
+ ["The landlord may enter the apartment at any time.", ["r", "They can walk in on you", "There is no warning and no reason needed. Most leases give one or two days.", "The landlord may enter after 24 hours’ written notice, or at once in an emergency."], ["y", "Too wide to be safe", "It looks good for you, but a court may refuse such a rule. A normal rule is easier to defend.", "The landlord may enter after 24 hours’ written notice, or at once in an emergency."]],
+ ["The lease renews for one year unless the tenant gives notice 30 days before it ends.", ["r", "Easy to miss, hard to leave", "Thirty days is short. If you forget, you pay for another year.", "The landlord sends a reminder 90 days before the end. After the first year, the lease goes on from month to month."], ["g", "Good for you", "You know early if you need a new tenant. A reminder letter would still avoid a fight."]],
+ ["The tenant pays for all repairs.", ["r", "You pay for the roof, too", "All means all: the boiler, the pipes and the roof.", "The tenant pays for damage they cause. The landlord pays for all other repairs."], ["y", "This may not hold", "In many places the owner must keep a home safe. Say what the tenant pays for.", "The tenant pays for damage they cause and for small repairs under $75."]],
+ ["The deposit is two months’ rent and is returned after the tenant moves out.", ["y", "When, and how much?", "There is no date and no list of what can be kept.", "The deposit is returned within 30 days, with a list and a photo of each cost that is kept."], ["y", "Add a date", "Without a date, people will ask for it on the first day.", "The deposit is returned within 30 days, with a list of any costs that are kept."]],
+];
+let side = 0, at = 1;
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; e.textContent = x; return e; };
+const show = () => {
+  $("p").replaceChildren(...C.map((c, i) => { const b = el("button", "cl " + c[side + 1][0], `${i + 1}. ${c[0]}`); b.type = "button"; b.setAttribute("aria-pressed", String(i === at)); b.onclick = () => { at = i; show(); }; return b; }));
+  const [k, h, t, fix] = C[at][side + 1]; $("out").replaceChildren(el("span", "tag " + W[k][0], W[k][1]), el("h3", "", h), el("p", "", t));
+  if (fix) { const q = el("blockquote", "", ""); q.append(el("b", "", "Ask for this: "), fix); $("out").append(q); }
+  $("sum").replaceChildren(...Object.keys(W).map((k) => el("span", "tag " + W[k][0], C.filter((c) => c[side + 1][0] === k).length + " " + W[k][1].toLowerCase())));
+  [...$("side").children].forEach((b, i) => b.setAttribute("aria-pressed", String(i === side)));
+};
+["I rent the apartment", "I own the apartment"].forEach((n, i) => { const b = el("button", "", n); b.type = "button"; b.onclick = () => { side = i; show(); }; $("side").append(b); });
+show();
+</script>
+</body>
+</html>
