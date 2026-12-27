@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The number in the address</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Archivo:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:0;background:#dfe7ec;color:#10212b}.br{background:#fff;margin:22px 22px 0;border:2px solid #10212b;border-radius:10px 10px 0 0;overflow:hidden}.ad{display:flex;gap:8px;padding:10px;background:#c5d3db;align-items:center;flex-wrap:wrap}.ad label{display:flex;flex:1 1 220px;align-items:center;background:#fff;border-radius:22px;padding:0 14px;min-height:44px;color:#10212b;min-width:0}.ad input{border:0;background:none;width:76px;min-height:44px;font-weight:700;color:#10212b}.ad button{border-color:#10212b;color:#10212b}.ad button:hover{background:#dfe7ec}.tk{padding:26px 22px;min-height:230px}.tk .c{border:3px solid #10212b;display:grid;grid-template-columns:minmax(0,1fr) 120px}.tk .c>div{padding:18px}.tk .c>div+div{border-left:3px dashed #10212b;background:#ffd23f;display:grid;place-items:center;font:800 40px/1 Archivo,sans-serif}.tk h2{font:800 30px/1 Archivo,sans-serif}.f{background:#10212b;color:#fff;padding:18px 22px 22px}.f label{display:flex;gap:10px;align-items:center;font-weight:700;min-height:44px;cursor:pointer}.f input{width:24px;height:24px;accent-color:#ffd23f}#s{font-size:18px;min-height:4.6em}
+.ad label{white-space:nowrap}@media(max-width:560px){.ad label{flex-basis:100%}.ad button{flex:1}.br{margin:12px 10px 0}.tk{padding:16px 12px}.tk .c{grid-template-columns:minmax(0,1fr) 76px}.tk .c>div+div{font-size:26px}.f{padding:14px}}
+</style></head><body><main><div class="br"><div class="ad"><label>cinema.example/ticket/<input id="n" type="number" value="1042" aria-label="Ticket number"></label><button type="button" id="m" aria-label="One less">−1</button><button type="button" id="p" aria-label="One more">+1</button></div><div class="tk" id="t" aria-live="polite"></div></div><div class="f"><label><input type="checkbox" id="x">The page checks whose ticket it is</label><p id="s"></p></div></main>
+<script>
+const $ = (i) => document.getElementById(i), T = { 1040: ["The Long Swim", "Row C, seat 4", "R. Demir", "C4"], 1041: ["Paper Moon Hotel", "Row A, seat 1", "S. Lindqvist, birthday surprise!", "A1"], 1042: ["Paper Moon Hotel", "Row F, seat 7", "You", "F7"], 1043: ["Paper Moon Hotel", "Row F, seat 8", "T. Abara", "F8"], 1044: ["The Long Swim", "Row H, seat 2", "M. Costa", "H2"] };
+const show = () => { const n = +$("n").value, t = T[n], me = n === 1042, ok = $("x").checked; $("t").innerHTML = ok && !me ? "<h2>Not found</h2><p>There is no ticket here for you.</p>" : t ? `<div class="c"><div><h2>${t[0]}</h2><p>${t[1]}</p><p>Name: ${t[2]}</p></div><div>${t[3]}</div></div>` : "<h2>Not found</h2><p>There is no such ticket.</p>"; $("s").textContent = me ? "This is your ticket. Now change the number in the address by one." : ok ? "Closed. The page gives the same answer for a stranger’s ticket and for one that doesn’t exist, so nobody learns anything." : t ? "This is somebody else’s ticket, with a name on it. No trick was needed, only a different number. This is one of the most common holes there is." : "Nothing here. Go back a little."; };
+$("n").oninput = $("x").onchange = show; $("m").onclick = () => { $("n").value--; show(); }; $("p").onclick = () => { $("n").value++; show(); }; show();
+</script></body></html>

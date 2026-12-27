@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Did the new rule help?</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Londrina+Solid:wght@900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:26px 24px;background:#ef476f;color:#fff}h2{font:900 clamp(32px,5.4vw,54px)/1 "Londrina Solid",sans-serif;color:#2b0512}.bar{margin:14px 0}.bar button{border-color:#2b0512;color:#2b0512}.bar button:hover{background:#f56d8c}.bar button[aria-pressed=true]{background:#2b0512;color:#fff}.g{background:#2b0512;padding:20px 18px 14px}.w{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;align-items:end;height:210px}.w div{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;height:100%;text-align:center;font-size:14px}.w i{display:block;height:21px;background:#ffd166}.w .a i{background:#06d6a0}.rl{display:grid;grid-template-columns:1fr 1fr;margin-top:10px;font-weight:700}.rl span+span{border-left:4px dashed #fff;padding-left:12px}#s{font-size:19px;color:#2b0512;font-weight:600;margin-top:14px;min-height:4.6em}
+@media(max-width:560px){main{padding:18px 14px}.g{padding:12px 8px}.w{gap:3px}.w i{height:17px}}
+</style></head><body><main><h2>Count the mistakes, week by week</h2><div class="bar" id="b"></div><div class="g"><div class="w" id="w"></div><div class="rl"><span>Before the rule</span><span id="r"></span></div></div><p id="s" aria-live="polite"></p></main>
+<script>
+const $ = (i) => document.getElementById(i), R = [["“Check the date twice”", "Wrong dates in the school calendar", [4, 6, 5, 7, 5, 6, 2, 1, 1, 0, 1, 0], "It works. From more than five a week to less than one. Keep it."], ["“Be friendly”", "Complaints about the tone", [2, 3, 2, 1, 3, 2, 2, 3, 1, 2, 3, 2], "No change at all. Say what friendly means: use the first name, and say thank you at the end."], ["“Never write more than 50 words”", "Parents who had to ask again", [1, 2, 1, 1, 2, 1, 4, 5, 4, 6, 5, 5], "It made things worse. The letters are short now, and nobody understands them. Take it back."], ["“Look at last year’s letter”", "Things that were forgotten", [5, 1, 6, 0, 4, 2, 3, 0, 5, 1, 2, 0], "Hard to say. It jumps up and down as before. Wait another month before you believe it."]]; let k = 0;
+const show = () => { const [n, w, d, t] = R[k], av = (a) => (a.reduce((x, y) => x + y, 0) / a.length).toFixed(1); $("b").innerHTML = R.map((r, i) => `<button type="button" data-i="${i}" aria-pressed="${i === k}">${r[0]}</button>`).join(""); $("w").innerHTML = d.map((v, i) => `<div class="${i > 5 ? "a" : ""}" role="img" aria-label="Week ${i + 1}: ${v}">${"<i></i>".repeat(v)}<span>${i + 1}</span></div>`).join(""); $("r").textContent = "After"; $("s").textContent = `${w}: ${av(d.slice(0, 6))} a week before, ${av(d.slice(6))} after. ${t}`; }; $("b").onclick = (e) => { if (e.target.dataset.i) { k = +e.target.dataset.i; show(); } }; show();
+</script></body></html>

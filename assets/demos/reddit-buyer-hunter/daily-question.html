@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The morning paper of questions</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=UnifrakturCook:wght@700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:26px 24px;background:#f6f0df;color:#211d15}.n{text-align:center;border-bottom:5px double #211d15;padding-bottom:12px}.n h2{font:700 clamp(36px,7vw,72px)/1 UnifrakturCook,serif}.n p{max-width:none}.bar{justify-content:center;margin:14px 0}.bar button{border-color:#211d15;color:#211d15}.bar button:hover{background:#e7ddc1}.bar button[aria-pressed=true]{background:#211d15;color:#fff}.g{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:22px}.g>div+div{border-left:1px solid #211d15;padding-left:22px}.g h3{font:700 23px/1.12 "Playfair Display",serif}.g div:first-child h3{font-size:clamp(28px,4vw,42px)}.g p{font-size:17px;margin-top:8px}.g small{display:block;margin-top:10px;color:#5b5140}
+@media(max-width:700px){main{padding:18px 14px}.g{grid-template-columns:minmax(0,1fr)}.g>div+div{border-left:0;border-top:1px solid #211d15;padding:14px 0 0}}
+</style></head><body><main><div class="n"><h2>The Daily Question</h2><p id="u"></p></div><div class="bar" id="b"></div><div class="g" id="g" aria-live="polite"></div></main>
+<script>
+const $ = (i) => document.getElementById(i), D = [["Guitar teacher", "64 posts read, 3 worth your coffee", ["Father of two asks: is nine too late?", "He wants to learn together with his daughter and is afraid to look silly. Eleven people wrote “never too late”. Nobody said how to begin. You could.", "Buyer. Asked at 6:12 this morning"], ["Left hand hurts after ten minutes", "Two wrong tips so far. One could do harm.", "Buyer. Yesterday evening"], ["Teacher looks for a teacher", "She has too many pupils and wants to pass some on.", "Colleague. Write to her today"]], ["Plant shop", "118 posts read, 3 worth your coffee", ["The fern that dies in every flat", "Fourth fern in a year. North window, heater below. The answer fits in two lines, and they have no shop near them.", "Buyer. Asked at 11 last night"], ["Wedding with no cut flowers", "They want 40 small pots by June.", "Buyer. Two days ago"], ["Man shows his 300 cactuses", "Beautiful. Just enjoy it.", "Star. No answer needed"]], ["Tailor", "41 posts read, nothing today", ["No news is good news", "Thirty posts about a TV show, eight from other tailors, three jokes. It is better to write to nobody than to the wrong person.", "Noise. All of it"], ["What people asked last week", "Can a coat be made smaller? Seven times.", "Put the answer on your page"], ["Look again on Monday", "People tear trousers at weekends.", "Only a guess"]]]; let k = 0;
+const show = () => { const d = D[k]; $("u").textContent = `Sunday edition for a ${d[0].toLowerCase()}. ${d[1]}`; $("b").innerHTML = D.map((x, i) => `<button type="button" data-i="${i}" aria-pressed="${i === k}">${x[0]}</button>`).join(""); $("g").innerHTML = d.slice(2).map((x) => `<div><h3>${x[0]}</h3><p>${x[1]}</p><small>${x[2]}</small></div>`).join(""); }; $("b").onclick = (e) => { if (e.target.dataset.i) { k = +e.target.dataset.i; show(); } }; show();
+</script></body></html>

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>How long does a PIN hold?</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Black+Ops+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:26px 24px;background:#1c1c1c;color:#fff}h2{font:400 clamp(28px,4.8vw,46px)/1.02 "Black Ops One",sans-serif}.big{font:400 clamp(46px,9vw,92px)/1 "Black Ops One",sans-serif;color:#ff5d3b;margin:18px 0 4px}.big.ok{color:#5ddf8f}.c{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 26px;margin-top:18px}.c fieldset{border:0;padding:0;margin:0;min-width:0}.c legend{font-weight:700;padding:0;margin-bottom:8px}.c button{border-color:#fff;margin:0 6px 8px 0}.c button:hover{background:#3b3b3b}.c button[aria-pressed=true]{background:#fff;color:#1c1c1c}.d{display:grid;grid-template-columns:repeat(50,minmax(0,1fr));gap:2px;margin-top:18px}.d i{aspect-ratio:1;background:#3a3a3a}.d i.x{background:#ff5d3b}#s{font-size:19px;min-height:3em;margin-top:14px}
+@media(max-width:600px){main{padding:18px 14px}.c{grid-template-columns:minmax(0,1fr)}.d{grid-template-columns:repeat(25,minmax(0,1fr))}}
+</style></head><body><main><h2>A bike shed with a code</h2><p class="big" id="b" aria-live="polite"></p><p id="u"></p><div class="d" id="d" role="img"></div><div class="c"><fieldset><legend>The code has</legend><div id="n"></div></fieldset><fieldset><legend>After wrong tries</legend><div id="l"></div></fieldset></div><p id="s"></p></main>
+<script>
+const $ = (i) => document.getElementById(i), N = [["4 digits", 1e4], ["6 digits", 1e6], ["8 digits", 1e8]], L = [["nothing happens", 100 * 3600], ["1 second to wait", 3600], ["5 tries, then 15 minutes", 20], ["10 tries a day", 10 / 24]]; let n = 0, l = 0; const say = (h) => (h < 1 / 60 ? [Math.max(1, Math.round(h * 3600)), "second"] : h < 1 ? [Math.round(h * 60), "minute"] : h < 48 ? [Math.round(h), "hour"] : h < 24 * 60 ? [Math.round(h / 24), "day"] : h < 24 * 730 ? [Math.round(h / 24 / 30.4), "month"] : [Math.round(h / 8766), "year"]);
+const show = () => { const h = N[n][1] / 2 / L[l][1], [v, u] = say(h), day = Math.min(1, L[l][1] * 24 / N[n][1]); $("b").textContent = `${v.toLocaleString("en-US")} ${u}${v === 1 ? "" : "s"}`; $("b").className = "big" + (h > 24 * 365 ? " ok" : ""); $("u").textContent = "until a computer has found it, on average"; const k = Math.round(day * 200); $("d").innerHTML = Array.from({ length: 200 }, (_, i) => `<i class="${i < k ? "x" : ""}"></i>`).join(""); $("d").setAttribute("aria-label", `After one day, ${Math.round(day * 100)} percent of all codes are tried`); $("n").innerHTML = N.map((x, i) => `<button type="button" data-n="${i}" aria-pressed="${i === n}">${x[0]}</button>`).join(""); $("l").innerHTML = L.map((x, i) => `<button type="button" data-l="${i}" aria-pressed="${i === l}">${x[0]}</button>`).join(""); $("s").textContent = `Red shows how many codes are tried after one day. ${h < 24 ? "That is too fast. Make the door wait." : h < 24 * 365 ? "Better, but somebody patient gets in." : l > 1 ? "Good. A short wait after wrong tries does more than two extra digits." : "Long, but only because the code is long. A wait would help more."}`; };
+document.querySelector("main").onclick = (e) => { const d = e.target.dataset; if (d.n) n = +d.n; else if (d.l) l = +d.l; else return; show(); }; show();
+</script></body></html>

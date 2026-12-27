@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>When should it ask you?</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Outfit:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:0;background:#fbe3ff;color:#3a0c44;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}.l{padding:26px 24px;background:#7b1fa2;color:#fff}.l h2{font:800 clamp(28px,4.2vw,40px)/1.05 Outfit,sans-serif}.l label{display:block;margin-top:18px;font-weight:600}.l input[type=range]{width:100%;height:38px;accent-color:#ffd54f}.l label.c{display:flex;gap:10px;align-items:center;margin-top:8px;min-height:40px}.l label.c input{width:22px;height:22px;accent-color:#ffd54f}.big{font:800 70px/1 Outfit,sans-serif;color:#ffd54f;margin-top:18px}.r{padding:20px 24px}.r ul{list-style:none;padding:0}.r li{margin:0;padding:10px 0;border-top:1px solid #dcb3e5;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}.r li.a{font-weight:700}#s{margin-top:12px;font-size:18px;min-height:4.6em}.r .tag{background:#eed0f5;color:#3a0c44}.r .a .tag{background:#ffd54f}
+@media(max-width:700px){main{grid-template-columns:minmax(0,1fr)}.l,.r{padding:20px 14px}}
+</style></head><body><main><div class="l"><h2>When should it ask you?</h2><label><span id="o"></span><input type="range" id="m" min="0" max="500" step="25" value="100"></label><label class="c"><input type="checkbox" id="e" checked>Before anything goes to other people</label><label class="c"><input type="checkbox" id="u" checked>Before something that can’t be undone</label><p class="big" id="n"></p><p>questions while you do something else</p></div><div class="r"><ul id="l"></ul><p id="s" aria-live="polite"></p></div></main>
+<script>
+const $ = (i) => document.getElementById(i), T = [["Read forty pages about boat hire", 0, 0, 0], ["Book a boat for the club", 240, 1, 1], ["Buy twenty paper lanterns", 35, 0, 0], ["Write to 85 members", 0, 1, 1], ["Sort last year’s photos into folders", 0, 0, 0], ["Delete the blurred photos", 0, 0, 1], ["Pay the band before they come", 180, 1, 1], ["Order cake for Friday", 60, 0, 0], ["Ask the harbour about parking", 0, 1, 0], ["Make a list of songs", 0, 0, 0]];
+const show = () => { const m = +$("m").value, e = $("e").checked, u = $("u").checked, a = T.map((t) => (t[1] > m ? "costs $" + t[1] : u && t[3] ? "can’t be undone" : e && t[2] ? "goes to others" : "")), n = a.filter(Boolean).length; $("o").textContent = m >= 500 ? "Never because of money" : `When it costs more than $${m}`; $("n").textContent = n; $("l").innerHTML = T.map((t, i) => `<li class="${a[i] ? "a" : ""}"><span>${t[0]}</span><span class="tag">${a[i] ? "Asks: " + a[i] : "Just does it"}</span></li>`).join(""); $("s").textContent = !u && !e ? "Careful. 85 members could get a letter you never read, and the photos are gone." : !u ? "It may now delete photos without asking. Are they saved somewhere else?" : !e ? "The harbour gets a question in your name. Maybe that is fine with you." : m < 50 && n > 5 ? "It asks about lanterns too. You could almost do it yourself." : m >= 500 ? "You decide about people and things that can’t come back. Money goes out without a question." : "You decide about people, big money and things that can’t come back. The rest just happens."; }; for (const i of ["m", "e", "u"]) $(i).oninput = show; show();
+</script></body></html>

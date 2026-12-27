@@ -4270,6 +4270,19 @@
      "todos": [],
      "prose": "A skill in the BuildPartner.ai plugin for Claude Code. Run `/buildpartner:improve-system` and it reads your past Claude Code sessions (on your computer), your CLAUDE.md and your git log. Then it tells you what Claude keeps getting wrong, which skills to make, and which repeated tasks to automate. It can also review your setup, recap your week and find stale rules. It shows each bigger change and asks before it edits your skills or CLAUDE.md. Install (from the README): `claude plugin marketplace add austinmarchese/buildpartner-plugin` `claude plugin install buildpartner@buildpartner`"
     },
+    "what to use it for": {
+     "items": [
+      "**Mistakes that come back: yes, this is its main job.** It reads your past talks and suggests a rule.",
+      "**Old rules: yes.** It finds the ones that are out of date.",
+      "**Ideas for new skills: yes.** It shows which jobs you do again and again.",
+      "**A look at your week: yes.** It can sum up what you worked on.",
+      "**Your very first day: no.** It needs some history to learn from.",
+      "**Private work: only after you read how it works.** The plugin makes an account and talks to its own website.",
+      "See the live examples: [promptkeepers.com/tools/buildpartner-improve-system](https://promptkeepers.com/tools/buildpartner-improve-system/)"
+     ],
+     "todos": [],
+     "prose": "Use it when Claude keeps making the same mistake and you are tired of repeating yourself."
+    },
     "why it matters": {
      "items": [],
      "todos": [],
@@ -4601,6 +4614,19 @@
      "todos": [],
      "prose": "Give Claude one big goal and it runs a team of AI agents in the background to get it done."
     },
+    "what to use it for": {
+     "items": [
+      "**A big goal with many parts: yes, this is its main job.** It splits the work and brings it together again.",
+      "**Work while you are away: yes.** You come back to a short report.",
+      "**Decisions: only if you set the limits.** Say what it may do alone.",
+      "**Putting results together: yes.** Somebody has to notice when two parts don’t fit.",
+      "**A small task: no.** Just ask Claude. A team costs more.",
+      "**Something you can’t check: no.** More helpers can also make more mistakes.",
+      "See the live examples: [promptkeepers.com/tools/chief-of-staff](https://promptkeepers.com/tools/chief-of-staff/)"
+     ],
+     "todos": [],
+     "prose": "Use it when a goal is too big for one answer, and several helpers should work on its parts at the same time."
+    },
     "why it matters": {
      "items": [],
      "todos": [],
@@ -4651,6 +4677,19 @@
      "items": [],
      "todos": [],
      "prose": "A bundle of 87 skills and 17 slash commands that makes Claude Code act like a bug hunter: it knows common web app holes, how to test for them and how to write up what it finds. Built from 681 public bug reports. MIT, ~39K stars (2026-12-17)."
+    },
+    "what to use it for": {
+     "items": [
+      "**Your own app: yes, this is its main job.** Test it on a copy before you open the doors.",
+      "**Logins and codes: yes.** It checks how easy they are to guess.",
+      "**Writing it down: yes.** It turns a find into a clear report.",
+      "**Learning how holes work: yes.** Look at one kind at a time.",
+      "**Other people’s websites: only with written permission.** Without it, testing can be a crime.",
+      "**A promise that all is safe: no.** It can miss things. Ask an expert for money or health apps.",
+      "See the live examples: [promptkeepers.com/tools/claude-bughunter](https://promptkeepers.com/tools/claude-bughunter/)"
+     ],
+     "todos": [],
+     "prose": "Use it when you built an app or a website yourself and want to find its holes before somebody else does."
     },
     "why it matters": {
      "items": [],
@@ -9291,6 +9330,19 @@
      "items": [],
      "todos": [],
      "prose": "A Claude Code skill (`/delta-engage`) that searches Reddit and LinkedIn for posts where people describe the problem you solve, sorts them into buyer, peer, influencer or noise, and drafts a comment for each in your voice. You get a digest; you write and post the final comment yourself. It never posts for you. MIT license, ~6 stars (2026-12-13)."
+    },
+    "what to use it for": {
+     "items": [
+      "**Finding real questions: yes, this is its main job.** It sorts posts into buyers, colleagues, stars and noise.",
+      "**A short daily list: yes.** You read three posts, not three hundred.",
+      "**A first draft: yes, then write it yourself.** Copied texts are often deleted, and people notice.",
+      "**Coming at the right time: yes.** See which question is still open.",
+      "**Posting by itself: no.** It never posts for you.",
+      "**Without extra cost: only a little.** It needs an account at Apify, a paid service with a free start.",
+      "See the live examples: [promptkeepers.com/tools/reddit-buyer-hunter](https://promptkeepers.com/tools/reddit-buyer-hunter/)"
+     ],
+     "todos": [],
+     "prose": "Use it when you want to find people on Reddit or LinkedIn who have the problem you solve, and answer them like a human."
     },
     "why it matters": {
      "items": [],

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Would you like to read this?</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Averia+Serif+Libre:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:0;background:#e6ddf7;color:#24163f;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}.l{padding:24px}.l h2{font:700 clamp(23px,3.4vw,32px)/1.15 "Averia Serif Libre",serif}textarea{width:100%;min-height:190px;border:2px solid #24163f;border-radius:4px;background:#fff;color:#24163f;padding:14px;font:18px/1.5 Cabin,sans-serif;margin-top:14px;resize:vertical}.bar{margin:12px 0 0}.bar button{border-color:#24163f;color:#24163f}.bar button:hover{background:#d2c3f0}.r{background:#24163f;color:#fff;padding:24px}.r ul{list-style:none;padding:0;margin-top:10px}.r li{margin:0;padding:11px 0;border-top:1px solid #5a4685;display:grid;grid-template-columns:28px minmax(0,1fr);gap:6px}.r li.ok b{color:#8bf0b4}.r li.no b{color:#ff9d9d}#s{margin-top:14px;font-size:18px;min-height:3em}
+@media(max-width:700px){main{grid-template-columns:minmax(0,1fr)}.l,.r{padding:18px 14px}}
+</style></head><body><main><div class="l"><p>Somebody asks:</p><h2>“My sourdough is flat as a plate. The kitchen has 17 degrees. What am I doing wrong?”</h2><textarea id="t" aria-label="Your answer"></textarea><div class="bar"><button type="button" data-i="0">An advert</button><button type="button" data-i="1">A robot</button><button type="button" data-i="2">A neighbour</button></div></div><div class="r"><h3>You sell bread courses. Is this a good answer?</h3><ul id="l"></ul><p id="s" aria-live="polite"></p></div></main>
+<script>
+const $ = (i) => document.getElementById(i), E = ["Hey! Check out our AMAZING bread course at breadcourse.example!!! 20% off this week only. DM me!", "Great question! Sourdough can be a challenging but rewarding journey. It is important to consider various factors such as temperature, hydration and patience.", "17 degrees is the reason, I think. Mine needs almost twice as long when it’s that cold. Put the dough in the oven with only the light on, and wait until it has grown by half. How long do you let it rise now?\n\n(I teach bread courses, so I see a lot of plates.)"];
+const C = [["Uses something from the question", (t) => /17|degree|cold|warm|flat|plate/i.test(t)], ["Gives one thing to do", (t) => /\b(put|try|wait|leave|move|use|let|keep|fold|give|turn|warm)\b/i.test(t) && !/check out/i.test(t)], ["No link and no discount", (t) => t.trim() && !/https?:|www\.|\.\w{2,7}\/?\b(?=\W|$)(?<=\w\.(com|net|org|example))|% off|discount|\bDM\b/i.test(t)], ["Doesn’t shout", (t) => t.trim() && !/!!|\b[A-Z]{5,}\b/.test(t)], ["No empty praise at the start", (t) => t.trim() && !/^\s*(great|amazing|awesome|excellent|good) (question|post)|^\s*(hey|hi)!* check/i.test(t)], ["Says that you sell something", (t) => /\bI (teach|sell|run|make|work|own)\b|\bmy (course|shop|bakery|school)/i.test(t)]];
+const show = () => { const t = $("t").value, r = C.map(([n, f]) => [n, !!f(t)]), n = r.filter((x) => x[1]).length; $("l").innerHTML = r.map(([a, b]) => `<li class="${b ? "ok" : "no"}"><b>${b ? "✓" : "✕"}</b><span>${a}</span></li>`).join(""); $("s").textContent = !t.trim() ? "Write an answer, or start with one of the three." : n === 6 ? "I’d thank you for this one. Now post it yourself." : n > 3 ? "Close. Would you be glad to get it?" : "This would be deleted, and rightly so."; }; document.querySelectorAll("[data-i]").forEach((b) => (b.onclick = () => { $("t").value = E[+b.dataset.i]; show(); })); $("t").oninput = show; $("t").value = E[0]; show();
+</script></body></html>
