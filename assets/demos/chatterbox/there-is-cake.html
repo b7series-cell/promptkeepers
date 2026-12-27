@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>One line, five moods</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Modak&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:26px 24px;background:#8338ec;color:#fff}h2{font:400 clamp(38px,7vw,70px)/.95 Modak,sans-serif;min-height:1.9em;display:flex;align-items:center;transform-origin:0 50%}.b{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:14px 0}.b button{border:0;min-height:92px;font-size:18px;color:#1c0b33;padding:6px}.b button:nth-child(1){background:#ffbe0b}.b button:nth-child(2){background:#a8dadc}.b button:nth-child(3){background:#ff5d8f}.b button:nth-child(4){background:#b7e4c7}.b button:nth-child(5){background:#fff}.b button.on{outline:4px solid #fff;outline-offset:2px}.c{display:grid;grid-template-columns:1fr 1fr;gap:6px 24px}.c label{font-weight:700}.c input{width:100%;height:36px;accent-color:#ffbe0b}#s{font-size:18px;min-height:3em;margin-top:8px}@keyframes w{50%{transform:scale(1.04) rotate(-1deg)}}h2.on{animation:w .5s infinite}@media(prefers-reduced-motion:reduce){h2.on{animation:none}}
+@media(max-width:600px){main{padding:18px 14px}.b{grid-template-columns:1fr 1fr}.b button{min-height:58px}.b button:last-child{grid-column:1/-1}}
+</style></head><body><main><h2 id="h">“There is cake.”</h2><div class="b" id="b"></div><div class="c"><label><span id="o"></span><input type="range" id="r" min="5" max="20"></label><label><span id="p"></span><input type="range" id="q" min="1" max="20"></label></div><p id="s" aria-live="polite"></p></main>
+<script src="voice.js"></script><script>
+const $ = (i) => document.getElementById(i), M = [["A child", 13, 18, "There is cake!", "Fast and high. You can hear the jump."], ["A tired waiter", 7, 6, "There is... cake.", "Slow and low. It is the fortieth cake today."], ["A quiz master", 9, 11, "There! Is! Cake!", "A stop after each word makes it big."], ["A spy", 8, 3, "There is, cake.", "Low, with a small stop. Nobody trusts this cake."], ["A robot", 10, 10, "There is cake", "The middle of everything. This is what you get if you don’t ask for a mood."]]; let k = 0;
+$("b").innerHTML = M.map((m, i) => `<button type="button" data-i="${i}">${m[0]}</button>`).join(""); const lab = () => { $("o").textContent = `Speed ${($("r").value / 10).toFixed(1)}`; $("p").textContent = `Pitch ${($("q").value / 10).toFixed(1)}`; }, play = () => { lab(); [...$("b").children].forEach((b, i) => b.classList.toggle("on", i === k)); $("h").classList.add("on"); $("s").textContent = M[k][4] + (Voice.has() ? "" : " Your browser has no English voice, so you only see it."); Voice.play([{ text: M[k][3], rate: $("r").value / 10, pitch: $("q").value / 10 }], null, () => $("h").classList.remove("on")); }; $("b").onclick = (e) => { const i = e.target.dataset.i; if (i === undefined) return; k = +i; $("r").value = M[k][1]; $("q").value = M[k][2]; play(); }; $("r").oninput = $("q").oninput = lab; $("r").onchange = $("q").onchange = play; $("r").value = 13; $("q").value = 18; lab(); $("s").textContent = "Choose who says it. Turn your sound on.";
+</script></body></html>

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Where does the story breathe?</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Mali:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:26px 24px;background:#14213d;color:#fff}h2{font:700 clamp(25px,4.2vw,38px)/1.15 Mali,cursive}.w{margin:16px 0;font:700 clamp(20px,2.9vw,26px)/1.3 Mali,cursive;display:flex;flex-wrap:wrap;align-items:center;row-gap:8px}.w span{padding:4px 1px;color:#cfd8ff}.w span.on{color:#ffd166}.w button{border:0;background:none;min-width:24px;min-height:44px;padding:0 4px;color:#6c7bb5;font-size:20px}.w button::after{content:"·"}.w button:hover{background:#26386b}.w button.p1::after{content:"☾";color:#ffd166}.w button.p2::after{content:"☾☾☾";color:#ffd166}.w button.now{background:#26386b}.bar button{border-color:#fff}.bar button:hover{background:#26386b}.bar .go{background:#ffd166;color:#14213d;border-color:#ffd166}#s{font-size:18px;min-height:3em;margin-top:10px}
+@media(max-width:600px){main{padding:18px 14px}}
+</style></head><body><main><h2>Put a moon where the story should wait</h2><div class="w" id="w"></div><div class="bar"><button type="button" class="go" id="p">Read it to me</button><button type="button" id="a">With no moons</button><button type="button" id="b">As Claude would</button></div><p id="s" aria-live="polite"></p></main>
+<script src="voice.js"></script><script>
+const $ = (i) => document.getElementById(i), T = ["The little bear", "opened the door.", "It was dark.", "Very dark.", "Somebody was breathing.", "“Hello?”", "said the bear.", "“Hello,”", "said the snow."], C = [0, 1, 1, 2, 2, 2, 1, 2, 0]; let P = C.slice(), at = null, on = false;
+const show = () => { $("w").innerHTML = T.map((x, i) => `<span class="${at === i ? "on" : ""}">${x}</span>${i < T.length - 1 ? `<button type="button" data-i="${i}" class="${P[i] ? "p" + P[i] : ""}${at === -1 - i ? " now" : ""}" aria-label="Pause after ${x.replace(/[“”]/g, "")}: ${["none", "short", "long"][P[i]]}"></button>` : ""}`).join(""); $("p").textContent = on ? "Stop" : "Read it to me"; const s = P.reduce((a, v) => a + [0, .6, 1.6][v], 0); $("s").textContent = `${s.toFixed(1)} seconds of silence. ` + (s === 0 ? "The bear runs through his own story." : s > 11 ? "The child is asleep before the snow says hello." : P[7] === 2 ? "The long wait before “said the snow” is the best part." : "Try three moons before the last line."); };
+const stop = () => { on = false; at = null; Voice.stop(); show(); }; $("w").onclick = (e) => { const i = e.target.dataset.i; if (i === undefined) return; if (on) stop(); P[i] = (P[i] + 1) % 3; show(); $("w").querySelector(`[data-i="${i}"]`).focus(); }; $("p").onclick = () => { if (on) return stop(); on = true; Voice.play(T.map((x, i) => ({ text: x.replace(/[“”]/g, ""), rate: .85, pitch: /Hello,/.test(x) ? .5 : /Hello\?/.test(x) ? 1.5 : 1, pause: [0, .6, 1.6][P[i]] })), (i) => { at = i; show(); }, () => { on = false; at = null; show(); }); }; $("a").onclick = () => { P = T.map(() => 0); stop(); }; $("b").onclick = () => { P = C.slice(); stop(); }; show();
+</script></body></html>

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The same money, cut three ways</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Bowlby+One+SC&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:26px 24px;background:#fff;color:#1b1b1e}h2{font:400 clamp(24px,4.2vw,38px)/1.12 "Bowlby One SC",sans-serif}.bar{margin:14px 0}.bar button{border-color:#1b1b1e;color:#1b1b1e}.bar button:hover{background:#eee}.bar button[aria-pressed=true]{background:#1b1b1e;color:#fff}.m{position:relative;height:340px}.m button{position:absolute;border:3px solid #fff;border-radius:0;text-align:left;padding:10px;color:#1b1b1e;display:block;overflow:hidden;line-height:1.2;transition:left .5s,top .5s,width .5s,height .5s}.m button b{display:block;font:400 24px/1 "Bowlby One SC",sans-serif}.m button.on{border-color:#1b1b1e}#s{font-size:19px;min-height:4.6em;margin-top:12px}
+@media(prefers-reduced-motion:reduce){.m button{transition:none}}@media(max-width:600px){main{padding:18px 14px}.m button{padding:7px;font-size:15px}.m button b{font-size:20px}}
+</style></head><body><main><h2>$64 in December. For what?</h2><div class="bar" id="b"></div><div class="m" id="m"></div><p id="s" aria-live="polite"></p></main>
+<script>
+const $ = (i) => document.getElementById(i), C = ["#ff595e", "#ffca3a", "#8ac926", "#4cc9f0", "#c77dff"], D = [["By project", [["Choir website", 31, "Half of the money for the smallest project. Something is wrong there."], ["Shop for candles", 17, "It earns something, so this is fine."], ["Family photos", 9, "A few rainy evenings."], ["Trying things out", 7, "Playing is allowed."]]], ["By kind of work", [["Looking for bugs", 28, "Almost half. Most of it was in the choir website, and it was always the same calendar."], ["Building", 19, "New pages and buttons."], ["Reading files", 11, "The same three files, again and again."], ["Planning", 6, "The cheapest part. One more hour here saves many above."]]], ["By model", [["The big one", 49, "It also renamed files and corrected commas. A small one can do that."], ["The middle one", 12, "Good for most days."], ["The small one", 3, "Hardly used. Give it the boring jobs."]]]]; let k = 0, c = 0;
+// Cut the longer side in two until one part is left.
+const lay = (a, x, y, w, h) => { if (a.length === 1) return [[a[0], x, y, w, h]]; const t = a.reduce((s, i) => s + i.v, 0); let n = 1, s = a[0].v; while (n < a.length - 1 && s + a[n].v <= t * .55) s += a[n++].v; const q = s / t, wide = w * $("m").clientWidth > h * 340; return wide ? [...lay(a.slice(0, n), x, y, w * q, h), ...lay(a.slice(n), x + w * q, y, w * (1 - q), h)] : [...lay(a.slice(0, n), x, y, w, h * q), ...lay(a.slice(n), x, y + h * q, w, h * (1 - q))]; };
+const show = () => { const L = D[k][1]; $("b").innerHTML = D.map((d, i) => `<button type="button" data-k="${i}" aria-pressed="${i === k}">${d[0]}</button>`).join(""); while ($("m").children.length < 4) $("m").insertAdjacentHTML("beforeend", '<button type="button"></button>'); const B = [...$("m").children]; B.forEach((b, i) => { b.hidden = i >= L.length; b.style.display = b.hidden ? "none" : ""; }); for (const [o, x, y, w, h] of lay(L.map((l, i) => ({ v: l[1], i })), 0, 0, 1, 1)) { const b = B[o.i]; b.dataset.i = o.i; b.style.cssText = `left:${x * 100}%;top:${y * 100}%;width:${w * 100}%;height:${h * 100}%;background:${C[o.i]}`; b.className = o.i === c ? "on" : ""; b.innerHTML = `<b>$${o.v}</b>${L[o.i][0]}`; } $("s").textContent = `${L[c][0]}: ${Math.round(L[c][1] / 64 * 100)}%. ${L[c][2]}`; }; $("b").onclick = (e) => { if (e.target.dataset.k) { k = +e.target.dataset.k; c = 0; show(); } }; $("m").onclick = (e) => { const b = e.target.closest("button"); if (b) { c = +b.dataset.i; show(); } }; addEventListener("resize", show); show();
+</script></body></html>
