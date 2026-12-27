@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Why the small gear is easy</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+:root{--sky:#eee6fb}[data-theme=dark]{--sky:#33294a}main{padding:0}#v{display:block;width:100%;height:auto;max-height:560px;background:var(--sky)}#v text{font-family:Cabin,sans-serif;font-weight:700}.c{padding:18px 22px 22px}.r{display:flex;flex-wrap:wrap;gap:10px 40px;margin-bottom:14px}.r b{display:block;font:700 36px/1.1 "Cabin Condensed",sans-serif}#s{min-height:3em}label{font-weight:700}input[type=range]{display:block;width:min(100%,360px);height:44px;accent-color:var(--ink)}
+</style>
+<script src="iso.js"></script>
+</head>
+<body>
+<main>
+<svg id="v" viewBox="-190 -270 900 760" role="img" aria-label="Pedals, a chain and a wheel on a stand"></svg>
+<div class="c"><div class="two" style="margin-bottom:12px"><label>Gear at the pedals: <span id="fl"></span> teeth<input id="f" type="range" min="28" max="52" step="2" value="34"></label><label>Gear at the wheel: <span id="bl"></span> teeth<input id="b" type="range" min="12" max="36" step="2" value="28"></label></div><div class="bar"><button type="button" id="go">Turn the pedals once</button></div><div class="r"><span><b id="m"></b>meters for one turn</span><span><b id="h"></b>turns for one kilometer</span></div><p id="s" aria-live="polite"></p></div></main>
+<script>
+const ROUND = 2.1; let F = 34, B = 28, a = 0;
+const gear = (r, n, c, rot) => { const p = []; for (let i = 0; i < n; i++) for (const [o, d] of [[0, 0], [.3, 7], [.55, 7], [.8, 0]]) { const w = (i + o) / n * Math.PI * 2 + rot; p.push(`${((r + d) * Math.cos(w)).toFixed(1)} ${((r + d) * Math.sin(w)).toFixed(1)}`); } return `<path d="M${p.join("L")}z" fill="${c}"/>`; };
+const thick = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join("");
+const draw = () => {
+  const rf = F * 2, rb = B * 2, g = F / B, px = 150, wx = 520, z = 200, w = a * g; let b = shade(-10, -20, 780, 200) + box(0, 0, 0, 740, 150, 24, "#6b4fa8") + box(px - 14, 30, 24, 28, 40, z - 24, "#8d72c9") + box(wx - 14, 10, 24, 28, 40, z - 24, "#8d72c9");
+  const at = (x, y, inner) => front(x, y, z, inner);
+  b += thick(8, (i) => at(wx, 60 + i * 2, `<circle r="176" fill="none" stroke="${i < 7 ? "#221a35" : "#3d3158"}" stroke-width="22"/>`)) + at(wx, 76, `<g transform="rotate(${w * 57.3})">${thick(12, (i) => `<path d="M0 0L0-166" stroke="#a99bd0" stroke-width="3" transform="rotate(${i * 30})"/>`)}<circle cy="-176" r="10" fill="#ff8a3c"/></g>`);
+  b += thick(6, (i) => at(wx, 88 + i * 2, gear(rb, B, i < 5 ? "#a9741a" : "#f0b541", w)) + at(px, 88 + i * 2, gear(rf, F, i < 5 ? "#a9741a" : "#f0b541", a)));
+  const d = wx - px, s = (rf - rb) / d, c = Math.sqrt(1 - s * s); b += at(px, 100, `<path d="M${rf * s} ${-rf * c}L${d + rb * s} ${-rb * c}M${rf * s} ${rf * c}L${d + rb * s} ${rb * c}" stroke="#221a35" stroke-width="8" stroke-dasharray="11 5" stroke-dashoffset="${-a * rf}"/>`);
+  b += at(px, 104, `<g transform="rotate(${a * 57.3})"><path d="M0 0H112" stroke="#d9482f" stroke-width="17" stroke-linecap="round"/><rect x="96" y="-11" width="46" height="22" rx="5" fill="#221a35" transform="rotate(${-a * 57.3} 112 0)"/></g><circle r="13" fill="#fff"/>`); $("v").innerHTML = b;
+};
+const show = () => { const g = F / B; $("fl").textContent = F; $("bl").textContent = B; $("m").textContent = (g * ROUND).toFixed(1); $("h").textContent = Math.round(1000 / (g * ROUND)); $("s").textContent = g < 1.2 ? "Good for a hill. You turn a lot, but each turn is light." : g < 2.4 ? "Good for a flat street." : "Good for going down. Each turn takes you far, but your legs must push hard."; draw(); };
+$("f").oninput = (e) => { job++; F = +e.target.value; show(); }; $("b").oninput = (e) => { job++; B = +e.target.value; show(); };
+$("go").onclick = () => { const s = a; glide(2400, (q) => { a = s + ease(q) * Math.PI * 2; draw(); }); }; show();
+</script>
+</body>
+</html>

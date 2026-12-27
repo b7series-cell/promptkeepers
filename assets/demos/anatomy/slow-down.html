@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Why a website says: slow down</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+:root{--sky:#fde9d9}[data-theme=dark]{--sky:#40302a}main{padding:0}#v{display:block;width:100%;height:auto;max-height:560px;background:var(--sky)}#v text{font-family:Cabin,sans-serif;font-weight:700}.c{padding:18px 22px 22px}.r{display:flex;flex-wrap:wrap;gap:10px 40px;margin-bottom:14px}.r b{display:block;font:700 36px/1.1 "Cabin Condensed",sans-serif}#s{min-height:3em}label{font-weight:700}input[type=range]{display:block;width:min(100%,360px);height:44px;accent-color:var(--ink)}
+</style>
+<script src="iso.js"></script>
+</head>
+<body>
+<main>
+<svg id="v" viewBox="-350 -370 820 670" role="img" aria-label="A glass tank fills with coins. Each question takes one coin."></svg>
+<div class="c"><div class="bar"><button type="button" id="one">Ask one question</button><button type="button" id="ten">Ask ten at once</button></div><div class="r"><span><b id="k"></b>coins in the tank</span><span><b id="y"></b>answered</span><span><b id="x"></b>sent away</span></div><p id="s" aria-live="polite">The tank holds six coins, and a new one falls every two seconds. A question costs one coin.</p></div></main>
+<script>
+const MAX = 6, EVERY = 2000; let coins = 6, yes = 0, no = 0, drop = 0, fly = [], last = 0, on = 0;
+const draw = (now) => {
+  let b = shade(-120, -80, 440, 270) + box(-110, -70, 0, 200, 200, 40, "#b5523b") + box(-100, 20, 40, 20, 20, 240, "#7d3525") + box(-100, 14, 280, 128, 32, 26, "#b5523b");
+  b += box(90, 0, 0, 220, 70, 26, "#4c5a66"); const gx = 0, gy = 30; b += cyl(gx, gy, 40, 52, 6, "#8a3d2b");
+  for (let i = 0; i < coins; i++) b += cyl(gx, gy, 46 + i * 22, 42, 14, "#f6bf26"); if (coins < MAX && drop < 1) b += cyl(gx, gy, 236 - (190 - coins * 22) * drop * drop, 42, 14, "#f6bf26");
+  b += cyl(gx, gy, 46, 54, 148, "#9fd4ea", 'opacity=".34"');
+  for (const f of fly) { const q = (now - f.s) / 1100; if (q < 0 || q > 1) continue; b += f.ok ? box(96 + 170 * q, 16, 26, 38, 38, 38, "#3fa46a") : box(96 + 20 * q, 90 + 130 * q, 26 + 60 * Math.sin(q * 3.1) - q * 40, 38, 38, 38, "#d8432f"); }
+  b += front(-110, 130, 30, '<text x="14" y="14" font-size="22" fill="#fff">1 coin every 2 s</text>'); $("v").innerHTML = b; $("k").textContent = coins; $("y").textContent = yes; $("x").textContent = no;
+};
+const loop = (now) => { const d = Math.min(100, now - last); last = now; if (coins < MAX) { drop += d / EVERY; if (drop >= 1) { coins++; drop = 0; } } fly = fly.filter((f) => now - f.s < 1200); draw(now); if (coins < MAX || fly.length) requestAnimationFrame(loop); else on = 0; };
+const ask = (n) => { let a = 0; const now = performance.now(); for (let i = 0; i < n; i++) { const ok = coins > 0; if (ok) { if (coins === MAX) drop = 0; coins--; yes++; a++; } else no++; fly.push({ ok, s: now + i * 130 }); } $("s").textContent = a === n ? (n === 1 ? "Answered. The coin is gone, and a new one is on its way." : "All ten were answered.") : a ? `${a} were answered and ${n - a} were sent away. The tank was empty. A short rush is fine, a long one isn’t.` : `Sent away. The next coin is here in ${Math.max(1, Math.ceil((1 - drop) * 2))} s.`; if (!on) { on = 1; last = now; requestAnimationFrame(loop); } };
+$("one").onclick = () => ask(1); $("ten").onclick = () => ask(10); draw(0);
+</script>
+</body>
+</html>
