@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>One page on every screen</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Lexend:wght@400;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:0}.s{background:#d9dce6;display:grid;place-items:center;height:460px;overflow:hidden}.w{flex:none;transform-origin:center;background:#fff;box-shadow:0 0 0 14px #14161f;container-type:size;overflow:hidden;position:relative;font-family:Lexend,sans-serif;color:#10213f}.x{padding:22px 24px 26px}.x input{display:block;width:100%;height:44px;accent-color:var(--ink)}label{font-weight:700}#r{min-height:3em}
+.g{position:absolute;inset:0;background:linear-gradient(to top,#1d8fc0 13cqh,#7fd6ee 0);overflow:hidden}.g h2{font:800 74px/1 Lexend,sans-serif}.g p{font-size:20px;max-width:none}.g .b{display:inline-block;background:#10213f;color:#fff;padding:16px 24px;font-size:20px;white-space:nowrap}.g svg{position:absolute}
+.bad .t{position:absolute;left:60px;top:90px;width:640px}.bad p{margin:20px 0 26px;width:520px}.bad svg{left:660px;top:120px;width:560px}
+.ok .t{position:absolute;left:6cqw;right:6cqw;top:max(28px,9cqh);z-index:1;max-width:660px}.ok h2{font-size:clamp(38px,min(8.6cqw,14cqh),96px)}.ok p{margin:16px 0 20px;font-size:clamp(17px,1.8cqw,24px);max-width:24em}.ok svg{right:-4cqw;bottom:-2cqh;width:min(62cqw,86cqh)}
+@container (max-width:600px){.ok svg{width:88cqw;bottom:0;right:-10cqw}}
+</style>
+</head>
+<body>
+<main><div class="s" id="s"><div class="w" id="w"></div></div><div class="x"><div class="bar"><button type="button" data-m="bad">Made for one screen</button><button type="button" data-m="ok">Made for all screens</button></div><label><span id="n"></span><input type="range" id="i" min="0" max="7" value="1"></label><p id="r" aria-live="polite"></p></div></main>
+<script>
+const $ = (i) => document.getElementById(i), Z = [[320, 568, "Small old phone"], [390, 844, "Phone"], [600, 960, "Small tablet"], [768, 1024, "Tablet"], [1024, 768, "Tablet, lying down"], [1280, 720, "Laptop"], [1440, 900, "Large laptop"], [1920, 1080, "Large screen"]]; let m = "bad";
+const pool = '<svg viewBox="0 0 560 460" aria-hidden="true"><g transform="translate(280 270)"><ellipse rx="205" ry="72" fill="#ff5d5d"/><ellipse rx="205" ry="72" fill="none"/><path d="M-205 0A205 72 0 0 1-120-58L-62-24A92 26 0 0 0-92 0zM120-58A205 72 0 0 1 205 0L92 0A92 26 0 0 0 62-24zM-120 58L-62 24A92 26 0 0 0 62 24L120 58A205 72 0 0 1-120 58z" fill="#fff"/><ellipse rx="92" ry="26" fill="#1d8fc0"/><path d="M-46-6Q-50-110 0-120 50-110 46-6z" fill="#ffd23f"/><circle cy="-158" r="45" fill="#9a5f3c"/><path d="M-47-160Q-46-212 0-212T47-160z" fill="#10213f"/><rect x="-42" y="-168" width="84" height="22" rx="11" fill="#fff"/><path d="M44-90L128-150M-44-90L-128-150" stroke="#9a5f3c" stroke-width="24" stroke-linecap="round"/></g><path d="M90 372q30-14 60 0t60 0 60 0 60 0 60 0 60 0" fill="none" stroke="#bdeaf8" stroke-width="9" stroke-linecap="round"/></svg>';
+const show = () => {
+  const [w, h, n] = Z[$("i").value], k = Math.min(($("s").clientWidth - 48) / w, 412 / h); $("w").style.cssText = `width:${w}px;height:${h}px;transform:scale(${k});margin:${(h * k - h) / 2}px ${(w * k - w) / 2}px`; $("n").textContent = `${n}, ${w} by ${h}`;
+  $("w").innerHTML = `<div class="g ${m}">${pool}<div class="t"><h2>The pool opens at six.</h2><p>81 degrees, all year. A swim costs $5, and the first hour is the quiet one.</p><span class="b">See the times for today</span></div></div>`;
+  const t = $("w").querySelector(".t"), a = $("w").querySelector(".b"), bottom = t.offsetTop + a.offsetTop + a.offsetHeight, right = Math.max(t.offsetLeft + $("w").querySelector("h2").scrollWidth, t.offsetLeft + a.offsetLeft + a.offsetWidth), ok = right <= w && bottom <= h;
+  $("r").textContent = ok ? "Pass. The title, the text and the button are all on the screen." : `Fail. The text goes ${right > w ? Math.round(right - w) + " points past the right side" : Math.round(bottom - h) + " points past the bottom"}.`; document.querySelectorAll("[data-m]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.m === m)));
+};
+$("i").oninput = show; document.querySelectorAll("[data-m]").forEach((b) => (b.onclick = () => { m = b.dataset.m; show(); })); addEventListener("resize", show); show();
+</script>
+</body>
+</html>

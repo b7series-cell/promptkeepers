@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pick a date, twice</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:0}.g{display:grid;grid-template-columns:1fr 1fr}.g>div{padding:24px;min-width:0}.a{background:#ffe1d6;color:#3b1408}.b{background:#d9f3e2;color:#0b3320}.g h2{margin-bottom:14px}.cal{background:#fff;padding:14px;max-width:310px}.cal header{display:flex;justify-content:space-between;align-items:center;font-weight:700;margin-bottom:8px}.cal header button{border:0;min-width:44px;font-size:22px;padding:0}.cal .d{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}.cal .d button{all:unset;cursor:pointer;height:36px;line-height:36px;border-radius:50%}.cal .d button:hover{background:#ffe1d6}.cal .d button.on{background:#d2452b;color:#fff}.cal .d button:focus-visible{outline:3px solid #1c5a94}.b input{background:#fff;color:#0b3320;border:2px solid #0b3320;border-radius:4px;padding:12px;font-size:20px;max-width:100%;color-scheme:light}.n{font:700 54px/1 "Cabin Condensed",sans-serif;margin-top:20px}.o{padding:20px 24px 24px}.bars{height:18px;display:flex;margin-top:8px}.bars i{display:block;height:100%}
+table{margin-top:6px}@media(max-width:620px){.g{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<main><div class="g"><div class="a"><h2>Built by hand</h2><div class="cal" id="c"></div><p class="n">335 lines</p><div class="bars"><i style="width:100%;background:#d2452b"></i></div></div><div class="b"><h2>Already in your browser</h2><input type="date" id="i" aria-label="Date"><p style="margin-top:14px" id="s" aria-live="polite"></p><p class="n">10 lines</p><div class="bars"><i style="width:3%;background:#1f8a4c"></i></div></div></div>
+<div class="o"><div class="wrap"><table><thead><tr><th>What it needs</th><th>By hand</th><th>In the browser</th></tr></thead><tbody><tr><td>Use it without a mouse</td><td>You build it</td><td>Works</td></tr><tr><td>The big wheel on a phone</td><td>You build it</td><td>Works</td></tr><tr><td>Day and month in the right order for each country</td><td>You build it</td><td>Works</td></tr><tr><td>Your own colors inside the calendar</td><td>Works</td><td>Not possible</td></tr></tbody></table></div></div></main>
+<script>
+const $ = (i) => document.getElementById(i), two = (n) => String(n).padStart(2, "0"); let at = new Date(); at.setHours(12); let y = at.getFullYear(), m = at.getMonth();
+const show = () => { const first = (new Date(y, m, 1).getDay() + 6) % 7, n = new Date(y, m + 1, 0).getDate(); $("c").innerHTML = `<header><button type="button" data-m="-1" aria-label="Month before">‹</button><span>${new Date(y, m).toLocaleDateString("en", { month: "long", year: "numeric" })}</span><button type="button" data-m="1" aria-label="Next month">›</button></header><div class="d">${"MTWTFSS".split("").map((d) => `<b>${d}</b>`).join("")}${"<span></span>".repeat(first)}${Array.from({ length: n }, (_, i) => `<button type="button" data-d="${i + 1}" class="${at.getFullYear() === y && at.getMonth() === m && at.getDate() === i + 1 ? "on" : ""}">${i + 1}</button>`).join("")}</div>`; $("i").value = `${at.getFullYear()}-${two(at.getMonth() + 1)}-${two(at.getDate())}`; $("s").textContent = at.toLocaleDateString("en", { weekday: "long", month: "long", day: "numeric" }); };
+$("c").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.m) { const d = new Date(y, m + +b.dataset.m); y = d.getFullYear(); m = d.getMonth(); } else at = new Date(y, m, +b.dataset.d, 12); show(); };
+$("i").onchange = () => { if (!$("i").value) return; at = new Date($("i").value + "T12:00"); y = at.getFullYear(); m = at.getMonth(); show(); }; show();
+</script>
+</body>
+</html>

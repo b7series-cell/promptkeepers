@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Cut until it hurts</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Titan+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.w{background:#5a34d6;color:#fff;padding:26px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:400px;position:relative;overflow:hidden}.w b{font:400 clamp(80px,13vw,150px)/1 "Titan One",sans-serif}.w p{font-size:22px}.w.x{background:#33323b}.w i{position:absolute;width:12px;height:12px}
+.r{padding:24px}.r ul{list-style:none;padding:0;margin-top:12px}.r li{margin:0;border-top:1px solid var(--line)}.r li label{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;padding:10px 0;cursor:pointer;align-items:center}.r input{width:22px;height:22px;accent-color:#5a34d6}.r .off{color:var(--muted);text-decoration:line-through}#n{font:700 44px/1 "Cabin Condensed",sans-serif}#s{margin-top:12px;min-height:4.6em}
+@media(max-width:680px){main{grid-template-columns:minmax(0,1fr)}.w{min-height:260px}}
+</style>
+</head>
+<body>
+<main><div class="w" id="w"></div><div class="r"><span id="n"></span><ul id="l"></ul><p id="s" aria-live="polite"></p></div></main>
+<script>
+const $ = (i) => document.getElementById(i), P = [["Count the days", 3, 1], ["Show the number", 2, 1], ["Change the number at midnight", 4, 0], ["Settings for the date format", 31, 0], ["A loading spinner", 18, 0], ["Confetti", 42, 0], ["A class for “any kind of event”", 57, 0], ["Save it to a database", 46, 0]], on = P.map(() => true), days = 23;
+const show = (i) => {
+  const works = on[0] && on[1], n = P.reduce((s, p, j) => s + (on[j] ? p[1] : 0), 0); $("n").textContent = n + " lines"; $("w").className = "w" + (works ? "" : " x");
+  $("w").innerHTML = works ? `<b>${days}</b><p>days until Nora is seven</p>${on[5] ? Array.from({ length: 40 }, (_, j) => `<i style="left:${(j * 37) % 100}%;top:${(j * 61) % 100}%;background:${["#ffd34d", "#ff7ab0", "#6fe0c8"][j % 3]};transform:rotate(${j * 40}deg)"></i>`).join("") : ""}` : `<b>${on[1] ? "?" : ""}</b><p>${on[1] ? "days until Nora is seven" : "Nothing to see"}</p>`;
+  $("l").innerHTML = P.map(([t, k], j) => `<li><label class="${on[j] ? "" : "off"}"><input type="checkbox" data-i="${j}" ${on[j] ? "checked" : ""}><span>${t}</span><span>${k}</span></label></li>`).join("");
+  $("s").textContent = !works ? "Now it is broken. Put that one back. Short is good, but it has to work." : n === 5 ? "Five lines, and it still works. But leave the page open overnight and it is wrong." : n === 9 ? "Nine lines. It counts, it shows, and it is right in the morning. Stop here." : i === undefined ? "This birthday counter has far too much code. Switch things off and watch the left side." : n > 60 ? "Still works. What else is nobody going to miss?" : "Very close. What is left that nobody asked for?";
+};
+$("l").onchange = (e) => { const i = +e.target.dataset.i; on[i] = e.target.checked; show(i); $("l").querySelector(`[data-i="${i}"]`).focus(); }; show();
+</script>
+</body>
+</html>

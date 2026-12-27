@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>What did they come for?</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Big+Shoulders:wght@800&family=Figtree:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:0}.q{padding:20px 22px;background:var(--soft)}.q .bar{margin:12px 0 0}.p{background:#06345c;color:#fff;font-family:Figtree,sans-serif}.p header{display:flex;gap:18px;padding:16px 24px;font-weight:700;align-items:center}.p header b{margin-right:auto;font:800 26px "Big Shoulders",sans-serif}.a{padding:22px 24px 30px;background:var(--c);color:#06233d;min-height:310px}.a h2{font:800 clamp(38px,6.6vw,76px)/.95 "Big Shoulders",sans-serif}.a>p{font-size:19px;margin:12px 0 18px}.a .b{display:inline-block;background:#06233d;color:#fff;padding:14px 20px;font-weight:700;font-size:18px}.a table{max-width:560px;background:#fff;margin-bottom:18px}.a td{padding:11px 14px;font-size:20px;border-color:#cfd8e0}.a td:last-child{font-weight:700;text-align:right}.n{display:grid;grid-template-columns:repeat(3,1fr)}.n span{padding:16px 24px;border-top:1px solid #2c5a84}.n b{display:block}#s{padding:16px 22px 22px}
+@media(max-width:560px){.n{grid-template-columns:minmax(0,1fr)}.p header span:last-child{display:none}}
+</style>
+</head>
+<body>
+<main><div class="q"><h2>A small ferry. Who is looking at the page?</h2><div class="bar" id="k"></div></div><div class="p"><header><b>Sund Ferry</b><span>Times</span><span>Prices</span></header><div class="a" id="a"></div><div class="n" id="n"></div></div><p id="s" aria-live="polite"></p></main>
+<script>
+const M = { times: ["Times", "The next boats"], price: ["Prices", "Adults $9, bikes $3"], group: ["Groups", "From 12 people"], dog: ["Dogs", "Free on the lower deck"], work: ["Work with us", "Two jobs open"], lost: ["Lost something?", "Ask the harbor office"] };
+const K = [["Someone on the pier", "#ffc83d", '<h2>Next boat in 12 minutes</h2><p>From the north pier. The trip takes 25 minutes.</p><table><tr><td>10:20</td><td>40 places</td></tr><tr><td>11:20</td><td>6 places</td></tr><tr><td>12:20</td><td>full</td></tr></table><span class="b">Buy a ticket for 10:20</span>', ["price", "dog", "lost"], "They are standing outside with a phone in one hand. The time is the headline."], ["A teacher with a class", "#8fdcb8", "<h2>28 children, one boat, one price</h2><p>$140 for a class, with two adults free. We keep the lower deck for you, and there is a toilet on board.</p><span class='b'>Ask for a day</span>", ["group", "times", "price"], "They plan for next month. They need one price, a date and a toilet."], ["Someone who needs a job", "#ffb3a0", "<h2>Can you tie a rope in the rain?</h2><p>We need a deckhand from May to September. $23 an hour, four days a week, and we teach you the knots.</p><span class='b'>Write to the captain</span>", ["work", "times", "lost"], "The work, the money and the days come first. A smiling team photo can wait."]];
+const $ = (i) => document.getElementById(i), pick = (i) => { const k = K[i]; $("a").style.setProperty("--c", k[1]); $("a").innerHTML = k[2]; $("n").innerHTML = k[3].map((m) => `<span><b>${M[m][0]}</b>${M[m][1]}</span>`).join(""); $("s").textContent = k[4]; [...$("k").children].forEach((b, j) => b.setAttribute("aria-pressed", String(i === j))); };
+K.forEach(([n], i) => { const b = document.createElement("button"); b.type = "button"; b.textContent = n; b.onclick = () => pick(i); $("k").append(b); }); pick(0);
+</script>
+</body>
+</html>

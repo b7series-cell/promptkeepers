@@ -6236,6 +6236,19 @@
      "todos": [],
      "prose": "A design skill for Claude Code, Codex, Cursor and OpenCode, made by Together AI, that tries to stop pages looking AI-generated. It picks from 50 themes, builds the page around what the visitor came to do, then lints it in a real browser for AI \"tells\" (an eyebrow label above every heading, one coloured word in a headline, invented facts). A fresh-context reviewer checks it last. Also `/hallmark redesign <path>` and `/hallmark audit <path>`. MIT license, ~72K stars (2026-12-23)."
     },
+    "what to use it for": {
+     "items": [
+      "**New websites: yes, this is its main job.** It starts with the visitor, then chooses one of 50 looks.",
+      "**An old website: yes.** It makes a new design and keeps your text and links.",
+      "**Checking a page: yes.** It lists what is wrong and changes nothing.",
+      "**Phones: yes.** It tests the page at eight widths.",
+      "**Dashboards: only for the look.** It is made for pages with a story and one next step.",
+      "**Logos and print: no.** It makes web pages.",
+      "See the live examples: [promptkeepers.com/tools/hallmark](https://promptkeepers.com/tools/hallmark/)"
+     ],
+     "todos": [],
+     "prose": "Use it when you want a website that looks like your business, and works for the person who visits it."
+    },
     "why it matters": {
      "items": [],
      "todos": [],
@@ -8934,6 +8947,19 @@
      ],
      "todos": [],
      "prose": "We followed the audit instructions on this website's own code. They led to two real bugs with links, and each fix took two lines. They also found a copied icon to remove."
+    },
+    "what to use it for": {
+     "items": [
+      "**Small changes: yes, this is its main job.** It looks for the shortest answer that fully works.",
+      "**Checking a project: yes.** It lists what you can remove, with the most important thing first.",
+      "**Websites: yes.** It uses what the browser can already do.",
+      "**Learning to code: yes.** Compare a long answer with a short one, and ask why.",
+      "**Something big on purpose: no.** Turn it off first with /ponytail off.",
+      "**Texts and pictures: no.** It is only for code.",
+      "See the live examples: [promptkeepers.com/tools/ponytail](https://promptkeepers.com/tools/ponytail/)"
+     ],
+     "todos": [],
+     "prose": "Use it when Claude writes more code than you need, and you have to read all of it."
     },
     "why it matters": {
      "items": [],
