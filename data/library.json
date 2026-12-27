@@ -6678,6 +6678,19 @@
      "todos": [],
      "prose": "Gives Claude 50+ psychology principles (loss aversion, pricing tricks) to apply to your marketing."
     },
+    "what to use it for": {
+     "items": [
+      "**Prices: yes.** It helps you show a price, and choose what stands beside it.",
+      "**Websites and adverts: yes.** Ask why a page doesn’t work, and which one idea to try first.",
+      "**Customer cards: yes.** Small steps that make people come back.",
+      "**Checking for tricks: yes, if you ask for it.** Let it find what isn’t fair, before a customer does.",
+      "**Proof that it works for you: no.** These are ideas from books and studies. Test them with your own customers.",
+      "**Pressure on weak people: no.** Don’t use it to rush people who are sick, young or in debt.",
+      "See the live examples: [promptkeepers.com/tools/marketing-psychology](https://promptkeepers.com/tools/marketing-psychology/)"
+     ],
+     "todos": [],
+     "prose": "Use it when people understand your offer, but don’t decide. It knows more than 50 reasons why."
+    },
     "why it matters": {
      "items": [],
      "todos": [],
@@ -9686,6 +9699,19 @@
      "items": [],
      "todos": [],
      "prose": "An agent skill that makes Claude Code build polished company websites instead of generic AI landing pages: one design system, real photos and icons, restrained animation, and a browser checker that verifies the page before handing it over. MIT license, ~126K stars."
+    },
+    "what to use it for": {
+     "items": [
+      "**Websites: yes, this is its main job.** Pages for shops, restaurants, studios and small companies.",
+      "**A page that looks boring: yes.** Give it your page, and ask for the first screen in a new layout.",
+      "**Checking a page: yes.** Its checker looks for empty boxes, weak colors, filler text and invented facts.",
+      "**Colors and letters: yes.** It chooses them for your kind of work.",
+      "**Apps and dashboards: only for the look.** It is made for company sites, not for screens full of numbers.",
+      "**Email and videos: no.** Use another tool for these.",
+      "See the live examples: [promptkeepers.com/tools/taste-skill](https://promptkeepers.com/tools/taste-skill/)"
+     ],
+     "todos": [],
+     "prose": "Use it when you need a website for a business, and it must not look like every other website."
     },
     "why it matters": {
      "items": [],
