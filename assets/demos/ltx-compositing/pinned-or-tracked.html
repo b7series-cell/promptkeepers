@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pinned or tracked</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>#shot{display:block;width:100%;height:auto;border-radius:4px;background:#5a3326}
+#cam{display:block;width:100%;height:44px;accent-color:var(--ink)}
+#say{min-height:80px}</style>
+</head>
+<body>
+<main>
+<div class="bar" id="mode"></div>
+<svg id="shot" viewBox="0 0 640 300" role="img" aria-label="A street wall with an added soup sign"></svg>
+<label for="cam" style="display:block;margin-top:16px"><b>Move the camera</b></label>
+<input type="range" id="cam" min="0" max="100" value="0">
+<p class="say" id="say" aria-live="polite" style="margin-top:12px"></p>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const el = (tag, text, cls) => Object.assign(document.createElement(tag), { textContent: text, className: cls || "" });
+
+let bricks = "";
+for (let r = 0; r < 12; r++) for (let c = -1; c < 18; c++) bricks += `<rect x="${c * 62 + (r % 2 ? 31 : 0)}" y="${r * 21}" width="58" height="17" rx="2" fill="${["#8c4a35", "#94513b", "#824430"][(r * 7 + c * 5 + 21) % 3]}"/>`;
+const door = (x, c) => `<rect x="${x}" y="96" width="78" height="154" fill="#2b1a14"/><rect x="${x + 6}" y="102" width="66" height="148" fill="${c}"/><circle cx="${x + 62}" cy="182" r="4" fill="#e8c77a"/>`;
+$("shot").innerHTML = `<g id="wall"><rect width="1100" height="252" fill="#5a3326"/>${bricks}${door(60, "#2f5a50")}${door(520, "#34507a")}${door(900, "#7a5a2a")}<rect x="180" y="100" width="110" height="80" fill="#2b1a14"/><rect x="186" y="106" width="98" height="68" fill="#e9c98a"/><rect x="690" y="100" width="110" height="80" fill="#2b1a14"/><rect x="696" y="106" width="98" height="68" fill="#3a4658"/><rect y="250" width="1100" height="50" fill="#77736b"/><rect y="250" width="1100" height="6" fill="#928d83"/></g>
+<g id="sign"><ellipse cx="60" cy="42" rx="92" ry="62" fill="#ffcf6b" opacity=".22"/><rect width="120" height="76" rx="8" fill="#22150f"/><rect x="5" y="5" width="110" height="66" rx="5" fill="none" stroke="#ffcf6b" stroke-width="3"/><text x="60" y="50" text-anchor="middle" font-family="Cabin Condensed,sans-serif" font-weight="700" font-size="38" fill="#ffcf6b">SOUP</text></g>`;
+let track = false;
+const draw = () => {
+  const x = -$("cam").value * 4.4;
+  $("wall").setAttribute("transform", `translate(${x} 0)`);
+  $("sign").setAttribute("transform", `translate(${track ? 350 + x : 350} 40)`);
+  document.querySelectorAll("#mode button").forEach((b, i) => b.setAttribute("aria-pressed", String(!!i === track)));
+  $("say").textContent = +$("cam").value < 8 ? "The sign hangs on the wall between the window and the blue door. Now move the camera." : track ? "The sign moves with the wall, so it belongs to the street. This is the clip to send." : "The sign slides along the wall. The light on it is perfect, and it still looks fake. LTX keeps the place that you give it, so it can’t repair this.";
+};
+["Pinned to the screen", "Tracked to the wall"].forEach((t, i) => { const b = el("button", t); b.type = "button"; b.onclick = () => { track = !!i; draw(); }; $("mode").append(b); });
+$("cam").oninput = draw;
+draw();
+</script>
+</body>
+</html>

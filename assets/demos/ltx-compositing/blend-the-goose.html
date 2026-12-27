@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Blend the goose</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>#shot{display:block;width:100%;height:auto;border-radius:4px;background:#222}
+#shot g,#shot path,#shot ellipse{transition:opacity .5s}
+#fix button::before{content:"";display:inline-block;width:12px;height:12px;margin-right:9px;border:2px solid currentColor;border-radius:3px}
+#fix button[aria-pressed=true]::before{background:currentColor}
+#say{min-height:80px}</style>
+</head>
+<body>
+<main>
+<p><b>Put a goose in:</b></p><div class="bar" id="place" style="margin-top:8px"></div>
+<svg id="shot" viewBox="0 0 640 360" role="img" aria-label="A goose added to a drawn scene"></svg>
+<p style="margin-top:16px"><b>Now repair it:</b></p><div class="bar" id="fix" style="margin:8px 0 0"></div>
+<p class="say" id="say" aria-live="polite" style="margin-top:16px"></p>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const el = (tag, text, cls) => Object.assign(document.createElement(tag), { textContent: text, className: cls || "" });
+
+const BODY = "M-92-92C-84-56-52-26-6-26C40-26 66-48 62-78C60-92 52-98 48-108C44-126 50-140 50-154C50-172 40-181 27-181C13-181 5-171 7-157C10-138 16-124 8-114C-8-98-50-112-92-92Z";
+const LEGS = "M-14-30L-16-3L-30 0L4 0L-8-4L-6-30ZM16-30L14-3L0 0L34 0L22-4L24-30Z", BEAK = "M48-168L76-157L49-150Z";
+const ALL = BODY + LEGS + BEAK;
+const goose = `<path d="${LEGS}" fill="#ef8b2c"/><path d="${BODY}" fill="#fdfdfb"/><path d="M-84-88C-58-46 0-44 30-66C10-92-40-98-84-88Z" fill="#dfe3e6"/><path d="M-70-82C-46-60-8-58 14-68" fill="none" stroke="#c3c9ce" stroke-width="3"/><path d="${BEAK}" fill="#ef8b2c"/><circle cx="34" cy="-163" r="3.6" fill="#1b1a19"/>`;
+const win = (x, y, w, h, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`;
+// x, y: where the feet are. mul: color of the light on the goose (from the lit side to the dark side). rim: bright edge. sx: how far the shadow falls sideways.
+const PLACES = {
+  "A rainy street": { x: 300, y: 292, mul: ["#ff9f6b", "#33456f"], from: 1, rim: "#ff8a4a", sx: -46, sh: .7, re: .5,
+    bg: `<rect width="640" height="360" fill="#121a2e"/><path d="M0 0H150V210H0ZM480 0H640V214H480Z" fill="#1d2743"/><path d="M150 40H480V200H150Z" fill="#18213a"/>${win(20, 30, 34, 44, "#2c3a60")}${win(76, 30, 34, 44, "#e8b45a")}${win(20, 104, 34, 44, "#e8b45a")}${win(76, 104, 34, 44, "#2c3a60")}${win(190, 70, 26, 34, "#2c3a60")}${win(240, 70, 26, 34, "#c98f45")}${win(290, 70, 26, 34, "#2c3a60")}<rect x="496" y="70" width="130" height="50" rx="6" fill="#ff7a3c"/><text x="561" y="104" text-anchor="middle" font-family="Cabin Condensed,sans-serif" font-weight="700" font-size="30" fill="#2a1208">NOODLES</text><rect x="506" y="134" width="110" height="80" fill="#ffb36b"/><rect y="206" width="640" height="154" fill="#1b2440"/><path d="M506 214H616L600 360H450Z" fill="#ff8a4a" opacity=".32" filter="url(#b12)"/><path d="M76 214H110L104 340H70Z" fill="#e8b45a" opacity=".2" filter="url(#b12)"/>`,
+    say: "The orange sign is on the right, so the right side of the goose is warm, and its shadow falls to the left. The wet street shows the goose upside down." },
+  "A beach at sunset": { x: 330, y: 300, mul: ["#ffc089", "#8a5d80"], from: 0, rim: "#ffd9a0", sx: 74, sh: .5, re: .34,
+    bg: `<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#5b4a86"/><stop offset=".6" stop-color="#ef8a6a"/><stop offset="1" stop-color="#ffc77a"/></linearGradient></defs><rect width="640" height="190" fill="url(#sky)"/><circle cx="110" cy="166" r="34" fill="#fff0c2"/><rect y="180" width="640" height="60" fill="#8c6687"/><path d="M80 186H142L156 236H66Z" fill="#ffd9a0" opacity=".65" filter="url(#b5)"/><path d="M0 236C160 224 300 252 640 232V360H0Z" fill="#b98468"/><path d="M0 250C200 238 380 268 640 246V292C420 304 180 276 0 296Z" fill="#c99a86" opacity=".7"/>`,
+    say: "The sun is low and on the left. The goose gets a gold edge on that side, and a long shadow on the other side. The wet sand reflects a little." },
+  "A kitchen": { x: 310, y: 306, mul: ["#fffaf0", "#b3bda6"], from: 1, rim: "#ffffff", sx: -60, sh: .34, re: .2,
+    bg: `<rect width="640" height="360" fill="#c9d2bd"/><path d="M0 0H640V120H0Z" fill="#d6ddcb"/><rect x="452" y="30" width="150" height="150" fill="#fff"/><rect x="462" y="40" width="60" height="130" fill="#e4f2fb"/><rect x="532" y="40" width="60" height="130" fill="#e4f2fb"/><rect x="40" y="40" width="190" height="12" fill="#8a6a4a"/><path d="M60 40V14H92V40ZM106 40V6H128V40ZM144 40V20H190V40Z" fill="#b5533c"/><rect y="232" width="640" height="128" fill="#8f8a80"/><rect y="226" width="640" height="10" fill="#b7b2a6"/><path d="M430 236H620L560 360H330Z" fill="#fff" opacity=".2"/><rect x="78" y="176" width="70" height="62" rx="8" fill="#e9e4d8"/><rect x="70" y="170" width="86" height="10" rx="5" fill="#b5533c"/>`,
+    say: "Soft light from the window needs a soft shadow. The goose keeps most of its own color, because the kitchen is bright. Now you only have to explain the goose." },
+};
+const FIX = [["light", "Match the light"], ["edge", "Soften the edges"], ["shadow", "Add a shadow"], ["mirror", "Add a reflection"]];
+const TEXT = { light: "the light on it comes from nowhere", edge: "it has a green line around it from the cutout", shadow: "it floats, because it has no shadow", mirror: "the shiny ground doesn’t show it" };
+let at = "A rainy street"; const on = new Set();
+const paint = () => {
+  const p = PLACES[at], o = (k) => on.has(k) ? 1 : 0, T = `translate(${p.x} ${p.y})`;
+  document.querySelectorAll("#place button").forEach((b) => b.setAttribute("aria-pressed", String(b.textContent === at)));
+  document.querySelectorAll("#fix button[data-k]").forEach((b) => b.setAttribute("aria-pressed", String(on.has(b.dataset.k))));
+  if ($("shot").dataset.at !== at) {
+    $("shot").dataset.at = at;
+    $("shot").innerHTML = `<defs><filter id="b12" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="10"/></filter><filter id="b5" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter><filter id="b2"><feGaussianBlur stdDeviation="2.2"/></filter><filter id="b1"><feGaussianBlur stdDeviation="1.6"/></filter>
+<linearGradient id="mul" gradientUnits="userSpaceOnUse" x1="${p.from ? 80 : -95}" y1="-90" x2="${p.from ? -95 : 80}" y2="-60"><stop stop-color="${p.mul[0]}"/><stop offset=".75" stop-color="${p.mul[1]}"/></linearGradient>
+<linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="-120"><stop stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient><mask id="m" maskUnits="userSpaceOnUse" x="-120" y="-200" width="240" height="210"><rect x="-120" y="-200" width="240" height="210" fill="url(#fade)"/></mask><clipPath id="c"><path d="${ALL}"/></clipPath></defs>
+${p.bg}
+<g data-l="mirror"><g transform="${T} scale(1 -1)" opacity="${p.re}" filter="url(#b2)"><g mask="url(#m)">${goose}<path d="${ALL}" fill="url(#mul)" style="mix-blend-mode:multiply"/></g></g></g>
+<g data-l="shadow"><g transform="${T} matrix(1 0 ${-p.sx / 60} .3 0 0)" opacity="${p.sh}" filter="url(#b5)"><path d="${ALL}" fill="#0a0c16"/></g><ellipse cx="${p.x}" cy="${p.y}" rx="38" ry="5" fill="#0a0c16" opacity="${p.sh}" filter="url(#b2)"/></g>
+<g transform="${T}" style="isolation:isolate"><path data-l="rough" d="${ALL}" fill="none" stroke="#7ddc5a" stroke-width="4.5" stroke-linejoin="miter"/>${goose}<path data-l="light" d="${ALL}" fill="url(#mul)" style="mix-blend-mode:multiply"/><g data-l="light" clip-path="url(#c)"><path d="${ALL}" transform="translate(${p.from ? -5 : 5} 2)" fill="none" stroke="${p.rim}" stroke-width="9" opacity=".0"/><path d="${BODY}" fill="none" stroke="${p.rim}" stroke-width="7" stroke-dasharray="${p.from ? "0 190 260 900" : "120 330 150 900"}" opacity=".75" filter="url(#b1)"/></g></g>`;
+  }
+  $("shot").querySelectorAll("[data-l]").forEach((n) => { n.style.opacity = n.dataset.l === "rough" ? 1 - o("edge") : o(n.dataset.l); });
+  const left = FIX.filter(([k]) => !on.has(k)).map(([k]) => TEXT[k]);
+  $("say").textContent = left.length === 4 ? "This is the rough version that you send. Something is wrong with it. Select the repairs one by one." : left.length ? "Still wrong: " + left.join(", and ") + "." : p.say;
+  $("all").textContent = left.length ? "Do all four" : "Start again";
+};
+for (const k in PLACES) { const b = el("button", k); b.type = "button"; b.onclick = () => { at = k; paint(); }; $("place").append(b); }
+for (const [k, t] of FIX) { const b = el("button", t); b.type = "button"; b.dataset.k = k; b.onclick = () => { on.has(k) ? on.delete(k) : on.add(k); paint(); }; $("fix").append(b); }
+{ const b = el("button", ""); b.type = "button"; b.id = "all"; b.onclick = () => { const full = on.size === 4; on.clear(); if (!full) FIX.forEach(([k]) => on.add(k)); paint(); }; $("fix").after(b); b.style.marginTop = "8px"; }
+paint();
+</script>
+</body>
+</html>

@@ -1,6 +1,71 @@
 {
  "sources": [
   {
+   "file": "videos/2026-12-27_nick-automates_ltx-compositing.md",
+   "kind": "videos",
+   "title": "Edit Anything Into Your Videos With AI Using LTX Compositing",
+   "sections": {
+    "key takeaways": {
+     "items": [
+      "**Step 1, cut it out [0:07]:** a second LTX tool, Alpha Gen, removes the background. It keeps soft edges, also around hair and smoke.",
+      "**Step 2, drop it in [0:14]:** put the cutout into your new shot in any video editor, and track it. The light can still look wrong.",
+      "**Step 3, blend it [0:18]:** Compositing matches the light and color, softens the hard edges, and adds shadows and reflections.",
+      "**What it replaces [0:24]:** hours of work by hand on every shot. Now you export your rough edit, and the tool does the rest.",
+      "**What to use it for [0:30]:** your product in a lifestyle shot, a green screen actor in any place, or a computer-made creature in real footage."
+     ],
+     "todos": [],
+     "prose": "AI can add a thing to a video so that it looks as if it was always there. The video shows [LTX Compositing](https://promptkeepers.com/tools/ltx-compositing/), a new tool from LTX, in three steps. The description adds that it takes clips up to 20 seconds, in up to 4K, and that it runs through the LTX API."
+    },
+    "context worth knowing": {
+     "items": [
+      "**You can't have 20 seconds and 4K together.** A 4K clip can have 185 frames, which is about 7.7 seconds at 24 frames a second. 20 seconds works up to 1080p, at 24 or 30 frames a second.",
+      "**It isn't free, and the video doesn't say so.** Compositing costs $0.40 for each second of 1080p video, so 10 seconds cost $4. Alpha Gen adds $0.10 a second.",
+      "**Placing and tracking is still your job.** The tool keeps the position, size and timing that you give it. If those are wrong, the result is wrong.",
+      "**Look at your product after the blend.** In [tests by Runware](https://runware.ai/docs/models/lightricks-ltx-compositing/guides/editing-composites), which also sells access to it, a teal backpack came back dark navy when there was no prompt."
+     ],
+     "todos": [],
+     "prose": "Checked 2026-12-27 against [LTX's own page](https://ltx.io/model/capabilities/compositing), its [API guide](https://docs.ltx.io/api-documentation/api-reference/async-video-generation/submit-video-compositing.md) and its [prices](https://docs.ltx.io/pricing). We didn't run the tool."
+    },
+    "things to try": {
+     "items": [],
+     "todos": [
+      {
+       "done": false,
+       "text": "Choose one 5-second shot and put one object in it. At 1080p, the blend costs about $2 for each try."
+      },
+      {
+       "done": false,
+       "text": "Ask Claude: \"Write a prompt for this shot. Name the object and where it is, then the light, then the shadows and reflections.\""
+      }
+     ],
+     "prose": ""
+    },
+    "my notes / verdict": {
+     "items": [],
+     "todos": [],
+     "prose": ""
+    }
+   },
+   "link": "https://www.youtube.com/shorts/zGLFysde-ds",
+   "creator": "Nick Automates",
+   "creator_url": "https://www.youtube.com/@nickautomates",
+   "format": "YouTube Short (38s), posted 2026-12-25",
+   "added": "2026-12-27",
+   "status": "reviewed",
+   "label": "",
+   "level": "",
+   "cost": "",
+   "source": [],
+   "tags": [
+    "api",
+    "compositing",
+    "editing",
+    "tools",
+    "vfx",
+    "video"
+   ]
+  },
+  {
    "file": "videos/2026-12-26_nick-automates_bla-traps-for-ai-copycats.md",
    "kind": "videos",
    "title": "BLA Is a Free Tool That Stops AI Agents From Cloning and Reverse Engineering Your App",
@@ -6666,6 +6731,102 @@
     "claude-code",
     "loops",
     "official"
+   ]
+  },
+  {
+   "file": "tools/ltx-compositing.md",
+   "kind": "tools",
+   "title": "LTX Compositing (blend a new thing into a real video)",
+   "sections": {
+    "what it is": {
+     "items": [],
+     "todos": [],
+     "prose": "You put something new into a video, such as a product, a person or a creature. It looks pasted in, because its light and edges are wrong. LTX Compositing repairs that. It matches the light and color, softens the edges, and adds shadows and reflections. You send one video, with the new thing already in its place. You don't need a mask, and a prompt is optional. You get back a video with the same size and length, and its sound stays. A second tool, Alpha Gen, does the step before this one. It cuts a person or an object out of a video, with no green screen. Compositing opened in the LTX API on 2026-12-02. [Krea](https://www.krea.ai/models/ltx-25-compositing) and [ComfyUI](https://docs.comfy.org/built-in-nodes/LtxApiVideoCompositing) list it too, if you don't want to write code (checked 2026-12-27)."
+    },
+    "what to use it for": {
+     "items": [
+      "See the live examples: [promptkeepers.com/tools/ltx-compositing](https://promptkeepers.com/tools/ltx-compositing/)",
+      "**Videos: yes, this is its main job.** Add an object, a person or a creature to footage that you already have.",
+      "**Product adverts: yes, with a check.** Compare the color and the label with the real product after the blend.",
+      "**Websites: only for a video on the page.** Make the clip first, then put it on the site like any other video.",
+      "**Social clips: yes.** Tall video works, and most clips are shorter than the 20-second limit.",
+      "**Long films: only shot by shot.** Each shot is a separate job with its own price.",
+      "**Reports, email and phone apps: no.** It only changes video."
+     ],
+     "todos": [],
+     "prose": "Use it when you have a real shot, and one thing is missing from it."
+    },
+    "what it costs": {
+     "items": [
+      "**Compositing:** $0.20 a second up to 720p, $0.40 up to 1080p, $0.80 up to 1440p, and $1.60 for 4K.",
+      "**Alpha Gen:** $0.10 a second up to 1080p, $0.25 up to 1440p, and $1.00 for 4K."
+     ],
+     "todos": [],
+     "prose": "You pay for each second of video that you send. These are LTX's own prices, checked 2026-12-27."
+    },
+    "how we made the examples": {
+     "items": [],
+     "todos": [],
+     "prose": "We didn't run LTX. Claude drew the pictures with code to show what each step does. The limits and prices come from LTX's own pages."
+    },
+    "why it matters": {
+     "items": [],
+     "todos": [],
+     "prose": "Shadows, reflections and matching light are the slow part of this work, and they are what makes a fake look fake. With this tool, a small team can do the simple part, and leave the slow part to the AI."
+    },
+    "watch out": {
+     "items": [
+      "It keeps the place, size and timing that you chose. If the camera moves, you must track the object yourself.",
+      "20 seconds is the limit up to 1080p, at 24 or 30 frames a second. A 4K clip can be only about 7.7 seconds at 24 frames a second. LTX's own page says that it tested sizes up to 1920 × 1088.",
+      "Colors can change. In [Runware's tests](https://runware.ai/docs/models/lightricks-ltx-compositing/guides/editing-composites), a teal backpack came back dark navy when there was no prompt. Name the object and its color.",
+      "Look closely at fast movement, and at moments when something passes in front.",
+      "The result has an invisible watermark that marks it as made with AI.",
+      "Ask before you put a real person into a scene, and tell viewers when a scene isn't real."
+     ],
+     "todos": [],
+     "prose": "It costs money each time you try, and it doesn't repair a bad position."
+    },
+    "things to try": {
+     "items": [],
+     "todos": [
+      {
+       "done": false,
+       "text": "Send one 5-second clip at 720p first. It costs about $1."
+      },
+      {
+       "done": false,
+       "text": "Ask Claude Code to make the rough version with FFmpeg: put the cutout over the background, keep the sound, and export one file."
+      },
+      {
+       "done": false,
+       "text": "Run the same clip with and without a prompt, and compare the color of the object."
+      }
+     ],
+     "prose": ""
+    }
+   },
+   "link": "https://ltx.io/model/capabilities/compositing",
+   "creator": "",
+   "creator_url": "",
+   "format": "",
+   "added": "2026-12-27",
+   "status": "untried",
+   "label": "Paid online video tool (API) from LTX. Not a Claude skill, but Claude can prepare the clip and call it",
+   "level": "",
+   "cost": "",
+   "source": [
+    {
+     "title": "Edit Anything Into Your Videos With AI Using LTX Compositing",
+     "link": "https://www.youtube.com/shorts/zGLFysde-ds"
+    }
+   ],
+   "tags": [
+    "api",
+    "compositing",
+    "editing",
+    "tools",
+    "vfx",
+    "video"
    ]
   },
   {
