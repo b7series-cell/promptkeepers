@@ -4877,6 +4877,19 @@
      "todos": [],
      "prose": "A skill that draws diagrams as one HTML file with an SVG inside. You open it by double-clicking. It knows 54 diagram types (architecture, flowchart, sequence, state machine, data model, quadrant and more) and avoids the stock Mermaid look. Ask in plain words, for example \"Make me an architecture diagram of my app: frontend, backend, database, Redis cache\" or \"a quadrant of Q2 projects by impact vs effort\". Claude picks the type, says its plan, then writes the file. \"Onboard diagram-design to https://yoursite.com\" pulls your site's colors and fonts so later diagrams match it. Install in Claude Code (two prompts): `/plugin marketplace add cathrynlavery/diagram-design`, then `/plugin install diagram-design@diagram-design`. Then turn on auto-update under `/plugin` > Marketplaces. Other agents: `npx skills add cathrynlavery/diagram-design`. Extra commands: export to PNG or SVG, import from Mermaid, Excalidraw or PlantUML, and a read-only `/diagram-design:doctor` if something breaks."
     },
+    "what to use it for": {
+     "items": [
+      "**Reports and guides: yes, this is its main job.** Show a process, a plan or where things go. Save it as a picture for your document.",
+      "**Planning: yes.** Put your jobs in a quadrant, on a timeline or in a Gantt chart.",
+      "**Websites: yes.** It can take the colors and fonts from your site, so the diagram fits the page.",
+      "**Apps and code: yes.** Draw how the parts connect, or how the data is stored.",
+      "**Email: only as a picture.** Save it as a PNG first. Most email apps don’t show SVG.",
+      "**Videos: no.** The diagrams don’t move.",
+      "See the live examples: [promptkeepers.com/tools/diagram-design](https://promptkeepers.com/tools/diagram-design/)"
+     ],
+     "todos": [],
+     "prose": "Use it when a picture with a few boxes says it faster than a page of text."
+    },
     "why it matters": {
      "items": [],
      "todos": [],

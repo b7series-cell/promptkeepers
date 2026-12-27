@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>One diagram, three brands</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;600;700&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+:root{--paper:#f5f5f4;--dink:#121212;--soft2:#5c5c5c;--hair:#c4c4c4;--card2:#fff;--acc:#c2410c;--accs:#fbe6da}
+[data-theme=dark]{--paper:#141414;--dink:#f2f2f0;--soft2:#b0b0ac;--hair:#4a4a4a;--card2:#1f1f1f;--acc:#ff8a4c;--accs:#3a2114}
+html,body{background:var(--paper)}
+body{color:var(--dink);font-family:Geist,system-ui,sans-serif}
+h2{font:400 clamp(28px,4vw,40px)/1.05 "Instrument Serif",Georgia,serif}
+h2+p{color:var(--soft2);margin-bottom:20px}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font-family:Geist,system-ui,sans-serif;fill:var(--dink)}
+svg .m{font-family:"Geist Mono",monospace;fill:var(--soft2)}
+svg .i{font-family:"Instrument Serif",Georgia,serif;font-style:italic}
+
+#d{--p:#f5f5f4;--k:#121212;--h:#c4c4c4;--c:#fff;--a:#c2410c;--as:#fbe6da;--t:"Instrument Serif",serif;--b:Geist,sans-serif;--r:6;background:var(--p);padding:24px;border-radius:4px}
+#d svg{max-width:620px;margin:auto}
+#d[data-b="1"]{--p:#e6f0dc;--k:#17351f;--h:#8fb08a;--c:#fbfff5;--a:#17351f;--as:#ffd94a;--t:"Young Serif",serif;--b:"Karla",sans-serif;--r:22}
+#d[data-b="2"]{--p:#10182b;--k:#f3f1ff;--h:#4b5a86;--c:#1a2543;--a:#ff7aa8;--as:#4a2446;--t:"Unbounded",sans-serif;--b:"Outfit",sans-serif;--r:0}
+#d rect{fill:var(--c);stroke:var(--h);rx:calc(var(--r)*1px)}#d rect.key{fill:var(--as);stroke:var(--a)}
+#d path{fill:none;stroke:var(--k)}#d text{font-family:var(--b);fill:var(--k)}#d .t{font-family:var(--t);font-size:22px}#d .s{font-size:13px;opacity:.85}
+</style>
+</head>
+<body>
+<link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;600&family=Outfit:wght@400;600&family=Unbounded:wght@500&family=Young+Serif&display=swap" rel="stylesheet">
+<main>
+<h2>How a plant gets to your door</h2>
+<p>The drawing stays the same. The colors, the letters and the corners come from each shop’s website.</p>
+<div class="bar" id="b"></div>
+<div id="d"></div>
+</main>
+<script>
+const $ = (i) => document.getElementById(i), W = [210, 0], B = ["The usual look", "Fern & Daughter", "Night Bloom"];
+const N = [[20, 60, "You order", "on the website"], [220, 60, "Stock list", "is it healthy?", 1], [220, 190, "Greenhouse", "water, wrap, box"], [20, 190, "Bike courier", "same day in town"], [20, 320, "Your door", "with a care card"], [220, 320, "Our phone", "help for 30 days"]];
+$("d").innerHTML = `<svg viewBox="0 0 400 412" role="img" aria-label="Order, stock list, greenhouse, courier, your door, phone help"><defs><marker id="m" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1L7 4 1 7"/></marker></defs><text class="t" x="20" y="32" id="h"></text>`
+ + ["M180 100H216", "M300 140V186", "M220 230H184", "M100 270V316", "M180 360H216"].map((d) => `<path d="${d}" marker-end="url(#m)"/>`).join("")
+ + N.map(([x, y, a, b, k]) => `<rect class="${k ? "key" : ""}" x="${x}" y="${y}" width="160" height="80"/><text x="${x + 80}" y="${y + 37}" font-size="17" font-weight="600" text-anchor="middle">${a}</text><text class="s" x="${x + 80}" y="${y + 58}" text-anchor="middle">${b}</text>`).join("") + "</svg>";
+const pick = (i) => { $("d").dataset.b = i; $("h").textContent = i ? B[i] : "Plant delivery"; [...$("b").children].forEach((x, j) => x.setAttribute("aria-pressed", String(i === j))); };
+B.forEach((n, i) => { const b = document.createElement("button"); b.type = "button"; b.textContent = n; b.onclick = () => pick(i); $("b").append(b); });
+pick(1);
+</script>
+</body>
+</html>

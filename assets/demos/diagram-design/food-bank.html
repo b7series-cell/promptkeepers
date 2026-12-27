@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Where 1,000 kilos of food go</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;600;700&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+:root{--paper:#f5f5f4;--dink:#121212;--soft2:#5c5c5c;--hair:#c4c4c4;--card2:#fff;--acc:#c2410c;--accs:#fbe6da}
+[data-theme=dark]{--paper:#141414;--dink:#f2f2f0;--soft2:#b0b0ac;--hair:#4a4a4a;--card2:#1f1f1f;--acc:#ff8a4c;--accs:#3a2114}
+html,body{background:var(--paper)}
+body{color:var(--dink);font-family:Geist,system-ui,sans-serif}
+h2{font:400 clamp(28px,4vw,40px)/1.05 "Instrument Serif",Georgia,serif}
+h2+p{color:var(--soft2);margin-bottom:20px}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font-family:Geist,system-ui,sans-serif;fill:var(--dink)}
+svg .m{font-family:"Geist Mono",monospace;fill:var(--soft2)}
+svg .i{font-family:"Instrument Serif",Georgia,serif;font-style:italic}
+.r{fill:var(--dink)}.f{fill:var(--hair);opacity:.6}.f.key{fill:var(--acc);opacity:.45}.r.key{fill:var(--acc)}
+</style>
+</head>
+<body>
+<main>
+<h2>Where 1,000 kilos of food go</h2>
+<p>One week at a food bank. The wide bands carry the most.</p>
+<svg id="s" role="img" aria-label="Food flows from four givers, through the food bank, to families, two kitchens, compost and waste"></svg>
+<p class="i" style="font:italic 24px/1.25 'Instrument Serif',Georgia,serif;margin-top:20px">120 kilos arrive too late to eat. Most of it is bread from Monday.</p>
+</main>
+<script>
+const IN = [["Supermarkets", 460], ["Bakeries", 240, 1], ["Farms", 180], ["Neighbors", 120]], OUT = [["Families", 610], ["School kitchen", 160], ["Night shelter", 110], ["Compost", 120, 1]];
+const s = document.getElementById("s");
+const draw = () => {
+  const W = s.clientWidth, H = 460, G = 20, k = (H - G * 3 - 40) / 1000, small = W < 620, m = small ? 8 : 0, bw = 12, lx = small ? 0 : 150, rx = W - (small ? 0 : 150), mid = W / 2 - bw / 2, top = 20 + G * 1.5;
+  s.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const band = (x, y, u, v, h, key) => { const c = (x + u) / 2; return `<path class="f${key ? " key" : ""}" d="M${x} ${y}C${c} ${y} ${c} ${v} ${u} ${v}V${v + h}C${c} ${v + h} ${c} ${y + h} ${x} ${y + h}z"/>`; };
+  let o = "", t = "", y = 20, c = top;
+  const label = (n, kg, x, yy, h, end) => small ? `<text x="${x + (end ? -8 : bw + 8)}" y="${yy + h / 2}" font-size="14" font-weight="600" text-anchor="${end ? "end" : "start"}">${n}</text><text class="m" style="fill:var(--dink)" x="${x + (end ? -8 : bw + 8)}" y="${yy + h / 2 + 17}" font-size="13" text-anchor="${end ? "end" : "start"}">${kg} kg</text>` : `<text x="${x + (end ? bw + 12 : -12)}" y="${yy + h / 2}" font-size="16" font-weight="600" text-anchor="${end ? "start" : "end"}">${n}</text><text class="m" x="${x + (end ? bw + 12 : -12)}" y="${yy + h / 2 + 18}" font-size="13" text-anchor="${end ? "start" : "end"}">${kg} kg</text>`;
+  for (const [n, kg, key] of IN) { const h = kg * k; o += band(lx + bw, y, mid, c, h) ; if (key) o += band(lx + bw, y + h - 84 * k, mid, c + h - 84 * k, 84 * k, 1); t += `<rect class="r" x="${lx}" y="${y}" width="${bw}" height="${h}"/>` + label(n, kg, lx, y, h); y += h + G; c += h; }
+  y = 20; c = top;
+  for (const [n, kg, key] of OUT) { const h = kg * k; o += band(mid + bw, c, rx - bw, y, h, key); t += `<rect class="r${key ? " key" : ""}" x="${rx - bw}" y="${y}" width="${bw}" height="${h}"/>` + label(n, kg, rx - bw, y, h, 1); y += h + G; c += h; }
+  s.innerHTML = o + `<rect class="r" x="${mid}" y="${top}" width="${bw}" height="${1000 * k}"/>` + t + `<text class="i" x="${W / 2}" y="${top - 12}" font-size="20" text-anchor="middle">Food bank</text>`;
+};
+const ro = new ResizeObserver(draw); ro.observe(s);
+</script>
+</body>
+</html>

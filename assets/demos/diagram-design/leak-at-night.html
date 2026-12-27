@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>A leak at night: old diagram, new diagram</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;600;700&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+:root{--paper:#f5f5f4;--dink:#121212;--soft2:#5c5c5c;--hair:#c4c4c4;--card2:#fff;--acc:#c2410c;--accs:#fbe6da}
+[data-theme=dark]{--paper:#141414;--dink:#f2f2f0;--soft2:#b0b0ac;--hair:#4a4a4a;--card2:#1f1f1f;--acc:#ff8a4c;--accs:#3a2114}
+html,body{background:var(--paper)}
+body{color:var(--dink);font-family:Geist,system-ui,sans-serif}
+h2{font:400 clamp(28px,4vw,40px)/1.05 "Instrument Serif",Georgia,serif}
+h2+p{color:var(--soft2);margin-bottom:20px}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font-family:Geist,system-ui,sans-serif;fill:var(--dink)}
+svg .m{font-family:"Geist Mono",monospace;fill:var(--soft2)}
+svg .i{font-family:"Instrument Serif",Georgia,serif;font-style:italic}
+
+.old{background:#fff;color:#333;padding:12px;border-radius:4px}
+.old text{font-family:"Trebuchet MS",Verdana,sans-serif;fill:#333}
+.box{fill:var(--card2);stroke:var(--hair)}.key{fill:var(--accs);stroke:var(--acc)}.ln{fill:none;stroke:var(--soft2)}.ln.key{fill:none;stroke:var(--acc);stroke-width:2}
+#w{max-width:760px;margin:0 auto}
+</style>
+</head>
+<body>
+<main>
+<h2>A tenant calls: water is coming through</h2>
+<p>What the person on the phone does next.</p>
+<div class="bar" data-tabs><button type="button" data-show="old">The old diagram</button><button type="button" data-show="new">Drawn again</button><button type="button" data-show="less">Only what matters</button></div>
+<div id="w"><div id="old" class="old"></div><div id="new"></div><div id="less"></div></div>
+<p class="muted" id="n" style="margin-top:20px"></p>
+</main>
+<script>
+const $ = (i) => document.getElementById(i);
+const lines = (t, x, y, s = 14, c = "", w = 500) => t.split("|").map((l, i, a) => `<text class="${c}" x="${x}" y="${y + (i - (a.length - 1) / 2) * s * 1.25 + s * .35}" font-size="${s}" font-weight="${w}" text-anchor="middle">${l}</text>`).join("");
+// The old one: the stock look, every step the same.
+const O = [["A", 180, 30, "Tenant calls"], ["B", 180, 110, "Is water near|electricity?"], ["C", 70, 200, "Tell them to switch|off the power"], ["D", 180, 290, "Can they find|the water tap?"], ["E", 70, 380, "Tell them to|close it"], ["F", 290, 380, "Send night|plumber"], ["G", 180, 470, "Write it in|the log"], ["H", 180, 550, "Call the tenant|in the morning"]];
+const OL = [["A", "B"], ["B", "C", "yes"], ["B", "D", "no"], ["C", "D"], ["D", "E", "yes"], ["D", "F", "no"], ["E", "G"], ["F", "G"], ["G", "H"]], P = Object.fromEntries(O.map((o) => [o[0], o]));
+$("old").innerHTML = `<svg viewBox="0 0 360 590" style="max-width:420px;margin:auto" role="img" aria-label="The old flowchart, with eight purple boxes that all look the same"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10z" fill="#333"/></marker></defs>`
+ + OL.map(([f, t, l]) => { const [, x, y] = P[f], [, u, v] = P[t]; return `<path d="M${x} ${y + 25}C${x} ${y + 50} ${u} ${v - 50} ${u} ${v - 26}" fill="none" stroke="#333" marker-end="url(#a)"/>` + (l ? `<rect x="${(x + u) / 2 - 14}" y="${(y + v) / 2 - 9}" width="28" height="18" fill="#e8e8e8"/>` + lines(l, (x + u) / 2, (y + v) / 2, 12, "", 400) : ""); }).join("")
+ + O.map(([, x, y, t]) => `<rect x="${x - 66}" y="${y - 25}" width="132" height="50" fill="#ececff" stroke="#9370db"/>` + lines(t, x, y, 12.5, "", 400)).join("") + `</svg>`;
+// Drawn again: one path down the middle, exceptions on the side, one accent.
+const mk = `<defs><marker id="b" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1L7 4 1 7" fill="none" stroke="var(--soft2)"/></marker><marker id="k" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1L7 4 1 7" fill="none" stroke="var(--acc)"/></marker></defs>`;
+const box = (x, y, w, h, t, k) => `<rect class="box${k ? " key" : ""}" x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/>` + lines(t, x + w / 2, y + h / 2, 14);
+const dia = (x, y, w, h, t, k) => `<path class="box${k ? " key" : ""}" d="M${x + w / 2} ${y}L${x + w} ${y + h / 2} ${x + w / 2} ${y + h} ${x} ${y + h / 2}z"/>` + lines(t, x + w / 2, y + h / 2, 14);
+const ln = (d, k) => `<path class="ln${k ? " key" : ""}" d="${d}" marker-end="url(#${k ? "k" : "b"})"/>`, lab = (t, x, y) => `<text class="m" x="${x}" y="${y}" font-size="12">${t}</text>`;
+$("new").innerHTML = `<svg viewBox="0 0 360 624" style="max-width:480px;margin:auto" role="img" aria-label="The same steps in one line, with the two dangers on the right">${mk}`
+ + box(24, 0, 160, 44, "Tenant calls") + ln("M104 44V68") + dia(16, 72, 176, 96, "Water near|electricity?", 1) + ln("M192 120H216", 1) + lab("yes", 192, 112) + box(220, 92, 136, 56, "Switch off the|power first", 1)
+ + ln("M288 148V188H108", 1) + ln("M104 168V204") + lab("no", 112, 182) + dia(16, 208, 176, 96, "Can they find|the water tap?") + ln("M192 256H216") + lab("no", 196, 248) + box(220, 228, 136, 56, "Send the|night plumber") + ln("M104 304V340") + lab("yes", 112, 326)
+ + box(24, 344, 160, 56, "Tell them to|close it") + ln("M104 400V436") + ln("M288 284V464H188") + box(24, 440, 160, 48, "Write it in the log") + ln("M104 488V524") + box(24, 528, 160, 56, "Call the tenant|in the morning")
+ + `<text class="i" x="220" y="540" font-size="18">Power first,</text><text class="i" x="220" y="562" font-size="18">always.</text></svg>`;
+$("less").innerHTML = (`<svg viewBox="0 0 360 408" style="max-width:480px;margin:auto" role="img" aria-label="Three steps: power, water, plumber">${mk}`
+ + [["Power", "If water is near electricity,|switch it off first.", 1], ["Water", "Close the tap. If they can’t|find it, send the plumber."], ["Morning", "Call back, and write|down what happened."]].map(([a, b, k], i) => `<rect class="box${k ? " key" : ""}" x="24" y="${i * 140}" width="312" height="112" rx="8"/><text class="i" x="44" y="${i * 140 + 40}" font-size="28">${a}</text>` + b.split("|").map((l, j) => `<text x="44" y="${i * 140 + 66 + j * 20}" font-size="15">${l}</text>`).join("") + (i < 2 ? ln(`M180 ${i * 140 + 112}V${i * 140 + 136}`) : "")).join("") + `</svg>`).replaceAll('id="b"', 'id="b2"').replaceAll("url(#b)", "url(#b2)");
+const N = ["Eight boxes, all the same. You have to read every one to find the danger.", "The same eight steps. One color marks the one thing that can hurt somebody.", "Three steps, big enough to print and put beside the phone."];
+document.querySelectorAll("[data-show]").forEach((b, i) => b.addEventListener("click", () => ($("n").textContent = N[i])));
+$("n").textContent = N[0];
+</script>
+</body>
+</html>
