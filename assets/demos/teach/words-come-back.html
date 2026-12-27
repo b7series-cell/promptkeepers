@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The words you forget come back sooner</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Fredoka:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:0}.t{background:#0f8f7e;color:#fff;padding:24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}.c{background:#fff;color:#123;min-height:220px;border-radius:14px;display:grid;place-content:center;text-align:center;padding:16px;gap:12px;justify-items:center}.c strong{font:600 clamp(30px,5vw,46px)/1.1 Fredoka,sans-serif}.c .bar{margin:0;justify-content:center}.c button{border-color:#123;color:#123}.c button:hover{background:#e2f4f1}.t h2{font:600 32px/1.1 Fredoka,sans-serif}.t p{font-size:18px}
+.b{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:20px 24px 24px}.b>div{border-top:6px solid var(--k);padding-top:10px;min-height:180px;min-width:0}.b span{display:block;background:var(--soft);padding:4px 8px;margin-top:6px;border-radius:4px;font-size:15px}
+@media(max-width:600px){.t{grid-template-columns:minmax(0,1fr)}.b{grid-template-columns:1fr 1fr}.b>div{min-height:130px}}
+</style>
+</head>
+<body>
+<main><div class="t"><div><h2 id="d"></h2><p id="x" aria-live="polite"></p></div><div class="c" id="c"></div></div><div class="b" id="b"></div></main>
+<script>
+const $ = (i) => document.getElementById(i), G = [["Tomorrow", 1, "#e4572e"], ["In 3 days", 3, "#f2a93b"], ["In a week", 7, "#4f8df0"], ["In a month", 30, "#3fa46a"]];
+const W = [["il pane", "the bread"], ["l’acqua", "the water"], ["il conto", "the bill"], ["il formaggio", "the cheese"], ["la forchetta", "the fork"], ["il pesce", "the fish"], ["la fragola", "the strawberry"], ["il cucchiaio", "the spoon"]].map(([a, b]) => ({ a, b, g: -1, at: 1 })); let day = 1, open = false, n = 0;
+const due = () => W.filter((w) => w.at <= day), btn = (t, f) => { const b = document.createElement("button"); b.type = "button"; b.textContent = t; b.onclick = f; return b; };
+const show = () => {
+  const q = due(), w = q[0]; $("d").textContent = "Day " + day; $("c").innerHTML = "<strong></strong>"; const s = $("c").firstChild, bar = document.createElement("div"); bar.className = "bar"; $("c").append(bar);
+  if (w) { s.textContent = open ? w.b : w.a; $("x").textContent = `${q.length} ${q.length === 1 ? "word" : "words"} for today. ${day === 1 ? "Italian words for a restaurant." : "The other words can wait."}`; if (open) bar.append(btn("I knew it", () => ans(w, 1)), btn("I forgot", () => ans(w, 0))); else bar.append(btn("Show the answer", () => { open = true; show(); })); }
+  else { const next = Math.min(...W.map((w) => w.at)); s.textContent = "Done for today"; $("x").textContent = `You answered ${n} cards so far. ${W.filter((w) => w.g >= 2).length} of ${W.length} words are safe for a week or longer.`; bar.append(btn(`Go to day ${next}`, () => { day = next; show(); })); }
+  $("b").innerHTML = G.map(([t, , k], i) => `<div style="--k:${k}"><b>${t}</b>${W.filter((w) => w.g === i && w.at > day).map((w) => `<span>${w.a}</span>`).join("")}</div>`).join("");
+};
+const ans = (w, ok) => { n++; w.g = ok ? Math.min(3, w.g < 0 ? 1 : w.g + 1) : 0; w.at = day + G[w.g][1]; open = false; show(); }; show();
+</script>
+</body>
+</html>

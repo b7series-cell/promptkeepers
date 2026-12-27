@@ -6976,6 +6976,19 @@
      "todos": [],
      "prose": "Give it a topic and it searches Reddit, X, YouTube and TikTok for what people said about it in the last month."
     },
+    "what to use it for": {
+     "items": [
+      "**Before you buy: yes.** It reads new opinions, after the last update or price change.",
+      "**Ideas for posts and videos: yes.** See what people talk about this month.",
+      "**Before a meeting: yes.** Get a short text about a person or a company, with the sources.",
+      "**Travel: yes.** Find out what is closed, full or new.",
+      "**What everybody thinks: no.** It finds people who write on the internet. That is not everybody.",
+      "**History: no.** It looks back only 30 days.",
+      "See the live examples: [promptkeepers.com/tools/last-30-days](https://promptkeepers.com/tools/last-30-days/)"
+     ],
+     "todos": [],
+     "prose": "Use it when you want to know what people say now, and not what they said two years ago."
+    },
     "why it matters": {
      "items": [],
      "todos": [],
@@ -10503,6 +10516,19 @@
      "items": [],
      "todos": [],
      "prose": "Claude becomes a personal tutor: writes lessons and cheat sheets and remembers where you left off."
+    },
+    "what to use it for": {
+     "items": [
+      "**Learning a skill: yes, this is its main job.** Small lessons, one after the other, with something to do in each one.",
+      "**Languages: yes.** It can bring back the words that you forgot.",
+      "**Cheat sheets: yes.** One page to print or keep on your phone.",
+      "**Training new people: yes.** Give it your own rules and documents, and let it teach them.",
+      "**A quick answer: no.** Just ask Claude. A lesson takes longer.",
+      "**School grades: no.** It helps you to learn, but nobody checks what it says. Compare it with your book.",
+      "See the live examples: [promptkeepers.com/tools/teach](https://promptkeepers.com/tools/teach/)"
+     ],
+     "todos": [],
+     "prose": "Use it when you want to learn something over many days, and not only read one answer."
     },
     "why it matters": {
      "items": [],

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>What comes first?</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Archivo:wght@500;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+.s{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-bottom:18px}.s label{font-weight:700}.s input{display:block;width:100%;height:44px;accent-color:var(--k)}#l{position:relative;height:462px}.i{position:absolute;left:0;right:0;height:70px;display:grid;grid-template-columns:36px minmax(0,1fr) 170px;gap:14px;align-items:center;transition:top .45s;background:var(--bg);border-top:1px solid var(--line)}.i>b{font:800 26px Archivo,sans-serif}.i p{line-height:1.25}.m{display:flex;height:20px}.m i{display:block;height:100%;transition:width .3s}
+@media(max-width:560px){.s{grid-template-columns:minmax(0,1fr);gap:4px}#l{height:640px}.i{height:98px;grid-template-columns:28px minmax(0,1fr)}.m{grid-column:2;height:12px}}@media(prefers-reduced-motion:reduce){.i,.m i{transition:none}}
+</style>
+</head>
+<body>
+<main><h2 style="margin-bottom:14px">Is the cable car worth it?</h2><div class="s" id="s"></div><div id="l"></div></main>
+<script>
+const $ = (i) => document.getElementById(i), F = [["How new it is", "#e4572e", 5], ["How many people like it", "#2f7fd0", 5], ["How well it fits the question", "#2f9e6b", 5]], w = F.map((f) => f[2]);
+const P = [["“Go at eight in the evening. No line, and the city lights come on.”", 8, 6, 10], ["“My dog was scared of the cable car.”", 9, 9, 3], ["“Closed on windy days. Look at their page before you walk up.”", 10, 3, 9], ["“Best view in the city”, a post from the first week of the month", 2, 10, 7], ["“The café on top sells a $14 sandwich.”", 6, 8, 4], ["“Free with the museum ticket since last week.”", 9, 4, 8]], sm = () => innerWidth <= 560;
+$("s").innerHTML = F.map(([t, k, v], i) => `<label style="--k:${k}">${t}<input type="range" min="0" max="10" value="${v}" data-i="${i}"></label>`).join(""); $("l").innerHTML = P.map(([t]) => `<div class="i"><b></b><p>${t}</p><div class="m">${F.map((f) => `<i style="background:${f[1]}"></i>`).join("")}</div></div>`).join("");
+const show = () => { const T = w.reduce((a, b) => a + b, 0) || 1, S = P.map((p, i) => [i, p.slice(1).map((v, j) => v * w[j] / T)]).map(([i, v]) => [i, v, v.reduce((a, b) => a + b, 0)]).sort((a, b) => b[2] - a[2] || a[0] - b[0]); S.forEach(([i, v], r) => { const e = $("l").children[i]; e.style.top = r * (sm() ? 106 : 77) + "px"; e.firstChild.textContent = r + 1; v.forEach((x, j) => (e.lastChild.children[j].style.width = x * 10 + "%")); }); };
+$("s").oninput = (e) => { w[e.target.dataset.i] = +e.target.value; show(); }; addEventListener("resize", show); show();
+</script>
+</body>
+</html>
