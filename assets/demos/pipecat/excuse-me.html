@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Excuse me!</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Bangers&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:24px;background:#3a86ff;color:#fff;display:grid;grid-template-columns:minmax(0,1.3fr) 260px;gap:22px}h2{font:400 clamp(36px,6vw,60px)/.95 Bangers,sans-serif;letter-spacing:.02em}.p{background:#fff;color:#0b1f4b;padding:18px 20px;margin-top:14px;min-height:250px;font-size:20px;line-height:1.5}.p b{color:#1d4fbf}.p s{color:#8a94ab}.r{display:grid;align-content:start;gap:12px}.r button{min-height:54px;border-color:#fff}.r button:hover{background:#5c9bff}#e{background:#ffbe0b;border-color:#ffbe0b;color:#1b1300;font:400 30px Bangers,sans-serif;min-height:104px}#e:hover{background:#ffd04a}.r label{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:700;cursor:pointer}.r input{width:22px;height:22px;accent-color:#ffbe0b}#s{font-size:18px;min-height:4.6em}
+@media(max-width:700px){main{grid-template-columns:minmax(0,1fr);padding:18px 14px}#s{min-height:3em}}
+</style></head><body><main><div><h2>Excuse me!</h2><div class="p" id="p" aria-live="off"></div></div><div class="r"><button type="button" id="g">Call the cinema</button><button type="button" id="e" disabled>Excuse me!</button><label><input type="checkbox" id="c" checked>It stops when I speak</label><p id="s" aria-live="polite">You only want to know if there is popcorn.</p></div></main>
+<script>
+const $ = (i) => document.getElementById(i), T = "Welcome to the Orion cinema! Today we show The Long Swim at five, at half past seven and at ten. The film is in Finnish with subtitles. Children under six come free. The car park is behind the building and closes at midnight. In hall two we have new chairs, and on Wednesdays every ticket costs six dollars, except on holidays, on premieres and in the last week of".split(" "), A = "Yes! Sweet and salty, and you can mix them.".split(" "); let tm = 0, n = 0, t0 = 0, waited = 0; const ms = 170;
+const draw = (a, b) => { $("p").innerHTML = `<b>Cinema:</b> ${T.slice(0, n).join(" ")}${a !== undefined ? `${n < T.length ? " –" : "…"}<br><br><b>You:</b> Excuse me, is there popcorn?<br><br><b>Cinema:</b> ${A.slice(0, b).join(" ")}` : ""}`; }, answer = () => { let b = 0; tm = setInterval(() => { draw(1, ++b); if (b >= A.length) { clearInterval(tm); $("g").disabled = false; $("s").textContent = $("c").checked ? "It stopped in the middle of a sentence, listened and answered. That feels like a person." : `You asked, and it talked on for ${waited.toFixed(0)} more seconds.`; } }, ms); };
+$("g").onclick = () => { clearInterval(tm); n = 0; $("g").disabled = true; $("e").disabled = false; $("s").textContent = "It talks. Stop it when you like."; tm = setInterval(() => { n++; draw(); if (n >= T.length) { clearInterval(tm); $("e").disabled = true; $("g").disabled = false; $("s").textContent = "It said everything except the one thing you wanted."; } }, ms); }; $("e").onclick = () => { $("e").disabled = true; clearInterval(tm); if ($("c").checked) { setTimeout(answer, 350); return; } t0 = performance.now(); $("s").textContent = "It can’t hear you while it speaks…"; tm = setInterval(() => { n++; draw(); if (n >= T.length) { clearInterval(tm); waited = (performance.now() - t0) / 1000; answer(); } }, ms); }; $("p").innerHTML = "<b>Cinema:</b> …";
+</script></body></html>

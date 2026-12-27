@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Who promised what?</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Gluten:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:24px;background:#8338ec;color:#fff}h2{font:800 clamp(28px,4.8vw,44px)/1.1 Gluten,cursive}.g{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px}.g>div,.g>label{display:block;font-weight:700;min-width:0}textarea{display:block;width:100%;height:360px;margin-top:6px;border:0;border-radius:0;background:#fff;color:#1c0b33;padding:14px;font:17px/1.5 Cabin,sans-serif;resize:none}ul{list-style:none;padding:0;margin-top:6px}li{margin:0 0 6px!important;background:#ffbe0b;color:#1c0b33;padding:10px 12px;font-weight:400;font-size:17px;overflow-wrap:anywhere}li b{display:block}li.n{background:#ff8fab}#s{font-size:18px;min-height:3em;margin-top:10px}
+@media(max-width:600px){main{padding:18px 14px}.g{grid-template-columns:minmax(0,1fr)}textarea{height:250px}}
+</style></head><body><main><h2>The village choir had a meeting</h2><div class="g"><label>Notes (you can change them)<textarea id="t" spellcheck="false">Everybody talked about the cold church for a while.
+Pavel will ask about a heater by Friday.
+The song with the high note stays. Ruth sighed.
+Ruth will practise the high note.
+We need somebody to print the posters.
+Lotte will bake two cakes for Sunday.
+Somebody said the piano sounds like a drawer of spoons.
+Pavel will call the piano tuner on Monday.
+Next time we start at seven. Really.</textarea></label><div>What must be done<ul id="u"></ul></div></div><p id="s" aria-live="polite"></p></main>
+<script>
+const $ = (i) => document.getElementById(i), esc = (s) => s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]), show = () => { const S = $("t").value.split(/\n|(?<=[.!?])\s+/).map((x) => x.trim()).filter(Boolean), T = []; for (const x of S) { let m = x.match(/^(\p{Lu}[\p{L}-]*) (?:will|promised to|is going to) (.+?)[.!]?$/u); if (m && !/^(It|This|That|There|What|We|They|Somebody|Someone|Nobody|Everybody)$/.test(m[1])) { let w = m[2], d = w.match(/\s(?:by|on|for|until|before) ((?:next )?(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day|tomorrow|tonight)$/i); T.push([m[1], d ? w.slice(0, d.index) : w, d ? d[1] : ""]); continue; } m = x.match(/^(?:We need (?:somebody|someone) to|(?:Somebody|Someone) (?:should|must|will)) (.+?)[.!]?$/i); if (m) T.push(["", m[1], ""]); } $("u").innerHTML = T.map(([p, w, d]) => `<li class="${p ? "" : "n"}"><b>${p ? esc(p) : "Nobody yet"}${d ? `, ${esc(d)}` : p ? ", no day" : ""}</b>${esc(w[0].toUpperCase() + w.slice(1))}</li>`).join("") || "<li class=n>Nobody promised anything.</li>"; const n = T.filter((t) => !t[0]).length, o = T.filter((t) => t[0] && !t[2]).length; $("s").textContent = !T.length ? "Try a sentence such as “Ruth will bring the tea on Monday”." : `${S.length} sentences, ${T.length} task${T.length === 1 ? "" : "s"}. ${n ? `${n} still ${n > 1 ? "need" : "needs"} a name` : "Everything has a name"}${o ? `, and ${o} ${o > 1 ? "have" : "has"} no day` : ""}.`; }; $("t").oninput = show; show();
+</script></body></html>

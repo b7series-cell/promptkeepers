@@ -3995,6 +3995,19 @@
      "todos": [],
      "prose": "An open-source workspace for notes, docs, wikis and project boards, with AI features. AGPL-3.0 license."
     },
+    "what to use it for": {
+     "items": [
+      "**Notes and pages: yes, this is its main job.** A page is made of blocks that you can change and move.",
+      "**Plans and boards: yes.** One list can be a board, a table or a calendar.",
+      "**A small wiki: yes.** Pages that link to each other, for a house, a club or a team.",
+      "**AI beside your notes: yes.** Also with a model that runs on your own computer.",
+      "**Moving over from Notion: mostly.** Not everything looks the same. Try a few pages first.",
+      "**Big sums: no.** For real calculations, take a spreadsheet.",
+      "See the live examples: [promptkeepers.com/tools/appflowy](https://promptkeepers.com/tools/appflowy/)"
+     ],
+     "todos": [],
+     "prose": "Use it when notes, plans and lists lie in five different places, and you want one place that belongs to you."
+    },
     "why it matters": {
      "items": [],
      "todos": [],
@@ -4596,6 +4609,19 @@
      "todos": [],
      "prose": "Open-source customer support inbox: website live chat, email and other channels in one place. The video lists the license as \"MIT core\"."
     },
+    "what to use it for": {
+     "items": [
+      "**All messages in one place: yes, this is its main job.** Website chat, email and other channels end up in one list.",
+      "**Ready answers: yes.** Save the facts once, and add a sentence of your own.",
+      "**Sharing work in a team: yes.** Rules send each message to the right person.",
+      "**Seeing how long people wait: yes.** Look at the worst hour, not only at the average.",
+      "**Answers by AI: only with care.** Check which parts are free, and let people reach a person.",
+      "**Running it at home: only with a server.** It must be on all day, or messages wait at the door.",
+      "See the live examples: [promptkeepers.com/tools/chatwoot](https://promptkeepers.com/tools/chatwoot/)"
+     ],
+     "todos": [],
+     "prose": "Use it when customers write to you in many places, and answers get lost or come twice."
+    },
     "why it matters": {
      "items": [],
      "todos": [],
@@ -5064,6 +5090,19 @@
      "items": [],
      "todos": [],
      "prose": "A Claude feature that turns your text, charts, shapes and images into an animated video by writing code, not by using a video generation model. Start it from Output, then Motion in the message box, or from a Motion template in the Artifacts tab. Export as MP4. Beta since 2026-10-08, Team and Enterprise plans only."
+    },
+    "what to use it for": {
+     "items": [
+      "**Explaining how something works: yes.** Shapes and arrows that move at the right moment.",
+      "**Numbers that move: yes.** A race of bars is easier to follow than a table.",
+      "**Invitations and posts: yes.** Short, square or tall, and ready as an MP4.",
+      "**Titles for a film or a play: yes.** Big words, good timing.",
+      "**Real people and places: no.** It draws and moves things. It doesn’t film.",
+      "**With every Claude plan: no.** It is a beta for Team and Enterprise plans, as of December 2026.",
+      "See the live examples: [promptkeepers.com/tools/claude-motion](https://promptkeepers.com/tools/claude-motion/)"
+     ],
+     "todos": [],
+     "prose": "Use it when a short animated film explains or invites better than a page of text, and you have no film tools."
     },
     "why it matters": {
      "items": [],
@@ -6589,6 +6628,19 @@
      "items": [],
      "todos": [],
      "prose": "A compressor that sits between your agent and the model. It shrinks tool outputs, logs, JSON, files and old conversation before they reach Claude, and keeps the originals on your computer so Claude can fetch the full text if it needs it. For Claude Code: `uv tool install --python 3.13 \"headroom-ai[all]\"`, then `headroom wrap claude` (undo with `headroom unwrap claude`). Check it with `headroom doctor`; `headroom dashboard` shows live savings. Also works as `headroom proxy --port 8787`, as an MCP server, or as a Python/TypeScript library in your own app."
+    },
+    "what to use it for": {
+     "items": [
+      "**Logs that repeat: yes, this is its main job.** A thousand equal lines become one.",
+      "**Big tables and lists: yes.** The headings are sent once, not a thousand times.",
+      "**Long chats: yes.** Old parts get shorter, and there is room again.",
+      "**Normal text: hardly.** A letter or a story is already short.",
+      "**When every letter counts: be careful.** Contracts and code that you change should stay whole.",
+      "**Secret data: read first how it works.** Everything that you send to Claude goes through it.",
+      "See the live examples: [promptkeepers.com/tools/headroom](https://promptkeepers.com/tools/headroom/)"
+     ],
+     "todos": [],
+     "prose": "Use it when Claude reads long reports, big tables or endless logs, and your limit is used up too soon."
     },
     "why it matters": {
      "items": [],
@@ -8680,6 +8732,19 @@
      "todos": [],
      "prose": "A free search engine for openly licensed images and audio, run as an open-source project. Its API (api.openverse.org) lets Claude search sounds by word and license (for example CC0 only) and download them itself."
     },
+    "what to use it for": {
+     "items": [
+      "**Pictures for pages and posts: yes, this is its main job.** Search with simple words for what you would see.",
+      "**Sounds for films: yes.** Real recordings, often better than made ones.",
+      "**Work that earns money: only with the right letters.** Look at the licence of each single file.",
+      "**Changing a picture: usually yes.** Not if the letters say ND.",
+      "**Pictures of real people or brands: be careful.** A free photo doesn’t mean that the person said yes.",
+      "**Making new pictures: no.** It finds what people have already made.",
+      "See the live examples: [promptkeepers.com/tools/openverse](https://promptkeepers.com/tools/openverse/)"
+     ],
+     "todos": [],
+     "prose": "Use it when you need a picture or a sound that you may really use, and you don’t want to pay for it."
+    },
     "why it matters": {
      "items": [],
      "todos": [],
@@ -8789,6 +8854,19 @@
      "items": [],
      "todos": [],
      "prose": "A Python framework for real-time voice and multimodal AI agents, maintained by Daily and the community. It joins speech-to-text, an AI model and text-to-speech into one live conversation. BSD-2 license, ~17,800 stars."
+    },
+    "what to use it for": {
+     "items": [
+      "**A helper on the phone: yes, this is its main job.** It answers, asks back and passes calls on.",
+      "**Talking like a person: yes, with careful settings.** Pauses and interruptions decide how it feels.",
+      "**Choosing your own parts: yes.** One tool hears, one thinks, one speaks.",
+      "**Emergencies: only to call a person.** Give people a way out at every moment.",
+      "**Without code: no.** It is made for Python. Claude Code can help you.",
+      "**Without cost: no.** The code is free, but voices, AI and phone lines cost money.",
+      "See the live examples: [promptkeepers.com/tools/pipecat](https://promptkeepers.com/tools/pipecat/)"
+     ],
+     "todos": [],
+     "prose": "Use it when you want to build something that listens, thinks and speaks: a phone helper, a guide, a talking toy."
     },
     "why it matters": {
      "items": [],

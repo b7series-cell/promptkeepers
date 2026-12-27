@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../assets/examples.css">
 </head>
 <body class="docpage cardpage sec-tools">
 <!-- pk-topbar --><div class="topbar"><div class="container tb"><a class="brand" href="../../"><b>Prompt Keepers</b><span>Claude learning library</span></a><nav class="menu" aria-label="Site"><a href="../../" aria-current=page>Library</a><a href="../../guide/">Guide</a><a href="../../blog/">Blog</a><a href="../../notes/">Notes</a><a href="../../about/">About</a><button class="theme-btn tbtheme" type="button" aria-label="Switch to the dark theme"></button></nav></div></div><!-- /pk-topbar -->
@@ -25,18 +26,56 @@
  <p class="nmeta postmeta"><span class="tag">Free search API and website (open-licensed media)</span> <a class="btn" href="https://openverse.org" target="_blank" rel="noopener">Open</a></p>
 <!-- pk-card-actions --><div class="card-actions"><button class="card-act card-share-btn" type="button" aria-haspopup="dialog" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 14.5V3M7.8 7.2L12 3l4.2 4.2M8.5 10.5H6v10h12v-10h-2.5"/></svg><span>Share pane</span></button><button class="card-act card-star-btn" type="button" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.4l2.65 5.37 5.93.86-4.29 4.18 1.01 5.9L12 16.92l-5.3 2.79 1.01-5.9-4.29-4.18 5.93-.86z"/></svg><span>Star</span></button></div><!-- /pk-card-actions -->
 </div></header>
-<div class="cardhero container"><svg class="ch" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Openverse (free sound and image search)"><style>.ch .o{fill:none;stroke:#1b1a19;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}.ch .f{fill:#1b1a19}
-.ch *{transform-box:fill-box}.ch .spin{transform-origin:center;animation:sp 9s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
-.ch .pulse{transform-origin:center;animation:pu 2.4s ease-in-out infinite}@keyframes pu{50%{transform:scale(1.18)}}
-.ch .bar{transform-origin:left;animation:ba 6s linear infinite}@keyframes ba{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.ch .typ1{animation:t1 5s steps(12) infinite}.ch .typ2{animation:t2 5s steps(8) infinite}.ch .caret{animation:ca 5s infinite}
-@keyframes t1{0%{width:0}30%,100%{width:120px}}@keyframes t2{0%,30%{width:0}55%,100%{width:80px}}@keyframes ca{0%,30%{transform:translateX(0)}55%,100%{transform:translateX(82px)}}
-.ch .hop{animation:ho 4s ease-in-out infinite}@keyframes ho{0%,15%{transform:translate(0,0)}33%,48%{transform:translate(58px,-40px)}66%,85%{transform:translate(116px,-80px)}100%{transform:translate(0,0)}}
-.ch .tick{stroke-dasharray:90;stroke-dashoffset:90;animation:tk 4.5s infinite}.ch .t2{animation-delay:.6s}.ch .t3{animation-delay:1.2s}@keyframes tk{15%,80%{stroke-dashoffset:0}95%,100%{stroke-dashoffset:90}}
-.ch .link{stroke-dasharray:380;animation:li 5s ease-in-out infinite}@keyframes li{0%{stroke-dashoffset:380}40%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:380}}
-.ch .n1,.ch .n2,.ch .n3{transform-origin:center;animation:pu 2.5s ease-in-out infinite}.ch .n2{animation-delay:.4s}.ch .n3{animation-delay:.8s}
-.ch .drift{animation:dr 12s ease-in-out infinite alternate}@keyframes dr{to{transform:translate(-40px,14px) rotate(-4deg)}}
-@media (prefers-reduced-motion:reduce){.ch *{animation:none!important}.ch .typ1{width:120px}.ch .typ2{width:80px}.ch .tick{stroke-dashoffset:0}}</style><rect width="1200" height="300" fill="var(--series)"/><g class="drift" opacity=".18"><rect x="760" y="30" width="300" height="200" rx="8" fill="#fff" transform="rotate(8 900 130)"/><rect x="820" y="80" width="300" height="200" rx="8" fill="#fff" transform="rotate(-6 970 180)"/></g><g transform="translate(940 50)"><g class="ic"><g class="spin"><circle cx="100" cy="100" r="42" class="o"/><path d="M100 40v-20M100 180v-20M40 100h-20M180 100h-20M58 58l-14-14M156 156l-14-14M58 142l-14 14M156 44l-14 14" class="o"/></g><circle cx="100" cy="100" r="14" class="f"/></g></g><text x="60" y="110" font-family="Cabin,system-ui,sans-serif" font-weight="700" font-size="22" letter-spacing="3" fill="#1b1a19">TOOLS</text><text x="60" y="180" font-family="Cabin Condensed,Cabin,system-ui,sans-serif" font-weight="700" font-size="56" fill="#1b1a19"></text></svg></div>
+<section class="exs container" aria-labelledby="useTitle">
+<h2 id="useTitle">What to use it for</h2>
+<p>Use it when you need a picture or a sound that you may really use, and you don’t want to pay for it.</p>
+<ul class="uses"><li><h3>Pictures for pages and posts</h3><b>Yes, this is its main job</b><p>Search with simple words for what you would see.</p><a href="#sad-song">Which words find the picture?</a><a href="#market-crops">One picture, three crops</a></li><li><h3>Sounds for films</h3><b>Yes</b><p>Real recordings, often better than made ones.</p><a href="#ear-postcard">A postcard for the ears</a></li><li><h3>Work that earns money</h3><b>Only with the right letters</b><p>Look at the licence of each single file.</p><a href="#may-i">May I use this?</a></li><li><h3>Changing a picture</h3><b>Usually yes</b><p>Not if the letters say ND.</p><a href="#may-i">May I use this?</a><a href="#market-crops">One picture, three crops</a></li><li><h3>Pictures of real people or brands</h3><b>Be careful</b><p>A free photo doesn’t mean that the person said yes.</p></li><li><h3>Making new pictures</h3><b>No</b><p>It finds what people have already made.</p></li></ul>
+</section>
+<section class="exs container" aria-labelledby="exsTitle">
+<h2 id="exsTitle">See what it can do</h2>
+<p>Four things to know before you take a picture or a sound from the web.</p>
+<section class="ex" id="sad-song" data-frame="../../assets/demos/openverse/sad-song.html">
+<p class="exfor">Searching</p>
+<h3>Which words find the picture?</h3>
+<p>You need a cover for a sad song. The word “sad” finds nothing. What does?</p>
+<p class="ask"><b>What you could ask</b>I need a cover for a sad song. Give me ten things to search for that you can see, not feelings.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page. Nothing on it was taken from Openverse. The search is real, but it only knows these twelve small drawings.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="may-i" data-frame="../../assets/demos/openverse/may-i.html">
+<p class="exfor">Licences</p>
+<h3>May I use this?</h3>
+<p>Five kinds of letters beside a drum sound. What may you do, and what must you write?</p>
+<p class="ask"><b>What you could ask</b>Search only for CC0 and CC BY. Write the credit line for each file that you take.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page. Nothing on it was taken from Openverse. It is a short version and no legal advice. Read the licence itself when it matters.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="ear-postcard" data-frame="../../assets/demos/openverse/ear-postcard.html">
+<p class="exfor">Sounds</p>
+<h3>A postcard for the ears</h3>
+<p>Mix rain, birds, a train and a bell until you can see the place.</p>
+<p class="ask"><b>What you could ask</b>Find four sounds for a small station in the morning. One leads, and three stay quiet behind it.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page. Nothing on it was taken from Openverse. Your browser makes these sounds itself. Real recordings are richer.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="market-crops" data-frame="../../assets/demos/openverse/market-crops.html">
+<p class="exfor">Cropping</p>
+<h3>One picture, three crops</h3>
+<p>A market with fruit, a woman and a thief. Tap what the story is about.</p>
+<p class="ask"><b>What you could ask</b>Cut this photo three times: a book cover, a square post and a wide picture for the top of my page.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page. Nothing on it was taken from Openverse.</p>
+<div class="exbar"></div>
+</section>
+</section>
+<section class="exs container" aria-labelledby="ideasTitle">
+<h2 id="ideasTitle">More ideas to try</h2>
+<p>Copy one, change the details, and see what you get.</p>
+<ul class="uses ideas"><li><h3>A picture for every chapter</h3><p class="idea">My story has eight chapters. Find one free photo for each, all with the same mood.</p></li><li><h3>Old maps</h3><p class="idea">Search for old maps of islands that anybody may use. Which one would look good on a wall?</p></li><li><h3>Credits page</h3><p class="idea">Go through my folder of pictures and write one page with all the names and licences.</p></li><li><h3>Door sounds</h3><p class="idea">Find five doors that sound different: a castle, a fridge, a car, a tent, a saloon.</p></li><li><h3>Same bird, 100 years</h3><p class="idea">Find drawings and photos of the same bird from different times. Put them in a row.</p></li></ul>
+</section>
 <div class="doc container">
 <main class="post cardbody">
 
@@ -62,8 +101,9 @@ const sync=()=>{const d=de.dataset.theme==='dark';bs.forEach(b=>{b.setAttribute(
 bs.forEach(b=>b.addEventListener('click',()=>{const n=de.dataset.theme==='dark'?'light':'dark';de.dataset.theme=n;try{localStorage.setItem('pk-theme',n)}catch(_){}sync()}));
 new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:['data-theme']});sync()}
 </script>
+<script src="../../assets/examples.js"></script>
 <!-- pk-card-js -->
-<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/openverse.md","kind":"tools","title":"Openverse (free sound and image search)","sections":{"what it is":{"items":[],"todos":[],"prose":"A free search engine for openly licensed images and audio, run as an open-source project. Its API (api.openverse.org) lets Claude search sounds by word and license (for example CC0 only) and download them itself."},"why it matters":{"items":[],"todos":[],"prose":"Layer 1 of the sound-effects stack: it gives Claude a big pile of real recordings to choose from (about 5.26 million audio files, checked 2026-12-14) instead of making cheap synthetic sounds."},"watch out":{"items":["Licenses differ per sound. Ask for CC0 (no credit needed) or keep the credit line Openverse gives you.","Search without a key works but is rate-limited; heavy use needs a free API key."],"todos":[],"prose":""},"things to try":{"items":[],"todos":[{"done":false,"text":"Ask Claude: \"Search the Openverse API for 5 CC0 whoosh sounds and download them to ./sfx.\""}],"prose":""}},"link":"https://openverse.org","creator":"","creator_url":"","format":"","added":"2026-12-14","status":"untried","label":"Free search API and website (open-licensed media)","level":"","cost":"","source":[{"title":"3 free tools that fix Claude's sound effects (Openverse, Earshot, Real SFX)","link":"https://www.youtube.com/shorts/ULmkd2YajGY"}],"tags":["api","audio","open-source","sound-effects","tools"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/openverse/"}</script>
+<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/openverse.md","kind":"tools","title":"Openverse (free sound and image search)","sections":{"what it is":{"items":[],"todos":[],"prose":"A free search engine for openly licensed images and audio, run as an open-source project. Its API (api.openverse.org) lets Claude search sounds by word and license (for example CC0 only) and download them itself."},"what to use it for":{"items":["**Pictures for pages and posts: yes, this is its main job.** Search with simple words for what you would see.","**Sounds for films: yes.** Real recordings, often better than made ones.","**Work that earns money: only with the right letters.** Look at the licence of each single file.","**Changing a picture: usually yes.** Not if the letters say ND.","**Pictures of real people or brands: be careful.** A free photo doesn’t mean that the person said yes.","**Making new pictures: no.** It finds what people have already made.","See the live examples: [promptkeepers.com/tools/openverse](https://promptkeepers.com/tools/openverse/)"],"todos":[],"prose":"Use it when you need a picture or a sound that you may really use, and you don’t want to pay for it."},"why it matters":{"items":[],"todos":[],"prose":"Layer 1 of the sound-effects stack: it gives Claude a big pile of real recordings to choose from (about 5.26 million audio files, checked 2026-12-14) instead of making cheap synthetic sounds."},"watch out":{"items":["Licenses differ per sound. Ask for CC0 (no credit needed) or keep the credit line Openverse gives you.","Search without a key works but is rate-limited; heavy use needs a free API key."],"todos":[],"prose":""},"things to try":{"items":[],"todos":[{"done":false,"text":"Ask Claude: \"Search the Openverse API for 5 CC0 whoosh sounds and download them to ./sfx.\""}],"prose":""}},"link":"https://openverse.org","creator":"","creator_url":"","format":"","added":"2026-12-14","status":"untried","label":"Free search API and website (open-licensed media)","level":"","cost":"","source":[{"title":"3 free tools that fix Claude's sound effects (Openverse, Earshot, Real SFX)","link":"https://www.youtube.com/shorts/ULmkd2YajGY"}],"tags":["api","audio","open-source","sound-effects","tools"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/openverse/"}</script>
 <script src="../../assets/share.js"></script>
 <!-- /pk-card-js -->
 </body>

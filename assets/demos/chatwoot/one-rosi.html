@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Four doors, one Rosi</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Knewave&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:0;background:#fff;color:#1a1423;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}.l{background:#ff4d80;color:#1f0410;padding:24px}h2{font:400 clamp(30px,5vw,46px)/1 Knewave,cursive}.b{display:grid;gap:7px;margin-top:14px}.b button{border:0;background:#ffd0dd;color:#1f0410;text-align:left;padding:9px 14px;min-height:56px;font-weight:400;line-height:1.3}.b button:hover{background:#ffe3eb}.b button[aria-pressed=true]{background:#1f0410;color:#fff}.b b{display:block}label{display:flex;gap:10px;align-items:center;margin-top:14px;font-weight:700;min-height:44px;cursor:pointer}label input{width:22px;height:22px;accent-color:#1f0410}.r{padding:24px;display:grid;align-content:start;gap:9px;min-height:440px}.r p{margin:0;background:#e9f5db;padding:10px 14px;max-width:88%;font-size:18px}.r p small{display:block;color:inherit}.r p.y{background:#1a1423;color:#fff;justify-self:end}#s{background:none;padding:0;max-width:none}
+@media(max-width:700px){main{grid-template-columns:minmax(0,1fr)}.l,.r{padding:18px 14px}.r{min-height:520px}}
+</style></head><body><main><div class="l"><h2>The umbrella doctor</h2><div class="b" id="b"></div><label><input type="checkbox" id="m">Know that it is the same person</label></div><div class="r" id="r" aria-live="polite"></div></main>
+<script>
+const $ = (i) => document.getElementById(i), M = [["Website", "rosi", "Rosi", "9:02", "Can you save an umbrella that met a bus?"], ["Email", "hugo", "Hugo", "9:10", "My umbrella opens only indoors. Is that bad luck?"], ["Instagram", "rosi", "rosi.in.the.rain", "9:31", "Hello? It is the yellow one with the ducks."], ["Email", "rosi", "R. Lindqvist", "10:04", "Second question: do you also have spare ducks?"], ["SMS", "rosi", "Unknown number", "10:20", "It is raining. Just saying."]]; let k = "rosi", one = 0;
+const show = () => { const m = $("m").checked, L = m ? [["rosi", M.filter((x) => x[1] === "rosi")], ["hugo", [M[1]]]] : M.map((x, i) => [i, [x]]); if (!L.some((x) => x[0] === k)) k = L[0][0]; $("b").innerHTML = L.map(([id, a]) => `<button type="button" data-k="${id}" aria-pressed="${id === k}"><b>${m && id === "rosi" ? "Rosi Lindqvist" : a[0][2]}</b>${a.length > 1 ? `${a.length} messages, 4 doors` : a[0][0]}</button>`).join(""); const A = L.find((x) => x[0] === k)[1], h = A[0][1] === "hugo", i = M.indexOf(A[0]); $("r").innerHTML = A.map((a) => `<p><small>${a[0]}, ${a[3]}</small>${a[4]}</p>`).join("") + `<p class="y">${h ? "Only for the lamp. Bring it in, we’ll teach it to like rain." : m ? "Dear Rosi, a bus is serious, but the ducks can be saved. We have two spare ones. Until Thursday I’ll lend you a red umbrella, because it is raining." : ["Probably. Which umbrella is it?", "", "Hello! What is it about?", "Ducks? We repair umbrellas.", "Who is this, please?"][i]}</p><p id="s">${m ? (h ? "Hugo is still alone in his talk." : "One talk, one answer. Rosi has to say everything only once.") : `Your list has five strangers.${h ? "" : " Four of them are Rosi, and she gets four different answers."}`}</p>`; }; $("b").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; k = isNaN(+b.dataset.k) ? b.dataset.k : +b.dataset.k; show(); $("b").querySelector('[aria-pressed="true"]').focus(); }; $("m").onchange = show; k = 0; show();
+</script></body></html>
