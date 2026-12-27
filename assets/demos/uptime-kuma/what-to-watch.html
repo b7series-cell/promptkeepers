@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>What can it watch?</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+#k{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}#k button{min-height:104px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;text-align:left;line-height:1.2;border:0;color:#1b1a19;background:var(--k)}#k button[aria-pressed=true]{outline:4px solid var(--ink);outline-offset:-4px;background:var(--k);color:#1b1a19}#k svg{width:30px;height:30px;fill:none;stroke:#1b1a19;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.o{margin-top:22px;min-height:230px}.o dl{display:grid;grid-template-columns:130px minmax(0,1fr);margin:16px 0 0}.o dt,.o dd{margin:0;padding:11px 0;border-top:1px solid var(--line)}.o dt{color:var(--muted)}.o dd{font-weight:600}
+@media(max-width:560px){#k{grid-template-columns:1fr 1fr}.o dl{grid-template-columns:96px minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<main><div id="k"></div><div class="o" id="o" aria-live="polite"></div></main>
+<script>
+const I = { web: "M3 6h24v18H3zM3 12h24", word: "M4 6h22M4 13h12M4 20h8M18 24l8-8M20 14a5 5 0 1 0 .1 0", ping: "M5 15a10 10 0 0 1 20 0M10 16a5 5 0 0 1 10 0M15 17v8", game: "M8 9h14l5 14-6-4H9l-6 4zM10 14h4M12 12v4M20 14h.1", job: "M15 4v12l7 4M15 3a12 12 0 1 0 .1 0", lock: "M7 13h16v12H7zM10 13V9a5 5 0 0 1 10 0v4" };
+const K = [["web", "A web page", "#ffd76a", "Website (HTTPS)", "https://garden-club.example", "The page doesn’t open, or it answers with an error.", "Every website you care about."],
+ ["word", "A word on a page", "#f7a8b8", "Keyword", "“Add to basket” on the shop page", "The page opens, but the word is missing.", "Shops. A page can open and still be empty."],
+ ["ping", "Something at home", "#a7d9f2", "Ping", "192.168.1.40, the printer in the office", "It doesn’t answer.", "Printers, cameras and Wi-Fi boxes."],
+ ["game", "A game server", "#b9e3a0", "Steam game server", "The family’s game server", "Your friends can’t join.", "The question “is it down, or is it me?”"],
+ ["job", "A job that should run", "#d4c1f5", "Push", "The backup calls in every night", "The call doesn’t come. No news is bad news.", "Backups and other quiet work."],
+ ["lock", "A certificate", "#f4c39b", "Website (HTTPS), with a certificate warning", "The lock of garden-club.example", "It ends soon, so browsers will warn your visitors.", "The date that everybody forgets."]];
+const $ = (i) => document.getElementById(i), pick = (i) => { const [, n, , t, w, f, g] = K[i]; $("o").innerHTML = `<h2>${n}</h2><dl><dt>Choose</dt><dd>${t}</dd><dt>Example</dt><dd>${w}</dd><dt>Alarm when</dt><dd>${f}</dd><dt>Good for</dt><dd>${g}</dd></dl>`; [...$("k").children].forEach((b, j) => b.setAttribute("aria-pressed", String(i === j))); };
+$("k").innerHTML = K.map(([i, n, c]) => `<button type="button" style="--k:${c}"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="${I[i]}"/></svg>${n}</button>`).join(""); [...$("k").children].forEach((b, i) => (b.onclick = () => pick(i))); pick(1);
+</script>
+</body>
+</html>

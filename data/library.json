@@ -9923,6 +9923,19 @@
      "todos": [],
      "prose": "A self-hosted tool that checks your websites every few seconds and alerts you when one goes down, with a status dashboard. MIT, ~95,600 stars."
     },
+    "what to use it for": {
+     "items": [
+      "**Websites: yes, this is its main job.** It opens your page again and again, and tells you when that fails.",
+      "**Online stores: yes.** It can look for a word such as “Pay now”, not only for a page that opens.",
+      "**News for customers: yes.** Show a simple page that says what works and what doesn’t.",
+      "**Backups and other jobs: yes.** The job reports when it is done. If no report comes, you get a message.",
+      "**Visitor numbers: no.** It knows if your site is up. It doesn’t count people.",
+      "**A computer that sleeps: no.** It must run day and night on a computer that stays on.",
+      "See the live examples: [promptkeepers.com/tools/uptime-kuma](https://promptkeepers.com/tools/uptime-kuma/)"
+     ],
+     "todos": [],
+     "prose": "Use it when something must stay online, and you want to know about a problem before your visitors do."
+    },
     "why it matters": {
      "items": [],
      "todos": [],
