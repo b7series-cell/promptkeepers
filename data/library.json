@@ -7155,6 +7155,19 @@
      "todos": [],
      "prose": "A library of 99 film styles (watercolor, neon tubes, LiDAR survey and more), each with a demo film made fully in code. Pick a style, tell Claude your story in one sentence, and it makes the film. No video model needed. ~31K stars (2026-12-17). Gallery: https://lemomo-ai.github.io/lemo-opuscar/"
     },
+    "what to use it for": {
+     "items": [
+      "**Videos: yes, this is its main job.** The film is drawn with code, picture by picture.",
+      "**Finding a look: yes.** Try the same story in a few styles before you choose.",
+      "**Music: yes.** The page says it also makes original music for the film.",
+      "**Explaining something: yes.** A small story in pixels can carry rules and facts.",
+      "**Something for tonight: only if you have time.** One film takes about 30 to 60 minutes and many tokens.",
+      "**Real people and places: no.** It doesn’t use a camera or a video model.",
+      "See the live examples: [promptkeepers.com/tools/lemo-opuscar](https://promptkeepers.com/tools/lemo-opuscar/)"
+     ],
+     "todos": [],
+     "prose": "Use it when you want a short film with a strong look of its own. You pick one of its film styles and tell your story in one sentence."
+    },
     "why it matters": {
      "items": [],
      "todos": [],
