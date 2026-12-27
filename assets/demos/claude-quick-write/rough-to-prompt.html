@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>From a rough idea to a prompt</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>#card{padding:18px 20px;background:var(--soft);border-radius:4px}#card h3{margin-top:14px}#card h3:first-child{margin-top:0;font-size:20px}
+#card li,#card p{max-width:66ch}
+.ck{display:flex;gap:12px;align-items:center;min-height:44px;margin:14px 0;font-weight:600}.ck input{width:22px;height:22px;flex:none;accent-color:var(--ink)}
+.on i{background:var(--warn-soft);color:var(--warn);padding:1px 4px;border-radius:3px;font-weight:600}i{font-style:normal}
+#say{min-height:80px}</style>
+</head>
+<body>
+<main>
+<p><b>You say:</b></p><div class="bar" id="pick" style="margin-top:8px"></div>
+<div id="card"></div>
+<label class="ck"><input type="checkbox" id="mark"> Mark what you didn’t say</label>
+<p class="say" id="say" aria-live="polite"></p>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const el = (tag, text, cls) => Object.assign(document.createElement(tag), { textContent: text, className: cls || "" });
+
+// [i]...[/i] marks what Claude adds without being told.
+const P = {
+  "“Make my website faster”": ["Make this website faster", ["Goal", "Make the pages load faster [i]on a phone with a slow connection[/i]."], ["Do this", ["Measure the five slowest pages first, and show me the numbers.", "[i]Make the pictures smaller.[/i]", "[i]Load scripts only on the pages that use them.[/i]"]], ["Rules", "[i]Don’t change how the site looks.[/i] Measure again after each change."], "Three things here are guesses. Is a phone the main problem? Can it touch the pictures? Must the look stay the same? You know, and Claude doesn’t."],
+  "“Plan a birthday for my dad”": ["Plan a birthday party for my dad", ["Goal", "Plan a party [i]for about 20 people, on a Saturday afternoon[/i]."], ["Give me", ["Three ideas for the place, [i]under $500[/i].", "A list of what to do, week by week.", "[i]A menu with one vegetarian dish.[/i]"]], ["Ask me first", "His age, his hobbies and who must be there."], "The number of guests, the day and the budget are guesses. Change them, or say them yourself the next time."],
+  "“Check this lease for me”": ["Read this apartment lease", ["Goal", "Find everything that costs me money or is hard to get out of."], ["Give me", ["Each point in plain words, with the page number.", "[i]The three points that I should try to change.[/i]", "Questions for the landlord."]], ["Rules", "Quote the exact words of the lease. [i]I am the tenant, and I want to stay for one year.[/i]"], "Claude guessed how long you want to stay. With another answer, other parts of the lease matter. For a real problem, ask a lawyer."],
+};
+const rich = (tag, t) => { const e = el(tag, ""); t.split(/(\[i\].*?\[\/i\])/).forEach((x) => x && e.append(x.startsWith("[i]") ? el("i", x.slice(3, -4)) : x)); return e; };
+let at = Object.keys(P)[0];
+const draw = () => {
+  document.querySelectorAll("#pick button").forEach((b) => b.setAttribute("aria-pressed", String(b.textContent === at)));
+  const [title, ...rest] = P[at], tip = rest.pop();
+  $("card").replaceChildren(el("h3", title));
+  for (const [h, v] of rest) { $("card").append(el("h3", h)); if (Array.isArray(v)) { const u = el("ol", ""); v.forEach((x) => u.append(rich("li", x))); $("card").append(u); } else $("card").append(rich("p", v)); }
+  $("card").className = $("mark").checked ? "on" : "";
+  $("say").textContent = $("mark").checked ? tip : "A few words became a full prompt. It looks ready to use. Mark what you didn’t say, and look again.";
+};
+for (const k in P) { const b = el("button", k); b.type = "button"; b.onclick = () => { at = k; draw(); }; $("pick").append(b); }
+$("mark").onchange = draw;
+draw();
+</script>
+</body>
+</html>

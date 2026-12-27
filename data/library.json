@@ -1,6 +1,72 @@
 {
  "sources": [
   {
+   "file": "videos/2026-12-27_sami_claude-quick-write.md",
+   "kind": "videos",
+   "title": "Claude just added Quick Write to its desktop app",
+   "sections": {
+    "key takeaways": {
+     "items": [
+      "**Turn it on [0:11]:** open the Claude desktop app, go to Settings, open Quick Write, and turn on Dictate anywhere.",
+      "**Dictate [0:18]:** click in a text box and hold the right Command key on a Mac, or the right Ctrl key on Windows. Talk, and Claude types it with correct grammar.",
+      "**Let Claude write it [0:31]:** hold right Command and right Option on a Mac, or right Ctrl and right Shift on Windows. Say what you want in plain words.",
+      "**His example [0:46]:** he says \"make my website faster\". Claude turns it into a full technical prompt with targets, steps and rules."
+     ],
+     "todos": [],
+     "prose": "The Claude desktop app can now type what you say into other apps. The feature is called [Quick Write](https://promptkeepers.com/tools/claude-quick-write/), and the video shows two ways to use it."
+    },
+    "context worth knowing": {
+     "items": [
+      "**It is real, and the keys in the video are right.** It wasn't released \"secretly\": Anthropic announced it on 2026-12-17. It is in beta.",
+      "**\"Completely free\" needs a note.** The Free plan has it, but written requests and cleaned-up dictation count toward your usage limits. His description says this too.",
+      "**\"Any app\" means almost any app.** It doesn't type into terminals, password managers or password fields. So it can't talk to Claude Code in a terminal.",
+      "**Team and Enterprise plans don't have it yet.**",
+      "**The technical prompt is partly a guess.** He said four words. The targets and the \"no visual changes\" rule on the screen came from Claude, so read them before you use them."
+     ],
+     "todos": [],
+     "prose": "Checked 2026-12-27 against [Claude's help page](https://support.claude.com/en/articles/18981055-use-quick-write-in-claude-desktop) and [the announcement](https://claude.com/resources/articles/talk-instead-of-type). We didn't turn it on ourselves."
+    },
+    "things to try": {
+     "items": [],
+     "todos": [
+      {
+       "done": false,
+       "text": "Turn on Dictate anywhere, and say your next long prompt instead of typing it."
+      },
+      {
+       "done": false,
+       "text": "Hold the two keys and say a rough request. Then mark every line that you didn't say yourself."
+      }
+     ],
+     "prose": ""
+    },
+    "my notes / verdict": {
+     "items": [],
+     "todos": [],
+     "prose": ""
+    }
+   },
+   "link": "https://www.youtube.com/shorts/vVFSyKa5VdA",
+   "creator": "Sami | Building & selling AI",
+   "creator_url": "https://www.youtube.com/@samro_ai",
+   "format": "YouTube Short (54s), posted 2026-12-26",
+   "added": "2026-12-27",
+   "status": "reviewed",
+   "label": "",
+   "level": "",
+   "cost": "",
+   "source": [],
+   "tags": [
+    "claude",
+    "desktop-app",
+    "dictation",
+    "productivity",
+    "prompting",
+    "tools",
+    "voice"
+   ]
+  },
+  {
    "file": "videos/2026-12-26_nick-automates_bla-traps-for-ai-copycats.md",
    "kind": "videos",
    "title": "BLA Is a Free Tool That Stops AI Agents From Cloning and Reverse Engineering Your App",
@@ -4581,6 +4647,115 @@
     "motion",
     "official",
     "video"
+   ]
+  },
+  {
+   "file": "tools/claude-quick-write.md",
+   "kind": "tools",
+   "title": "Claude Quick Write (talk, and Claude types it in your other apps)",
+   "sections": {
+    "what it is": {
+     "items": [],
+     "todos": [],
+     "prose": "Quick Write is a part of the Claude desktop app. You click in a text box in almost any app, hold a key and talk. Claude types the text there. You don't have to open a chat. It does two jobs. It can type what you say, without the \"um\" and the false starts. It can also write for you: you say what you need, and Claude writes the text or changes the text that you selected. It is in beta on the Free, Pro, Max and Ultra plans, for macOS 14 or later, Windows, and Linux with X11. Anthropic announced it on 2026-12-17."
+    },
+    "what to use it for": {
+     "items": [
+      "See the live examples: [promptkeepers.com/tools/claude-quick-write](https://promptkeepers.com/tools/claude-quick-write/)",
+      "**Email: yes.** Say the message, or say what the answer must contain and let Claude write it.",
+      "**Chat apps: yes, with dictation.** Short messages are usually typed immediately, so read them before you send.",
+      "**Prompts for AI tools: yes.** People give more detail when they talk, and detail makes a better prompt.",
+      "**Reports: only for the first version.** Say your points in any order, then select the text and ask for a clear order.",
+      "**Terminals: no.** It doesn't type there, so use another tool for Claude Code in a terminal.",
+      "**Phone apps: no.** It works on a computer only."
+     ],
+     "todos": [],
+     "prose": "Use it when you know what you want to say, and typing it is the slow part."
+    },
+    "turn it on": {
+     "items": [
+      "Update the Claude desktop app. You need version 19.28495.0 or later.",
+      "Open Settings, then Desktop app. Under Quick Write, turn on Dictate anywhere.",
+      "On a Mac, allow the microphone and Accessibility when it asks."
+     ],
+     "todos": [],
+     "prose": ""
+    },
+    "the keys": {
+     "items": [
+      "**Dictate:** hold right Ctrl on Windows and Linux, or right Command on a Mac.",
+      "**Say a request:** hold right Ctrl and right Shift, or right Command and right Option on a Mac.",
+      "**Type a request:** hold right Alt, or right Option on a Mac.",
+      "**Cancel:** press Esc. You can change the keys in the same settings."
+     ],
+     "todos": [],
+     "prose": ""
+    },
+    "how we made the examples": {
+     "items": [],
+     "todos": [],
+     "prose": "We didn't turn on Quick Write. Claude made the examples with code, and it wrote the texts in them. The keys, limits and rules come from Claude's help page."
+    },
+    "why it matters": {
+     "items": [],
+     "todos": [],
+     "prose": "Most people talk faster than they type. When a long prompt costs less work, you add the details that you would leave out. If you already pay for a dictation app, try this one first, because you may already have it."
+    },
+    "watch out": {
+     "items": [
+      "Dictation stops after two minutes.",
+      "When Claude changes selected text, the result is plain text. Bold words and links in the selection are lost.",
+      "When you ask for a full prompt, Claude adds things that you didn't say. Check every number and every rule.",
+      "Anthropic says it doesn't keep the audio. It does keep your requests and cleaned-up dictation as text. You can delete them in Settings, under Privacy.",
+      "For text that must stay on your computer, use an offline app such as [Handy](https://promptkeepers.com/tools/handy/) or [OpenWhispr](https://promptkeepers.com/tools/openwhispr/) with a local model.",
+      "Team and Enterprise plans don't have it yet, and a company computer can block it."
+     ],
+     "todos": [],
+     "prose": "It counts toward your usage limits, also on the Free plan. This is true for written requests and for cleaned-up dictation."
+    },
+    "things to try": {
+     "items": [],
+     "todos": [
+      {
+       "done": false,
+       "text": "Add the names and product words that you use often to Words to recognize. It takes up to 30."
+      },
+      {
+       "done": false,
+       "text": "Say one email twice, first with Clean up dictation on, then with it off. Compare the two."
+      },
+      {
+       "done": false,
+       "text": "Select a long message, hold the two keys, and say: \"Half as long, and put the question first.\""
+      }
+     ],
+     "prose": ""
+    }
+   },
+   "link": "https://support.claude.com/en/articles/18981055-use-quick-write-in-claude-desktop",
+   "creator": "",
+   "creator_url": "",
+   "format": "",
+   "added": "2026-12-27",
+   "status": "untried",
+   "label": "Official feature",
+   "level": "",
+   "cost": "",
+   "source": [
+    {
+     "title": "Claude just added Quick Write to its desktop app",
+     "link": "https://www.youtube.com/shorts/vVFSyKa5VdA"
+    }
+   ],
+   "tags": [
+    "claude",
+    "desktop-app",
+    "dictation",
+    "official",
+    "productivity",
+    "prompting",
+    "tools",
+    "voice"
    ]
   },
   {

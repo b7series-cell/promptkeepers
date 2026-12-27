@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Hold and talk</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>.ck{display:flex;gap:12px;align-items:center;min-height:44px;margin-bottom:14px}.ck input{width:22px;height:22px;flex:none;accent-color:var(--ink)}
+.app{border:1.5px solid var(--line);border-radius:4px}.apph{padding:10px 16px;border-bottom:1.5px solid var(--line);font-weight:600;max-width:none}
+#field{padding:14px 16px;min-height:132px;white-space:pre-line;max-width:none}#field::after{content:"";display:inline-block;width:2px;height:1.1em;margin-left:2px;vertical-align:-.2em;background:var(--ink)}
+.hold{display:grid;grid-template-columns:220px 1fr;gap:18px;align-items:center;margin:18px 0}
+#keys{min-height:76px;border-width:2px;border-bottom-width:8px;font-size:18px;touch-action:none;user-select:none;-webkit-user-select:none}
+#keys.down{border-bottom-width:2px;transform:translateY(6px);background:var(--ink);color:var(--bg)}
+#heard{min-height:72px}#say{min-height:80px}
+@media(max-width:560px){.hold{grid-template-columns:1fr}#heard{min-height:120px}#field{min-height:180px}}</style>
+</head>
+<body>
+<main>
+<div class="bar" id="os"></div>
+<p><b>What do you want to say?</b></p><div class="bar" id="pick" style="margin-top:8px"></div>
+<label class="ck"><input type="checkbox" id="clean" checked> Clean up dictation</label>
+<div class="app"><p class="apph" id="to"></p><p id="field" aria-live="polite"></p></div>
+<div class="hold"><button type="button" id="keys"></button><p id="heard" class="muted"></p></div>
+<p class="say" id="say" aria-live="polite"></p>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const el = (tag, text, cls) => Object.assign(document.createElement(tag), { textContent: text, className: cls || "" });
+
+const SAY = {
+  "Running late": ["Chat with Priya", "um hey I'm running like ten minutes late no wait fifteen minutes late can you uh start without me and I'll catch up", "Hey, I’m running fifteen minutes late. Can you start without me? I’ll catch up."],
+  "Fix the invoice": ["Email to the printer shop", "hi so the invoice you sent it has uh two boxes of flyers on it but we we only ordered one could you send a new one by Friday please", "Hi,\n\nThe invoice you sent has two boxes of flyers on it, but we only ordered one. Could you send a new one by Friday, please?"],
+  "A long prompt": ["Message to an AI chat", "okay so I want a packing list for Iceland in March it's um five days two adults and one kid who's six and we only take hand luggage oh and the kid hates wool", "I want a packing list for Iceland in March. It’s five days, two adults and one kid who’s six. We only take hand luggage, and the kid hates wool."],
+};
+let os = "Windows", at = "Running late", n = 0, timer = 0;
+const words = () => SAY[at][1].split(" ");
+const draw = () => {
+  document.querySelectorAll("#os button").forEach((b) => b.setAttribute("aria-pressed", String(b.textContent === os)));
+  document.querySelectorAll("#pick button").forEach((b) => b.setAttribute("aria-pressed", String(b.textContent === at)));
+  $("keys").textContent = os === "Mac" ? "right command ⌘" : "right Ctrl";
+  $("to").textContent = SAY[at][0];
+};
+const reset = () => { clearInterval(timer); timer = 0; n = 0; $("keys").classList.remove("down"); $("field").textContent = ""; $("heard").textContent = "Hold the key. The words that you say come here."; $("say").textContent = "The cursor is in the text box. Press and hold the big key below it, and let go when the sentence is complete."; draw(); };
+const down = () => { if (timer) return; n = 0; $("field").textContent = ""; $("keys").classList.add("down"); $("say").textContent = "Listening. It listens only while you hold the key."; timer = setInterval(() => { n = Math.min(n + 1, words().length); $("heard").textContent = "“" + words().slice(0, n).join(" ") + (n < words().length ? " …" : "”  Now let go."); }, 130); };
+const up = () => {
+  if (!timer) return; clearInterval(timer); timer = 0; $("keys").classList.remove("down");
+  const all = n === words().length, clean = $("clean").checked;
+  if (!all) { $("say").textContent = "You let go in the middle of the sentence. Hold the key until you have said everything."; return; }
+  $("field").textContent = clean ? SAY[at][2] : SAY[at][1];
+  $("say").textContent = clean ? "Claude took out the “um” and the false starts, and added the punctuation. Cleaned-up dictation counts toward your usage limits." : "Clean up is off, so you get your words as you said them.";
+};
+["Windows", "Mac"].forEach((t) => { const b = el("button", t); b.type = "button"; b.onclick = () => { os = t; draw(); }; $("os").append(b); });
+for (const k in SAY) { const b = el("button", k); b.type = "button"; b.onclick = () => { at = k; reset(); }; $("pick").append(b); }
+$("clean").onchange = () => { if ($("field").textContent) $("field").textContent = $("clean").checked ? SAY[at][2] : SAY[at][1]; };
+const K = $("keys");
+K.onpointerdown = (e) => { K.setPointerCapture(e.pointerId); down(); }; K.onpointerup = K.onpointercancel = up; K.oncontextmenu = (e) => e.preventDefault();
+K.onkeydown = (e) => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); if (!e.repeat) down(); } }; K.onkeyup = up; K.onblur = up;
+reset();
+</script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Will it type here?</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>.ans{padding:20px;border-radius:4px;min-height:150px}.ans.go{background:var(--go-soft)}.ans.stop{background:var(--stop-soft)}.ans.warn{background:var(--warn-soft)}
+.ans.go h2{color:var(--go)}.ans.stop h2{color:var(--stop)}.ans.warn h2{color:var(--warn)}
+@media(max-width:560px){.ans{min-height:200px}}</style>
+</head>
+<body>
+<main>
+<p><b>Where is your cursor?</b></p><div class="bar" id="place" style="margin-top:8px"></div>
+<div class="ans" id="ans" aria-live="polite"><h2 id="v"></h2><p id="t"></p></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const el = (tag, text, cls) => Object.assign(document.createElement(tag), { textContent: text, className: cls || "" });
+
+// From support.claude.com/en/articles/18981055, checked 2026-12-27.
+const W = [
+  ["An email", "go", "Yes", "Click in the message first. Hold one key to dictate, or two keys to ask Claude to write the answer."],
+  ["A work chat", "go", "Yes", "Short text is usually typed immediately. Read it before you press Enter."],
+  ["Google Docs", "warn", "Yes, with one more step", "Paste the text into the typing field yourself. The help page names Google Docs as a special case."],
+  ["A terminal", "stop", "No", "Quick Write doesn’t type into terminals. If you use Claude Code there, you need another dictation tool."],
+  ["A password field", "stop", "No", "It doesn’t type into password managers or secure fields, and it doesn’t read them."],
+  ["An incognito Claude chat", "warn", "Dictation only", "You can say your message. You can’t ask Claude to write or change it there."],
+  ["A work computer", "warn", "Ask first", "Team and Enterprise plans don’t have it yet. On other plans, the company can still block it on its computers."],
+  ["Linux", "warn", "Only with X11", "It doesn’t support Wayland, which many newer Linux systems use. Check your system before you install the app for this."],
+  ["A phone", "stop", "No", "Quick Write is part of the desktop app. On a phone, use the microphone on your keyboard or in the Claude app."],
+];
+const show = (i) => { const [, c, v, t] = W[i]; $("ans").className = "ans " + c; $("v").textContent = v; $("t").textContent = t; document.querySelectorAll("#place button").forEach((b, n) => b.setAttribute("aria-pressed", String(n === i))); };
+W.forEach(([t], i) => { const b = el("button", t); b.type = "button"; b.onclick = () => show(i); $("place").append(b); });
+show(0);
+</script>
+</body>
+</html>
