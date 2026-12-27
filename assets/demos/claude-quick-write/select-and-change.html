@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Select and change</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>.msg{margin-top:8px;padding:16px 18px;min-height:230px;border:1.5px solid var(--line);border-radius:4px;white-space:pre-line}
+.msg.sel span{background:var(--tint)}
+#say{min-height:80px}
+@media(max-width:560px){.msg{min-height:400px}}</style>
+</head>
+<body>
+<main>
+<p class="muted">A message to the parents of a school choir</p>
+<div class="msg" id="msg" aria-live="polite"></div>
+<p style="margin-top:18px"><b>Select the text, hold the two keys, and say:</b></p><div class="bar" id="ask" style="margin:8px 0 0"></div>
+<p class="say" id="say" aria-live="polite" style="margin-top:16px"></p>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const el = (tag, text, cls) => Object.assign(document.createElement(tag), { textContent: text, className: cls || "" });
+
+const FIRST = "Dear parents, as you may know, the winter concert is coming closer, and we have been practicing a lot. I wanted to let you know that the concert will now start at 6:30 and not at 7:00, because the hall closes earlier than we thought. Children should be there at 5:45. It would also be really helpful if a few of you could bring something to eat for afterwards. **Please tell me by Tuesday** if you can.";
+const A = [
+  ["“Half as long, and put the new time first”", "The winter concert now starts at 6:30, not 7:00, because the hall closes early. Children should be there at 5:45.\n\nCan you bring something to eat for afterwards? Please tell me by Tuesday.", "The new time is the first thing that parents read. The bold words became normal text, because the result is plain text."],
+  ["“Make it a list”", "Winter concert: what you need to know\n\n- New start: 6:30, not 7:00. The hall closes early.\n- Children arrive at 5:45.\n- We need a few people to bring something to eat.\n- Can you help? Tell me by Tuesday.", "The dashes are normal characters, so they work in every app. The bold words became normal text."],
+  ["“Say it in Spanish”", "Queridos padres:\n\nEl concierto de invierno empieza ahora a las 6:30 y no a las 7:00, porque la sala cierra antes. Los niños deben llegar a las 5:45.\n\n¿Pueden traer algo de comer para después? Avísenme antes del miércoles, por favor.", "Look at the last line. “By Tuesday” became “before Wednesday”. That is correct, but ask someone who speaks the language to read it before you send it."],
+];
+let at = -1;
+const draw = () => {
+  const m = $("msg"); m.className = at < 0 ? "msg sel" : "msg"; m.replaceChildren();
+  const s = el("span", ""); (at < 0 ? FIRST : A[at][1]).split("**").forEach((t, i) => s.append(i % 2 ? el("b", t) : t)); m.append(s);
+  document.querySelectorAll("#ask button").forEach((b, i) => b.setAttribute("aria-pressed", String(i === at)));
+  $("say").textContent = at < 0 ? "The whole message is selected. The new time is in the middle, where people don’t see it. Choose a request." : A[at][2];
+  $("back").hidden = at < 0;
+};
+A.forEach(([t], i) => { const b = el("button", t); b.type = "button"; b.onclick = () => { at = i; draw(); }; $("ask").append(b); });
+{ const b = el("button", "Show the first version"); b.type = "button"; b.id = "back"; b.style.marginTop = "10px"; b.onclick = () => { at = -1; draw(); }; $("ask").after(b); }
+draw();
+</script>
+</body>
+</html>
