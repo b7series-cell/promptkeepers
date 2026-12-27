@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hologram business card: a web page where a glowing you says hello | Prompts | Prompt Keepers</title>
+<script>(function(){var t;try{t=localStorage.getItem('pk-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
+<meta name="description" content="You go to events and want people to remember you, or you want a contact page that is more than a list of links. Use it in Claude Code, in a folder with your…">
+<link rel="canonical" href="https://promptkeepers.com/prompts/hologram-business-card/">
+<meta property="og:title" content="Hologram business card: a web page where a glowing you says hello">
+<meta property="og:description" content="You go to events and want people to remember you, or you want a contact page that is more than a list of links. Use it in Claude Code, in a folder with your…">
+<meta property="og:url" content="https://promptkeepers.com/prompts/hologram-business-card/">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../assets/examples.css">
+</head>
+<body class="docpage cardpage sec-prompts">
+<!-- pk-topbar --><div class="topbar"><div class="container tb"><a class="brand" href="../../"><b>Prompt Keepers</b><span>Claude learning library</span></a><nav class="menu" aria-label="Site"><a href="../../" aria-current=page>Library</a><a href="../../guide/">Guide</a><a href="../../blog/">Blog</a><a href="../../notes/">Notes</a><a href="../../about/">About</a><button class="theme-btn tbtheme" type="button" aria-label="Switch to the dark theme"></button></nav></div></div><!-- /pk-topbar -->
+<header class="mast"><div class="container">
+ <a class="back" href="../../prompts/">Back to Prompts</a>
+ <p class="kicker">Prompts</p>
+ <h1>Hologram business card: a web page where a glowing you says hello</h1>
+ <p class="nmeta postmeta"><span class="tag">creative</span></p>
+<!-- pk-card-actions --><div class="card-actions"><button class="card-act card-share-btn" type="button" aria-haspopup="dialog" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 14.5V3M7.8 7.2L12 3l4.2 4.2M8.5 10.5H6v10h12v-10h-2.5"/></svg><span>Share pane</span></button><button class="card-act card-star-btn" type="button" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.4l2.65 5.37 5.93.86-4.29 4.18 1.01 5.9L12 16.92l-5.3 2.79 1.01-5.9-4.29-4.18 5.93-.86z"/></svg><span>Star</span></button></div><!-- /pk-card-actions -->
+</div></header>
+<section class="exs container" aria-labelledby="exsTitle">
+<h2 id="exsTitle">See what it can make</h2>
+<p>This is the kind of page that opens when someone taps your card. Mira and her company are invented.</p>
+<section class="ex" id="card" data-frame="../../assets/demos/hologram-card/card.html">
+<p class="exfor">Events and new customers</p>
+<h3>A garden designer’s hologram card</h3>
+<p>Tap to hear her, and watch her point at the contact button. Ask her a question, change the light, or save her contact file.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude drew this person with code and turned her into dots of light, so it used no AI video and no credits. Your browser reads the words aloud, if it has a voice. With your own video and recording, the card shows you and uses your voice.</p>
+<div class="exbar"></div>
+</section>
+</section>
+<section class="exs container" aria-labelledby="ideasTitle">
+<h2 id="ideasTitle">More ideas to try</h2>
+<p>Copy one, change the details, and see what you get.</p>
+<ul class="uses ideas"><li><h3>A museum guide</h3><p class="idea">Build a phone page where a glowing guide stands next to a painting and answers four questions about it. Visitors open it with a QR code on the wall.</p></li><li><h3>A wedding welcome</h3><p class="idea">Build a phone page where the two of us welcome our guests as holograms, with buttons for the timetable, the map and the menu.</p></li><li><h3>A shop window</h3><p class="idea">Build a page for a QR code in my shop window. When we are closed, I appear as a hologram, tell people when we open, and take their question.</p></li><li><h3>A product on a stand</h3><p class="idea">Turn my product video into a hologram that turns slowly on a disc of light. Add three buttons that each explain one part.</p></li><li><h3>A card without video</h3><p class="idea">Build a contact page for my NFC card that opens in under a second: my photo, one sentence about me, and a button that saves my contact.</p></li></ul>
+</section>
+<div class="doc container">
+<main class="post cardbody">
+
+<h2>Prompt</h2>
+<pre><code>Build one web page for phones: a hologram business card of me.
+
+MY FILES
+- idle.mp4: I stand still, look around and wave. It starts and ends in the same pose.
+- talk.mp4: I say my greeting. It has my real voice.
+- photo.jpg: my face, for the contact file.
+Both videos have a plain light gray background.
+
+MY DETAILS
+Name: [NAME]. Company: [COMPANY]. Title: [TITLE]. Website: [ADDRESS]. Phone or email: [ONLY WHAT I WANT IN PUBLIC]. Social links: [LINKS].
+
+THE HOLOGRAM
+1. Remove the gray background and draw me as thousands of small glowing dots in [mint green]. Bright parts of the video get bright dots.
+2. Add thin scan lines, a light flicker, a round projector disc under my feet, a soft beam of light and a little dust. My face must stay easy to see.
+3. Play idle.mp4 again and again, without sound.
+
+THE BUTTONS
+4. &quot;Tap to hear me&quot; plays talk.mp4 with sound, then goes back to idle. Show my words as captions.
+5. &quot;Save contact&quot; is always on the screen and works at once, also before the hologram has loaded. It downloads a contact file (.vcf) with my details and photo.
+6. Make &quot;Save contact&quot; glow at the moment when I point at it in talk.mp4. Ask me for the second.
+7. My social logos float beside me. Each one opens my page.
+
+RULES
+- It must run well on an older phone. Use fewer dots if it is slow.
+- If someone has turned off motion on their phone, show a still hologram.
+- Keep the videos small, so the page opens fast on mobile data.
+
+First show me the page on this computer. When I like it, help me put it online with an https address and make a QR code for it.</code></pre>
+<p><button class="copy" type="button">Copy prompt</button></p>
+<h2>Use it when</h2>
+<p>You go to events and want people to remember you, or you want a contact page that is more than a list of links. Use it in Claude Code, in a folder with your two videos and your photo.</p>
+<h2>Notes</h2>
+<p>We wrote this prompt from the steps in the video. It isn't a copy of his prompts, which are free in his own library if you give your email address. We added the captions, the rule that the contact button always works, and the rules for slow phones and for people who turn off motion.</p>
+<p>No AI video yet? Film yourself against a plain wall. The page doesn't care where the video comes from.</p>
+
+<h2>Where it comes from</h2><ul><li><a href="../../tutorials/2026-12-27_tristen-obrien_hologram-business-card/">Turn your business card into a hologram of you with Claude Code</a></li></ul>
+</main>
+<aside class="related" aria-labelledby="relTitle"><h2 id="relTitle">More in Prompts</h2><a class="relcard" href="../../prompts/motion-graphic-from-repo/"><b>Motion graphic from a repo: let Claude use a GitHub tool for you</b><span>claude-code</span></a><a class="relcard" href="../../prompts/sound-designer/"><b>Sound designer: chain Openverse, Earshot and Real SFX to add sound effects</b><span>creative</span></a><a class="relcard" href="../../prompts/goal-example/"><b>/goal: keep going until it&#x27;s done</b><span>claude-code</span></a><a class="relcard" href="../../prompts/loop-pr-watch/"><b>/loop: watch a pull request</b><span>claude-code</span></a></aside>
+</div>
+<footer class="foot-page"><div class="container"><p>Updated 2026-12-27. <a href="../">All Prompts</a> · <a href="../../">Library home</a>.</p></div></footer>
+<script>
+document.addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;const t=document.querySelector('.cardbody pre code')?.textContent||'';let ok=false;
+ try{await navigator.clipboard.writeText(t);ok=true}catch(_){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{ok=document.execCommand('copy')}catch(_){}a.remove()}
+ b.textContent=ok?'Copied':'Select the text to copy';setTimeout(()=>{b.textContent='Copy prompt'},1800)});
+{const bs=document.querySelectorAll('.theme-btn'),de=document.documentElement;
+const sync=()=>{const d=de.dataset.theme==='dark';bs.forEach(b=>{b.setAttribute('aria-label',d?'Switch to the light theme':'Switch to the dark theme');b.title=d?'Switch to the light theme':'Switch to the dark theme'})};
+bs.forEach(b=>b.addEventListener('click',()=>{const n=de.dataset.theme==='dark'?'light':'dark';de.dataset.theme=n;try{localStorage.setItem('pk-theme',n)}catch(_){}sync()}));
+new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:['data-theme']});sync()}
+</script>
+<script src="../../assets/examples.js"></script>
+<!-- pk-card-js -->
+<script id="pk-card-data" type="application/json">{"v":"prompts","x":{"file":"prompts/hologram-business-card.md","title":"Hologram business card: a web page where a glowing you says hello","text":"Build one web page for phones: a hologram business card of me.\n\nMY FILES\n- idle.mp4: I stand still, look around and wave. It starts and ends in the same pose.\n- talk.mp4: I say my greeting. It has my real voice.\n- photo.jpg: my face, for the contact file.\nBoth videos have a plain light gray background.\n\nMY DETAILS\nName: [NAME]. Company: [COMPANY]. Title: [TITLE]. Website: [ADDRESS]. Phone or email: [ONLY WHAT I WANT IN PUBLIC]. Social links: [LINKS].\n\nTHE HOLOGRAM\n1. Remove the gray background and draw me as thousands of small glowing dots in [mint green]. Bright parts of the video get bright dots.\n2. Add thin scan lines, a light flicker, a round projector disc under my feet, a soft beam of light and a little dust. My face must stay easy to see.\n3. Play idle.mp4 again and again, without sound.\n\nTHE BUTTONS\n4. \"Tap to hear me\" plays talk.mp4 with sound, then goes back to idle. Show my words as captions.\n5. \"Save contact\" is always on the screen and works at once, also before the hologram has loaded. It downloads a contact file (.vcf) with my details and photo.\n6. Make \"Save contact\" glow at the moment when I point at it in talk.mp4. Ask me for the second.\n7. My social logos float beside me. Each one opens my page.\n\nRULES\n- It must run well on an older phone. Use fewer dots if it is slow.\n- If someone has turned off motion on their phone, show a still hologram.\n- Keep the videos small, so the page opens fast on mobile data.\n\nFirst show me the page on this computer. When I like it, help me put it online with an https address and make a QR code for it.","category":"creative","rating":"untested","source":"tutorials/2026-12-27_tristen-obrien_hologram-business-card.md","added":"2026-12-27","tags":["animation","business","claude-code","video","websites"],"use":"You go to events and want people to remember you, or you want a contact page that is more than a list of links. Use it in Claude Code, in a folder with your two videos and your photo.","notes":"We wrote this prompt from the steps in the video. It isn't a copy of his prompts, which are free in his own library if you give your email address. We added the captions, the rule that the contact button always works, and the rules for slow phones and for people who turn off motion. No AI video yet? Film yourself against a plain wall. The page doesn't care where the video comes from. See it work: [a live example of a hologram card](https://promptkeepers.com/prompts/hologram-business-card/).","source_title":"Turn your business card into a hologram of you with Claude Code","source_link":"https://www.youtube.com/watch?v=RG8zh7PFlyc"},"section":"prompts","sectionName":"Prompts","url":"https://promptkeepers.com/prompts/hologram-business-card/"}</script>
+<script src="../../assets/share.js"></script>
+<!-- /pk-card-js -->
+</body>
+</html>

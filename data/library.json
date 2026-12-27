@@ -2897,6 +2897,26 @@
    "added": "2026-12-05"
   },
   {
+   "file": "prompts/hologram-business-card.md",
+   "title": "Hologram business card: a web page where a glowing you says hello",
+   "text": "Build one web page for phones: a hologram business card of me.\n\nMY FILES\n- idle.mp4: I stand still, look around and wave. It starts and ends in the same pose.\n- talk.mp4: I say my greeting. It has my real voice.\n- photo.jpg: my face, for the contact file.\nBoth videos have a plain light gray background.\n\nMY DETAILS\nName: [NAME]. Company: [COMPANY]. Title: [TITLE]. Website: [ADDRESS]. Phone or email: [ONLY WHAT I WANT IN PUBLIC]. Social links: [LINKS].\n\nTHE HOLOGRAM\n1. Remove the gray background and draw me as thousands of small glowing dots in [mint green]. Bright parts of the video get bright dots.\n2. Add thin scan lines, a light flicker, a round projector disc under my feet, a soft beam of light and a little dust. My face must stay easy to see.\n3. Play idle.mp4 again and again, without sound.\n\nTHE BUTTONS\n4. \"Tap to hear me\" plays talk.mp4 with sound, then goes back to idle. Show my words as captions.\n5. \"Save contact\" is always on the screen and works at once, also before the hologram has loaded. It downloads a contact file (.vcf) with my details and photo.\n6. Make \"Save contact\" glow at the moment when I point at it in talk.mp4. Ask me for the second.\n7. My social logos float beside me. Each one opens my page.\n\nRULES\n- It must run well on an older phone. Use fewer dots if it is slow.\n- If someone has turned off motion on their phone, show a still hologram.\n- Keep the videos small, so the page opens fast on mobile data.\n\nFirst show me the page on this computer. When I like it, help me put it online with an https address and make a QR code for it.",
+   "category": "creative",
+   "rating": "untested",
+   "source": "tutorials/2026-12-27_tristen-obrien_hologram-business-card.md",
+   "added": "2026-12-27",
+   "tags": [
+    "animation",
+    "business",
+    "claude-code",
+    "video",
+    "websites"
+   ],
+   "use": "You go to events and want people to remember you, or you want a contact page that is more than a list of links. Use it in Claude Code, in a folder with your two videos and your photo.",
+   "notes": "We wrote this prompt from the steps in the video. It isn't a copy of his prompts, which are free in his own library if you give your email address. We added the captions, the rule that the contact button always works, and the rules for slow phones and for people who turn off motion. No AI video yet? Film yourself against a plain wall. The page doesn't care where the video comes from. See it work: [a live example of a hologram card](https://promptkeepers.com/prompts/hologram-business-card/).",
+   "source_title": "Turn your business card into a hologram of you with Claude Code",
+   "source_link": "https://www.youtube.com/watch?v=RG8zh7PFlyc"
+  },
+  {
    "file": "prompts/l99.md",
    "title": "L99: one committed answer",
    "text": "L99 <your question>",
@@ -3428,6 +3448,110 @@
     "mobile-app",
     "react-native",
     "skills"
+   ]
+  },
+  {
+   "file": "tutorials/2026-12-27_tristen-obrien_hologram-business-card.md",
+   "kind": "tutorials",
+   "title": "Turn your business card into a hologram of you with Claude Code",
+   "sections": {
+    "what you'll make": {
+     "items": [],
+     "todos": [],
+     "prose": "A web page that opens when someone taps your card or scans its QR code. A glowing, full-body \"hologram\" of you stands on a light disc, says hello in your own voice, and points at a button that saves you in their contacts. You make it from one photo and a 10-second voice recording. Original title: \"Claude Turned My Business Card Into a HOLOGRAM (Here's How)\"."
+    },
+    "you need": {
+     "items": [
+      "Claude Code with the Higgsfield connector.",
+      "One clear photo of your face.",
+      "A 10-second voice recording of your greeting.",
+      "A blank NFC card you can write to: NTAG213, 215 or 216.",
+      "A place to put the page online with an https address. He uses Vercel."
+     ],
+     "todos": [],
+     "prose": ""
+    },
+    "steps": {
+     "items": [
+      "[0:49] **Turn one photo into a video.** Ask Claude to use Higgsfield with Seedance 2.5: 10 seconds, vertical, head to toe, plain light gray background, camera still, mouth closed. Ask for a look around, a small wave and crossed arms.",
+      "[2:25] **End in the pose you started in.** Then the video can repeat and nobody sees the join.",
+      "[3:24] **Record your real voice.** About 10 seconds, with half a second of silence at the start and at the end. Smile while you talk.",
+      "[4:04] **Match your lips to it.** Give Claude the photo, the recording and the first video. Ask for a wave at \"hello\", and for you to lean down and point when you say \"save contact\".",
+      "[4:36] **Make the hologram page.** Claude Code draws both videos as thousands of small mint green dots, with scan lines, a flicker, a light beam and dust. It adds two buttons: \"Tap to hear me\" and \"Save contact\".",
+      "[5:57] **Make it a business card.** Add a contact file with your name, company, title, website, links and photo. Then add your social logos, which float beside you.",
+      "[6:59] **Put it online.** The page needs an https address. Without one, the camera part won't work.",
+      "[7:33] **Make a QR code** for your phone or for the printed card.",
+      "[7:50] **Write the NFC card.** In the free NFC Tools app, choose Write, add a record, choose URL, paste your address, and hold the card to the phone. Then test it.",
+      "[9:34] **Put yourself in the room.** A button opens the back camera and shows the hologram on top. People can move it, change its size and lock it in place.",
+      "[10:29] **Answer questions.** Record one answer for each question button, and make a talking video for each, as you did for the greeting."
+     ],
+     "todos": [],
+     "prose": ""
+    },
+    "tips": {
+     "items": [
+      "[11:13] His two rules: it must be quick for people who only want to save the contact, and worth remembering for people who press play.",
+      "[5:42] Color and size are easy to change. Just ask Claude in plain words.",
+      "[3:02] If the video doesn't look like you, add a few well-lit photos where you look straight ahead.",
+      "Our prompt [Hologram business card](https://promptkeepers.com/prompts/hologram-business-card/) puts the page steps into one request, and shows a live example."
+     ],
+     "todos": [],
+     "prose": ""
+    },
+    "watch out": {
+     "items": [
+      "**It isn't a real hologram.** He says so himself [5:19]: it is a video, drawn as dots of light on a screen.",
+      "**The videos cost money.** Higgsfield lists 70 credits for 10 seconds of Seedance 2.5 at 720p, and $49 for 1,000 credits (checked 2026-12-27). He used about 770 credits in total, and every new try costs credits too. Higgsfield paid for this video, and his links earn him money.",
+      "**The camera and question prompts aren't in his library yet.** He is still working on them [10:07]. The other prompts are free, but you must give your email address and join his newsletter. We didn't sign up.",
+      "**Vercel's free plan isn't for business.** Its terms allow the free Hobby plan only for personal or non-commercial use. A card for your business needs a paid plan or a different host.",
+      "**Some taps won't work.** iPhones read a card without an app from the iPhone XS on, and not while the camera is open. On Android, NFC may be off in the settings. That is why he keeps the QR code as a backup.",
+      "**Everyone can open the page.** Only add contact details that you would also print on a card, and only make videos of people who said yes."
+     ],
+     "todos": [],
+     "prose": ""
+    },
+    "things to try": {
+     "items": [],
+     "todos": [
+      {
+       "done": false,
+       "text": "Look at the [live example](https://promptkeepers.com/prompts/hologram-business-card/) first. It uses a drawn person, so it cost no credits."
+      },
+      {
+       "done": false,
+       "text": "Build the page with a short video from your own phone before you pay for an AI video."
+      },
+      {
+       "done": false,
+       "text": "Put a normal contact page on an NFC card, and see if people like to tap it."
+      }
+     ],
+     "prose": ""
+    },
+    "context worth knowing": {
+     "items": [],
+     "todos": [],
+     "prose": "We read the whole transcript and looked at 64 frames from the video. We didn't make the AI videos or write an NFC card ourselves. Sources: [Vercel's terms](https://vercel.com/terms), [Higgsfield on Seedance 2.5 prices](https://higgsfield.ai/blog/seedance-2-5-pricing-2026) and [Apple on reading NFC cards](https://developer.apple.com/documentation/corenfc/adding-support-for-background-tag-reading)."
+    }
+   },
+   "link": "https://www.youtube.com/watch?v=RG8zh7PFlyc",
+   "creator": "Tristen O'Brien",
+   "creator_url": "https://www.youtube.com/@Tristen_OBrien",
+   "format": "YouTube video (12 min 14 s), published 2026-12-12, sponsored by Higgsfield",
+   "added": "2026-12-27",
+   "status": "todo",
+   "label": "Video tutorial",
+   "level": "Beginner",
+   "cost": "Claude plan with Claude Code; a paid Higgsfield plan (he used about 770 credits); blank NFC cards",
+   "source": [],
+   "tags": [
+    "business",
+    "claude-code",
+    "connectors",
+    "higgsfield",
+    "prompting",
+    "video",
+    "websites"
    ]
   }
  ],
@@ -6343,6 +6467,10 @@
       {
        "done": false,
        "text": "Follow the microdrama tutorial on the Tutorials tab, starting with one cheap test clip."
+      },
+      {
+       "done": false,
+       "text": "Turn one photo into a talking video for a [hologram business card](https://promptkeepers.com/prompts/hologram-business-card/)."
       }
      ],
      "prose": ""
@@ -6365,6 +6493,10 @@
     {
      "title": "Claude turned my floor plan into a 3D house (SketchUp and Higgsfield connectors)",
      "link": "https://www.youtube.com/shorts/8ZFhKDqAoc0"
+    },
+    {
+     "title": "Turn your business card into a hologram of you with Claude Code",
+     "link": "https://www.youtube.com/watch?v=RG8zh7PFlyc"
     }
    ],
    "tags": [
