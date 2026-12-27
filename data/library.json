@@ -8365,6 +8365,19 @@
      "todos": [],
      "prose": "A free Claude skill from the video-editing company Clipwing ([Clipwing/skills](https://github.com/Clipwing/skills)). Claude finds the moments in your video that need a sound (from a cue list, a HyperFrames timeline or the picture itself), picks real recordings from your sound library and places each one on its frame. Your music and voice stay. You get a new MP4, a separate SFX track as WAV, and a short report. Install: copy the `real-sfx` folder to `~/.claude/skills/real-sfx` (Windows: `%USERPROFILE%\\.claude\\skills\\real-sfx`), or download the `.skill` package and add it in the Claude app with Save skill. Then ask: \"Add sound design to this render.\""
     },
+    "what to use it for": {
+     "items": [
+      "**Videos: yes, this is its main job.** It finds the moments that need a sound, and puts a recording on the right frame.",
+      "**App and product demos: yes.** Quiet taps, and one clear sound when something is done.",
+      "**Short films: yes.** The same picture can be scary, funny or cozy. The sound decides.",
+      "**Podcasts: only with a list of times.** There is no picture to follow, so you must say when.",
+      "**Music and voices: no.** It keeps yours and puts the sounds below them. It makes no new ones.",
+      "**Websites and reports: no.** It works on video files.",
+      "See the live examples: [promptkeepers.com/tools/real-sfx](https://promptkeepers.com/tools/real-sfx/)"
+     ],
+     "todos": [],
+     "prose": "Use it when a video looks finished, but feels empty."
+    },
     "why it matters": {
      "items": [],
      "todos": [],

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tea, one sound at a time</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;600;700&family=Cabin+Condensed:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<script src="sfx.js"></script>
+<style>
+main{padding:0}main>svg{display:block;width:100%;max-height:520px;background:#cfe3d4}
+.panel{padding:16px 20px 20px}.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}.play{background:var(--ink);color:var(--bg);min-width:150px}.play:hover{background:var(--ink);opacity:.85}
+.line{position:relative;flex:1 1 180px;height:28px;border-bottom:2px solid var(--ink)}.line u{position:absolute;bottom:0;width:3px;height:14px;margin-left:-1px;background:var(--blue)}.line i{position:absolute;bottom:-4px;width:2px;height:30px;background:var(--stop)}
+.now{min-width:130px;font-weight:700}.modes{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.modes:empty{display:none}.say2{margin-top:12px;min-height:1.5em}
+.cues{list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:0 20px}.cues li,.cues li+li{margin:0;padding:6px 0;border-top:1px solid var(--line)}.cues b{display:inline-block;width:52px;font-variant-numeric:tabular-nums;font-weight:400;color:var(--muted)}.cues .hit{background:var(--tint)}
+</style>
+</head>
+<body>
+<main>
+<svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A kettle boils and pours tea into a cup. A spoon stirs, and a cookie breaks."><rect y="320" width="800" height="80" fill="#7a4a2b"/><rect y="320" width="800" height="8" fill="#96603a"/><path d="M0 0h800v60H0z" fill="#b8d3bf"/>
+<g id="steam" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"><path d="M352 120q-14-18 0-36t0-36M376 128q-14-18 0-36t0-36"/></g>
+<path id="water" d="M412 190q34 6 38 46" fill="none" stroke="#b5652a" stroke-width="9" stroke-linecap="round"/>
+<g id="kettle"><path d="M190 318V200q0-52 60-52h40q60 0 60 52v118z" fill="#d6452f"/><path d="M346 214l52-46 14 12-62 84z" fill="#d6452f"/><path d="M196 176q-62-8-62 58t60 54" fill="none" stroke="#2a2320" stroke-width="17"/><rect x="238" y="132" width="64" height="16" rx="8" fill="#2a2320"/><circle id="lamp" cx="224" cy="292" r="7" fill="#ffd34d"/></g>
+<g><ellipse cx="478" cy="322" rx="84" ry="9" fill="#fff"/><path d="M420 232h116c0 60-20 86-58 86s-58-26-58-86z" fill="#fff"/><path d="M534 246c42-6 42 50-8 46" fill="none" stroke="#fff" stroke-width="11"/><g id="tea"><path d="M428 240h100c-2 44-18 68-50 68s-48-24-50-68z" fill="#b5652a"/></g><path d="M420 232h116c0 60-20 86-58 86s-58-26-58-86z" fill="none" stroke="#20304a" stroke-width="4"/></g>
+<g id="spoon"><path d="M480 296L520 150" stroke="#8a929c" stroke-width="8" stroke-linecap="round"/></g>
+<g id="c1"><path d="M640 318a44 44 0 0 1 44-88l-8 24 10 20-8 22 6 22z" fill="#d99a4e"/><g fill="#5a3218"><circle cx="652" cy="262" r="6"/><circle cx="664" cy="292" r="6"/></g></g><g id="c2"><path d="M686 230a44 44 0 0 1 0 88l-6-22 8-22-10-20z" fill="#d99a4e"/><g fill="#5a3218"><circle cx="704" cy="258" r="6"/><circle cx="710" cy="290" r="6"/></g></g></svg>
+</main>
+<script>
+const stir = [5.6, 5.9, 6.2, 6.55];
+const draw = (t) => {
+  alpha("lamp", t > .4 && t < 2.7 ? 1 : .15); alpha("steam", span(t, 1.2, 2.4) * (1 - span(t, 2.9, 3.6))); set("steam", `translate(0 ${-10 * Math.sin(t * 4)})`);
+  const up = span(t, 2.95, 3.3) * (1 - span(t, 4.9, 5.4)), boil = t > 1.4 && t < 2.7 ? Math.sin(t * 60) * 1.4 : 0;
+  set("kettle", `translate(${up * 34 + boil} ${-up * 60}) rotate(${up * 22} 270 230)`);
+  alpha("water", t > 3.3 && t < 4.85 ? 1 : 0); const f = span(t, 3.4, 4.9); set("tea", `translate(0 ${308 * (1 - f)}) scale(1 ${Math.max(.001, f)})`); 
+  const sp = span(t, 5.2, 5.5) * (1 - span(t, 6.7, 7)); alpha("spoon", sp); set("spoon", `translate(${t > 5.4 && t < 6.7 ? Math.sin((t - 5.6) / .31 * Math.PI) * 16 : 0} ${-60 * (1 - sp)})`);
+  const b = span(t, 7.4, 7.7); set("c1", `translate(${-12 * b} 0) rotate(${-7 * b} 650 318)`); set("c2", `translate(${14 * b} 0) rotate(${9 * b} 720 318)`);
+};
+scene({ dur: 8.6, poster: 4.3, draw, say: ["Nine sounds. Watch the list light up as the picture gets to each one."],
+  cues: () => [[.4, "Switch on", SFX.latch, .7], [.8, "Water boils", SFX.boil, 1], [2.7, "Switch off", SFX.latch, .8], [3.3, "Tea pours", SFX.pour, 1], ...stir.map((t, i) => [t, "Spoon", SFX.clink, .8 - i * .1]), [7.4, "Cookie breaks", SFX.snap, .9]] });
+</script>
+</body>
+</html>
