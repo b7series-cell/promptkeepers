@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>What can a stranger find?</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Bricolage+Grotesque:opsz,wght@12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:0;background:#ffd6e0;color:#2a1020;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.f{padding:26px 24px}.f h2{font:800 clamp(28px,4.2vw,42px)/1 "Bricolage Grotesque",sans-serif}.cd{background:#fff;margin-top:18px;padding:20px;box-shadow:8px 8px 0 #2a1020}.cd dl{margin:12px 0 0}.cd dl div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px;padding:8px 0;border-top:1px solid #ecc6d2}.cd dt{color:#7a4a5e}.cd dd{margin:0;font-weight:700}.cd dd.x{background:#2a1020;color:#2a1020;user-select:none}.cd dd.x::after{content:"gone";color:#ffd6e0;padding-left:8px;float:left}.cd dd.x span{visibility:hidden;font-size:0}
+.s{padding:26px 24px;background:#2a1020;color:#fff}.s label{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;padding:12px 0;border-top:1px solid #6b4458;cursor:pointer}.s label small{color:#e2b9c9;display:block}.s input{width:22px;height:22px;accent-color:#ff5c8a}.s .off b{text-decoration:line-through}#o{margin-top:14px;font-size:18px;min-height:4.6em}
+@media(max-width:700px){main{grid-template-columns:minmax(0,1fr)}.f,.s{padding:20px 14px}.cd{margin-right:8px}}
+</style></head><body><main><div class="f"><h2>Marta Vell, for anyone who asks</h2><div class="cd"><b>Search result</b><dl id="d"></dl></div><p style="margin-top:20px">Marta is made up. The five sites are too.</p></div><div class="s"><h3>Tick the sites that have removed Marta</h3><div id="l" style="margin-top:12px"></div><p id="o" aria-live="polite"></p></div></main>
+<script>
+const $ = (i) => document.getElementById(i), A = { age: ["Age", "52"], tel: ["Phone", "555 0142"], home: ["Home", "18 Quince Lane"], old: ["Lived before", "Harbor Street, 2009 to 2016"], fam: ["Family", "Jonas, Ida and Piet"], mail: ["Email", "marta@mail.example"] }, S = [["PeopleLamp", "age home fam"], ["FindAFolk", "age tel home"], ["Neighbour Index", "home old"], ["Old Phone Book", "tel"], ["FamilyThread", "fam mail old"]], gone = new Set();
+const show = () => { const at = (k) => S.filter((s, i) => !gone.has(i) && s[1].split(" ").includes(k)); $("d").innerHTML = Object.entries(A).map(([k, [n, v]]) => { const a = at(k); return `<div><dt>${n}</dt><dd class="${a.length ? "" : "x"}"><span>${v}</span></dd></div>`; }).join(""); $("l").innerHTML = S.map((s, i) => `<label class="${gone.has(i) ? "off" : ""}"><input type="checkbox" data-i="${i}" ${gone.has(i) ? "checked" : ""}><span><b>${s[0]}</b><small>${s[1].split(" ").map((k) => A[k][0].toLowerCase()).join(", ")}</small></span></label>`).join(""); const h = at("home"), left = Object.keys(A).filter((k) => at(k).length).length; $("o").textContent = !gone.size ? "Three of the five know where Marta lives. How many must go before the address is hidden?" : !left ? "Nothing left. In a few months somebody may list Marta again, so look again then." : h.length ? `${left} of 6 facts are still out there. ${h.map((s) => s[0]).join(" and ")} still ${h.length > 1 ? "have" : "has"} the address.` : `The address is hidden, because all three sites are done. ${left} of 6 facts are left.`; };
+$("l").onchange = (e) => { const i = +e.target.dataset.i; e.target.checked ? gone.add(i) : gone.delete(i); show(); $("l").querySelector(`[data-i="${i}"]`).focus(); }; show();
+</script></body></html>

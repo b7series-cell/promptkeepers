@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Where does the rain double?</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Staatliches&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:0;background:#123b4a;color:#eaf6f4}.t{padding:24px 26px 0}.t h2{font:400 clamp(30px,5vw,46px)/1 Staatliches,sans-serif}.t p{font-size:18px;max-width:62ch}
+.pipe{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:26px 26px 10px;gap:0}.st{position:relative;text-align:center;padding:0 5px}.st svg{width:100%;height:auto;display:block}.st h3{font-size:16px;min-height:2.6em}.v{font:400 34px/1 Staatliches,sans-serif;height:36px;margin:6px 0}.v.bad{color:#ffb39e}.v.ok{color:#9fe6b8}.st button{width:100%;padding:0 4px;border-color:#7fb0b5;margin-top:6px;font-size:15px}.st button:hover:not(:disabled){background:#1f5363}.st button:disabled{opacity:.4;cursor:default}
+.b{padding:12px 26px 26px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}.b p{flex:1 1 300px;font-size:18px;min-height:3em;margin:0}.b button{border-color:#eaf6f4}.b button:hover{background:#1f5363}
+@media(max-width:700px){.pipe{grid-template-columns:minmax(0,1fr);padding:16px}.st{display:grid;grid-template-columns:54px minmax(0,1fr) 62px;gap:4px 10px;align-items:center;text-align:left;border-top:1px solid #2d5d6b;padding:8px 0}.st h3{min-height:0}.v{margin:0;text-align:right}.st div{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px}.st button{margin:0}.t,.b{padding-left:16px;padding-right:16px}}
+</style></head><body><main><div class="t"><h2>12 mm of rain fell. The screen says 24.</h2><p style="margin-top:8px">The number passes six stations. One of them doubles it. Look inside before you repair anything.</p></div><div class="pipe" id="p"></div><div class="b"><p id="s" aria-live="polite"></p><button type="button" id="again">Hide it somewhere else</button></div></main>
+<script>
+const $ = (i) => document.getElementById(i), N = ["Rain cup", "Counter", "Radio", "Diary", "Adding up", "Screen"];
+const I = ['<path d="M22 22h36l-6 34H28zM30 12v5M40 8v8M50 12v5"/>', '<path d="M16 24h48v30H16zM32 24v30M48 24v30M22 39h4M38 39h4M54 39h4"/>', '<path d="M40 58V34M28 58h24M30 30a14 14 0 0 1 20 0M22 22a26 26 0 0 1 36 0"/><circle cx="40" cy="36" r="3"/>', '<path d="M20 14h40v44H20zM28 14v44M35 26h18M35 35h18M35 44h12"/>', '<path d="M40 16v40M20 36h40"/>', '<path d="M14 16h52v34H14zM32 58h16M40 50v8M26 33h28"/>'];
+let bug, seen, looks, tries, done;
+const val = (i) => (i >= bug ? 24 : 12);
+const msg = (t) => ($("s").textContent = t);
+const draw = () => { $("p").innerHTML = N.map((n, i) => `<section class="st"><svg viewBox="0 0 80 66" fill="none" stroke="${done && i === bug ? "#ffd34d" : "#9fd3d6"}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${I[i]}</svg><h3>${n}</h3><p class="v ${seen[i] ? (val(i) > 12 && !done ? "bad" : "ok") : ""}">${seen[i] ? (done ? 12 : val(i)) : "?"}</p><div><button type="button" data-l="${i}" ${seen[i] || done ? "disabled" : ""}>Look</button><button type="button" data-f="${i}" ${done ? "disabled" : ""}>Repair</button></div></section>`).join(""); };
+const fresh = () => { const old = bug; do bug = Math.floor(Math.random() * 6); while (bug === old); seen = N.map((_, i) => i === 5); looks = tries = 0; done = false; draw(); msg("Look shows the number as it leaves a station. Where would you look first? The middle tells you the most."); };
+$("p").onclick = (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.l) { const i = +b.dataset.l; seen[i] = true; looks++; draw(); const good = seen.reduce((m, s, k) => (s && val(k) === 12 ? k : m), -1), bad = seen.findIndex((s, k) => s && val(k) === 24); msg(bad - good === 1 ? `${good < 0 ? "Already 24 at the very first station." : `${N[good]} sends 12, ${N[bad]} sends 24.`} Now you know, and you can repair the ${N[bad].toLowerCase()}.` : `${val(i) === 12 ? "Still right here, so it goes wrong later." : "Already wrong here, so it goes wrong here or earlier."} ${bad - good} stations left.`); }
+  else { const i = +b.dataset.f, sure = seen[bug] && (bug === 0 || seen[bug - 1]); tries++; if (i === bug) { done = true; seen = N.map(() => true); draw(); msg(sure ? `Repaired on ${tries === 1 ? "the first try" : "try " + tries}, after ${looks} look${looks === 1 ? "" : "s"}. A test for this one goes in, so it can’t come back.` : `Lucky! You repaired it without knowing why. Next time the luck may run out, so look first.`); } else msg(tries >= 3 ? "Three repairs and still 24. This is where Superpowers says stop: you are guessing. Go back and look." : `You changed the ${N[i].toLowerCase()}, and the screen still says 24. Now there are two things to worry about.`); }
+};
+$("again").onclick = fresh; fresh();
+</script></body></html>

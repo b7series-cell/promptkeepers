@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Too little to give a grade</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Archivo+Black&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:0;background:#0f6e6e;color:#fff}.g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:26px;padding:26px 24px}.g h2{font:400 clamp(24px,3.8vw,36px)/1.05 "Archivo Black",sans-serif}.f{margin-top:14px}.f label{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;padding:11px 0;border-top:1px solid #4f9c9b;cursor:pointer;align-items:center}.f input{width:22px;height:22px;accent-color:#ffe15c}
+.r{background:#fff;color:#16302f;padding:22px}.big{font:400 clamp(46px,8vw,76px)/1 "Archivo Black",sans-serif}.big.no{color:#80908f}.ln{height:22px;background:#dbe6e5;position:relative;margin:34px 0 26px}.ln i{position:absolute;left:0;top:0;bottom:0;background:#0f6e6e;transition:width .35s}.ln u{position:absolute;top:-6px;bottom:-6px;width:3px;background:#16302f;text-decoration:none}.ln span{position:absolute;top:-28px;transform:translateX(-50%);font-weight:700;font-size:15px}.q{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:5px;margin:14px 0}.q i{font-style:normal;height:34px;display:grid;place-items:center;background:#e6eceb;color:#5d706f;font-weight:700}.q .p{background:#cdebd9;color:#14593a}.q .f1{background:#f8d5cd;color:#8f2316}#s{font-size:18px;min-height:4.6em}
+@media(max-width:700px){.g{grid-template-columns:minmax(0,1fr);padding:18px 14px}}
+</style></head><body><main><div class="g"><div><h2>What did you give it to look at?</h2><p style="margin-top:8px">A made-up toy shop. Tick the files it hands over.</p><div class="f" id="f"></div></div><div class="r"><p class="big" id="b"></p><div class="ln"><i id="i"></i><u style="left:60%"></u><span style="left:60%">60%</span><u style="left:80%"></u><span style="left:80%">80%</span></div><p id="c" style="font-weight:700"></p><div class="q" id="q"></div><p id="s" aria-live="polite"></p></div></div></main>
+<script>
+const $ = (i) => document.getElementById(i), F = [["Google: list of campaigns", "PPFP"], ["Google: what people typed", "FFP"], ["Google: what counts as a sale", "PPP"], ["Meta: list of ads", "PFP"], ["Meta: who sees them", "PP"], ["Meta: sales it could follow", "FP"]], on = new Set([0]);
+const show = () => { const c = F.map((f, i) => [...f[1]].map((x) => (on.has(i) ? x : "?"))).flat(), k = c.filter((x) => x !== "?").length, ok = c.filter((x) => x === "P").length, cov = Math.round(k / 17 * 100), sc = k ? Math.round(ok / k * 100) : 0; $("f").innerHTML = F.map((f, i) => `<label><input type="checkbox" data-i="${i}" ${on.has(i) ? "checked" : ""}><span>${f[0]}</span><small style="color:#cfe9e7">${f[1].length} checks</small></label>`).join(""); $("i").style.width = cov + "%"; $("c").textContent = `${k} of 17 checks could be done: ${cov}%`; $("q").innerHTML = c.map((x) => `<i class="${x === "P" ? "p" : x === "F" ? "f1" : ""}" aria-label="${x === "P" ? "good" : x === "F" ? "problem" : "not known"}">${x === "P" ? "✓" : x === "F" ? "✕" : "?"}</i>`).join(""); $("b").className = "big" + (cov < 60 ? " no" : ""); $("b").textContent = cov < 60 ? "No grade" : sc + " / 100"; $("s").textContent = cov < 60 ? `With so little to look at, a number would be a guess. It would have been ${sc}, and that means nothing yet.` : cov < 80 ? "A first number, for now. It can still change when you add the missing files." : `Enough to give a real grade. Now go and repair the ${c.filter((x) => x === "F").length} with a cross.`; };
+$("f").onchange = (e) => { const i = +e.target.dataset.i; e.target.checked ? on.add(i) : on.delete(i); show(); $("f").querySelector(`[data-i="${i}"]`).focus(); }; show();
+</script></body></html>

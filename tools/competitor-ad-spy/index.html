@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../assets/examples.css">
 </head>
 <body class="docpage cardpage sec-tools">
 <!-- pk-topbar --><div class="topbar"><div class="container tb"><a class="brand" href="../../"><b>Prompt Keepers</b><span>Claude learning library</span></a><nav class="menu" aria-label="Site"><a href="../../" aria-current=page>Library</a><a href="../../guide/">Guide</a><a href="../../blog/">Blog</a><a href="../../notes/">Notes</a><a href="../../about/">About</a><button class="theme-btn tbtheme" type="button" aria-label="Switch to the dark theme"></button></nav></div></div><!-- /pk-topbar -->
@@ -25,18 +26,56 @@
  <p class="nmeta postmeta"><span class="tag">Community plugin (Claude Code)</span> <a class="btn" href="https://github.com/AgriciDaniel/claude-ads" target="_blank" rel="noopener">Open</a></p>
 <!-- pk-card-actions --><div class="card-actions"><button class="card-act card-share-btn" type="button" aria-haspopup="dialog" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 14.5V3M7.8 7.2L12 3l4.2 4.2M8.5 10.5H6v10h12v-10h-2.5"/></svg><span>Share pane</span></button><button class="card-act card-star-btn" type="button" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.4l2.65 5.37 5.93.86-4.29 4.18 1.01 5.9L12 16.92l-5.3 2.79 1.01-5.9-4.29-4.18 5.93-.86z"/></svg><span>Star</span></button></div><!-- /pk-card-actions -->
 </div></header>
-<div class="cardhero container"><svg class="ch" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Competitor Ad Spy (Paid Ads, formerly Claude Ads)"><style>.ch .o{fill:none;stroke:#1b1a19;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}.ch .f{fill:#1b1a19}
-.ch *{transform-box:fill-box}.ch .spin{transform-origin:center;animation:sp 9s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
-.ch .pulse{transform-origin:center;animation:pu 2.4s ease-in-out infinite}@keyframes pu{50%{transform:scale(1.18)}}
-.ch .bar{transform-origin:left;animation:ba 6s linear infinite}@keyframes ba{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.ch .typ1{animation:t1 5s steps(12) infinite}.ch .typ2{animation:t2 5s steps(8) infinite}.ch .caret{animation:ca 5s infinite}
-@keyframes t1{0%{width:0}30%,100%{width:120px}}@keyframes t2{0%,30%{width:0}55%,100%{width:80px}}@keyframes ca{0%,30%{transform:translateX(0)}55%,100%{transform:translateX(82px)}}
-.ch .hop{animation:ho 4s ease-in-out infinite}@keyframes ho{0%,15%{transform:translate(0,0)}33%,48%{transform:translate(58px,-40px)}66%,85%{transform:translate(116px,-80px)}100%{transform:translate(0,0)}}
-.ch .tick{stroke-dasharray:90;stroke-dashoffset:90;animation:tk 4.5s infinite}.ch .t2{animation-delay:.6s}.ch .t3{animation-delay:1.2s}@keyframes tk{15%,80%{stroke-dashoffset:0}95%,100%{stroke-dashoffset:90}}
-.ch .link{stroke-dasharray:380;animation:li 5s ease-in-out infinite}@keyframes li{0%{stroke-dashoffset:380}40%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:380}}
-.ch .n1,.ch .n2,.ch .n3{transform-origin:center;animation:pu 2.5s ease-in-out infinite}.ch .n2{animation-delay:.4s}.ch .n3{animation-delay:.8s}
-.ch .drift{animation:dr 12s ease-in-out infinite alternate}@keyframes dr{to{transform:translate(-40px,14px) rotate(-4deg)}}
-@media (prefers-reduced-motion:reduce){.ch *{animation:none!important}.ch .typ1{width:120px}.ch .typ2{width:80px}.ch .tick{stroke-dashoffset:0}}</style><rect width="1200" height="300" fill="var(--series)"/><g class="drift" opacity=".18"><rect x="760" y="30" width="300" height="200" rx="8" fill="#fff" transform="rotate(8 900 130)"/><rect x="820" y="80" width="300" height="200" rx="8" fill="#fff" transform="rotate(-6 970 180)"/></g><g transform="translate(940 50)"><g class="ic"><g class="spin"><circle cx="100" cy="100" r="42" class="o"/><path d="M100 40v-20M100 180v-20M40 100h-20M180 100h-20M58 58l-14-14M156 156l-14-14M58 142l-14 14M156 44l-14 14" class="o"/></g><circle cx="100" cy="100" r="14" class="f"/></g></g><text x="60" y="110" font-family="Cabin,system-ui,sans-serif" font-weight="700" font-size="22" letter-spacing="3" fill="#1b1a19">TOOLS</text><text x="60" y="180" font-family="Cabin Condensed,Cabin,system-ui,sans-serif" font-weight="700" font-size="56" fill="#1b1a19"></text></svg></div>
+<section class="exs container" aria-labelledby="useTitle">
+<h2 id="useTitle">What to use it for</h2>
+<p>Use it when you pay for ads and want to know what works, what is wasted, and what to try next.</p>
+<ul class="uses"><li><h3>Your own ads</h3><b>Yes, this is its main job</b><p>It reads the files you export and shows what to repair.</p><a href="#wrong-searches">Paying for the wrong people</a><a href="#no-grade-yet">Too little to give a grade</a></li><li><h3>Money for ads</h3><b>Yes</b><p>It works out what a sale may cost you.</p><a href="#one-candle">What is left of one candle</a></li><li><h3>Other people’s ads</h3><b>Only what is public</b><p>Bring the ads yourself, for example from Meta’s Ad Library.</p><a href="#take-apart">Take the ad apart</a></li><li><h3>Writing new ads</h3><b>Yes</b><p>It makes ideas, texts and a plan for the picture.</p><a href="#take-apart">Take the ad apart</a></li><li><h3>Changing live ads by itself</h3><b>No</b><p>It only reads until you allow a change.</p></li><li><h3>Seeing a rival’s budget</h3><b>No</b><p>It can’t look into an account that isn’t yours.</p></li></ul>
+</section>
+<section class="exs container" aria-labelledby="exsTitle">
+<h2 id="exsTitle">See what it can do</h2>
+<p>Four questions about ads that you can play with. All shops and numbers are made up.</p>
+<section class="ex" id="take-apart" data-frame="../../assets/demos/competitor-ad-spy/take-apart.html">
+<p class="exfor">Learning from ads</p>
+<h3>Take the ad apart</h3>
+<p>Three ads, each with a hook, an offer and something to do. Then see the same pattern for another business.</p>
+<p class="ask"><b>What you could ask</b>Here are three ads from the Ad Library. Find the hook, the offer and the ask in each one, and write the same pattern for my piano lessons. Don’t copy their words.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page. We didn’t run the plugin for it. The three ads are invented, not real companies.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="wrong-searches" data-frame="../../assets/demos/competitor-ad-spy/wrong-searches.html">
+<p class="exfor">Wasted money</p>
+<h3>Paying for the wrong people</h3>
+<p>A piano teacher’s ad also shows up for “piano for sale”. Block words, but be careful with “free”.</p>
+<p class="ask"><b>What you could ask</b>Read this list of searches. Which words should I block, and which of them would also cost me real pupils?</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page. We didn’t run the plugin for it. The sums are really done on this page.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="one-candle" data-frame="../../assets/demos/competitor-ad-spy/one-candle.html">
+<p class="exfor">Prices</p>
+<h3>What is left of one candle</h3>
+<p>Move the price, the click and the buyers. See when an ad stops being worth it.</p>
+<p class="ask"><b>What you could ask</b>I sell a candle for 24 dollars and it costs me 11. What may one sale cost me in ads before I lose money?</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page. We didn’t run the plugin for it. The sums are really done on this page.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="no-grade-yet" data-frame="../../assets/demos/competitor-ad-spy/no-grade-yet.html">
+<p class="exfor">Honest answers</p>
+<h3>Too little to give a grade</h3>
+<p>The plugin has a rule: under 60% of the checks, no grade. Hand over more files and watch it.</p>
+<p class="ask"><b>What you could ask</b>Check my ad account from these files. If something is missing, tell me what, and don’t give me a number yet.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page. We didn’t run the plugin for it. The 60% and 80% lines and the 17 checks are from its page. The results and the simple sum behind the grade are Claude’s.</p>
+<div class="exbar"></div>
+</section>
+</section>
+<section class="exs container" aria-labelledby="ideasTitle">
+<h2 id="ideasTitle">More ideas to try</h2>
+<p>Copy one, change the details, and see what you get.</p>
+<ul class="uses ideas"><li><h3>Tired ads</h3><p class="idea">Which of my ads did people stop clicking on, and when did it start? Show me the week.</p></li><li><h3>A hundred dollars</h3><p class="idea">I have 100 dollars for a school concert. Where would you spend it, and what would you leave out?</p></li><li><h3>Three hooks</h3><p class="idea">Write three hooks for my dog-friendly café: a question, a promise with a date, and one that takes a fear away.</p></li><li><h3>A fair test</h3><p class="idea">Plan a test of two pictures for my candle shop. How long must it run before I believe it?</p></li><li><h3>One page for my boss</h3><p class="idea">Put this month on one page: spent, earned, one thing to stop and one thing to try.</p></li></ul>
+</section>
 <div class="doc container">
 <main class="post cardbody">
 
@@ -62,8 +101,9 @@ const sync=()=>{const d=de.dataset.theme==='dark';bs.forEach(b=>{b.setAttribute(
 bs.forEach(b=>b.addEventListener('click',()=>{const n=de.dataset.theme==='dark'?'light':'dark';de.dataset.theme=n;try{localStorage.setItem('pk-theme',n)}catch(_){}sync()}));
 new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:['data-theme']});sync()}
 </script>
+<script src="../../assets/examples.js"></script>
 <!-- pk-card-js -->
-<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/competitor-ad-spy.md","kind":"tools","title":"Competitor Ad Spy (Paid Ads, formerly Claude Ads)","sections":{"what it is":{"items":[],"todos":[],"prose":"A paid-ads plugin for Claude Code, Codex and claude.ai (skill ZIP). It audits ad accounts on 12 platforms (Google, Meta, TikTok and more) from your exports, finds wasted spend, and builds channel, budget and competitor plans (`/ads plan`). The video demo shows it breaking competitor ads into hook, offer and call to action. MIT license, ~11.7K stars (2026-12-13)."},"why it matters":{"items":[],"todos":[],"prose":"Turns \"why do their ads work?\" into a pattern you can reuse. Install: `/plugin install paid-ads --marketplace agricidaniel/claude-ads`, then `/paid-ads:ads setup`."},"watch out":{"items":[],"todos":[],"prose":"It is mainly an audit tool for your own accounts, not a spy tool. It is read-only by default; it asks before changing live ads. The creator's guide instead lists [ComposioHQ/awesome-claude-skills](https://github.com/ComposioHQ/awesome-claude-skills), which is only a directory of skills. For competitor ads, the free public source is Meta's Ad Library."},"things to try":{"items":[],"todos":[{"done":false,"text":"Pick 3 competitor ads from Meta's Ad Library and ask it for the hook / offer / CTA pattern."}],"prose":""}},"link":"https://github.com/AgriciDaniel/claude-ads","creator":"","creator_url":"","format":"","added":"2026-12-13","status":"untried","label":"Community plugin (Claude Code)","level":"","cost":"","source":[{"title":"6 Claude Skills That Feel Like They Shouldn't Be Allowed","link":"https://www.youtube.com/shorts/PejX0K9-N0Y"}],"tags":["ads","claude-code","marketing","open-source","plugins","skills"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/competitor-ad-spy/"}</script>
+<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/competitor-ad-spy.md","kind":"tools","title":"Competitor Ad Spy (Paid Ads, formerly Claude Ads)","sections":{"what it is":{"items":[],"todos":[],"prose":"A paid-ads plugin for Claude Code, Codex and claude.ai (skill ZIP). It audits ad accounts on 12 platforms (Google, Meta, TikTok and more) from your exports, finds wasted spend, and builds channel, budget and competitor plans (`/ads plan`). The video demo shows it breaking competitor ads into hook, offer and call to action. MIT license, ~11.7K stars (2026-12-13)."},"what to use it for":{"items":["**Your own ads: yes, this is its main job.** It reads the files you export and shows what to repair.","**Money for ads: yes.** It works out what a sale may cost you.","**Other people’s ads: only what is public.** Bring the ads yourself, for example from Meta’s Ad Library.","**Writing new ads: yes.** It makes ideas, texts and a plan for the picture.","**Changing live ads by itself: no.** It only reads until you allow a change.","**Seeing a rival’s budget: no.** It can’t look into an account that isn’t yours.","See the live examples: [promptkeepers.com/tools/competitor-ad-spy](https://promptkeepers.com/tools/competitor-ad-spy/)"],"todos":[],"prose":"Use it when you pay for ads and want to know what works, what is wasted, and what to try next."},"why it matters":{"items":[],"todos":[],"prose":"Turns \"why do their ads work?\" into a pattern you can reuse. Install: `/plugin install paid-ads --marketplace agricidaniel/claude-ads`, then `/paid-ads:ads setup`."},"watch out":{"items":[],"todos":[],"prose":"It is mainly an audit tool for your own accounts, not a spy tool. It is read-only by default; it asks before changing live ads. The creator's guide instead lists [ComposioHQ/awesome-claude-skills](https://github.com/ComposioHQ/awesome-claude-skills), which is only a directory of skills. For competitor ads, the free public source is Meta's Ad Library."},"things to try":{"items":[],"todos":[{"done":false,"text":"Pick 3 competitor ads from Meta's Ad Library and ask it for the hook / offer / CTA pattern."}],"prose":""}},"link":"https://github.com/AgriciDaniel/claude-ads","creator":"","creator_url":"","format":"","added":"2026-12-13","status":"untried","label":"Community plugin (Claude Code)","level":"","cost":"","source":[{"title":"6 Claude Skills That Feel Like They Shouldn't Be Allowed","link":"https://www.youtube.com/shorts/PejX0K9-N0Y"}],"tags":["ads","claude-code","marketing","open-source","plugins","skills"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/competitor-ad-spy/"}</script>
 <script src="../../assets/share.js"></script>
 <!-- /pk-card-js -->
 </body>

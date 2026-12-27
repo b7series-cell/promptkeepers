@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Four questions, then a plan</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Gochi+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:0;background:#f7d774;color:#2a2418}.q{padding:28px 26px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:start}
+.pad{background:#fffdf4;padding:22px 24px 26px;box-shadow:0 2px 0 #c9a93d,0 14px 24px -12px #6b541466;min-height:430px}.pad h2{font:400 34px/1.05 "Gochi Hand",cursive}.dots{display:flex;gap:6px;margin-bottom:14px}.dots i{height:8px;flex:1;background:#e8dcb4}.dots i.on{background:#d2502f}
+.pad button{display:block;width:100%;text-align:left;margin-top:10px;padding:12px 14px;border-color:#2a2418;color:#2a2418}.pad button:hover{background:#fbeeb9}.pad button.in{display:inline-block;width:auto;margin-right:8px}
+.back{font:400 25px/1.3 "Gochi Hand",cursive;margin:12px 0}ol.p{list-style:none;padding:0;margin-top:12px}ol.p li{margin:0;padding:10px 0;border-top:1.5px dashed #d6c587;display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px}ol.p b{font:400 26px/1 "Gochi Hand",cursive;color:#d2502f}ol.p small{color:#6b5d38;display:block}.new{animation:n .5s}@keyframes n{from{background:#fbe28c}}.sum{font-weight:700;margin-top:12px}
+@media(max-width:700px){.q{grid-template-columns:minmax(0,1fr);padding:18px 14px}.pad{min-height:0}}
+</style></head><body><main><div class="q"><div class="pad" id="a" aria-live="polite"></div><div class="pad"><h2>The plan so far</h2><ol class="p" id="p"></ol><p class="sum" id="m"></p></div></div></main>
+<script>
+const $ = (i) => document.getElementById(i);
+// question, then answers: [text, words for the playback, tasks: [what, how to check]]
+const Q = [["Who will use it?", ["Parents, on their phones, in a hurry", "parents can use on a phone in ten seconds", [["One page with one big button", "Open it at 390 pixels wide and reach the button with a thumb"]]], ["One teacher, on a laptop", "one teacher fills in at a desk", [["A table the teacher types in", "Add ten rows with only the keyboard"]]]],
+ ["What if five people all want to bring brownies?", ["That’s fine, we love brownies", "takes as many brownies as people bring", []], ["Stop after two of the same", "stops after two of the same cake", [["Count each kind and close it at two", "Add brownies three times. The third is refused, kindly"]]]],
+ ["Must everybody see the same list?", ["Yes, right away", "shows everyone the same list", [["Save the list in one shared place", "Add a cake on one phone, see it on another"], ["Two people press at the same moment", "Send both at once. Neither cake is lost"]]], ["No, we print it on Friday", "prints neatly on one sheet", [["A print view", "Forty cakes fit on one page"]]]],
+ ["What can wait until next year?", ["Paying online", "leaves money for later", [["A line that says “Please bring cash”", "It is on the page and on the print"]]], ["Nothing, we need it all", "takes money too", [["Take payments", "Pay 1 dollar with a test card, then refund it"], ["Receipts by email", "The test payment sends exactly one"], ["What happens if a payment fails", "Use the card that always fails"]]]]];
+let A = [];
+const words = () => A.map((a, i) => Q[i][1 + a][1]);
+const show = () => {
+  const i = A.length, tasks = [["An empty page that opens", "The address works"], ...A.flatMap((a, k) => Q[k][1 + a][2].map((t) => [...t, k === i - 1]))];
+  if (i === Q.length) tasks.push(["Read it all again against this plan", "Every line above is ticked"]);
+  $("a").innerHTML = `<div class="dots">${Q.map((_, k) => `<i class="${k < i ? "on" : ""}"></i>`).join("")}</div>` + (i < Q.length ? `<p class="muted" style="color:#6b5d38">${i ? "Question " + (i + 1) + " of 4" : "You asked: “Make something for the school bake sale.”"}</p><h2>${Q[i][0]}</h2>${[1, 2].map((k) => `<button type="button" data-k="${k - 1}">${Q[i][k][0]}</button>`).join("")}` : `<h2>Did I get this right?</h2><p class="back">You want a cake list that ${words().slice(0, 3).join(", ")}, and ${words()[3]}.</p><p>Nothing is built until you say yes.</p>`) + (i ? `<button type="button" class="in" id="b">Back</button><button type="button" class="in" id="r">Start again</button>` : "");
+  $("p").innerHTML = tasks.map(([t, c, n], k) => `<li class="${n ? "new" : ""}"><b>${k + 1}</b><span>${t}<small>Check: ${c}</small></span></li>`).join("");
+  $("m").textContent = i < Q.length ? "" : tasks.length + " small steps. " + (A[3] ? "Taking money added three of them. Is it worth it this year?" : "Each has its own check.");
+  $("a").querySelectorAll("[data-k]").forEach((b) => (b.onclick = () => { A.push(+b.dataset.k); show(); })); if ($("b")) { $("b").onclick = () => { A.pop(); show(); }; $("r").onclick = () => { A = []; show(); }; }
+};
+show();
+</script></body></html>

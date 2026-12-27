@@ -5257,6 +5257,19 @@
      "todos": [],
      "prose": "A paid-ads plugin for Claude Code, Codex and claude.ai (skill ZIP). It audits ad accounts on 12 platforms (Google, Meta, TikTok and more) from your exports, finds wasted spend, and builds channel, budget and competitor plans (`/ads plan`). The video demo shows it breaking competitor ads into hook, offer and call to action. MIT license, ~11.7K stars (2026-12-13)."
     },
+    "what to use it for": {
+     "items": [
+      "**Your own ads: yes, this is its main job.** It reads the files you export and shows what to repair.",
+      "**Money for ads: yes.** It works out what a sale may cost you.",
+      "**Other people’s ads: only what is public.** Bring the ads yourself, for example from Meta’s Ad Library.",
+      "**Writing new ads: yes.** It makes ideas, texts and a plan for the picture.",
+      "**Changing live ads by itself: no.** It only reads until you allow a change.",
+      "**Seeing a rival’s budget: no.** It can’t look into an account that isn’t yours.",
+      "See the live examples: [promptkeepers.com/tools/competitor-ad-spy](https://promptkeepers.com/tools/competitor-ad-spy/)"
+     ],
+     "todos": [],
+     "prose": "Use it when you pay for ads and want to know what works, what is wasted, and what to try next."
+    },
     "why it matters": {
      "items": [],
      "todos": [],
@@ -5688,6 +5701,19 @@
      "todos": [],
      "prose": "Gives Claude Code (or Cursor, Codex, any MCP client) 41 video tools built on FFmpeg: cuts, captions, audio levels, export. It runs on your computer and checks its own output (length, size, loudness). MIT, ~17K stars (2026-12-17)."
     },
+    "what to use it for": {
+     "items": [
+      "**Videos for phones: yes.** It turns a wide clip into a tall one. You say where to cut.",
+      "**Long recordings: yes, this is a good place to start.** It takes the silences out.",
+      "**Sound: yes.** It makes clips equally loud and measures them again.",
+      "**Playing with a clip: yes.** Slow, fast, backwards or in a loop.",
+      "**Following a person: no.** It cuts where you say. It doesn’t find faces or dogs.",
+      "**Making a new video from nothing: no.** It edits what you have. Use a video-making skill for that.",
+      "See the live examples: [promptkeepers.com/tools/ffmpeg-skill](https://promptkeepers.com/tools/ffmpeg-skill/)"
+     ],
+     "todos": [],
+     "prose": "Use it when you have your own video or sound and want it cut, shortened, turned or made louder, just by asking."
+    },
     "why it matters": {
      "items": [],
      "todos": [],
@@ -5801,6 +5827,19 @@
      "items": [],
      "todos": [],
      "prose": "A free skill that finds your details on people-search and data-broker sites (Whitepages, Spokeo and others) and files the opt-out and legal removal requests for you. It interviews you one question at a time, can cover up to 12 family members, keeps data in a local file, and rechecks for re-listing. Use it in Claude Code by pasting the repo link and saying \"remove my data from people-search sites\". Apache-2.0, ~323 stars (2026-12-13)."
+    },
+    "what to use it for": {
+     "items": [
+      "**Taking your data off sites: yes, this is its main job.** It finds your pages and asks each site to delete them.",
+      "**Keeping track: yes.** It writes down who answered, who is late and who listed you again.",
+      "**Your family: yes, if they agree.** Each person gets their own requests and their own email.",
+      "**Doing it all alone: no.** Some steps need you: a puzzle, an ID check or a code.",
+      "**Outside the United States: only for some of it.** The page talks about US sites and state laws.",
+      "**Legal advice: no.** It says so itself. Ask a lawyer for that.",
+      "See the live examples: [promptkeepers.com/tools/footprint-eraser](https://promptkeepers.com/tools/footprint-eraser/)"
+     ],
+     "todos": [],
+     "prose": "Use it when your address or phone number is on people-search sites and you want it gone, without paying a service each year."
     },
     "why it matters": {
      "items": [],
@@ -7141,6 +7180,19 @@
      "items": [],
      "todos": [],
      "prose": "A library of 99 film styles (watercolor, neon tubes, LiDAR survey and more), each with a demo film made fully in code. Pick a style, tell Claude your story in one sentence, and it makes the film. No video model needed. ~31K stars (2026-12-17). Gallery: https://lemomo-ai.github.io/lemo-opuscar/"
+    },
+    "what to use it for": {
+     "items": [
+      "**Videos: yes, this is its main job.** The film is drawn with code, picture by picture.",
+      "**Finding a look: yes.** Try the same story in a few styles before you choose.",
+      "**Music: yes.** The page says it also makes original music for the film.",
+      "**Explaining something: yes.** A small story in pixels can carry rules and facts.",
+      "**Something for tonight: only if you have time.** One film takes about 30 to 60 minutes and many tokens.",
+      "**Real people and places: no.** It doesn’t use a camera or a video model.",
+      "See the live examples: [promptkeepers.com/tools/lemo-opuscar](https://promptkeepers.com/tools/lemo-opuscar/)"
+     ],
+     "todos": [],
+     "prose": "Use it when you want a short film with a strong look of its own. You pick one of its film styles and tell your story in one sentence."
     },
     "why it matters": {
      "items": [],
@@ -10415,6 +10467,19 @@
      "todos": [],
      "prose": "A set of skills that makes Claude follow a senior engineer's process: brainstorm, write a plan, write tests first, then build in small steps with reviews. MIT, ~340K stars (2026-12-17), the most-starred skills project on GitHub."
     },
+    "what to use it for": {
+     "items": [
+      "**Building an app: yes, this is its main job.** It asks questions, writes a plan and builds in small steps.",
+      "**Repairing something: yes.** It looks for the cause before it changes anything.",
+      "**Sums and rules: yes.** Money, dates and limits get a test first.",
+      "**Learning to code: yes.** You see why each step is there.",
+      "**A quick one-line change: only if it matters.** It is slower and uses more tokens.",
+      "**Texts and pictures: no.** It is made for code.",
+      "See the live examples: [promptkeepers.com/tools/superpowers](https://promptkeepers.com/tools/superpowers/)"
+     ],
+     "todos": [],
+     "prose": "Use it when Claude builds something you want to keep: an app, a tool or a big change. It asks first, plans, tests and checks."
+    },
     "why it matters": {
      "items": [],
      "todos": [],
@@ -10825,6 +10890,19 @@
      ],
      "todos": [],
      "prose": "A free tool that turns a video tutorial, a playlist or a whole course into an Agent Skill that Claude can load later. It reads the captions or speech, looks at key frames and on-screen text, then writes a skill folder: a short `SKILL.md`, chapters, exercises, playbooks and a few checked screenshots, plus `sources.md` with timestamps for every claim. Long or mixed videos are split into several focused skills. It works with YouTube, Bilibili, other sites that yt-dlp supports, and local video or audio files. It has two modes: Install (from the README): `npx skills add Lum1104/video-to-skill --skill video-to-skill --global --agent claude-code --yes`, or ask Claude Code \"Install video-to-skill globally from https://github.com/Lum1104/video-to-skill and verify its private runtime.\" Start a new session after. For the MCP server: `claude mcp add video-to-skill -- video-to-skill mcp`."
+    },
+    "what to use it for": {
+     "items": [
+      "**A video or a course: yes, this is its main job.** It keeps the steps, with the minute each one came from.",
+      "**Practising: yes.** The skill can hold exercises and check you.",
+      "**Being stuck in an app: yes.** It looks for one step in several videos and shows a small card.",
+      "**Your own recordings: yes.** It takes video and sound files from your computer too.",
+      "**Making a video: no.** It reads videos. It doesn’t make them.",
+      "**Other people’s paid courses: only with permission.** Use only what you have the right to copy and share.",
+      "See the live examples: [promptkeepers.com/tools/video-to-skill](https://promptkeepers.com/tools/video-to-skill/)"
+     ],
+     "todos": [],
+     "prose": "Use it when a video teaches you something and you want to use that lesson again later, with Claude next to you."
     },
     "why it matters": {
      "items": [],

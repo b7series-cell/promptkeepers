@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Paying for the wrong people</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Playfair+Display:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:26px 24px;background:#f3efe6;color:#201c18}h2{font:800 clamp(28px,4.4vw,42px)/1.05 "Playfair Display",serif;max-width:20ch}.n{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0}.n p{margin:0;border-top:4px solid #201c18;padding-top:8px}.n b{display:block;font:800 36px/1.1 "Playfair Display",serif;font-variant-numeric:lining-nums tabular-nums}.bar button{border-color:#201c18;color:#201c18}.bar button:hover{background:#e2dac9}.bar button[aria-pressed=true]{background:#201c18;color:#fff}.bar{margin-bottom:8px}td,th{border-color:#d8cfbe;color:#201c18;padding:8px 10px 8px 0}tr.x td{color:#8b8172;text-decoration:line-through}td i{display:block;height:12px;background:#c5312a;min-width:2px}td.y i{background:#2f7d5b}tr.x td i{background:#cfc6b5}#s{font-size:18px;min-height:3em;margin-bottom:8px}
+@media(max-width:600px){main{padding:18px 14px}.n b{font-size:27px}.h{display:none}}
+</style></head><body><main><h2>A piano teacher pays for the wrong searches</h2><div class="n"><p>Spent in a month<b id="a"></b></p><p>New pupils<b id="b"></b></p><p>Cost per pupil<b id="c"></b></p></div><p style="font-weight:700;margin-bottom:8px">Don’t show the ad when a search has the word</p><div class="bar" id="w"></div><p id="s" aria-live="polite"></p><table><thead><tr><th>What people typed</th><th class="h" style="width:30%">Money</th><th class="num">Spent</th><th class="num">Pupils</th></tr></thead><tbody id="t"></tbody></table></main>
+<script>
+const $ = (i) => document.getElementById(i), T = [["piano lessons near me", 84, 4], ["free piano sheet music", 61, 0], ["piano for sale", 57, 0], ["piano teacher for kids", 52, 3], ["free trial piano lesson", 38, 3], ["piano tuning price", 34, 0], ["piano teacher jobs", 31, 0], ["learn piano as an adult", 29, 2], ["used piano for sale cheap", 26, 0], ["free piano app", 22, 0], ["piano moving company", 18, 0]], W = ["free", "free sheet", "free app", "for sale", "jobs", "tuning", "moving"], on = new Set();
+const has = (q, w) => w.split(" ").every((x) => q.split(" ").includes(x));
+const show = () => { const out = T.map((t) => [...on].some((w) => has(t[0], w))), m = T.reduce((s, t, i) => s + (out[i] ? 0 : t[1]), 0), p = T.reduce((s, t, i) => s + (out[i] ? 0 : t[2]), 0), waste = T.reduce((s, t, i) => s + (out[i] || t[2] ? 0 : t[1]), 0), lost = T.some((t, i) => out[i] && t[2]); $("a").textContent = "$" + m; $("b").textContent = p; $("c").textContent = "$" + (m / p).toFixed(0); $("w").innerHTML = W.map((w) => `<button type="button" data-w="${w}" aria-pressed="${on.has(w)}">${w}</button>`).join(""); $("t").innerHTML = T.map((t, i) => `<tr class="${out[i] ? "x" : ""}"><td>${t[0]}</td><td class="h ${t[2] ? "y" : ""}"><i style="width:${t[1] / 84 * 100}%"></i></td><td class="num">$${t[1]}</td><td class="num">${t[2]}</td></tr>`).join(""); $("s").textContent = lost ? "Careful! “free trial piano lesson” brought three pupils, and now it is gone too. Block “free sheet” and “free app” instead." : !on.size ? `$${waste} went to people who wanted something else: a job, an app, or a piano to carry home.` : waste ? `Still $${waste} for searches that brought nobody.` : "Every dollar left goes to searches that brought a pupil. A month is short, so look again next month."; };
+$("w").onclick = (e) => { const w = e.target.dataset.w; if (!w) return; on.has(w) ? on.delete(w) : on.add(w); show(); $("w").querySelector(`[data-w="${w}"]`).focus(); }; show();
+</script></body></html>

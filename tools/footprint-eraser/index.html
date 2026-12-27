@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../assets/examples.css">
 </head>
 <body class="docpage cardpage sec-tools">
 <!-- pk-topbar --><div class="topbar"><div class="container tb"><a class="brand" href="../../"><b>Prompt Keepers</b><span>Claude learning library</span></a><nav class="menu" aria-label="Site"><a href="../../" aria-current=page>Library</a><a href="../../guide/">Guide</a><a href="../../blog/">Blog</a><a href="../../notes/">Notes</a><a href="../../about/">About</a><button class="theme-btn tbtheme" type="button" aria-label="Switch to the dark theme"></button></nav></div></div><!-- /pk-topbar -->
@@ -25,18 +26,56 @@
  <p class="nmeta postmeta"><span class="tag">Community skill (any AI agent)</span> <a class="btn" href="https://github.com/k7cfo/remove-your-data" target="_blank" rel="noopener">Open</a></p>
 <!-- pk-card-actions --><div class="card-actions"><button class="card-act card-share-btn" type="button" aria-haspopup="dialog" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 14.5V3M7.8 7.2L12 3l4.2 4.2M8.5 10.5H6v10h12v-10h-2.5"/></svg><span>Share pane</span></button><button class="card-act card-star-btn" type="button" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.4l2.65 5.37 5.93.86-4.29 4.18 1.01 5.9L12 16.92l-5.3 2.79 1.01-5.9-4.29-4.18 5.93-.86z"/></svg><span>Star</span></button></div><!-- /pk-card-actions -->
 </div></header>
-<div class="cardhero container"><svg class="ch" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Footprint Eraser (Remove Your Data)"><style>.ch .o{fill:none;stroke:#1b1a19;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}.ch .f{fill:#1b1a19}
-.ch *{transform-box:fill-box}.ch .spin{transform-origin:center;animation:sp 9s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
-.ch .pulse{transform-origin:center;animation:pu 2.4s ease-in-out infinite}@keyframes pu{50%{transform:scale(1.18)}}
-.ch .bar{transform-origin:left;animation:ba 6s linear infinite}@keyframes ba{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.ch .typ1{animation:t1 5s steps(12) infinite}.ch .typ2{animation:t2 5s steps(8) infinite}.ch .caret{animation:ca 5s infinite}
-@keyframes t1{0%{width:0}30%,100%{width:120px}}@keyframes t2{0%,30%{width:0}55%,100%{width:80px}}@keyframes ca{0%,30%{transform:translateX(0)}55%,100%{transform:translateX(82px)}}
-.ch .hop{animation:ho 4s ease-in-out infinite}@keyframes ho{0%,15%{transform:translate(0,0)}33%,48%{transform:translate(58px,-40px)}66%,85%{transform:translate(116px,-80px)}100%{transform:translate(0,0)}}
-.ch .tick{stroke-dasharray:90;stroke-dashoffset:90;animation:tk 4.5s infinite}.ch .t2{animation-delay:.6s}.ch .t3{animation-delay:1.2s}@keyframes tk{15%,80%{stroke-dashoffset:0}95%,100%{stroke-dashoffset:90}}
-.ch .link{stroke-dasharray:380;animation:li 5s ease-in-out infinite}@keyframes li{0%{stroke-dashoffset:380}40%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:380}}
-.ch .n1,.ch .n2,.ch .n3{transform-origin:center;animation:pu 2.5s ease-in-out infinite}.ch .n2{animation-delay:.4s}.ch .n3{animation-delay:.8s}
-.ch .drift{animation:dr 12s ease-in-out infinite alternate}@keyframes dr{to{transform:translate(-40px,14px) rotate(-4deg)}}
-@media (prefers-reduced-motion:reduce){.ch *{animation:none!important}.ch .typ1{width:120px}.ch .typ2{width:80px}.ch .tick{stroke-dashoffset:0}}</style><rect width="1200" height="300" fill="var(--series)"/><g class="drift" opacity=".18"><rect x="760" y="30" width="300" height="200" rx="8" fill="#fff" transform="rotate(8 900 130)"/><rect x="820" y="80" width="300" height="200" rx="8" fill="#fff" transform="rotate(-6 970 180)"/></g><g transform="translate(940 50)"><g class="ic"><g class="spin"><circle cx="100" cy="100" r="42" class="o"/><path d="M100 40v-20M100 180v-20M40 100h-20M180 100h-20M58 58l-14-14M156 156l-14-14M58 142l-14 14M156 44l-14 14" class="o"/></g><circle cx="100" cy="100" r="14" class="f"/></g></g><text x="60" y="110" font-family="Cabin,system-ui,sans-serif" font-weight="700" font-size="22" letter-spacing="3" fill="#1b1a19">TOOLS</text><text x="60" y="180" font-family="Cabin Condensed,Cabin,system-ui,sans-serif" font-weight="700" font-size="56" fill="#1b1a19"></text></svg></div>
+<section class="exs container" aria-labelledby="useTitle">
+<h2 id="useTitle">What to use it for</h2>
+<p>Use it when your address or phone number is on people-search sites and you want it gone, without paying a service each year.</p>
+<ul class="uses"><li><h3>Taking your data off sites</h3><b>Yes, this is its main job</b><p>It finds your pages and asks each site to delete them.</p><a href="#stranger">What can a stranger find?</a><a href="#forget-me">A letter that asks to be forgotten</a></li><li><h3>Keeping track</h3><b>Yes</b><p>It writes down who answered, who is late and who listed you again.</p><a href="#ninety-days">Ninety days of waiting</a></li><li><h3>Your family</h3><b>Yes, if they agree</b><p>Each person gets their own requests and their own email.</p><a href="#forget-me">A letter that asks to be forgotten</a></li><li><h3>Doing it all alone</h3><b>No</b><p>Some steps need you: a puzzle, an ID check or a code.</p><a href="#give-or-keep">Give it, or keep it?</a><a href="#ninety-days">Ninety days of waiting</a></li><li><h3>Outside the United States</h3><b>Only for some of it</b><p>The page talks about US sites and state laws.</p></li><li><h3>Legal advice</h3><b>No</b><p>It says so itself. Ask a lawyer for that.</p></li></ul>
+</section>
+<section class="exs container" aria-labelledby="exsTitle">
+<h2 id="exsTitle">See what it can do</h2>
+<p>Four small scenes about being found and being forgotten. Nothing you do here is saved or sent.</p>
+<section class="ex" id="stranger" data-frame="../../assets/demos/footprint-eraser/stranger.html">
+<p class="exfor">Your privacy</p>
+<h3>What can a stranger find?</h3>
+<p>Five sites know a little each. Tick them off and see when the address really disappears.</p>
+<p class="ask"><b>What you could ask</b>Which sites show my address right now? Start with the ones that all the others copy from.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page. We didn’t run the skill for it, and the people and sites are made up.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="give-or-keep" data-frame="../../assets/demos/footprint-eraser/give-or-keep.html">
+<p class="exfor">A small game</p>
+<h3>Give it, or keep it?</h3>
+<p>A site wants something before it deletes you. Decide eight times.</p>
+<p class="ask"><b>What you could ask</b>Before you send anything, show me what the site asks for and tell me what I shouldn’t give.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page. We didn’t run the skill for it, and the people and sites are made up. The answers are general tips from Claude, not legal advice.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="ninety-days" data-frame="../../assets/demos/footprint-eraser/ninety-days.html">
+<p class="exfor">Keeping track</p>
+<h3>Ninety days of waiting</h3>
+<p>Eight sites, ninety days. Pull the slider and see who answers, who is late and who comes back.</p>
+<p class="ask"><b>What you could ask</b>Show me where we are: removed, waiting, and what needs me. Leave my address and phone number out of the list.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page. We didn’t run the skill for it, and the people and sites are made up. The 45 days are the usual limit in California’s privacy law.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="forget-me" data-frame="../../assets/demos/footprint-eraser/forget-me.html">
+<p class="exfor">A letter</p>
+<h3>A letter that asks to be forgotten</h3>
+<p>Pick who it is for and what should go. The letter writes itself, with a date.</p>
+<p class="ask"><b>What you could ask</b>Write to this site for my mother. She said yes. Ask them to delete the page, and tell me the last day they may answer.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page. We didn’t run the skill for it, and the people and sites are made up. It isn’t legal advice, and the 45 days are California’s. Other states can differ.</p>
+<div class="exbar"></div>
+</section>
+</section>
+<section class="exs container" aria-labelledby="ideasTitle">
+<h2 id="ideasTitle">More ideas to try</h2>
+<p>Copy one, change the details, and see what you get.</p>
+<ul class="uses ideas"><li><h3>One evening</h3><p class="idea">I have one hour tonight. Which three sites should I start with, and why?</p></li><li><h3>My new address</h3><p class="idea">I’m moving in March. What should I ask to be deleted before, and what after?</p></li><li><h3>A family list</h3><p class="idea">Make one simple list for the four of us: who is done, and who still has to click a link.</p></li><li><h3>What do you keep?</h3><p class="idea">Before we start, tell me which files you write on my computer, and how I delete them.</p></li><li><h3>Look again</h3><p class="idea">Three months are over. Check the sites that removed me, and tell me only what changed.</p></li></ul>
+</section>
 <div class="doc container">
 <main class="post cardbody">
 
@@ -62,8 +101,9 @@ const sync=()=>{const d=de.dataset.theme==='dark';bs.forEach(b=>{b.setAttribute(
 bs.forEach(b=>b.addEventListener('click',()=>{const n=de.dataset.theme==='dark'?'light':'dark';de.dataset.theme=n;try{localStorage.setItem('pk-theme',n)}catch(_){}sync()}));
 new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:['data-theme']});sync()}
 </script>
+<script src="../../assets/examples.js"></script>
 <!-- pk-card-js -->
-<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/footprint-eraser.md","kind":"tools","title":"Footprint Eraser (Remove Your Data)","sections":{"what it is":{"items":[],"todos":[],"prose":"A free skill that finds your details on people-search and data-broker sites (Whitepages, Spokeo and others) and files the opt-out and legal removal requests for you. It interviews you one question at a time, can cover up to 12 family members, keeps data in a local file, and rechecks for re-listing. Use it in Claude Code by pasting the repo link and saying \"remove my data from people-search sites\". Apache-2.0, ~323 stars (2026-12-13)."},"why it matters":{"items":[],"todos":[],"prose":"Paid removal services cost about $100 to $250 a year for the same opt-outs you can file yourself."},"watch out":{"items":[],"todos":[],"prose":"You give it personal details and may connect your email, so read what it stores first. Some steps still need you (CAPTCHAs, ID checks, a phone call). Brokers re-list people, so it is ongoing work. The video description and guide say this one runs in **Hermes Agent**: the guide means the UNBROKER skill in [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) (optional-skills/security/unbroker), a different tool from the repo shown on screen."},"things to try":{"items":[],"todos":[{"done":false,"text":"Ask Claude to review the skill and summarize what data it keeps and where."}],"prose":""}},"link":"https://github.com/k7cfo/remove-your-data","creator":"","creator_url":"","format":"","added":"2026-12-13","status":"untried","label":"Community skill (any AI agent)","level":"","cost":"","source":[{"title":"6 Claude Skills That Feel Like They Shouldn't Be Allowed","link":"https://www.youtube.com/shorts/PejX0K9-N0Y"}],"tags":["claude-code","open-source","privacy","skills"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/footprint-eraser/"}</script>
+<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/footprint-eraser.md","kind":"tools","title":"Footprint Eraser (Remove Your Data)","sections":{"what it is":{"items":[],"todos":[],"prose":"A free skill that finds your details on people-search and data-broker sites (Whitepages, Spokeo and others) and files the opt-out and legal removal requests for you. It interviews you one question at a time, can cover up to 12 family members, keeps data in a local file, and rechecks for re-listing. Use it in Claude Code by pasting the repo link and saying \"remove my data from people-search sites\". Apache-2.0, ~323 stars (2026-12-13)."},"what to use it for":{"items":["**Taking your data off sites: yes, this is its main job.** It finds your pages and asks each site to delete them.","**Keeping track: yes.** It writes down who answered, who is late and who listed you again.","**Your family: yes, if they agree.** Each person gets their own requests and their own email.","**Doing it all alone: no.** Some steps need you: a puzzle, an ID check or a code.","**Outside the United States: only for some of it.** The page talks about US sites and state laws.","**Legal advice: no.** It says so itself. Ask a lawyer for that.","See the live examples: [promptkeepers.com/tools/footprint-eraser](https://promptkeepers.com/tools/footprint-eraser/)"],"todos":[],"prose":"Use it when your address or phone number is on people-search sites and you want it gone, without paying a service each year."},"why it matters":{"items":[],"todos":[],"prose":"Paid removal services cost about $100 to $250 a year for the same opt-outs you can file yourself."},"watch out":{"items":[],"todos":[],"prose":"You give it personal details and may connect your email, so read what it stores first. Some steps still need you (CAPTCHAs, ID checks, a phone call). Brokers re-list people, so it is ongoing work. The video description and guide say this one runs in **Hermes Agent**: the guide means the UNBROKER skill in [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) (optional-skills/security/unbroker), a different tool from the repo shown on screen."},"things to try":{"items":[],"todos":[{"done":false,"text":"Ask Claude to review the skill and summarize what data it keeps and where."}],"prose":""}},"link":"https://github.com/k7cfo/remove-your-data","creator":"","creator_url":"","format":"","added":"2026-12-13","status":"untried","label":"Community skill (any AI agent)","level":"","cost":"","source":[{"title":"6 Claude Skills That Feel Like They Shouldn't Be Allowed","link":"https://www.youtube.com/shorts/PejX0K9-N0Y"}],"tags":["claude-code","open-source","privacy","skills"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/footprint-eraser/"}</script>
 <script src="../../assets/share.js"></script>
 <!-- /pk-card-js -->
 </body>
