@@ -5266,6 +5266,19 @@
      "todos": [],
      "prose": "An open-source GitHub project. Claude Code studies a piece of software and builds its own command-line tool to control it."
     },
+    "what to use it for": {
+     "items": [
+      "**Programs without a connector: yes, this is its main job.** Claude studies the program and builds commands for it.",
+      "**Things at home: yes, some of them.** People use it for TVs and air conditioners.",
+      "**The same steps every day: yes.** Put several commands behind one word.",
+      "**Things you can’t undo: only with a question first.** Decide what it may do alone.",
+      "**Well-known apps: better not.** For those, take Claude’s own connectors.",
+      "**Without reading first: no.** It is code by strangers that runs on your computer.",
+      "See the live examples: [promptkeepers.com/tools/cli-anything](https://promptkeepers.com/tools/cli-anything/)"
+     ],
+     "todos": [],
+     "prose": "Use it when Claude should control a program or a machine that has no connector, only buttons."
+    },
     "why it matters": {
      "items": [],
      "todos": [],
@@ -6062,6 +6075,19 @@
      "items": [],
      "todos": [],
      "prose": "Google's open-source AI agent for the terminal (Apache-2.0, ~110K stars). Install with `npm install -g @google/gemini-cli`, then type `gemini` and sign in with Google."
+    },
+    "what to use it for": {
+     "items": [
+      "**A second opinion: yes.** Where two helpers differ, look yourself.",
+      "**Work in the terminal: yes, this is its main job.** It reads files and runs commands, as Claude Code does.",
+      "**Small fun programs: yes.** A good way to learn what a terminal is.",
+      "**Private files: no.** What you hand over goes to Google.",
+      "**Without limits: no.** It counts against the limits of your Google account.",
+      "**In place of Claude: better together.** Let one build and the other check.",
+      "See the live examples: [promptkeepers.com/tools/gemini-cli](https://promptkeepers.com/tools/gemini-cli/)"
+     ],
+     "todos": [],
+     "prose": "Use it when you want a second AI in your terminal: one builds, and the other one looks at the result."
     },
     "why it matters": {
      "items": [],
@@ -8596,6 +8622,19 @@
      "items": [],
      "todos": [],
      "prose": "An AI clip maker: it finds the best moments in a long video and turns them into 9:16 Shorts with face tracking, subtitles and dubbing. MIT, ~10,600 stars. Self-host free with Docker, or use their cloud (from $12/mo)."
+    },
+    "what to use it for": {
+     "items": [
+      "**Shorts from long videos: yes, this is its main job.** It looks for the strong moments and cuts them out.",
+      "**From wide to tall: yes.** It follows the faces, so nobody is cut in half.",
+      "**Words on the picture: yes.** Many people watch without sound.",
+      "**Other languages: yes.** It can put another voice on the clip. Check if it fits.",
+      "**Videos of other people: only with a yes.** Ask before you cut up somebody’s film.",
+      "**Clips without looking: no.** It finds loud moments. You know which ones are good.",
+      "See the live examples: [promptkeepers.com/tools/openshorts](https://promptkeepers.com/tools/openshorts/)"
+     ],
+     "todos": [],
+     "prose": "Use it when you have long videos, and you want short, tall clips from them without hours of cutting."
     },
     "why it matters": {
      "items": [],

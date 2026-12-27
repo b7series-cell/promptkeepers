@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>What may leave the house?</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Carter+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:24px;background:#9ef01a;color:#132a13}h2{font:400 clamp(27px,4.6vw,42px)/1.1 "Carter One",sans-serif}.g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:14px}.g label{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;align-items:center;background:#fff;color:#132a13;padding:9px 14px;min-height:58px;cursor:pointer;border-left:10px solid #fff}.g label:hover{background:#f6ffe2}.g input{width:22px;height:22px;accent-color:#132a13}.g b{display:block;font-family:ui-monospace,Consolas,monospace;font-size:16px;overflow-wrap:anywhere}.g .r{border-color:#d00000}.g .n{border-color:#ffb703}.g .y{border-color:#2d6a4f}.bar{margin-top:14px}.bar button{border-color:#132a13;color:#132a13}.bar button:hover{background:#c5f77e}#s{font-size:19px;min-height:4.6em;margin-top:12px}
+@media(max-width:600px){main{padding:18px 14px}.g{grid-template-columns:minmax(0,1fr)}}
+</style></head><body><main><h2>What may go to the other helper?</h2><p>You want help with the opening hours on the website of a riding school. Tick only what is needed.</p><div class="g" id="g"></div><div class="bar"><button type="button" id="p">Send</button></div><p id="s" aria-live="polite">Everything you tick leaves your computer.</p></main>
+<script>
+const $ = (i) => document.getElementById(i), F = [["index.html", "the page with the hours", 1], ["style.css", "colours and sizes", 1], ["hours.txt", "the new opening hours", 1], ["passwords.txt", "well…", -1, "Passwords never go anywhere. If it happened, change them today."], ["children-2026.csv", "names, birthdays, allergies", -1, "The parents gave you these names, and nobody else."], [".env", "a hidden file with keys", -1, "The keys in this hidden file open your accounts. It is easy to forget, because you don’t see it."], ["horse-photos/", "812 pictures", 0], ["old-website.zip", "from 2014", 0]]; $("g").innerHTML = F.map((f, i) => `<label><input type="checkbox" data-i="${i}"${i === 0 || i === 6 || i === 5 ? " checked" : ""}><span><b>${f[0]}</b>${f[1]}</span></label>`).join(""); const E = [...$("g").children]; $("g").onchange = () => { E.forEach((e) => (e.className = "")); $("s").textContent = "Everything you tick leaves your computer."; }; $("p").onclick = () => { const C = E.map((e) => e.querySelector("input").checked), bad = F.filter((f, i) => C[i] && f[2] < 0), miss = F.filter((f, i) => !C[i] && f[2] === 1), more = F.filter((f, i) => C[i] && f[2] === 0); E.forEach((e, i) => (e.className = C[i] ? (F[i][2] < 0 ? "r" : F[i][2] ? "y" : "n") : F[i][2] === 1 ? "n" : "")); $("s").textContent = bad.length ? `Stop! ${bad[0][3]}` : miss.length ? `Safe, but it can’t work without ${miss.map((f) => f[0]).join(" and ")}.` : more.length ? `It works. But ${more.map((f) => f[0]).join(" and ")} only cost time, and nobody asked for them.` : "Exactly right: three small files. The horses would nod."; };
+</script></body></html>

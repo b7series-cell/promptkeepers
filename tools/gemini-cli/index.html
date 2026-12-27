@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../assets/examples.css">
 </head>
 <body class="docpage cardpage sec-tools">
 <!-- pk-topbar --><div class="topbar"><div class="container tb"><a class="brand" href="../../"><b>Prompt Keepers</b><span>Claude learning library</span></a><nav class="menu" aria-label="Site"><a href="../../" aria-current=page>Library</a><a href="../../guide/">Guide</a><a href="../../blog/">Blog</a><a href="../../notes/">Notes</a><a href="../../about/">About</a><button class="theme-btn tbtheme" type="button" aria-label="Switch to the dark theme"></button></nav></div></div><!-- /pk-topbar -->
@@ -25,18 +26,56 @@
  <p class="nmeta postmeta"> <a class="btn" href="https://github.com/google-gemini/gemini-cli" target="_blank" rel="noopener">Open</a></p>
 <!-- pk-card-actions --><div class="card-actions"><button class="card-act card-share-btn" type="button" aria-haspopup="dialog" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 14.5V3M7.8 7.2L12 3l4.2 4.2M8.5 10.5H6v10h12v-10h-2.5"/></svg><span>Share pane</span></button><button class="card-act card-star-btn" type="button" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.4l2.65 5.37 5.93.86-4.29 4.18 1.01 5.9L12 16.92l-5.3 2.79 1.01-5.9-4.29-4.18 5.93-.86z"/></svg><span>Star</span></button></div><!-- /pk-card-actions -->
 </div></header>
-<div class="cardhero container"><svg class="ch" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Gemini CLI"><style>.ch .o{fill:none;stroke:#1b1a19;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}.ch .f{fill:#1b1a19}
-.ch *{transform-box:fill-box}.ch .spin{transform-origin:center;animation:sp 9s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
-.ch .pulse{transform-origin:center;animation:pu 2.4s ease-in-out infinite}@keyframes pu{50%{transform:scale(1.18)}}
-.ch .bar{transform-origin:left;animation:ba 6s linear infinite}@keyframes ba{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.ch .typ1{animation:t1 5s steps(12) infinite}.ch .typ2{animation:t2 5s steps(8) infinite}.ch .caret{animation:ca 5s infinite}
-@keyframes t1{0%{width:0}30%,100%{width:120px}}@keyframes t2{0%,30%{width:0}55%,100%{width:80px}}@keyframes ca{0%,30%{transform:translateX(0)}55%,100%{transform:translateX(82px)}}
-.ch .hop{animation:ho 4s ease-in-out infinite}@keyframes ho{0%,15%{transform:translate(0,0)}33%,48%{transform:translate(58px,-40px)}66%,85%{transform:translate(116px,-80px)}100%{transform:translate(0,0)}}
-.ch .tick{stroke-dasharray:90;stroke-dashoffset:90;animation:tk 4.5s infinite}.ch .t2{animation-delay:.6s}.ch .t3{animation-delay:1.2s}@keyframes tk{15%,80%{stroke-dashoffset:0}95%,100%{stroke-dashoffset:90}}
-.ch .link{stroke-dasharray:380;animation:li 5s ease-in-out infinite}@keyframes li{0%{stroke-dashoffset:380}40%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:380}}
-.ch .n1,.ch .n2,.ch .n3{transform-origin:center;animation:pu 2.5s ease-in-out infinite}.ch .n2{animation-delay:.4s}.ch .n3{animation-delay:.8s}
-.ch .drift{animation:dr 12s ease-in-out infinite alternate}@keyframes dr{to{transform:translate(-40px,14px) rotate(-4deg)}}
-@media (prefers-reduced-motion:reduce){.ch *{animation:none!important}.ch .typ1{width:120px}.ch .typ2{width:80px}.ch .tick{stroke-dashoffset:0}}</style><rect width="1200" height="300" fill="var(--series)"/><g class="drift" opacity=".18"><rect x="760" y="30" width="300" height="200" rx="8" fill="#fff" transform="rotate(8 900 130)"/><rect x="820" y="80" width="300" height="200" rx="8" fill="#fff" transform="rotate(-6 970 180)"/></g><g transform="translate(940 50)"><g class="ic"><g class="spin"><circle cx="100" cy="100" r="42" class="o"/><path d="M100 40v-20M100 180v-20M40 100h-20M180 100h-20M58 58l-14-14M156 156l-14-14M58 142l-14 14M156 44l-14 14" class="o"/></g><circle cx="100" cy="100" r="14" class="f"/></g></g><text x="60" y="110" font-family="Cabin,system-ui,sans-serif" font-weight="700" font-size="22" letter-spacing="3" fill="#1b1a19">TOOLS</text><text x="60" y="180" font-family="Cabin Condensed,Cabin,system-ui,sans-serif" font-weight="700" font-size="56" fill="#1b1a19">Gemini CLI</text></svg></div>
+<section class="exs container" aria-labelledby="useTitle">
+<h2 id="useTitle">What to use it for</h2>
+<p>Use it when you want a second AI in your terminal: one builds, and the other one looks at the result.</p>
+<ul class="uses"><li><h3>A second opinion</h3><b>Yes</b><p>Where two helpers differ, look yourself.</p><a href="#count-the-tank">Two helpers count the aquarium</a></li><li><h3>Work in the terminal</h3><b>Yes, this is its main job</b><p>It reads files and runs commands, as Claude Code does.</p><a href="#captains-diary">Four short words in a row</a></li><li><h3>Small fun programs</h3><b>Yes</b><p>A good way to learn what a terminal is.</p><a href="#big-hello">Your name in big letters</a></li><li><h3>Private files</h3><b>No</b><p>What you hand over goes to Google.</p><a href="#riding-school">What may leave the house?</a></li><li><h3>Without limits</h3><b>No</b><p>It counts against the limits of your Google account.</p></li><li><h3>In place of Claude</h3><b>Better together</b><p>Let one build and the other check.</p><a href="#count-the-tank">Two helpers count the aquarium</a></li></ul>
+</section>
+<section class="exs container" aria-labelledby="exsTitle">
+<h2 id="exsTitle">See what it can do</h2>
+<p>Four small lessons for a terminal with two helpers.</p>
+<section class="ex" id="count-the-tank" data-frame="../../assets/demos/gemini-cli/count-the-tank.html">
+<p class="exfor">Checking</p>
+<h3>Two helpers count the aquarium</h3>
+<p>They agree on three rows and differ on two. Who is right?</p>
+<p class="ask"><b>What you could ask</b>Let Gemini count too. Show me only the places where you two differ, and don’t say who is better.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page. Gemini wasn’t run for it. The numbers of the two helpers are invented for the exercise.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="riding-school" data-frame="../../assets/demos/gemini-cli/riding-school.html">
+<p class="exfor">Privacy</p>
+<h3>What may leave the house?</h3>
+<p>Eight files of a riding school. Send only what the job needs.</p>
+<p class="ask"><b>What you could ask</b>Before you hand anything to another AI, list the files and wait for my yes. Leave out names, passwords and hidden files.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page. Gemini wasn’t run for it. Nothing is sent. The files don’t exist.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="captains-diary" data-frame="../../assets/demos/gemini-cli/captains-diary.html">
+<p class="exfor">Commands</p>
+<h3>Four short words in a row</h3>
+<p>A diary from 1887, and four small commands. Turn them on and put them in order.</p>
+<p class="ask"><b>What you could ask</b>What was the weather most often in this diary? Do it with short commands, and explain each one in five words.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page. Gemini wasn’t run for it. The four commands do here what they do in a real terminal, for this one diary.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="big-hello" data-frame="../../assets/demos/gemini-cli/big-hello.html">
+<p class="exfor">Fun</p>
+<h3>Your name in big letters</h3>
+<p>Type a word, and the page draws it with letters, fish or stars.</p>
+<p class="ask"><b>What you could ask</b>Write a small program that shows my name in big letters when I open the terminal. A different colour every day.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page. Gemini wasn’t run for it. It really draws your word.</p>
+<div class="exbar"></div>
+</section>
+</section>
+<section class="exs container" aria-labelledby="ideasTitle">
+<h2 id="ideasTitle">More ideas to try</h2>
+<p>Copy one, change the details, and see what you get.</p>
+<ul class="uses ideas"><li><h3>Build and check</h3><p class="idea">Gemini writes the page, and you check it. Give me a list of what you would change, worst first.</p></li><li><h3>Two endings</h3><p class="idea">Both of you write an ending for my story. Then tell me what each one does better.</p></li><li><h3>Explain this command</h3><p class="idea">Explain this command before I run it. What does it read, what does it change, can I undo it?</p></li><li><h3>A judge with rules</h3><p class="idea">Compare these two answers with my five rules. Points for each rule, and no favourites.</p></li><li><h3>Tidy the downloads</h3><p class="idea">Make a plan for my downloads folder. Show me the list first, and move nothing before I say yes.</p></li></ul>
+</section>
 <div class="doc container">
 <main class="post cardbody">
 
@@ -62,8 +101,9 @@ const sync=()=>{const d=de.dataset.theme==='dark';bs.forEach(b=>{b.setAttribute(
 bs.forEach(b=>b.addEventListener('click',()=>{const n=de.dataset.theme==='dark'?'light':'dark';de.dataset.theme=n;try{localStorage.setItem('pk-theme',n)}catch(_){}sync()}));
 new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:['data-theme']});sync()}
 </script>
+<script src="../../assets/examples.js"></script>
 <!-- pk-card-js -->
-<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/gemini-cli.md","kind":"tools","title":"Gemini CLI","sections":{"what it is":{"items":[],"todos":[],"prose":"Google's open-source AI agent for the terminal (Apache-2.0, ~110K stars). Install with `npm install -g @google/gemini-cli`, then type `gemini` and sign in with Google."},"why it matters":{"items":[],"todos":[],"prose":"Once installed, Claude Code can call Gemini from its terminal, so you can have Gemini build and Claude check without leaving your Claude setup."},"watch out":{"items":[],"todos":[],"prose":"Gemini usage counts against your Google account's limits, and the code or files you hand it go to Google. The video's \"Neon beats Opus\" claim is one creator's test."},"things to try":{"items":[],"todos":[{"done":false,"text":"Install it, sign in, and run the \"Gemini builds, Claude checks\" prompt on a small task."}],"prose":""}},"link":"https://github.com/google-gemini/gemini-cli","creator":"","creator_url":"","format":"","added":"2026-12-06","status":"untried","label":"Official Google tool","level":"","cost":"","source":[{"title":"Use Gemini 4 Neon inside Claude Code","link":"https://www.youtube.com/shorts/58-OOZBOwCM"}],"tags":["agents","claude-code","gemini"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/gemini-cli/"}</script>
+<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/gemini-cli.md","kind":"tools","title":"Gemini CLI","sections":{"what it is":{"items":[],"todos":[],"prose":"Google's open-source AI agent for the terminal (Apache-2.0, ~110K stars). Install with `npm install -g @google/gemini-cli`, then type `gemini` and sign in with Google."},"what to use it for":{"items":["**A second opinion: yes.** Where two helpers differ, look yourself.","**Work in the terminal: yes, this is its main job.** It reads files and runs commands, as Claude Code does.","**Small fun programs: yes.** A good way to learn what a terminal is.","**Private files: no.** What you hand over goes to Google.","**Without limits: no.** It counts against the limits of your Google account.","**In place of Claude: better together.** Let one build and the other check.","See the live examples: [promptkeepers.com/tools/gemini-cli](https://promptkeepers.com/tools/gemini-cli/)"],"todos":[],"prose":"Use it when you want a second AI in your terminal: one builds, and the other one looks at the result."},"why it matters":{"items":[],"todos":[],"prose":"Once installed, Claude Code can call Gemini from its terminal, so you can have Gemini build and Claude check without leaving your Claude setup."},"watch out":{"items":[],"todos":[],"prose":"Gemini usage counts against your Google account's limits, and the code or files you hand it go to Google. The video's \"Neon beats Opus\" claim is one creator's test."},"things to try":{"items":[],"todos":[{"done":false,"text":"Install it, sign in, and run the \"Gemini builds, Claude checks\" prompt on a small task."}],"prose":""}},"link":"https://github.com/google-gemini/gemini-cli","creator":"","creator_url":"","format":"","added":"2026-12-06","status":"untried","label":"Official Google tool","level":"","cost":"","source":[{"title":"Use Gemini 4 Neon inside Claude Code","link":"https://www.youtube.com/shorts/58-OOZBOwCM"}],"tags":["agents","claude-code","gemini"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/gemini-cli/"}</script>
 <script src="../../assets/share.js"></script>
 <!-- /pk-card-js -->
 </body>
