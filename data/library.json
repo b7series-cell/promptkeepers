@@ -10250,6 +10250,19 @@
      "todos": [],
      "prose": "A Claude Code skill that turns one topic into a finished Vox-style explainer: Claude writes the script, then AI models make the voiceover, keyframes, animation and music, and ffmpeg puts it together on your computer. MIT, ~460 stars (2026-12-16)."
     },
+    "what to use it for": {
+     "items": [
+      "**Videos: yes, this is its main job.** One topic becomes a film with a voice, pictures and music.",
+      "**Teaching: yes.** Good for a question that starts with “why” or “where does it come from”.",
+      "**Scripts: yes.** It writes the text first, and the voice sets the timing.",
+      "**A look for your channel: yes.** One picture sets the style for all the others.",
+      "**Free videos: no.** It costs about $3 to $8 for 60 seconds. It tells you the price first.",
+      "**Your own footage: not its job.** It makes new pictures. For film you shot yourself, use a video editor.",
+      "See the live examples: [promptkeepers.com/tools/vox-explainer](https://promptkeepers.com/tools/vox-explainer/)"
+     ],
+     "todos": [],
+     "prose": "Use it when you have one question, and want a short film that answers it."
+    },
     "why it matters": {
      "items": [],
      "todos": [],

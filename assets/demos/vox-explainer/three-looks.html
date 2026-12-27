@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>One scene, three looks</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=DM+Serif+Display&family=Gaegu:wght@700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:0}.bar{padding:16px 20px;margin:0}svg{display:block;width:100%;height:auto}svg text{font-size:66px}.st{fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}p{padding:16px 20px 22px;min-height:3em}
+.paper .bg{fill:#f7c948}.paper .st,.paper .f{stroke:#fff;stroke-width:14;paint-order:stroke;stroke-linejoin:round}.paper .hv{fill:#c26a1b}.paper .cell{fill:#e9952f;stroke-width:0}.paper .pt{fill:#e5327b}.paper .ct{fill:#5b2333}.paper .gr{fill:#1f8a5b}.paper .bd{fill:#ffb400}.paper .bk{fill:#1d1a16}.paper .wg{fill:#d9f1ff}.paper .way{stroke:#1d1a16;stroke-width:7;stroke-dasharray:3 17;fill:none}.paper text{font-family:"DM Serif Display",serif;fill:#1d1a16}.paper .dt{fill:url(#ht)}
+.blue .bg{fill:#12408c}.blue .f{fill:none;stroke:#e6f0ff;stroke-width:3.5}.blue .bk{fill:#e6f0ff;stroke:none}.blue .way{stroke:#ffde59;stroke-width:4;stroke-dasharray:16 9;fill:none}.blue text{font-family:"Share Tech Mono",monospace;fill:#e6f0ff;font-size:50px}.blue .dt{fill:url(#gr)}
+.chalk .bg{fill:#21332c}.chalk .f{fill:none;stroke:#f4f1e4;stroke-width:6;filter:url(#ro)}.chalk .pt{stroke:#ff9fc0}.chalk .gr{stroke:#9fe3a4}.chalk .hv,.chalk .bd{stroke:#ffd96b}.chalk .bk{fill:#f4f1e4;stroke:none}.chalk .way{stroke:#9fd8ff;stroke-width:6;stroke-dasharray:18 14;fill:none;filter:url(#ro)}.chalk text{font-family:Gaegu,cursive;fill:#f4f1e4;font-size:76px}.chalk .dt{fill:none}
+</style>
+</head>
+<body>
+<main><div class="bar"><span id="k" style="display:contents"></span><button type="button" id="go">Let the bee dance</button></div>
+<svg id="v" viewBox="0 0 1200 660" role="img" aria-label="A bee dances in the shape of an eight between a hive and a flower"><defs><pattern id="ht" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="7" cy="7" r="2.6" fill="#1d1a16" opacity=".2"/></pattern><pattern id="gr" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#fff" opacity=".2"/></pattern><filter id="ro" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence baseFrequency=".05" numOctaves="2"/><feDisplacementMap in="SourceGraphic" scale="7"/></filter></defs>
+<rect class="bg" width="1200" height="660"/><rect class="dt" width="1200" height="660"/><text x="70" y="106">How a bee says “over there”</text>
+<g transform="translate(200 400)"><path class="f hv" d="M-120 170Q-160 90-134 20-120-60-70-104 0-170 70-104 120-60 134 20 160 90 120 170z"/><path class="f cell" d="M-122-20H122M-140 50H140M-134 116H134" style="fill:none"/><circle class="bk" cy="82" r="32"/></g>
+<g transform="translate(1000 330)"><path class="f gr" d="M-7 60Q14 160-6 270H10Q28 160 9 60zM6 200q60-70 104-40-30 60-104 56z"/><g id="pe"></g><circle class="f ct" r="42"/></g>
+<path class="way" id="w" d="M600 400C680 250 860 300 800 400S680 550 600 400 340 250 400 400 520 550 600 400"/><g id="bee"><ellipse class="f wg" cx="-8" cy="-42" rx="22" ry="38" transform="rotate(-24 -8 -42)"/><ellipse class="f wg" cx="20" cy="-42" rx="20" ry="36" transform="rotate(16 20 -42)"/><ellipse class="f bd" rx="58" ry="36"/><path class="bk" d="M-28-31h15v62h-15zM2-36h15v72H2z"/><circle class="bk" cx="42" cy="-8" r="6"/></g></svg><p id="s" aria-live="polite"></p></main>
+<script>
+const $ = (i) => document.getElementById(i), W = $("w"), N = W.getTotalLength(); let on = 0;
+$("pe").innerHTML = [0, 1, 2, 3, 4, 5, 6].map((i) => `<ellipse class="f pt" cx="0" cy="-74" rx="33" ry="48" transform="rotate(${i * 360 / 7})"/>`).join("");
+const put = (k) => { const a = W.getPointAtLength(N * k), b = W.getPointAtLength(N * Math.min(1, k + .006)), l = b.x < a.x; $("bee").setAttribute("transform", `translate(${a.x} ${a.y}) rotate(${Math.sin(k * 260) * 9}) scale(${l ? -1 : 1} 1)`); };
+const K = [["Cut paper", "paper", "White edges, big flat colors and printed dots. Good for history and money."], ["Blueprint", "blue", "Thin lines on blue. Good for machines, houses and “how it works”."], ["Chalkboard", "chalk", "Rough lines on green. Good for school, food and friendly advice."]];
+const pick = (i) => { $("v").setAttribute("class", K[i][1]); $("s").textContent = K[i][2]; [...$("k").children].forEach((b, j) => b.setAttribute("aria-pressed", String(i === j))); };
+K.forEach(([n], i) => { const b = document.createElement("button"); b.type = "button"; b.textContent = n; b.onclick = () => pick(i); $("k").append(b); });
+$("go").onclick = () => { const me = ++on, s = performance.now(); const f = (n) => { if (me !== on) return; const k = Math.min(1, Math.max(0, n - s) / 7000); put(k); if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); };
+put(.04); pick(0);
+</script>
+</body>
+</html>

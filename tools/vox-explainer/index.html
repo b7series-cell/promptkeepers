@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../assets/examples.css">
 </head>
 <body class="docpage cardpage sec-tools">
 <!-- pk-topbar --><div class="topbar"><div class="container tb"><a class="brand" href="../../"><b>Prompt Keepers</b><span>Claude learning library</span></a><nav class="menu" aria-label="Site"><a href="../../" aria-current=page>Library</a><a href="../../guide/">Guide</a><a href="../../blog/">Blog</a><a href="../../notes/">Notes</a><a href="../../about/">About</a><button class="theme-btn tbtheme" type="button" aria-label="Switch to the dark theme"></button></nav></div></div><!-- /pk-topbar -->
@@ -25,18 +26,56 @@
  <p class="nmeta postmeta"> <a class="btn" href="https://github.com/CK42BB/vox-explainer-skill" target="_blank" rel="noopener">Open</a></p>
 <!-- pk-card-actions --><div class="card-actions"><button class="card-act card-share-btn" type="button" aria-haspopup="dialog" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 14.5V3M7.8 7.2L12 3l4.2 4.2M8.5 10.5H6v10h12v-10h-2.5"/></svg><span>Share pane</span></button><button class="card-act card-star-btn" type="button" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.4l2.65 5.37 5.93.86-4.29 4.18 1.01 5.9L12 16.92l-5.3 2.79 1.01-5.9-4.29-4.18 5.93-.86z"/></svg><span>Star</span></button></div><!-- /pk-card-actions -->
 </div></header>
-<div class="cardhero container"><svg class="ch" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Vox Explainer (topic to Vox-style explainer video)"><style>.ch .o{fill:none;stroke:#1b1a19;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}.ch .f{fill:#1b1a19}
-.ch *{transform-box:fill-box}.ch .spin{transform-origin:center;animation:sp 9s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
-.ch .pulse{transform-origin:center;animation:pu 2.4s ease-in-out infinite}@keyframes pu{50%{transform:scale(1.18)}}
-.ch .bar{transform-origin:left;animation:ba 6s linear infinite}@keyframes ba{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.ch .typ1{animation:t1 5s steps(12) infinite}.ch .typ2{animation:t2 5s steps(8) infinite}.ch .caret{animation:ca 5s infinite}
-@keyframes t1{0%{width:0}30%,100%{width:120px}}@keyframes t2{0%,30%{width:0}55%,100%{width:80px}}@keyframes ca{0%,30%{transform:translateX(0)}55%,100%{transform:translateX(82px)}}
-.ch .hop{animation:ho 4s ease-in-out infinite}@keyframes ho{0%,15%{transform:translate(0,0)}33%,48%{transform:translate(58px,-40px)}66%,85%{transform:translate(116px,-80px)}100%{transform:translate(0,0)}}
-.ch .tick{stroke-dasharray:90;stroke-dashoffset:90;animation:tk 4.5s infinite}.ch .t2{animation-delay:.6s}.ch .t3{animation-delay:1.2s}@keyframes tk{15%,80%{stroke-dashoffset:0}95%,100%{stroke-dashoffset:90}}
-.ch .link{stroke-dasharray:380;animation:li 5s ease-in-out infinite}@keyframes li{0%{stroke-dashoffset:380}40%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:380}}
-.ch .n1,.ch .n2,.ch .n3{transform-origin:center;animation:pu 2.5s ease-in-out infinite}.ch .n2{animation-delay:.4s}.ch .n3{animation-delay:.8s}
-.ch .drift{animation:dr 12s ease-in-out infinite alternate}@keyframes dr{to{transform:translate(-40px,14px) rotate(-4deg)}}
-@media (prefers-reduced-motion:reduce){.ch *{animation:none!important}.ch .typ1{width:120px}.ch .typ2{width:80px}.ch .tick{stroke-dashoffset:0}}</style><rect width="1200" height="300" fill="var(--series)"/><g class="drift" opacity=".18"><rect x="760" y="30" width="300" height="200" rx="8" fill="#fff" transform="rotate(8 900 130)"/><rect x="820" y="80" width="300" height="200" rx="8" fill="#fff" transform="rotate(-6 970 180)"/></g><g transform="translate(940 50)"><g class="ic"><g class="spin"><circle cx="100" cy="100" r="42" class="o"/><path d="M100 40v-20M100 180v-20M40 100h-20M180 100h-20M58 58l-14-14M156 156l-14-14M58 142l-14 14M156 44l-14 14" class="o"/></g><circle cx="100" cy="100" r="14" class="f"/></g></g><text x="60" y="110" font-family="Cabin,system-ui,sans-serif" font-weight="700" font-size="22" letter-spacing="3" fill="#1b1a19">TOOLS</text><text x="60" y="180" font-family="Cabin Condensed,Cabin,system-ui,sans-serif" font-weight="700" font-size="56" fill="#1b1a19"></text></svg></div>
+<section class="exs container" aria-labelledby="useTitle">
+<h2 id="useTitle">What to use it for</h2>
+<p>Use it when you have one question, and want a short film that answers it.</p>
+<ul class="uses"><li><h3>Videos</h3><b>Yes, this is its main job</b><p>One topic becomes a film with a voice, pictures and music.</p><a href="#steel-box">The box that made things cheap</a><a href="#leap-day">Where does February 29 come from?</a></li><li><h3>Teaching</h3><b>Yes</b><p>Good for a question that starts with “why” or “where does it come from”.</p><a href="#leap-day">Where does February 29 come from?</a><a href="#three-looks">One scene, three looks</a></li><li><h3>Scripts</h3><b>Yes</b><p>It writes the text first, and the voice sets the timing.</p><a href="#script-timer">Test your script first</a></li><li><h3>A look for your channel</h3><b>Yes</b><p>One picture sets the style for all the others.</p><a href="#three-looks">One scene, three looks</a></li><li><h3>Free videos</h3><b>No</b><p>It costs about $3 to $8 for 60 seconds. It tells you the price first.</p><a href="#script-timer">Test your script first</a></li><li><h3>Your own footage</h3><b>Not its job</b><p>It makes new pictures. For film you shot yourself, use a video editor.</p></li></ul>
+</section>
+<section class="exs container" aria-labelledby="exsTitle">
+<h2 id="exsTitle">See what it can do</h2>
+<p>Two short films in cut paper, a test for your script, and one scene in three looks.</p>
+<section class="ex" id="steel-box" data-frame="../../assets/demos/vox-explainer/steel-box.html">
+<p class="exfor">History</p>
+<h3>The box that made things cheap</h3>
+<p>Why loading a ship went from $5.86 a ton to 16 cents. Four pictures, 16 seconds.</p>
+<p class="ask"><b>What you could ask</b>Make a 60-second explainer about the shipping container. Start with the workers, and end with the two prices.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude drew this with code. We didn’t run the skill, which makes its pictures and voice with paid AI models, so a real result looks different. It has no sound. The date and the numbers are from <a href="https://en.wikipedia.org/wiki/Malcom_McLean">Wikipedia’s page about Malcom McLean</a>.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="leap-day" data-frame="../../assets/demos/vox-explainer/leap-day.html">
+<p class="exfor">Teaching</p>
+<h3>Where does February 29 come from?</h3>
+<p>Four small pieces of time make one free day.</p>
+<p class="ask"><b>What you could ask</b>Explain February 29 to a nine-year-old in 20 seconds. Show the lost hours as real pieces that fit together.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude drew this with code. We didn’t run the skill, which makes its pictures and voice with paid AI models, so a real result looks different. It has no sound.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="script-timer" data-frame="../../assets/demos/vox-explainer/script-timer.html">
+<p class="exfor">Before you pay</p>
+<h3>Test your script first</h3>
+<p>Paste your text. You see how long it is, how many pictures it needs, and which sentence is too long.</p>
+<p class="ask"><b>What you could ask</b>Write a 45-second script about where coffee comes from. One idea in each sentence, and none longer than nine seconds.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this test. It counts 150 words a minute and one picture for each sentence. The cost uses the skill’s own range of $3 to $8 for 60 seconds, so it is only a rough number. Your text stays on your device.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="three-looks" data-frame="../../assets/demos/vox-explainer/three-looks.html">
+<p class="exfor">Style</p>
+<h3>One scene, three looks</h3>
+<p>A bee tells the others where the flowers are. Switch the look, and let the bee dance.</p>
+<p class="ask"><b>What you could ask</b>Before you make the film, show me the first picture in three different styles. I choose one, and all the others follow it.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude drew this with code. We didn’t run the skill, which makes its pictures and voice with paid AI models, so a real result looks different.</p>
+<div class="exbar"></div>
+</section>
+</section>
+<section class="exs container" aria-labelledby="ideasTitle">
+<h2 id="ideasTitle">More ideas to try</h2>
+<p>Copy one, change the details, and see what you get.</p>
+<ul class="uses ideas"><li><h3>Our street</h3><p class="idea">Make a one-minute film about how our street got its name. Ask me for the facts, and don’t invent any.</p></li><li><h3>A number people don’t believe</h3><p class="idea">Take this number from our yearly report, and build a 30-second film around it.</p></li><li><h3>The other side</h3><p class="idea">Explain why airline seats are so small. Give the airline’s reasons as fairly as the passenger’s.</p></li><li><h3>Cheap draft first</h3><p class="idea">Show me still pictures with the text below them. Make the real film only after I say yes.</p></li><li><h3>Check the facts</h3><p class="idea">Before you record the voice, list every fact in the script with a link to where you found it.</p></li></ul>
+</section>
 <div class="doc container">
 <main class="post cardbody">
 
@@ -66,5 +105,6 @@ new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:['data-th
 <script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/vox-explainer.md","kind":"tools","title":"Vox Explainer (topic to Vox-style explainer video)","sections":{"what it is":{"items":[],"todos":[],"prose":"A Claude Code skill that turns one topic into a finished Vox-style explainer: Claude writes the script, then AI models make the voiceover, keyframes, animation and music, and ffmpeg puts it together on your computer. MIT, ~460 stars (2026-12-16)."},"why it matters":{"items":[],"todos":[],"prose":"One prompt gives a whole short explainer video, with timing driven by the voiceover so the pictures fit the speech."},"watch out":{"items":[],"todos":[],"prose":"Not free to run: it needs an Atlas Cloud API key, about $3 to $8 per 60-second film (the skill quotes a budget first). Also needs ffmpeg and Python. The video showed the repo name only; this owner is the best match by name and README."},"things to try":{"items":[],"todos":[{"done":false,"text":"Ask Claude for a cheap draft of a 30-second explainer on one library concept and check the cost quote first."}],"prose":""}},"link":"https://github.com/CK42BB/vox-explainer-skill","creator":"","creator_url":"","format":"","added":"2026-12-16","status":"untried","label":"Community skill","level":"","cost":"","source":[{"title":"4 free GitHub repos for AI videos that don't look like AI slop (Vox Explainer, Bang Motion, Claude Drawing, Huashu Art Motion)","link":"https://www.youtube.com/shorts/v1MdRiERyTQ"}],"tags":["animation","claude-code","open-source","skills","video"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/vox-explainer/"}</script>
 <script src="../../assets/share.js"></script>
 <!-- /pk-card-js -->
+<script src="../../assets/examples.js"></script>
 </body>
 </html>
