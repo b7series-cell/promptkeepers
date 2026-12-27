@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The test decides</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>#res td:not(:first-child),th:not(:first-child){width:92px}
+.ans{margin-top:18px;padding:18px 20px;border-radius:4px;min-height:132px}.ans.go{background:var(--go-soft)}.ans.stop{background:var(--stop-soft)}.ans.warn{background:var(--warn-soft)}
+.ans.go h2{color:var(--go)}.ans.stop h2{color:var(--stop)}.ans.warn h2{color:var(--warn)}
+@media(max-width:560px){#res td:not(:first-child),th:not(:first-child){width:70px}.ans{min-height:180px}}</style>
+</head>
+<body>
+<main>
+<p><b>The job:</b> A museum shop takes 10% off when you buy 3 or more postcards. Right now, 3 postcards cost the full price.</p>
+<p style="margin-top:16px"><b>Which check do you write?</b></p><div class="bar" id="chk" style="margin-top:8px"></div>
+<p><b>Which change does the agent send?</b> It says “Done!” each time.</p><div class="bar" id="chg" style="margin-top:8px"></div>
+<pre id="code"></pre>
+<div class="wrap"><table><thead><tr><th>Check</th><th>Before</th><th>After</th></tr></thead><tbody id="res"></tbody></table></div>
+<div class="ans" id="ans" aria-live="polite"><h2 id="v"></h2><p id="t"></p></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const el = (tag, text, cls) => Object.assign(document.createElement(tag), { textContent: text, className: cls || "" });
+
+// These functions and checks really run when you press a button. Prices are in cents.
+const old = (n) => (n > 3 ? n * 200 * 0.9 : n * 200);
+const CH = {
+  "Change A": [(n) => (n >= 3 ? n * 200 * 0.9 : n * 200), "if (postcards >= 3) price = price * 0.9"],
+  "Change B": [(n) => n * 200 * 0.9, "price = price * 0.9"],
+  "Change C": [old, "// Fixed the discount\nif (postcards > 3) price = price * 0.9"],
+};
+const CK = {
+  "Weak: 4 postcards": [["4 postcards cost $7.20", 4, 720]],
+  "Better: 3 postcards": [["3 postcards cost $5.40", 3, 540]],
+  "Best: 2 and 3 postcards": [["3 postcards cost $5.40", 3, 540], ["2 postcards cost $4.00", 2, 400]],
+};
+let a = "Weak: 4 postcards", b = "Change C";
+const ok = (f, [, n, want]) => Math.abs(f(n) - want) < 0.001;
+const tag = (p) => { const d = el("td", ""); d.append(el("span", p ? "pass" : "fail", "tag " + (p ? "go" : "stop"))); return d; };
+const draw = () => {
+  for (const [id, now] of [["chk", a], ["chg", b]]) document.querySelectorAll("#" + id + " button").forEach((x) => x.setAttribute("aria-pressed", String(x.textContent === now)));
+  const f = CH[b][0], t = CK[a], before = t.every((x) => ok(old, x)), after = t.every((x) => ok(f, x));
+  const good = ok(f, ["", 3, 540]) && ok(f, ["", 2, 400]);
+  $("code").textContent = CH[b][1];
+  $("res").replaceChildren(...t.map((x) => { const r = el("tr", ""); r.append(el("td", x[0]), tag(ok(old, x)), tag(ok(f, x))); return r; }));
+  const [c, v, s] = before ? ["warn", "This check proves nothing", "It passes before the change, so it doesn’t see the problem. Spool wants a check that fails first. Write a better one."]
+    : !after ? ["stop", "Not kept", "The check still fails, so the change doesn’t go into the project. The next try gets the change and the error."]
+    : good ? ["go", "Kept", "The check failed before, and it passes now. That is the proof."]
+    : ["warn", "Kept, but it is wrong", "Now one postcard is cheaper, too. The check didn’t ask about that. A tool can only be as careful as the check that you write."];
+  $("ans").className = "ans " + c; $("v").textContent = v; $("t").textContent = s;
+};
+for (const k in CK) { const x = el("button", k); x.type = "button"; x.onclick = () => { a = k; draw(); }; $("chk").append(x); }
+for (const k in CH) { const x = el("button", k); x.type = "button"; x.onclick = () => { b = k; draw(); }; $("chg").append(x); }
+draw();
+</script>
+</body>
+</html>

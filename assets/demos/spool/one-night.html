@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>One night, 35 starts</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>.sky{padding:20px;border-radius:4px;background:#17223b;color:#f3efe2}
+#clock{font:700 34px/1 "Cabin Condensed",Cabin,sans-serif;text-align:left;margin-bottom:16px;max-width:none}
+#dots{display:grid;grid-template-columns:repeat(12,1fr);gap:8px}
+#dots i{aspect-ratio:1;border-radius:4px;border:1.5px solid #46557c}
+#dots .m{background:#8bd3aa;border-color:#8bd3aa}#dots .b{background:#f2a79d;border-color:#f2a79d}#dots .t{background:#edc76e;border-color:#edc76e}#dots .n{background:#46557c}
+.tot{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+.tot b{display:block;font:700 30px/1.1 "Cabin Condensed",Cabin,sans-serif}.tot span{font-size:15px}
+.tot div{padding-top:10px;border-top:6px solid}.tot .m{border-color:#4fa97a}.tot .b{border-color:#d9776a}.tot .t{border-color:#d3a53c}.tot .n{border-color:#7f8cae}
+#say{min-height:80px}
+@media(max-width:560px){#dots{grid-template-columns:repeat(7,1fr)}.tot{grid-template-columns:1fr 1fr}#say{min-height:128px}}</style>
+</head>
+<body>
+<main>
+<div class="bar"><button type="button" id="go">Start the night</button><button type="button" id="all">Go to the morning</button></div>
+<div class="sky"><p id="clock" class="num"></p><div id="dots" role="img" aria-label="35 starts, one square for each"></div></div>
+<div class="tot" id="tot"></div>
+<p class="say" id="say" aria-live="polite"></p>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const el = (tag, text, cls) => Object.assign(document.createElement(tag), { textContent: text, className: cls || "" });
+
+// Totals from the README, "A good night's work": 35 starts, 19 merged, 6 broke another check, 2 turned down, 8 nothing.
+const O = [..."mmnmbmmntmmbmnmmbmnmmbnmmtmbmnmmnbn"], K = { m: "merged", b: "broke another check", t: "turned down by a second agent", n: "nothing worth changing" };
+let n = 0, timer = 0;
+const dots = O.map(() => { const i = el("i", ""); $("dots").append(i); return i; });
+const nums = {}; for (const k in K) { const d = el("div", "", k), b = el("b", "0"); d.append(b, el("span", K[k])); $("tot").append(d); nums[k] = b; }
+const draw = () => {
+  const m = Math.round(n / 35 * 120), h = Math.floor(m / 60);
+  $("clock").textContent = h + ":" + String(m % 60).padStart(2, "0") + " of 2:00 hours";
+  dots.forEach((d, i) => { d.className = i < n ? O[i] : ""; });
+  for (const k in K) nums[k].textContent = O.slice(0, n).filter((x) => x === k).length;
+  $("say").textContent = !n ? "Everybody is asleep. Each square is one start." : n < 35 ? "Only the green squares change the project." : "16 of 35 starts changed nothing in the project, and that is the good news. The checks and the second agent stopped the bad ones.";
+};
+const stop = () => { clearInterval(timer); timer = 0; };
+$("go").onclick = () => { stop(); n = 0; draw(); timer = setInterval(() => { n++; draw(); if (n === 35) stop(); }, 220); };
+$("all").onclick = () => { stop(); n = 35; draw(); };
+draw();
+</script>
+</body>
+</html>
