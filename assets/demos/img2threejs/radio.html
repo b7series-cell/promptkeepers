@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>A radio from one drawing</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;600;700&family=Cabin+Condensed:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(260px,1fr);gap:24px}
+#stage{height:480px;border-radius:4px;overflow:hidden;background:#f3d3b4}#stage canvas{display:block;cursor:grab;touch-action:pan-y}
+.turn{margin:12px 0 0}figure{margin:0 0 16px}figure svg{display:block;width:100%;height:190px;border-radius:4px;background:#f3d3b4}figcaption{margin-top:6px;font-size:15px;color:var(--muted)}
+#steps button,#hats button{padding:0 12px}.bar{margin-bottom:14px}#say{min-height:4.2em}
+label{display:block;font-weight:600}input{display:block;width:100%;height:44px;margin:0;accent-color:var(--ink)}h3{margin-bottom:8px}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}#stage{height:350px}figure svg{height:150px}}
+</style>
+</head>
+<body>
+<main>
+<div><div id="stage" data-model="radio"></div><div class="bar turn"><button id="tl" type="button">Turn left</button><button id="tr" type="button">Turn right</button></div></div>
+<div><figure><svg viewBox="0 0 320 190" role="img" aria-label="A flat drawing of a mint green radio"><path d="M232 52L252 4" stroke="#d9a441" stroke-width="4"/><path d="M88 60V44q0-14 14-14h116q14 0 14 14v16" fill="none" stroke="#d9a441" stroke-width="8"/><rect x="58" y="54" width="204" height="118" rx="20" fill="#6fb8a4"/><circle cx="112" cy="113" r="41" fill="#f6ead0"/><path d="M84 96h56M77 106h70M76 116h72M80 126h64M92 136h40" stroke="#2b211d" stroke-width="4"/><rect x="176" y="74" width="70" height="33" fill="#f6ead0"/><path d="M184 96h54" stroke="#2b211d" stroke-width="3" stroke-dasharray="2 4"/><path d="M216 78v26" stroke="#d8412f" stroke-width="3"/><g fill="#d9a441"><circle cx="193" cy="134" r="12"/><circle cx="230" cy="134" r="12"/></g><path d="M78 172h14v8H78zM228 172h14v8h-14z" fill="#2b211d"/></svg><figcaption>The picture we started from. Claude drew it.</figcaption></figure><div class="bar" id="steps"></div><p class="say" id="say" aria-live="polite"></p></div>
+</main>
+<script type="module" src="objects.js"></script>
+</body>
+</html>

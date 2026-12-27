@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Cross-stitch: home is where the dog is</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;600;700&family=Cabin+Condensed:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<script src="paint.js"></script>
+<style>
+main{padding:0}canvas{display:block;width:100%;height:auto;aspect-ratio:3/2}
+.go,.steps{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:16px 20px 0}.steps{padding-bottom:20px}
+.go button:first-child{background:var(--ink);color:var(--bg)}
+.steps button{border-color:var(--line);font-weight:400}.steps button[aria-pressed=true]{border-color:var(--ink);font-weight:700}
+</style>
+</head>
+<body>
+<main></main>
+<script>
+const S = 12.5, CW = 96, CH = 64; // the cloth is 96 x 64 squares
+const stitch = (c, R, x, y, color) => { const a = x * S + 1.6, b = y * S + 1.6, e = S - 3.2; for (const [p, q, r, s, dim] of [[a, b + e, a + e, b, 0], [a, b, a + e, b + e, 1]]) { c.lineCap = "round"; c.strokeStyle = "rgba(60,40,20,.28)"; c.lineWidth = 4.6; c.beginPath(); c.moveTo(p + .8, q + 1.4); c.lineTo(r + .8, s + 1.4); c.stroke(); c.strokeStyle = color; c.lineWidth = 3.9; c.beginPath(); c.moveTo(p, q); c.lineTo(r, s); c.stroke(); c.strokeStyle = `rgba(255,255,255,${dim ? .3 : .12})`; c.lineWidth = 1; c.beginPath(); c.moveTo(p + 1, q + (dim ? 0 : -1)); c.lineTo(r - 1, s + (dim ? -1 : 1)); c.stroke(); } };
+const K = { r: "#c2333a", b: "#9a5a2c", B: "#5f3216", t: "#d9a066", k: "#231a18", g: "#3f7d4e", G: "#2b5b3a", n: "#26456e", y: "#efb63c", w: "#fffaf0", s: "#7fb2d6", p: "#e58aa0", R: "#8d2430" };
+const put = (c, R, x, y, rows) => rows.forEach((l, j) => [...l].forEach((ch, i) => K[ch] && stitch(c, R, x + i, y + j, K[ch])));
+const box = (c, R, x, y, w, h, k) => { for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) stitch(c, R, x + i, y + j, K[k]); };
+const A = { H: "#.# #.# ### #.# #.#", O: "### #.# #.# #.# ###", M: "#...# ##.## #.#.# #...# #...#", E: "### #.. ##. #.. ###", I: "# # # # #", S: "### #.. ### ..# ###", W: "#...# #...# #.#.# ##.## #...#", R: "##. #.# ##. #.# #.#", T: "### .#. .#. .#. .#.", D: "##. #.# #.# #.# ##.", G: "### #.. #.# #.# ###" };
+const text = (c, R, t, y, k, mid = CW / 2) => { const g = [...t].map((l) => (A[l] || ". . . . .").split(" ")), w = g.reduce((s, l) => s + l[0].length + 1, -1); let x = Math.round(mid - w / 2); for (const l of g) { put(c, R, x, y, l.map((r) => r.replaceAll("#", k))); x += l[0].length + 1; } };
+const TREE = ["...g...", "..ggg..", "..gGg..", ".ggggg.", "..gGg..", ".ggggg.", "ggGgGgg", "...B...", "...B..."], FLOWER = [".r.", "ryr", ".r.", ".g.", "gg."];
+const DOG = [".....................bb....", "....................bbbbb..", ".b.................BBbkbbbk", ".b.................BBbbbbb.", "..bbbbbbbbbbbbbbbbbBBb.....", "..bbbbbbbbbbbbbbbbbrrr.....", "..bbbbbbbbbbbbbbbbbbyb.....", "..bbttttttttttttttbbb......", "..bB.bB.........bB.bB......", "..tt.tt.........tt.tt......"];
+painting({ label: "A cross-stitch picture with a red house, two trees, a long brown dog and the words Home is where the dog is", stages: [
+  ["Cloth", (c, R) => { c.fillStyle = "#f3ead8"; c.fillRect(0, 0, W, H); for (let y = 0; y <= CH; y++) for (let x = 0; x <= CW; x++) { c.strokeStyle = `rgba(150,125,90,${.12 + R() * .1})`; c.lineWidth = 1; c.strokeRect(x * S + .5, y * S + .5, S - 2, S - 2); c.fillStyle = "rgba(110,85,50,.5)"; c.fillRect(x * S - 1.3, y * S - 1.3, 2.6, 2.6); } }],
+  ["Border", (c, R) => { for (let x = 3; x < CW - 3; x++) for (const [y, f] of [[3, 1], [CH - 4, -1]]) { const m = (x - 3) % 6; stitch(c, R, x, y + f * [0, 1, 2, 3, 2, 1][m], K.n); if (m === 0) stitch(c, R, x, y + f * 2, K.r); } for (let y = 8; y < CH - 8; y++) for (const [x, f] of [[3, 1], [CW - 4, -1]]) { const m = (y - 8) % 6; stitch(c, R, x + f * [0, 1, 2, 3, 2, 1][m], y, K.n); if (m === 0) stitch(c, R, x + f * 2, y, K.r); } }],
+  ["House and trees", (c, R) => { const x = 14, y = 12; for (let j = 0; j < 9; j++) box(c, R, x + 9 - j, y + j, 6 + j * 2, 1, j % 2 ? "n" : "s"); box(c, R, x + 2, y + 9, 20, 13, "r"); box(c, R, x + 18, y, 3, 6, "R"); box(c, R, x + 5, y + 12, 5, 5, "w"); box(c, R, x + 7, y + 12, 1, 5, "n"); box(c, R, x + 5, y + 14, 5, 1, "n"); box(c, R, x + 14, y + 13, 5, 9, "G"); stitch(c, R, x + 17, y + 18, K.y); put(c, R, 70, 25, TREE); put(c, R, 78, 25, TREE); put(c, R, 40, 25, TREE); box(c, R, 10, 34, 76, 1, "g"); for (let i = 10; i < 86; i += 2) stitch(c, R, i, 35, K.G); put(c, R, 63, 29, FLOWER); put(c, R, 52, 29, FLOWER); put(c, R, 82, 11, ["yy.", "yyy", "yyy", ".yy"].map((l) => l)); }],
+  ["The dog", (c, R) => put(c, R, 34, 38, DOG)],
+  ["The words", (c, R) => { text(c, R, "HOME IS", 11, "R", 59); text(c, R, "WHERE", 18, "R", 59); text(c, R, "THE DOG IS", 51, "R"); }],
+] });
+</script>
+</body>
+</html>

@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../assets/examples.css">
 </head>
 <body class="docpage cardpage sec-tools">
 <!-- pk-topbar --><div class="topbar"><div class="container tb"><a class="brand" href="../../"><b>Prompt Keepers</b><span>Claude learning library</span></a><nav class="menu" aria-label="Site"><a href="../../" aria-current=page>Library</a><a href="../../guide/">Guide</a><a href="../../blog/">Blog</a><a href="../../notes/">Notes</a><a href="../../about/">About</a><button class="theme-btn tbtheme" type="button" aria-label="Switch to the dark theme"></button></nav></div></div><!-- /pk-topbar -->
@@ -25,18 +26,56 @@
  <p class="nmeta postmeta"> <a class="btn" href="https://github.com/cloveric/claude-drawing-skill" target="_blank" rel="noopener">Open</a></p>
 <!-- pk-card-actions --><div class="card-actions"><button class="card-act card-share-btn" type="button" aria-haspopup="dialog" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 14.5V3M7.8 7.2L12 3l4.2 4.2M8.5 10.5H6v10h12v-10h-2.5"/></svg><span>Share pane</span></button><button class="card-act card-star-btn" type="button" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.4l2.65 5.37 5.93.86-4.29 4.18 1.01 5.9L12 16.92l-5.3 2.79 1.01-5.9-4.29-4.18 5.93-.86z"/></svg><span>Star</span></button></div><!-- /pk-card-actions -->
 </div></header>
-<div class="cardhero container"><svg class="ch" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Claude Drawing (Claude paints with code)"><style>.ch .o{fill:none;stroke:#1b1a19;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}.ch .f{fill:#1b1a19}
-.ch *{transform-box:fill-box}.ch .spin{transform-origin:center;animation:sp 9s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
-.ch .pulse{transform-origin:center;animation:pu 2.4s ease-in-out infinite}@keyframes pu{50%{transform:scale(1.18)}}
-.ch .bar{transform-origin:left;animation:ba 6s linear infinite}@keyframes ba{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.ch .typ1{animation:t1 5s steps(12) infinite}.ch .typ2{animation:t2 5s steps(8) infinite}.ch .caret{animation:ca 5s infinite}
-@keyframes t1{0%{width:0}30%,100%{width:120px}}@keyframes t2{0%,30%{width:0}55%,100%{width:80px}}@keyframes ca{0%,30%{transform:translateX(0)}55%,100%{transform:translateX(82px)}}
-.ch .hop{animation:ho 4s ease-in-out infinite}@keyframes ho{0%,15%{transform:translate(0,0)}33%,48%{transform:translate(58px,-40px)}66%,85%{transform:translate(116px,-80px)}100%{transform:translate(0,0)}}
-.ch .tick{stroke-dasharray:90;stroke-dashoffset:90;animation:tk 4.5s infinite}.ch .t2{animation-delay:.6s}.ch .t3{animation-delay:1.2s}@keyframes tk{15%,80%{stroke-dashoffset:0}95%,100%{stroke-dashoffset:90}}
-.ch .link{stroke-dasharray:380;animation:li 5s ease-in-out infinite}@keyframes li{0%{stroke-dashoffset:380}40%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:380}}
-.ch .n1,.ch .n2,.ch .n3{transform-origin:center;animation:pu 2.5s ease-in-out infinite}.ch .n2{animation-delay:.4s}.ch .n3{animation-delay:.8s}
-.ch .drift{animation:dr 12s ease-in-out infinite alternate}@keyframes dr{to{transform:translate(-40px,14px) rotate(-4deg)}}
-@media (prefers-reduced-motion:reduce){.ch *{animation:none!important}.ch .typ1{width:120px}.ch .typ2{width:80px}.ch .tick{stroke-dashoffset:0}}</style><rect width="1200" height="300" fill="var(--series)"/><g class="drift" opacity=".18"><rect x="760" y="30" width="300" height="200" rx="8" fill="#fff" transform="rotate(8 900 130)"/><rect x="820" y="80" width="300" height="200" rx="8" fill="#fff" transform="rotate(-6 970 180)"/></g><g transform="translate(940 50)"><g class="ic"><g class="spin"><circle cx="100" cy="100" r="42" class="o"/><path d="M100 40v-20M100 180v-20M40 100h-20M180 100h-20M58 58l-14-14M156 156l-14-14M58 142l-14 14M156 44l-14 14" class="o"/></g><circle cx="100" cy="100" r="14" class="f"/></g></g><text x="60" y="110" font-family="Cabin,system-ui,sans-serif" font-weight="700" font-size="22" letter-spacing="3" fill="#1b1a19">TOOLS</text><text x="60" y="180" font-family="Cabin Condensed,Cabin,system-ui,sans-serif" font-weight="700" font-size="56" fill="#1b1a19"></text></svg></div>
+<section class="exs container" aria-labelledby="useTitle">
+<h2 id="useTitle">What to use it for</h2>
+<p>Use it when you want one picture with a clear style, and you like to see how it was made.</p>
+<ul class="uses"><li><h3>Websites and blogs</h3><b>Yes</b><p>Make a picture for the top of a post, in one style for the whole site.</p><a href="#ink-wash">Mountains in ink</a></li><li><h3>Books and gifts</h3><b>Yes</b><p>Paint a page of a children’s book, or a pattern to frame.</p><a href="#paper-fox">A fox cut from paper</a><a href="#cross-stitch">A pattern for a dog lover</a></li><li><h3>Posters and invitations</h3><b>Yes</b><p>It can paint the words too. Check the spelling before you print.</p><a href="#bauhaus-poster">A concert poster from circles and bars</a></li><li><h3>Videos</h3><b>Only as short GIFs</b><p>It saves the steps, so you can show the picture as it grows.</p><a href="#ink-wash">Mountains in ink</a></li><li><h3>Real photos and faces</h3><b>No</b><p>Everything is drawn with shapes and strokes. Use a photo tool.</p></li><li><h3>Reports</h3><b>No</b><p>It paints pictures. For charts and boxes, use a diagram tool.</p></li></ul>
+</section>
+<section class="exs container" aria-labelledby="exsTitle">
+<h2 id="exsTitle">See what it can do</h2>
+<p>Four pictures in four styles. Select “Watch it being painted” to see each one grow from empty paper.</p>
+<section class="ex" id="ink-wash" data-frame="../../assets/demos/claude-drawing/ink-wash.html">
+<p class="exfor">A picture for a blog</p>
+<h3>Mountains in ink</h3>
+<p>Ink that fades into mist, one small boat, and a red seal. Ask for another valley and you get new mountains.</p>
+<p class="ask"><b>What you could ask</b>Draw it yourself in ink wash: mountains in mist and one small fishing boat. Save every stage, so I can show it being painted.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">We didn’t run the skill. Claude painted this in the same way, stage by stage in code, but in the web browser. The skill uses Python and saves a picture or a GIF.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="paper-fox" data-frame="../../assets/demos/claude-drawing/paper-fox.html">
+<p class="exfor">Children’s books</p>
+<h3>A fox cut from paper</h3>
+<p>Every shape is a sheet of paper with its own shadow. This could be the cover of a bedtime story.</p>
+<p class="ask"><b>What you could ask</b>Paint this with code as a paper collage: a fox sits on a hill at night and looks at a big moon. Leave room for the title.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">We didn’t run the skill. Claude painted this in the same way, stage by stage in code, but in the web browser. The skill uses Python and saves a picture or a GIF.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="cross-stitch" data-frame="../../assets/demos/claude-drawing/cross-stitch.html">
+<p class="exfor">Gifts</p>
+<h3>A pattern for a dog lover</h3>
+<p>More than a thousand small crosses on cloth. The border is made first, and the dog comes near the end.</p>
+<p class="ask"><b>What you could ask</b>Make a cross-stitch picture of our red house and our long brown dog. Put a sentence below it.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">We didn’t run the skill. Claude painted this in the same way, stage by stage in code, but in the web browser. The skill uses Python and saves a picture or a GIF. It isn’t a tested sewing pattern.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="bauhaus-poster" data-frame="../../assets/demos/claude-drawing/bauhaus-poster.html">
+<p class="exfor">Events</p>
+<h3>A concert poster from circles and bars</h3>
+<p>Three colors, a few shapes, and a cello. The concert is made up.</p>
+<p class="ask"><b>What you could ask</b>Paint a Bauhaus poster for a string quartet that plays in an old laundry on 8 May. Build a cello from circles.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">We didn’t run the skill. Claude painted this in the same way, stage by stage in code, but in the web browser. The skill uses Python and saves a picture or a GIF.</p>
+<div class="exbar"></div>
+</section>
+</section>
+<section class="exs container" aria-labelledby="ideasTitle">
+<h2 id="ideasTitle">More ideas to try</h2>
+<p>Copy one, change the details, and see what you get.</p>
+<ul class="uses ideas"><li><h3>Your street in one style</h3><p class="idea">Paint my street as a ukiyo-e print: a corner shop, two bicycles and light rain.</p></li><li><h3>Twelve months</h3><p class="idea">Paint twelve small pictures for a calendar, one for each month, all in linocut with two colors.</p></li><li><h3>A map for guests</h3><p class="idea">Draw a hand-made map from the station to our house as a blueprint. Show the bridge and the bakery.</p></li><li><h3>Stickers</h3><p class="idea">Make a sheet of nine pixel art vegetables with a white edge, so I can print them as stickers.</p></li><li><h3>Same scene, four styles</h3><p class="idea">Paint one lighthouse four times: watercolour, stained glass, chalkboard and pixel art. Put them side by side.</p></li></ul>
+</section>
 <div class="doc container">
 <main class="post cardbody">
 
@@ -62,8 +101,9 @@ const sync=()=>{const d=de.dataset.theme==='dark';bs.forEach(b=>{b.setAttribute(
 bs.forEach(b=>b.addEventListener('click',()=>{const n=de.dataset.theme==='dark'?'light':'dark';de.dataset.theme=n;try{localStorage.setItem('pk-theme',n)}catch(_){}sync()}));
 new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:['data-theme']});sync()}
 </script>
+<script src="../../assets/examples.js"></script>
 <!-- pk-card-js -->
-<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/claude-drawing.md","kind":"tools","title":"Claude Drawing (Claude paints with code)","sections":{"what it is":{"items":[],"todos":[],"prose":"A Claude Code skill plus a small painting library: Claude paints a picture in code, stage by stage, in 83 styles (ink wash, watercolour, oil, ukiyo-e, stained glass, pixel art and more). It can save every stage as a \"draw-on\" GIF. MIT, ~680 stars (2026-12-16)."},"why it matters":{"items":[],"todos":[],"prose":"No image model, key or GPU: it runs on numpy and Pillow on your computer, and the same seed gives the same picture."},"watch out":{"items":[],"todos":[],"prose":"Titles in Chinese need a CJK font. It makes pictures and GIFs, not full videos."},"things to try":{"items":[],"todos":[{"done":false,"text":"Ask Claude to \"draw it yourself\" in ink-wash style for a blog post header."}],"prose":""}},"link":"https://github.com/cloveric/claude-drawing-skill","creator":"","creator_url":"","format":"","added":"2026-12-16","status":"untried","label":"Community skill","level":"","cost":"","source":[{"title":"4 free GitHub repos for AI videos that don't look like AI slop (Vox Explainer, Bang Motion, Claude Drawing, Huashu Art Motion)","link":"https://www.youtube.com/shorts/v1MdRiERyTQ"}],"tags":["animation","claude-code","design","open-source","skills","video"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/claude-drawing/"}</script>
+<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/claude-drawing.md","kind":"tools","title":"Claude Drawing (Claude paints with code)","sections":{"what it is":{"items":[],"todos":[],"prose":"A Claude Code skill plus a small painting library: Claude paints a picture in code, stage by stage, in 83 styles (ink wash, watercolour, oil, ukiyo-e, stained glass, pixel art and more). It can save every stage as a \"draw-on\" GIF. MIT, ~680 stars (2026-12-16)."},"what to use it for":{"items":["**Websites and blogs: yes.** Make a picture for the top of a post, in one style for the whole site.","**Books and gifts: yes.** Paint a page of a children’s book, or a pattern to frame.","**Posters and invitations: yes.** It can paint the words too. Check the spelling before you print.","**Videos: only as short GIFs.** It saves the steps, so you can show the picture as it grows.","**Real photos and faces: no.** Everything is drawn with shapes and strokes. Use a photo tool.","**Reports: no.** It paints pictures. For charts and boxes, use a diagram tool.","See the live examples: [promptkeepers.com/tools/claude-drawing](https://promptkeepers.com/tools/claude-drawing/)"],"todos":[],"prose":"Use it when you want one picture with a clear style, and you like to see how it was made."},"why it matters":{"items":[],"todos":[],"prose":"No image model, key or GPU: it runs on numpy and Pillow on your computer, and the same seed gives the same picture."},"watch out":{"items":[],"todos":[],"prose":"Titles in Chinese need a CJK font. It makes pictures and GIFs, not full videos."},"things to try":{"items":[],"todos":[{"done":false,"text":"Ask Claude to \"draw it yourself\" in ink-wash style for a blog post header."}],"prose":""}},"link":"https://github.com/cloveric/claude-drawing-skill","creator":"","creator_url":"","format":"","added":"2026-12-16","status":"untried","label":"Community skill","level":"","cost":"","source":[{"title":"4 free GitHub repos for AI videos that don't look like AI slop (Vox Explainer, Bang Motion, Claude Drawing, Huashu Art Motion)","link":"https://www.youtube.com/shorts/v1MdRiERyTQ"}],"tags":["animation","claude-code","design","open-source","skills","video"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/claude-drawing/"}</script>
 <script src="../../assets/share.js"></script>
 <!-- /pk-card-js -->
 </body>

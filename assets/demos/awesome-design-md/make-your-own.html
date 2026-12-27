@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Make your own design file</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;600;700&family=Fraunces:wght@400;700&family=Outfit:wght@400;700&family=Bitter:wght@400;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{display:grid;grid-template-columns:300px 1fr;gap:28px}
+fieldset{border:0;padding:0;margin:0 0 18px}legend{font-weight:700;padding:0;margin-bottom:8px}fieldset div{display:flex;flex-wrap:wrap;gap:8px}
+.sw{width:48px;padding:0;min-height:48px;border-radius:50%;border:3px solid var(--bg);outline:1.5px solid var(--line)}.sw[aria-pressed=true]{outline:3px solid var(--ink)}
+#v{background:var(--p);color:var(--k);font-family:var(--f);padding:clamp(20px,4vw,40px);border-radius:4px;min-height:330px;display:flex;flex-direction:column;align-items:flex-start;gap:var(--g)}
+#v h2{font:700 clamp(34px,4.6vw,54px)/1 var(--f);letter-spacing:-.03em}#v .c{background:var(--k);color:var(--p);padding:12px 22px;border-radius:var(--r);font-weight:700}#v ul{list-style:none;padding:0;margin:auto 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--g)/2);width:100%}#v li{margin:0;padding:calc(var(--g)*.7) 12px;background:color-mix(in srgb,var(--k) 12%,var(--p));border-radius:calc(var(--r)/2)}
+pre{margin-top:16px}#cp{margin-top:10px}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<main>
+<form id="f" onsubmit="return false"></form>
+<div><div id="v"><h2>The Sunday Bread Letter</h2><p>One recipe, one mistake, and one photo of a loaf. Every week.</p><span class="c">Send me the next one</span><ul><li>Rye</li><li>Rolls</li><li>Flat</li></ul></div>
+<pre id="md"></pre><button type="button" id="cp">Copy this DESIGN.md</button></div>
+</main>
+<script>
+const $ = (i) => document.getElementById(i);
+const Q = { color: ["Colors", [["Butter", "#ffe58a", "#3a2a00"], ["Tomato", "#e8452c", "#fff4ec"], ["Lake", "#bfe3e6", "#0c3a44"], ["Plum", "#4b1d3f", "#ffd9c7"], ["Paper", "#ffffff", "#161616"]]],
+ type: ["Letters", [["Bookish", "Fraunces"], ["Friendly", "Outfit"], ["Solid", "Bitter"], ["Typed", "DM Mono"]]], corner: ["Corners", [["Sharp", 0], ["Soft", 10], ["Round", 40]]], space: ["Space", [["Tight", 12], ["Normal", 20], ["Open", 32]]] };
+const now = { color: 0, type: 0, corner: 1, space: 1 };
+const show = () => {
+  const [cn, p, k] = Q.color[1][now.color], [tn, f] = Q.type[1][now.type], [rn, r] = Q.corner[1][now.corner], [sn, g] = Q.space[1][now.space], s = $("v").style;
+  s.setProperty("--p", p); s.setProperty("--k", k); s.setProperty("--f", `"${f}",sans-serif`); s.setProperty("--r", r + "px"); s.setProperty("--g", g + "px");
+  $("md").textContent = `# DESIGN.md\n\n## Colors\n- Background: ${p} (${cn.toLowerCase()})\n- Text and buttons: ${k}\n- No other colors. For a quiet area, mix 12% of the text color into the background.\n\n## Letters\n- ${f} for everything. Titles are bold and tight, text is regular.\n\n## Shapes\n- Corners: ${r} px on buttons, ${r / 2} px on boxes.\n- No shadows and no borders.\n\n## Space\n- ${g} px between parts. Half of that between boxes.\n\n## Don't\n- Don't center long text.\n- Don't use more than one button on a screen.`;
+  document.querySelectorAll("#f button").forEach((b) => b.setAttribute("aria-pressed", String(now[b.dataset.q] === +b.dataset.i)));
+};
+$("f").innerHTML = Object.entries(Q).map(([q, [t, a]]) => `<fieldset><legend>${t}</legend><div>${a.map((o, i) => q === "color" ? `<button type="button" class="sw" data-q="${q}" data-i="${i}" aria-label="${o[0]}" title="${o[0]}" style="background:linear-gradient(135deg,${o[1]} 50%,${o[2]} 50%)"></button>` : `<button type="button" data-q="${q}" data-i="${i}">${o[0]}</button>`).join("")}</div></fieldset>`).join("");
+$("f").onclick = (e) => { const b = e.target.closest("button"); if (b) { now[b.dataset.q] = +b.dataset.i; show(); } };
+$("cp").onclick = async () => { try { await navigator.clipboard.writeText($("md").textContent); $("cp").textContent = "Copied"; } catch (_) { getSelection().selectAllChildren($("md")); $("cp").textContent = "Selected. Now copy it"; } setTimeout(() => ($("cp").textContent = "Copy this DESIGN.md"), 2500); };
+show();
+</script>
+</body>
+</html>

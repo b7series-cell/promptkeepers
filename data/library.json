@@ -3627,6 +3627,19 @@
      "todos": [],
      "prose": "A collection of 130+ DESIGN.md files, each describing the look of a well-known brand's site (colors, type, spacing, rules). Drop one in your project and tell Claude \"build a page that looks like this\". MIT license, ~136K stars."
     },
+    "what to use it for": {
+     "items": [
+      "**Websites: yes, this is its main job.** Put one DESIGN.md in the project. Every new page follows it.",
+      "**Print and signs: yes.** The same rules work for a poster, a price tag or a menu.",
+      "**Email: yes, for colors and letters.** Many email apps ignore special fonts, so name a common second one.",
+      "**Reports and slides: yes.** Give Claude the file and ask for charts in the same colors.",
+      "**Videos: only for the look.** It sets colors and letters. It says little about movement.",
+      "**Copying a brand: no.** Use a famous site’s file to learn. Then change it, or write your own.",
+      "See the live examples: [promptkeepers.com/tools/awesome-design-md](https://promptkeepers.com/tools/awesome-design-md/)"
+     ],
+     "todos": [],
+     "prose": "Use it when Claude makes more than one page for you, and they should all look like yours."
+    },
     "why it matters": {
      "items": [],
      "todos": [],
@@ -4391,6 +4404,19 @@
      "todos": [],
      "prose": "A Claude Code skill plus a small painting library: Claude paints a picture in code, stage by stage, in 83 styles (ink wash, watercolour, oil, ukiyo-e, stained glass, pixel art and more). It can save every stage as a \"draw-on\" GIF. MIT, ~680 stars (2026-12-16)."
     },
+    "what to use it for": {
+     "items": [
+      "**Websites and blogs: yes.** Make a picture for the top of a post, in one style for the whole site.",
+      "**Books and gifts: yes.** Paint a page of a children’s book, or a pattern to frame.",
+      "**Posters and invitations: yes.** It can paint the words too. Check the spelling before you print.",
+      "**Videos: only as short GIFs.** It saves the steps, so you can show the picture as it grows.",
+      "**Real photos and faces: no.** Everything is drawn with shapes and strokes. Use a photo tool.",
+      "**Reports: no.** It paints pictures. For charts and boxes, use a diagram tool.",
+      "See the live examples: [promptkeepers.com/tools/claude-drawing](https://promptkeepers.com/tools/claude-drawing/)"
+     ],
+     "todos": [],
+     "prose": "Use it when you want one picture with a clear style, and you like to see how it was made."
+    },
     "why it matters": {
      "items": [],
      "todos": [],
@@ -4876,6 +4902,19 @@
      "items": [],
      "todos": [],
      "prose": "A skill that draws diagrams as one HTML file with an SVG inside. You open it by double-clicking. It knows 54 diagram types (architecture, flowchart, sequence, state machine, data model, quadrant and more) and avoids the stock Mermaid look. Ask in plain words, for example \"Make me an architecture diagram of my app: frontend, backend, database, Redis cache\" or \"a quadrant of Q2 projects by impact vs effort\". Claude picks the type, says its plan, then writes the file. \"Onboard diagram-design to https://yoursite.com\" pulls your site's colors and fonts so later diagrams match it. Install in Claude Code (two prompts): `/plugin marketplace add cathrynlavery/diagram-design`, then `/plugin install diagram-design@diagram-design`. Then turn on auto-update under `/plugin` > Marketplaces. Other agents: `npx skills add cathrynlavery/diagram-design`. Extra commands: export to PNG or SVG, import from Mermaid, Excalidraw or PlantUML, and a read-only `/diagram-design:doctor` if something breaks."
+    },
+    "what to use it for": {
+     "items": [
+      "**Reports and guides: yes, this is its main job.** Show a process, a plan or where things go. Save it as a picture for your document.",
+      "**Planning: yes.** Put your jobs in a quadrant, on a timeline or in a Gantt chart.",
+      "**Websites: yes.** It can take the colors and fonts from your site, so the diagram fits the page.",
+      "**Apps and code: yes.** Draw how the parts connect, or how the data is stored.",
+      "**Email: only as a picture.** Save it as a PNG first. Most email apps don’t show SVG.",
+      "**Videos: no.** The diagrams don’t move.",
+      "See the live examples: [promptkeepers.com/tools/diagram-design](https://promptkeepers.com/tools/diagram-design/)"
+     ],
+     "todos": [],
+     "prose": "Use it when a picture with a few boxes says it faster than a page of text."
     },
     "why it matters": {
      "items": [],
@@ -6073,6 +6112,19 @@
      "todos": [],
      "prose": "HeyGen's open-source AI video editor: edit your own footage, or create a video from a plain-English description and your photos, with Claude Code, Codex or the free Studio app. It writes HTML and renders MP4. Apache-2.0, ~98K stars (2026-12-09). Site: hyperframes.studio."
     },
+    "what to use it for": {
+     "items": [
+      "**Videos: yes, this is its main job.** Social clips, launch films, explainers and captions on your own footage.",
+      "**Reports: yes, as a short film.** Turn the five numbers people should remember into 15 seconds.",
+      "**Websites: yes, for a video on the page.** It saves an MP4. For the page itself, use a web design skill.",
+      "**Email: only as a link.** Most email apps don’t play video. Link a picture to it.",
+      "**Real actors and places: only with your own footage.** The free tool edits what you give it. It doesn’t film anything.",
+      "**Phone apps: no.** Use it for the advert, not for the app.",
+      "See the live examples: [promptkeepers.com/tools/hyperframes](https://promptkeepers.com/tools/hyperframes/)"
+     ],
+     "todos": [],
+     "prose": "Use it for short videos made of words, drawings, photos and numbers."
+    },
     "why it matters": {
      "items": [],
      "todos": [],
@@ -6138,6 +6190,19 @@
      "items": [],
      "todos": [],
      "prose": "An agent skill that turns a reference picture of an object into a Three.js 3D model built entirely from code (shapes and shaders, no downloaded meshes), ready to animate. Works in Claude Code, Codex and others. Apache-2.0, ~23K stars."
+    },
+    "what to use it for": {
+     "items": [
+      "**Websites: yes, this is its main job.** A 3D object that people can turn, with no 3D file to download.",
+      "**Online stores: yes, for simple products.** Show colors and extras. For exact products, use a real 3D scan.",
+      "**Teaching: yes.** Take a machine apart and give every part a name.",
+      "**Games and animation: yes.** It adds turning points, so arms, lids and wheels can move.",
+      "**Real people: no.** It makes a simple likeness, and you would need their permission.",
+      "**3D printing: no.** It is made for the screen. The sizes are guesses.",
+      "See the live examples: [promptkeepers.com/tools/img2threejs](https://promptkeepers.com/tools/img2threejs/)"
+     ],
+     "todos": [],
+     "prose": "Use it when you have a picture of one object, and you want to turn it, move it or take it apart on a web page."
     },
     "why it matters": {
      "items": [],
@@ -8312,6 +8377,19 @@
      "items": [],
      "todos": [],
      "prose": "A free Claude skill from the video-editing company Clipwing ([Clipwing/skills](https://github.com/Clipwing/skills)). Claude finds the moments in your video that need a sound (from a cue list, a HyperFrames timeline or the picture itself), picks real recordings from your sound library and places each one on its frame. Your music and voice stay. You get a new MP4, a separate SFX track as WAV, and a short report. Install: copy the `real-sfx` folder to `~/.claude/skills/real-sfx` (Windows: `%USERPROFILE%\\.claude\\skills\\real-sfx`), or download the `.skill` package and add it in the Claude app with Save skill. Then ask: \"Add sound design to this render.\""
+    },
+    "what to use it for": {
+     "items": [
+      "**Videos: yes, this is its main job.** It finds the moments that need a sound, and puts a recording on the right frame.",
+      "**App and product demos: yes.** Quiet taps, and one clear sound when something is done.",
+      "**Short films: yes.** The same picture can be scary, funny or cozy. The sound decides.",
+      "**Podcasts: only with a list of times.** There is no picture to follow, so you must say when.",
+      "**Music and voices: no.** It keeps yours and puts the sounds below them. It makes no new ones.",
+      "**Websites and reports: no.** It works on video files.",
+      "See the live examples: [promptkeepers.com/tools/real-sfx](https://promptkeepers.com/tools/real-sfx/)"
+     ],
+     "todos": [],
+     "prose": "Use it when a video looks finished, but feels empty."
     },
     "why it matters": {
      "items": [],

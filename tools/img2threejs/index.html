@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../assets/examples.css">
 </head>
 <body class="docpage cardpage sec-tools">
 <!-- pk-topbar --><div class="topbar"><div class="container tb"><a class="brand" href="../../"><b>Prompt Keepers</b><span>Claude learning library</span></a><nav class="menu" aria-label="Site"><a href="../../" aria-current=page>Library</a><a href="../../guide/">Guide</a><a href="../../blog/">Blog</a><a href="../../notes/">Notes</a><a href="../../about/">About</a><button class="theme-btn tbtheme" type="button" aria-label="Switch to the dark theme"></button></nav></div></div><!-- /pk-topbar -->
@@ -25,18 +26,56 @@
  <p class="nmeta postmeta"> <a class="btn" href="https://github.com/img2threejs/img2threejs" target="_blank" rel="noopener">Open</a></p>
 <!-- pk-card-actions --><div class="card-actions"><button class="card-act card-share-btn" type="button" aria-haspopup="dialog" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 14.5V3M7.8 7.2L12 3l4.2 4.2M8.5 10.5H6v10h12v-10h-2.5"/></svg><span>Share pane</span></button><button class="card-act card-star-btn" type="button" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.4l2.65 5.37 5.93.86-4.29 4.18 1.01 5.9L12 16.92l-5.3 2.79 1.01-5.9-4.29-4.18 5.93-.86z"/></svg><span>Star</span></button></div><!-- /pk-card-actions -->
 </div></header>
-<div class="cardhero container"><svg class="ch" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="img2threejs"><style>.ch .o{fill:none;stroke:#1b1a19;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}.ch .f{fill:#1b1a19}
-.ch *{transform-box:fill-box}.ch .spin{transform-origin:center;animation:sp 9s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
-.ch .pulse{transform-origin:center;animation:pu 2.4s ease-in-out infinite}@keyframes pu{50%{transform:scale(1.18)}}
-.ch .bar{transform-origin:left;animation:ba 6s linear infinite}@keyframes ba{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.ch .typ1{animation:t1 5s steps(12) infinite}.ch .typ2{animation:t2 5s steps(8) infinite}.ch .caret{animation:ca 5s infinite}
-@keyframes t1{0%{width:0}30%,100%{width:120px}}@keyframes t2{0%,30%{width:0}55%,100%{width:80px}}@keyframes ca{0%,30%{transform:translateX(0)}55%,100%{transform:translateX(82px)}}
-.ch .hop{animation:ho 4s ease-in-out infinite}@keyframes ho{0%,15%{transform:translate(0,0)}33%,48%{transform:translate(58px,-40px)}66%,85%{transform:translate(116px,-80px)}100%{transform:translate(0,0)}}
-.ch .tick{stroke-dasharray:90;stroke-dashoffset:90;animation:tk 4.5s infinite}.ch .t2{animation-delay:.6s}.ch .t3{animation-delay:1.2s}@keyframes tk{15%,80%{stroke-dashoffset:0}95%,100%{stroke-dashoffset:90}}
-.ch .link{stroke-dasharray:380;animation:li 5s ease-in-out infinite}@keyframes li{0%{stroke-dashoffset:380}40%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:380}}
-.ch .n1,.ch .n2,.ch .n3{transform-origin:center;animation:pu 2.5s ease-in-out infinite}.ch .n2{animation-delay:.4s}.ch .n3{animation-delay:.8s}
-.ch .drift{animation:dr 12s ease-in-out infinite alternate}@keyframes dr{to{transform:translate(-40px,14px) rotate(-4deg)}}
-@media (prefers-reduced-motion:reduce){.ch *{animation:none!important}.ch .typ1{width:120px}.ch .typ2{width:80px}.ch .tick{stroke-dashoffset:0}}</style><rect width="1200" height="300" fill="var(--series)"/><g class="drift" opacity=".18"><rect x="760" y="30" width="300" height="200" rx="8" fill="#fff" transform="rotate(8 900 130)"/><rect x="820" y="80" width="300" height="200" rx="8" fill="#fff" transform="rotate(-6 970 180)"/></g><g transform="translate(940 50)"><g class="ic"><g class="spin"><circle cx="100" cy="100" r="42" class="o"/><path d="M100 40v-20M100 180v-20M40 100h-20M180 100h-20M58 58l-14-14M156 156l-14-14M58 142l-14 14M156 44l-14 14" class="o"/></g><circle cx="100" cy="100" r="14" class="f"/></g></g><text x="60" y="110" font-family="Cabin,system-ui,sans-serif" font-weight="700" font-size="22" letter-spacing="3" fill="#1b1a19">TOOLS</text><text x="60" y="180" font-family="Cabin Condensed,Cabin,system-ui,sans-serif" font-weight="700" font-size="56" fill="#1b1a19">img2threejs</text></svg></div>
+<section class="exs container" aria-labelledby="useTitle">
+<h2 id="useTitle">What to use it for</h2>
+<p>Use it when you have a picture of one object, and you want to turn it, move it or take it apart on a web page.</p>
+<ul class="uses"><li><h3>Websites</h3><b>Yes, this is its main job</b><p>A 3D object that people can turn, with no 3D file to download.</p><a href="#radio">A radio, step by step</a><a href="#rubber-duck">A duck with four hats</a></li><li><h3>Online stores</h3><b>Yes, for simple products</b><p>Show colors and extras. For exact products, use a real 3D scan.</p><a href="#rubber-duck">A duck with four hats</a></li><li><h3>Teaching</h3><b>Yes</b><p>Take a machine apart and give every part a name.</p><a href="#film-camera">A camera you can take apart</a></li><li><h3>Games and animation</h3><b>Yes</b><p>It adds turning points, so arms, lids and wheels can move.</p><a href="#desk-lamp">A lamp with real joints</a></li><li><h3>Real people</h3><b>No</b><p>It makes a simple likeness, and you would need their permission.</p></li><li><h3>3D printing</h3><b>No</b><p>It is made for the screen. The sizes are guesses.</p></li></ul>
+</section>
+<section class="exs container" aria-labelledby="exsTitle">
+<h2 id="exsTitle">See what it can do</h2>
+<p>Four objects. Drag to turn them. Every shape is made in code, so there is no 3D file behind them.</p>
+<section class="ex" id="radio" data-frame="../../assets/demos/img2threejs/radio.html">
+<p class="exfor">How it works</p>
+<h3>A radio, step by step</h3>
+<p>Go through the six steps, from gray boxes to a radio with a light in its dial. The flat drawing is next to it.</p>
+<p class="ask"><b>What you could ask</b>/img2threejs Rebuild the radio in this image as a Three.js model. Show me each step before you go on.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this in Three.js by following the steps on the skill’s page. We didn’t run the skill itself, so its result can look different. The skill has eight steps. We show six.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="film-camera" data-frame="../../assets/demos/img2threejs/film-camera.html">
+<p class="exfor">Teaching</p>
+<h3>A camera you can take apart</h3>
+<p>Move the line to open the camera. Select a part to see where it is and what it does.</p>
+<p class="ask"><b>What you could ask</b>/img2threejs Rebuild this old film camera. Keep each part separate, so I can pull them apart and give them names.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this in Three.js by following the steps on the skill’s page. We didn’t run the skill itself, so its result can look different. One photo can’t show the inside, so Claude added the inside from general knowledge.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="desk-lamp" data-frame="../../assets/demos/img2threejs/desk-lamp.html">
+<p class="exfor">Animation</p>
+<h3>A lamp with real joints</h3>
+<p>Choose a pose, or move each joint. When the lower arm moves, everything above it moves too.</p>
+<p class="ask"><b>What you could ask</b>/img2threejs Rebuild this desk lamp. Put a turning point in each joint, and a real light in the head.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this in Three.js by following the steps on the skill’s page. We didn’t run the skill itself, so its result can look different.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="rubber-duck" data-frame="../../assets/demos/img2threejs/rubber-duck.html">
+<p class="exfor">Online stores</p>
+<h3>A duck with four hats</h3>
+<p>Choose a color and a hat, then push the duck. The picture changes at once, with no new photos.</p>
+<p class="ask"><b>What you could ask</b>/img2threejs Make this rubber duck for my shop page. Let people choose the color and the hat.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this in Three.js by following the steps on the skill’s page. We didn’t run the skill itself, so its result can look different. The shop and the price are made up.</p>
+<div class="exbar"></div>
+</section>
+</section>
+<section class="exs container" aria-labelledby="ideasTitle">
+<h2 id="ideasTitle">More ideas to try</h2>
+<p>Copy one, change the details, and see what you get.</p>
+<ul class="uses ideas"><li><h3>Your own mug</h3><p class="idea">Here is a photo of my mug. Rebuild it in 3D, and put my logo on the side that you can’t see.</p></li><li><h3>A music box</h3><p class="idea">Rebuild this music box. The lid should open when I select it, and the small figure should turn.</p></li><li><h3>A chess set</h3><p class="idea">Make a rook, a knight and a queen from these three photos, in the same style.</p></li><li><h3>Show me what you guessed</h3><p class="idea">After you finish, color every part that you couldn’t see in the photo, so I know what is a guess.</p></li><li><h3>Make it lighter</h3><p class="idea">This model is slow on my phone. Make it simpler, and show me both versions side by side.</p></li></ul>
+</section>
 <div class="doc container">
 <main class="post cardbody">
 
@@ -62,8 +101,9 @@ const sync=()=>{const d=de.dataset.theme==='dark';bs.forEach(b=>{b.setAttribute(
 bs.forEach(b=>b.addEventListener('click',()=>{const n=de.dataset.theme==='dark'?'light':'dark';de.dataset.theme=n;try{localStorage.setItem('pk-theme',n)}catch(_){}sync()}));
 new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:['data-theme']});sync()}
 </script>
+<script src="../../assets/examples.js"></script>
 <!-- pk-card-js -->
-<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/img2threejs.md","kind":"tools","title":"img2threejs","sections":{"what it is":{"items":[],"todos":[],"prose":"An agent skill that turns a reference picture of an object into a Three.js 3D model built entirely from code (shapes and shaders, no downloaded meshes), ready to animate. Works in Claude Code, Codex and others. Apache-2.0, ~23K stars."},"why it matters":{"items":[],"todos":[],"prose":"Gets 3D objects into a web page from a single image without 3D modeling tools."},"watch out":{"items":[],"todos":[],"prose":"Third-party skill with Python scripts; read what they do first. Results from one photo are approximate. Its \"likeness of a specific person\" mode raises consent issues, so avoid modeling real people."},"things to try":{"items":[],"todos":[{"done":false,"text":"Give it a photo of a simple object (a mug) and see what it builds."}],"prose":""}},"link":"https://github.com/img2threejs/img2threejs","creator":"","creator_url":"","format":"","added":"2026-12-06","status":"untried","label":"Community skill","level":"","cost":"","source":[{"title":"Added directly by Bryant (2026-12-06)","link":""},{"title":"20 Repos To 20x Your AI Motion Graphics (free GitHub repos for 3D, explainers, launch films and polish)","link":"https://www.youtube.com/watch?v=VpCU79z9E6M"}],"tags":["3d","claude-code","images","skills","video"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/img2threejs/"}</script>
+<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/img2threejs.md","kind":"tools","title":"img2threejs","sections":{"what it is":{"items":[],"todos":[],"prose":"An agent skill that turns a reference picture of an object into a Three.js 3D model built entirely from code (shapes and shaders, no downloaded meshes), ready to animate. Works in Claude Code, Codex and others. Apache-2.0, ~23K stars."},"what to use it for":{"items":["**Websites: yes, this is its main job.** A 3D object that people can turn, with no 3D file to download.","**Online stores: yes, for simple products.** Show colors and extras. For exact products, use a real 3D scan.","**Teaching: yes.** Take a machine apart and give every part a name.","**Games and animation: yes.** It adds turning points, so arms, lids and wheels can move.","**Real people: no.** It makes a simple likeness, and you would need their permission.","**3D printing: no.** It is made for the screen. The sizes are guesses.","See the live examples: [promptkeepers.com/tools/img2threejs](https://promptkeepers.com/tools/img2threejs/)"],"todos":[],"prose":"Use it when you have a picture of one object, and you want to turn it, move it or take it apart on a web page."},"why it matters":{"items":[],"todos":[],"prose":"Gets 3D objects into a web page from a single image without 3D modeling tools."},"watch out":{"items":[],"todos":[],"prose":"Third-party skill with Python scripts; read what they do first. Results from one photo are approximate. Its \"likeness of a specific person\" mode raises consent issues, so avoid modeling real people."},"things to try":{"items":[],"todos":[{"done":false,"text":"Give it a photo of a simple object (a mug) and see what it builds."}],"prose":""}},"link":"https://github.com/img2threejs/img2threejs","creator":"","creator_url":"","format":"","added":"2026-12-06","status":"untried","label":"Community skill","level":"","cost":"","source":[{"title":"Added directly by Bryant (2026-12-06)","link":""},{"title":"20 Repos To 20x Your AI Motion Graphics (free GitHub repos for 3D, explainers, launch films and polish)","link":"https://www.youtube.com/watch?v=VpCU79z9E6M"}],"tags":["3d","claude-code","images","skills","video"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/img2threejs/"}</script>
 <script src="../../assets/share.js"></script>
 <!-- /pk-card-js -->
 </body>

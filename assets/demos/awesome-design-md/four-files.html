@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>One pool page, four design files</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;600;700&family=Anton&family=Archivo:wght@400;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Baloo+2:wght@500;800&family=Nunito:wght@500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+.bar{margin:0;padding:18px 20px}
+#p{overflow:hidden;background:var(--b);color:var(--i);font-family:var(--f);transition:background .3s}
+#p>*{padding-inline:clamp(18px,5vw,56px)}
+#p header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;padding-block:18px;font-weight:700}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:center;padding-block:24px 40px}
+.hero h2{font:var(--h);letter-spacing:var(--ls);text-transform:var(--tt);color:var(--hc)}.hero p{margin:16px 0 22px;font-size:18px}
+.cta{display:inline-block;padding:13px 24px;background:var(--a);color:var(--at);border-radius:var(--r);border:var(--bd);font-weight:700;box-shadow:var(--sh)}
+.pic{height:280px;border-radius:var(--pr);border:var(--bd);background:var(--w);position:relative;overflow:hidden;box-shadow:var(--sh)}.pic svg{position:absolute;inset:0;width:100%;height:100%}
+.pic path{fill:none;stroke:var(--l);stroke-width:var(--lw)}.pic circle,.pic ellipse{fill:var(--s)}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:var(--g);padding-block:0 40px}.three div{padding:var(--cp);background:var(--c);border:var(--bd);border-radius:var(--r2);box-shadow:var(--sh)}.three h3{font:var(--h3)}.three p{margin-top:6px}
+#p[data-k="0"]{--b:#fff;--i:#0b1f4b;--hc:#0b3bd1;--f:Archivo,sans-serif;--h:400 clamp(56px,9vw,108px)/.9 Anton,Impact,sans-serif;--ls:-.01em;--tt:uppercase;--a:#ffde00;--at:#0b1f4b;--r:0;--r2:0;--pr:0;--bd:0 solid;--sh:none;--w:#0b3bd1;--l:#fff;--lw:7;--s:#fff;--g:0;--c:transparent;--cp:18px 18px 18px 0;--h3:400 26px/1.1 Anton,Impact,sans-serif}
+#p[data-k="1"]{--b:#f3f6f3;--i:#28453f;--hc:#28453f;--f:Newsreader,Georgia,serif;--h:400 clamp(40px,6vw,68px)/1.05 Newsreader,Georgia,serif;--ls:-.03em;--tt:none;--a:transparent;--at:#28453f;--r:0;--r2:0;--pr:200px 200px 0 0;--bd:1px solid #9db5ae;--sh:none;--w:#cfe0db;--l:#f3f6f3;--lw:2;--s:#e8b99a;--g:28px;--c:transparent;--cp:18px 0;--h3:500 23px/1.2 Newsreader,Georgia,serif}
+#p[data-k="1"] .three div{border-width:1px 0 0}
+#p[data-k="1"] :is(header,.cta,h3){font-weight:400}
+#p[data-k="2"]{--b:#ffe1ec;--i:#4a1d5f;--hc:#e0307a;--f:Nunito,sans-serif;--h:800 clamp(46px,7vw,82px)/.92 "Baloo 2",sans-serif;--ls:-.03em;--tt:none;--a:#ffb703;--at:#4a1d5f;--r:99px;--r2:26px;--pr:40px;--bd:0 solid;--sh:0 7px 0 #4a1d5f22;--w:#59cbe8;--l:#fff;--lw:12;--s:#ff7a59;--g:16px;--c:#fff;--cp:20px;--h3:800 25px/1.1 "Baloo 2",sans-serif}
+#p[data-k="3"]{--b:#d6d2c4;--i:#111;--hc:#111;--f:"Space Mono",monospace;--h:700 clamp(32px,4.8vw,54px)/1.1 "Space Mono",monospace;--ls:-.05em;--tt:none;--a:#e8e5da;--at:#111;--r:0;--r2:0;--pr:0;--bd:2px solid #111;--sh:4px 4px 0 #111;--w:#008c8c;--l:#d6d2c4;--lw:3;--s:#ff5a1f;--g:18px;--c:#e8e5da;--cp:14px;--h3:700 18px/1.3 "Space Mono",monospace}
+pre{margin:0;border-radius:0}
+@media(max-width:700px){.hero{grid-template-columns:1fr;gap:22px}.pic{height:210px}}
+</style>
+</head>
+<body>
+<div class="bar" id="b"></div>
+<div id="p">
+<header><span>Eastside Pool</span><span>Open 6 to 21</span></header>
+<div class="hero"><div><h2>Jump in before work</h2><p>Fifty meters, eight lanes, and a warm shower. The first hour is quiet.</p><span class="cta">Buy a day ticket</span></div>
+<div class="pic"><svg viewBox="0 0 400 280" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A swimmer in a pool"><path d="M-10 60q26-16 52 0t52 0 52 0 52 0 52 0 52 0 52 0 52 0M-10 220q26-16 52 0t52 0 52 0 52 0 52 0 52 0 52 0 52 0M-10 180q26-16 52 0t52 0"/><circle cx="236" cy="132" r="21"/><ellipse cx="172" cy="150" rx="54" ry="13"/><path d="M196 148q34-70 82-26" style="stroke:var(--s);stroke-width:13;stroke-linecap:round"/></svg></div></div>
+<div class="three"><div><h3>Day ticket</h3><p>6 dollars. Children pay 3.</p></div><div><h3>Lessons</h3><p>Small groups, from age five.</p></div><div><h3>Late swim</h3><p>Fridays until midnight, with music.</p></div></div>
+</div>
+<pre id="f" aria-label="Part of the design file"></pre>
+<script>
+const $ = (i) => document.getElementById(i);
+const F = [["Loud", "# DESIGN.md: Loud\nFeeling: a sports poster you can read from a bus.\nColors: pool blue #0B3BD1, white, one yellow #FFDE00 for the button only.\nType: Anton in capitals for titles. Archivo for everything else.\nShapes: no round corners, no borders, no shadows.\nDon't: use a second yellow thing on the same screen."],
+["Quiet", "# DESIGN.md: Quiet\nFeeling: a morning swim alone.\nColors: mist #F3F6F3, deep green #28453F, a little skin tone #E8B99A.\nType: Newsreader for everything, never bold.\nShapes: one arch. Thin lines, no boxes.\nDon't: fill a button with color."],
+["Bouncy", "# DESIGN.md: Bouncy\nFeeling: the children's pool on a Saturday.\nColors: pink #FFE1EC, water #59CBE8, orange #FFB703.\nType: Baloo 2, very heavy. Nunito for text.\nShapes: everything is round. Each card has a soft step below it.\nDon't: use thin lines or gray."],
+["Old computer", "# DESIGN.md: Old computer\nFeeling: a ticket machine from 1994 that still works.\nColors: warm gray #D6D2C4, black, teal #008C8C, orange for one thing.\nType: Space Mono only.\nShapes: 2 px black borders and a hard shadow.\nDon't: use soft shadows or fades."]];
+const pick = (i) => { $("p").dataset.k = i; $("f").textContent = F[i][1]; [...$("b").children].forEach((x, j) => x.setAttribute("aria-pressed", String(i === j))); };
+F.forEach(([n], i) => { const b = document.createElement("button"); b.type = "button"; b.textContent = n; b.onclick = () => pick(i); $("b").append(b); });
+pick(0);
+</script>
+</body>
+</html>

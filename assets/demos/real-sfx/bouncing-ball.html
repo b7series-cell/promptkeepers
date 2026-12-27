@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>A ball, on time and late</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;600;700&family=Cabin+Condensed:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<script src="sfx.js"></script>
+<style>
+main{padding:0}main>svg{display:block;width:100%;max-height:520px;background:#f4c430}
+.panel{padding:16px 20px 20px}.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}.play{background:var(--ink);color:var(--bg);min-width:150px}.play:hover{background:var(--ink);opacity:.85}
+.line{position:relative;flex:1 1 180px;height:28px;border-bottom:2px solid var(--ink)}.line u{position:absolute;bottom:0;width:3px;height:14px;margin-left:-1px;background:var(--blue)}.line i{position:absolute;bottom:-4px;width:2px;height:30px;background:var(--stop)}
+.now{min-width:130px;font-weight:700}.modes{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.modes:empty{display:none}.say2{margin-top:12px;min-height:1.5em}
+.cues{list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:0 20px}.cues li,.cues li+li{margin:0;padding:6px 0;border-top:1px solid var(--line)}.cues b{display:inline-block;width:52px;font-variant-numeric:tabular-nums;font-weight:400;color:var(--muted)}.cues .hit{background:var(--tint)}
+</style>
+</head>
+<body>
+<main>
+<svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A red ball bounces down four steps"><path d="M0 170h170v50h170v50h170v50h170v40h120v50H0z" fill="#1c2b4a"/><g id="sh" fill="#101a30"><ellipse rx="30" ry="5"/></g><g id="ball"><circle cy="-34" r="34" fill="#e2412e"/><path d="M-31-46a34 34 0 0 1 62 0" fill="none" stroke="#fff" stroke-width="7"/></g></svg>
+</main>
+<script>
+// It lands on each step at these moments. The picture is worked out from the same numbers as the sound.
+const LAND = [[.6, 90, 170], [1.35, 255, 220], [2.1, 425, 270], [2.85, 595, 320], [3.45, 690, 360], [3.85, 745, 360], [4.1, 775, 360]];
+const draw = (t) => {
+  let x, y, s = 0, g = 170;
+  if (t < LAND[0][0]) { const k = t / LAND[0][0]; x = 40 + 50 * k; y = 170 - 200 * (1 - k * k); }
+  else { let i = LAND.findIndex(([a]) => a > t); if (i < 0) i = LAND.length; const [a, u, v] = LAND[i - 1], [b, p, r] = LAND[i] || [4.6, 830, 360], k = Math.min(1, (t - a) / (b - a)), h = 135 * (b - a) ** 2 + 6; x = u + (p - u) * k; y = v + (r - v) * k * k - h * 4 * k * (1 - k); s = Math.max(0, 1 - (t - a) / .09); g = k < .5 ? v : r; }
+  set("ball", `translate(${x} ${y}) scale(${1 + s * .22} ${1 - s * .28})`); set("sh", `translate(${x} ${g + 3})`);
+};
+const L = [0, .18, 0];
+scene({ dur: 4.8, poster: .95, draw, modes: ["On time", "A little late", "No sound"], say: ["Each sound starts when the ball touches the step. You stop thinking about the sound.", "The sounds come 0.18 seconds late. It is a tiny mistake, and it feels wrong at once.", "The same picture. Now the ball weighs nothing."],
+  cues: (m) => m === 2 ? [] : LAND.map(([t], i) => [t + L[m], "Bounce " + (i + 1), SFX.thump, [1, .95, .95, .9, .6, .35, .2][i]]) });
+</script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>A bike trip on a map</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;600;700&family=Big+Shoulders+Display:wght@700;900&family=Barlow:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<script src="player.js"></script>
+<style>
+main{padding:0}
+.player{display:flex;align-items:center;gap:14px;padding:14px 20px}.player button{min-width:88px;background:var(--ink);color:var(--bg)}.player input{flex:1;min-width:0;height:44px;accent-color:var(--ink)}.player span{font-variant-numeric:tabular-nums;white-space:nowrap}
+.v{position:relative;overflow:hidden;container-type:size;margin:0 auto}.v [data-start],.v .full{position:absolute;inset:0}
+@keyframes up{from{opacity:0;transform:translateY(6cqh)}}@keyframes out{to{opacity:0}}@keyframes pop{0%{transform:scale(0)}60%{transform:scale(1.14)}100%{transform:scale(1)}}@keyframes draw{from{stroke-dashoffset:1}}
+.v{aspect-ratio:16/9;width:100%;background:#0e6e7c;color:#fff;font-family:Barlow,sans-serif}
+.big{position:absolute;margin:0;font:900 9cqw/.88 "Big Shoulders Display",sans-serif;text-transform:uppercase;left:5cqw}
+.big span{display:block;animation:up .6s both cubic-bezier(.2,.8,.2,1)}
+.map{overflow:visible;position:absolute;inset:0;width:100%;height:100%;transform-origin:62% 90%;animation:cam 11s both cubic-bezier(.45,0,.3,1)}@keyframes cam{0%{transform:scale(1.9) translate(0,-12%)}24%{transform:scale(1.9) translate(0,-14%)}48%{transform:scale(1.9) translate(0,17%)}72%,100%{transform:none}}
+.way{stroke-dasharray:1;animation:draw 8s 1s both cubic-bezier(.4,0,.5,1)}.bike{offset-path:path("M590 418C560 380 610 350 580 312S540 260 566 222 610 170 574 130 560 80 584 52");offset-rotate:0deg;animation:ride 8s 1s both cubic-bezier(.4,0,.5,1)}@keyframes ride{from{offset-distance:0}to{offset-distance:100%}}
+.pin{transform-box:fill-box;transform-origin:center;animation:pop .5s both}.lab{font:600 15px Barlow,sans-serif;fill:#0d3037;animation:up .5s both}
+.day{position:absolute;left:5cqw;bottom:7cqh;font:900 7cqw/.9 "Big Shoulders Display",sans-serif;text-transform:uppercase}.day small{display:block;color:#ffe27a;font:600 max(13px,2.2cqw)/1.3 Barlow,sans-serif;text-transform:none;margin-bottom:.4em}.day div{animation:up .5s both}
+</style>
+</head>
+<body>
+<main>
+<div class="v" data-composition-id="coast-ride" data-width="1920" data-height="1080" data-duration="16" data-poster="12.6">
+<div data-start="0" data-duration="2.4" data-track-index="0" style="background:#f2643d"><p class="big" style="top:24cqh;font-size:15cqw"><span>Four days</span><span style="animation-delay:.25s">by the sea</span></p></div>
+<div data-start="2.4" data-duration="11" data-track-index="0"><svg class="map" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice"><path d="M470 0c20 40-10 60 14 96s-40 60-20 110-34 70 0 110-10 90 20 134v130H900V-40H470z" fill="#f4e3b5"/><path d="M470 0c20 40-10 60 14 96s-40 60-20 110-34 70 0 110-10 90 20 134v130" fill="none" stroke="#7fc4c0" stroke-width="10" opacity=".6"/><path d="M690-40v80c-20 60 30 100 0 160s40 120 10 220v160H900V-40z" fill="#a9c28a"/><path d="M800 250c-90 0-120 30-170 18s-100 20-150 14" fill="none" stroke="#5fb0bd" stroke-width="7"/><g transform="translate(0 0)"><path class="way" pathLength="1" d="M590 418C560 380 610 350 580 312S540 260 566 222 610 170 574 130 560 80 584 52" fill="none" stroke="#f2643d" stroke-width="7" stroke-linecap="round"/><g><circle class="pin" cx="590" cy="418" r="9" fill="#0d3037"/><circle class="pin" style="animation-delay:3.7s" cx="580" cy="312" r="9" fill="#0d3037"/><circle class="pin" style="animation-delay:5s" cx="566" cy="222" r="9" fill="#0d3037"/><circle class="pin" style="animation-delay:6.6s" cx="574" cy="130" r="9" fill="#0d3037"/><circle class="pin" style="animation-delay:8.8s" cx="584" cy="52" r="9" fill="#0d3037"/></g><g><text class="lab" x="606" y="423">Porto Velho</text><text class="lab" style="animation-delay:3.8s" x="598" y="317">Salt Mill</text><text class="lab" style="animation-delay:5.1s" x="584" y="227">Low Ferry</text><text class="lab" style="animation-delay:6.7s" x="592" y="135">Pine Camp</text><text class="lab" style="animation-delay:8.9s" x="602" y="57">Cape Light</text></g><g class="bike"><circle r="16" fill="#fff" stroke="#f2643d" stroke-width="4"/><g fill="none" stroke="#0d3037" stroke-width="2"><circle cx="-6" cy="4" r="4.4"/><circle cx="6" cy="4" r="4.4"/><path d="M-6 4l4-8h6L0 4zM4-4l2 8M-3-6h3"/></g></g></g></svg></div>
+<div class="day" data-start="2.4" data-duration="4" data-track-index="1"><div style="position:absolute;left:5cqw;bottom:7cqh"><small>Day one, 48 km</small>The salt mill</div></div>
+<div class="day" data-start="6.4" data-duration="2" data-track-index="1"><div style="position:absolute;left:5cqw;bottom:7cqh"><small>Day two, 39 km</small>A small ferry</div></div>
+<div class="day" data-start="8.4" data-duration="2" data-track-index="1"><div style="position:absolute;left:5cqw;bottom:7cqh"><small>Day three, 44 km</small>Sleep in pines</div></div>
+<div class="day" data-start="10.4" data-duration="3" data-track-index="1"><div style="position:absolute;left:5cqw;bottom:7cqh"><small>Day four, 37 km</small>The lighthouse</div></div>
+<div data-start="13.4" data-duration="2.6" data-track-index="0" style="background:#ffe27a;color:#0d3037"><p class="big" style="top:20cqh;font-size:20cqw"><span>168 km</span></p><p class="big" style="top:62cqh;font-size:6cqw"><span style="animation-delay:.4s">Two flat tires. No regrets.</span></p></div>
+</div>
+</main>
+</body>
+</html>

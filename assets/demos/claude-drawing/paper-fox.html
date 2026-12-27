@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Paper collage: the fox who stayed up</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;600;700&family=Chelsea+Market&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<script src="paint.js"></script>
+<style>
+main{padding:0}canvas{display:block;width:100%;height:auto;aspect-ratio:3/2}
+.go,.steps{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:16px 20px 0}.steps{padding-bottom:20px}
+.go button:first-child{background:var(--ink);color:var(--bg)}
+.steps button{border-color:var(--line);font-weight:400}.steps button[aria-pressed=true]{border-color:var(--ink);font-weight:700}
+</style>
+</head>
+<body>
+<main></main>
+<script>
+const sheet = (c, color, draw, up = 14) => { c.save(); c.shadowColor = "rgba(8,14,34,.5)"; c.shadowBlur = up * 1.6; c.shadowOffsetY = up * .5; c.shadowOffsetX = up * .25; c.fillStyle = color; c.beginPath(); draw(); c.fill(); c.restore(); };
+const hill = (c, R, y, a, color) => { const h = hills(R, 3); sheet(c, color, () => { c.moveTo(-40, H + 40); for (let x = -40; x <= W + 40; x += 12) c.lineTo(x, y + h(x) * a + (R() - .5) * 3); c.lineTo(W + 40, H + 40); }, 22); };
+const fir = (c, x, y, s, color) => { for (let k = 0; k < 4; k++) sheet(c, color, () => { const w = s * (.36 - k * .07), t = y - s * (.12 + k * .2); c.moveTo(x - w, t); c.lineTo(x + w * .96, t - 3); c.lineTo(x + 3, t - s * .34); }, 7); };
+painting({ label: "A cut paper picture: an orange fox sits on a hill and looks up at a big moon", font: ['74px "Chelsea Market"', "The fox"], stages: [
+  ["Night", (c, R) => { c.fillStyle = "#1d2b5b"; c.fillRect(0, 0, W, H); [[560, "#263a74"], [440, "#33508f"], [330, "#4b74ad"]].forEach(([r, k]) => sheet(c, k, () => { for (let a = 0; a <= 6.3; a += .12) c.lineTo(800 + Math.cos(a) * (r + (R() - .5) * 10), 260 + Math.sin(a) * (r + (R() - .5) * 10)); }, 20)); }],
+  ["Moon and stars", (c, R) => { sheet(c, "#fff1c4", () => c.arc(800, 260, 168, 0, 7), 26); [[740, 210, 30], [850, 310, 42], [872, 190, 18]].forEach(([x, y, r]) => { c.fillStyle = "#f3dc9b"; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); }); for (let i = 0; i < 17; i++) { const x = 40 + R() * 1120, y = 30 + R() * 300, r = 6 + R() * 10; if (Math.hypot(x - 800, y - 260) < 210 || (x < 560 && y < 230)) continue; sheet(c, "#ffe08a", () => { for (let k = 0; k < 10; k++) { const a = k * .628 - 1.57, q = k % 2 ? r * .45 : r; c.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q); } }, 5); } }],
+  ["Hills and trees", (c, R) => { hill(c, R, 520, 60, "#2f6d73"); [80, 170, 250, 1010, 1100, 1170].forEach((x, i) => fir(c, x, 580 + (i % 3) * 14, 190 + R() * 90, "#24565f")); hill(c, R, 610, 40, "#1f4a50"); [20, 330, 940, 1060].forEach((x, i) => fir(c, x, 690 + (i % 2) * 20, 230 + R() * 70, "#183b43")); }],
+  ["The fox", (c) => {
+    c.translate(620, 676); const o = "#ee6b2c", d = "#c94e1a", w = "#fff3e2";
+    sheet(c, d, () => { c.moveTo(-20, 10); c.bezierCurveTo(-190, 40, -230, -80, -150, -150); c.bezierCurveTo(-165, -80, -110, -50, -10, -40); });
+    sheet(c, w, () => { c.moveTo(-150, -150); c.bezierCurveTo(-196, -112, -200, -84, -192, -58); c.lineTo(-164, -76); c.lineTo(-152, -56); c.bezierCurveTo(-160, -86, -160, -110, -150, -150); }, 5);
+    sheet(c, o, () => { c.moveTo(-64, 16); c.bezierCurveTo(-90, -110, -20, -190, 36, -210); c.bezierCurveTo(90, -130, 84, -60, 78, 16); });
+    sheet(c, w, () => { c.moveTo(30, -168); c.bezierCurveTo(78, -120, 70, -60, 60, -30); c.bezierCurveTo(30, -70, 16, -110, 30, -168); }, 5);
+    sheet(c, d, () => { c.moveTo(-50, 16); c.bezierCurveTo(-60, -60, 10, -70, 22, 16); }, 6);
+    c.translate(40, -214); c.rotate(-.32);
+    sheet(c, d, () => { c.moveTo(-56, -30); c.lineTo(-52, -118); c.lineTo(-2, -56); }, 6); sheet(c, d, () => { c.moveTo(12, -56); c.lineTo(56, -112); c.lineTo(62, -26); }, 6);
+    sheet(c, o, () => { c.moveTo(-70, -40); c.quadraticCurveTo(2, -88, 74, -34); c.lineTo(132, 26); c.quadraticCurveTo(60, 62, 4, 50); c.quadraticCurveTo(-58, 30, -70, -40); }, 12);
+    sheet(c, w, () => { c.moveTo(132, 26); c.quadraticCurveTo(60, 62, 4, 50); c.quadraticCurveTo(40, 6, 84, 16); }, 4);
+    c.fillStyle = "#1a1a2e"; c.beginPath(); c.arc(130, 24, 11, 0, 7); c.fill(); c.strokeStyle = "#1a1a2e"; c.lineWidth = 7; c.lineCap = "round"; c.beginPath(); c.arc(36, -12, 14, 3.5, 6); c.stroke(); }],
+  ["Grass and title", (c, R) => { hill(c, R, 716, 16, "#12313a"); for (let i = 0; i < 60; i++) { const x = R() * W, h = 30 + R() * 46; sheet(c, R() < .5 ? "#1b4650" : "#12313a", () => { c.moveTo(x - 7, 760); c.quadraticCurveTo(x, 730, x + (R() - .5) * 40, 736 - h); c.quadraticCurveTo(x + 6, 740, x + 9, 760); }, 4); } c.fillStyle = "#fff1c4"; c.shadowColor = "rgba(8,14,34,.6)"; c.shadowBlur = 8; c.shadowOffsetY = 5; c.font = '74px "Chelsea Market",Cabin,sans-serif'; c.fillText("The fox who", 56, 118); c.fillText("stayed up", 56, 200); c.shadowColor = "transparent"; grain(c, R, .05, 40000); }],
+] });
+</script>
+</body>
+</html>
