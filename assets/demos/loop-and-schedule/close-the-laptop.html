@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>And if you close the laptop?</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Fugaz+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:0;background:#13293d;color:#fff}.t{padding:24px 22px 6px}h2{font:400 clamp(27px,4.6vw,42px)/1.08 "Fugaz One",sans-serif}.h{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:3px;padding:0 22px;margin-top:14px}.h button{min-height:64px;padding:0;border:0;border-radius:3px;background:#24527a;color:#9fc4e4;font-size:13px}.h button.on{background:#ffe66d;color:#13293d}.h button:hover{outline:2px solid #fff}.rw{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:3px;padding:4px 22px}.rw i{height:32px;border-radius:50%;max-width:32px;width:100%;aspect-ratio:1;height:auto;margin:auto;background:#24527a}.rw i.y{background:#ff6b6b}.rw.b i.y{background:#4ecdc4}.lb{padding:12px 22px 0;font-weight:700}.lb code{font:700 18px ui-monospace,Consolas,monospace;background:none;color:#ff9b9b}.lb.b code{color:#4ecdc4}#s{padding:16px 22px 24px;font-size:19px;min-height:120px;max-width:none}
+@media(max-width:600px){.t{padding:18px 14px 6px}.h,.rw{grid-template-columns:repeat(12,minmax(0,1fr));padding-left:14px;padding-right:14px}.h button{min-height:44px;font-size:14px}.lb{padding:12px 14px 0}#s{padding:14px;min-height:150px}}
+</style></head><body><main><div class="t"><h2>And if you close the laptop?</h2><p style="margin-top:6px">Tap the hours to open and close it. Yellow means open. Claude should look at the garden camera every hour.</p></div><div class="h" id="h"></div><div class="lb"><code>/loop</code> on your laptop</div><div class="rw" id="a"></div><div class="lb b"><code>/schedule</code> in the cloud</div><div class="rw b" id="b"></div><p id="s" aria-live="polite"></p></main>
+<script>
+const $ = (i) => document.getElementById(i), on = Array.from({ length: 24 }, (_, i) => (i > 7 && i < 13) || (i > 13 && i < 18)), FOX = 3;
+const show = () => { $("h").innerHTML = on.map((o, i) => `<button type="button" data-i="${i}" class="${o ? "on" : ""}" aria-pressed="${o}" aria-label="${i} o’clock, laptop ${o ? "open" : "closed"}">${i}</button>`).join(""); $("a").innerHTML = on.map((o) => `<i class="${o ? "y" : ""}"></i>`).join(""); $("b").innerHTML = "<i class='y'></i>".repeat(24); const n = on.filter(Boolean).length; $("s").textContent = `The laptop looked ${n} times, the cloud 24 times. At ${FOX} in the morning a fox came for the chickens. ${on[FOX] ? "Your laptop was open and saw it. Do you ever sleep?" : "Only the cloud saw it."} ${n === 24 ? "A laptop that is always open does the same job, but it needs power and a chair." : ""}`; }; $("h").onclick = (e) => { const i = e.target.dataset.i; if (i === undefined) return; on[i] = !on[i]; show(); $("h").children[i].focus(); }; show();
+</script></body></html>

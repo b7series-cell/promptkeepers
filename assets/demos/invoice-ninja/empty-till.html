@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Rich on paper</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Sansita+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:26px 24px;background:#4a1942;color:#fff}h2{font:400 clamp(29px,5vw,46px)/1.05 "Sansita One",cursive}svg{display:block;width:100%;height:auto;margin-top:12px}svg text{font:700 17px Cabin,sans-serif;fill:#eab8e0}.c{display:grid;grid-template-columns:1fr 1fr;gap:6px 26px}.c label{font-weight:700}.c input{width:100%;height:38px;accent-color:#f9c74f}#s{font-size:19px;min-height:4.6em;margin-top:8px}
+@media(max-width:600px){main{padding:18px 14px}.c{grid-template-columns:minmax(0,1fr)}svg text{font-size:31px}}
+</style></head><body><main><h2>A full order book and an empty till</h2><p>A small theatre workshop. Costs leave every week, but customers pay later.</p><svg viewBox="0 0 900 340" id="g" role="img" aria-label="Money in the bank over 16 weeks"></svg><div class="c"><label><span id="o"></span><input type="range" id="a" min="0" max="8" value="5"></label><label><span id="p"></span><input type="range" id="b" min="0" max="50" step="10" value="0"></label></div><p id="s" aria-live="polite"></p></main>
+<script>
+const $ = (i) => document.getElementById(i), J = [[1, 1800], [3, 2600], [5, 1500], [7, 3200], [9, 2100], [11, 2800], [12, 1700]], show = () => { const d = +$("a").value, f = +$("b").value / 100; let m = 2400; const P = [m]; for (let w = 1; w <= 16; w++) { m -= 820; for (const [t, v] of J) { if (w === t) m += v * f; if (w === t + d) m += v * (1 - f); } P.push(m); } const open = J.reduce((s, [t, v]) => s + (t + d > 16 ? v * (1 - f) : 0), 0), lo = Math.min(...P), at = P.indexOf(lo), top = Math.max(7000, ...P), bot = Math.min(-3000, lo), X = (w) => 60 + w * 48.4, Y = (v) => 20 + (top - v) / (top - bot) * 285, z = Y(0); $("g").innerHTML = `<rect x="60" y="${z}" width="815" height="${305 - z}" fill="#7a1f3d"/><path d="M60 ${z}H876" stroke="#fff" stroke-width="2"/><text x="50" y="${z + 6}" text-anchor="end">$0</text><text x="870" y="${298}" text-anchor="end">nothing left</text>` + P.map((v, w) => { const neg = v < 0; return `<rect x="${X(w)}" y="${neg ? z : Y(v)}" width="40" height="${Math.max(2, Math.abs(Y(v) - z))}" fill="${neg ? "#ff5a5f" : "#f9c74f"}"/>`; }).join("") + `<text x="81" y="332" text-anchor="middle">now</text><text x="${X(16) + 40}" y="332" text-anchor="end">week 16</text>`; $("o").textContent = d ? `They pay after ${d} week${d > 1 ? "s" : ""}` : "They pay at once"; $("p").textContent = f ? `${f * 100}% when they order` : "Nothing when they order"; $("s").textContent = lo < 0 ? `In week ${at} there are $${Math.abs(Math.round(lo)).toLocaleString("en-US")} missing, although the shop is full of work.${open ? ` $${open.toLocaleString("en-US")} are still on their way at the end.` : ""} ${f ? "Ask for a bit more at the start, or for faster payment." : "Ask for a part when they order."}` : `It never falls below zero. The lowest point is $${Math.round(lo).toLocaleString("en-US")} ${at ? "in week " + at : "at the start"}.${lo < 500 ? " But one broken saw would be a problem." : ""}`; }; $("a").oninput = $("b").oninput = show; show();
+</script></body></html>

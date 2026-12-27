@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Can somebody check that?</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Bungee+Shade&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:26px 24px;background:#003049;color:#fff}h2{font:400 clamp(25px,4.4vw,42px)/1.1 "Bungee Shade",sans-serif;color:#fcbf49}textarea{width:100%;height:104px;border:0;background:#fff;color:#003049;padding:14px 16px;font:20px/1.45 Cabin,sans-serif;margin-top:14px;display:block;resize:vertical}.bar{margin:12px 0}.bar button{border-color:#fff}.bar button:hover{background:#0b4a6b}ul{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}li{margin:0;padding:14px;background:#0b4a6b;display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px;font-size:18px}li.ok{background:#fcbf49;color:#003049}ul li+li{margin:0}li small{display:block;font-size:15px;color:inherit}#s{font-size:19px;min-height:3em;margin-top:12px}
+@media(max-width:600px){main{padding:18px 14px}ul{grid-template-columns:minmax(0,1fr)}textarea{height:130px}}
+</style></head><body><main><h2>Is it a goal?</h2><textarea id="t" aria-label="Your goal"></textarea><div class="bar" id="b"></div><ul id="l"></ul><p id="s" aria-live="polite"></p></main>
+<script>
+const $ = (i) => document.getElementById(i), E = [["A wish", "Make my recipe page nicer."], ["Half a goal", "Make my recipe page load in under 2 seconds."], ["A goal", "Make my recipe page load in under 2 seconds, measured with the speed test in the project. Don’t remove any photos. Stop after 6 tries and tell me what is still slow."], ["A goal for a poem", "Write a poem about rain with exactly 12 lines. No line may be longer than 8 words, count them. Without the word “grey”. Stop after 5 tries."]];
+const C = [["A number to reach", "2 seconds, 12 lines, no errors", (t) => /\d|\b(zero|no|all|every)\b/i.test(t.replace(/(stop|give up|end)[^.]*/gi, ""))], ["A way to check", "a test, a count, a list", (t) => /\b(test|measure|measured|count|check|checked|compare|score|run|list)\b/i.test(t)], ["Something that must not happen", "don’t delete, without, keep", (t) => /\b(don.t|do not|without|never|must not|may not|keep)\b/i.test(t)], ["An end", "stop after 5 tries", (t) => /\b(stop|give up|at most|no more than|end)\b[^.]*(\d|one|two|three|four|five|six|ten)/i.test(t)]];
+const show = () => { const r = C.map((c) => c[2]($("t").value)), n = r.filter(Boolean).length; $("l").innerHTML = C.map((c, i) => `<li class="${r[i] ? "ok" : ""}"><b>${r[i] ? "✓" : "?"}</b><span>${c[0]}<small>${c[1]}</small></span></li>`).join(""); $("s").textContent = ["A wish. Claude would stop when it likes the result, not when you do.", "A start. What else would you say to a stranger who does this tonight?", "Half of it is there.", "Almost. Look at the dark box.", "You can go for a walk now. Somebody else could check this for you."][n]; }; $("b").innerHTML = E.map((e, i) => `<button type="button" data-i="${i}">${e[0]}</button>`).join(""); $("b").onclick = (e) => { if (e.target.dataset.i) { $("t").value = E[+e.target.dataset.i][1]; show(); } }; $("t").oninput = show; $("t").value = E[0][1]; show();
+</script></body></html>

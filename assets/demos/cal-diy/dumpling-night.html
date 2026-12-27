@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The evening when all six can come</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Pacifico&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:26px 24px;background:#ffcad4;color:#3f1d2b}th,td{border:0;color:#3f1d2b}h2{font:400 clamp(27px,4.4vw,40px)/1.25 Pacifico,cursive}.w{overflow:hidden}table{width:100%;border-collapse:separate;border-spacing:5px;table-layout:fixed;margin-top:8px}th{font-size:16px;text-align:center;padding:4px 0}th:first-child,td:first-child{width:84px;text-align:left;font-weight:700}td{padding:0;height:46px}td button{width:100%;height:46px;min-height:0;border:0;border-radius:4px;background:#fff;color:#fff;padding:0;font-size:18px}td button.y{background:#ef6f8f}td button:hover{outline:3px solid #3f1d2b}tfoot td{font:400 25px Pacifico,cursive;text-align:center;border-radius:4px;background:#ffe5ea}tfoot td.t{background:#3f1d2b;color:#ffcad4}tfoot td:first-child{background:none;font:700 16px Cabin,sans-serif}#s{font-size:19px;min-height:3em;margin-top:10px}
+@media(max-width:600px){main{padding:18px 10px}table{border-spacing:3px}th:first-child,td:first-child{width:52px;font-size:15px}th{font-size:14px}}
+</style></head><body><main><h2>When can all six come for dumplings?</h2><p>Tap a box to change an answer.</p><div class="w"><table><thead id="h"></thead><tbody id="b"></tbody><tfoot id="f"></tfoot></table></div><p id="s" aria-live="polite"></p></main>
+<script>
+const $ = (i) => document.getElementById(i), D = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], N = ["Ada", "Ben", "Cleo", "Dov", "Eva", "Finn"], A = ["0111001", "1101010", "0101101", "1101010", "0111100", "0011111"].map((s) => [...s].map(Number)); let last = "";
+const show = () => { $("h").innerHTML = `<tr><th></th>${D.map((d) => `<th scope="col">${d}</th>`).join("")}</tr>`; $("b").innerHTML = N.map((n, i) => `<tr><td>${n}</td>${D.map((d, j) => `<td><button type="button" data-k="${i},${j}" class="${A[i][j] ? "y" : ""}" aria-pressed="${!!A[i][j]}" aria-label="${n}, ${d}">${A[i][j] ? "✓" : ""}</button></td>`).join("")}</tr>`).join(""); const S = D.map((_, j) => A.reduce((a, r) => a + r[j], 0)), m = Math.max(...S), b = S.indexOf(m), miss = N.filter((_, i) => !A[i][b]); $("f").innerHTML = `<tr><td>Yes</td>${S.map((s) => `<td class="${s === m ? "t" : ""}">${s}</td>`).join("")}</tr>`; $("s").textContent = m === 6 ? `${D[b]}! All six. Somebody buy cabbage.` : m === 0 ? "Everybody stays at home." : `${D[b]} is best with ${m}. ${miss.length === 1 ? `Only ${miss[0]} can’t. Shall we ask nicely?` : `${miss.join(" and ")} can’t come.`}`; }; $("b").onclick = (e) => { const k = e.target.dataset.k; if (!k) return; const [i, j] = k.split(","); A[i][j] ^= 1; show(); $("b").querySelector(`[data-k="${k}"]`).focus(); }; show();
+</script></body></html>

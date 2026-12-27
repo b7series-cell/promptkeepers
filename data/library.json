@@ -4346,6 +4346,19 @@
      "todos": [],
      "prose": "Cal.com's free community edition: booking pages and scheduling that sync with Google and Outlook calendars. MIT license."
     },
+    "what to use it for": {
+     "items": [
+      "**A booking page: yes, this is its main job.** People see your free times and choose one.",
+      "**Guests in other countries: yes.** Everybody sees the time on their own clock.",
+      "**Finding a date for a group: partly.** For friends, a small table is often enough.",
+      "**Your look and your words: yes.** It is open, so you can change the pages.",
+      "**Ready in five minutes: no.** You run it on your own server and connect the calendars.",
+      "**Emergencies: no.** Give people a phone number for that.",
+      "See the live examples: [promptkeepers.com/tools/cal-diy](https://promptkeepers.com/tools/cal-diy/)"
+     ],
+     "todos": [],
+     "prose": "Use it when people should book a time with you by themselves, without ten messages back and forth."
+    },
     "why it matters": {
      "items": [],
      "todos": [],
@@ -6224,6 +6237,19 @@
      "todos": [],
      "prose": "A Claude Code command that keeps Claude working until a goal is met or a turn limit is reached. An evaluator checks the goal each time Claude tries to stop."
     },
+    "what to use it for": {
+     "items": [
+      "**Work with a number at the end: yes, this is its main job.** Under 2 seconds, no failed tests, 12 lines.",
+      "**Trying many ways: yes.** It looks at the result and tries again.",
+      "**Matters of taste: only with a judge.** Say who gives the points, and for what.",
+      "**Vague wishes: no.** “Make it nicer” has no end.",
+      "**Without a limit: no.** Always say when it should give up.",
+      "**Chat apps and phones: no.** It is a command in Claude Code.",
+      "See the live examples: [promptkeepers.com/tools/goal](https://promptkeepers.com/tools/goal/)"
+     ],
+     "todos": [],
+     "prose": "Use it when you know exactly what “done” looks like, and Claude should try again until it gets there."
+    },
     "why it matters": {
      "items": [],
      "todos": [],
@@ -6275,6 +6301,19 @@
      "items": [],
      "todos": [],
      "prose": "Google's AI filmmaking app. Makes images (Nano Banana) and video clips; **Ingredients** lets you attach a reference image so each clip uses the same characters and style. For narration, Google AI Studio (https://aistudio.google.com) has a Speech Playground that turns pasted text into a voiceover."
+    },
+    "what to use it for": {
+     "items": [
+      "**Short films: yes, this is its main job.** Many small clips become one story.",
+      "**The same figure in every scene: yes.** Attach a picture as an ingredient.",
+      "**Still pictures: yes.** Try an idea as a picture before you make a clip.",
+      "**A voice for the film: with AI Studio.** That is another Google page, and it reads your text aloud.",
+      "**A long film in one day: no.** The free credits are used up quickly.",
+      "**Inside Claude: no.** Claude writes the plan, and you paste it into Flow.",
+      "See the live examples: [promptkeepers.com/tools/google-flow](https://promptkeepers.com/tools/google-flow/)"
+     ],
+     "todos": [],
+     "prose": "Use it when you want to make a short film from words, and the same person or animal should be in every scene."
     },
     "why it matters": {
      "items": [],
@@ -7140,6 +7179,19 @@
      "todos": [],
      "prose": "An app for invoices, quotes, payments, projects and time tracking. ~10,700 stars. Self-host it free with all Pro features; a hosted version also exists."
     },
+    "what to use it for": {
+     "items": [
+      "**Bills and offers: yes, this is its main job.** It adds up and keeps the numbers in order.",
+      "**Reminders: yes.** You write the words, it sends them on time.",
+      "**Counting hours: yes.** It can turn hours into a bill.",
+      "**Seeing who owes you: yes.** Late money is easy to forget.",
+      "**Your tax papers: no.** Ask an accountant. Rules differ from country to country.",
+      "**Selling it to others: read the licence first.** You may see the code, but not everything is allowed.",
+      "See the live examples: [promptkeepers.com/tools/invoice-ninja](https://promptkeepers.com/tools/invoice-ninja/)"
+     ],
+     "todos": [],
+     "prose": "Use it when you work for customers and want to write bills, see who has paid, and remind the others."
+    },
     "why it matters": {
      "items": [],
      "todos": [],
@@ -7418,6 +7470,19 @@
      "items": [],
      "todos": [],
      "prose": "Claude Code commands that repeat a task on a timer. /loop runs on your computer; /schedule runs it as a routine in the cloud."
+    },
+    "what to use it for": {
+     "items": [
+      "**Watching something: yes, this is their main job.** Prices, parcels, a build, a page.",
+      "**A daily or weekly job: yes, with /schedule.** It also runs when your laptop is off.",
+      "**A short watch at your desk: yes, with /loop.** It ends when your computer sleeps.",
+      "**Reports: yes.** Ask for news only, or you will stop reading.",
+      "**Alarms for real danger: no.** Use a real alarm for smoke, water or health.",
+      "**Every few seconds: no.** Looking too often costs money and finds nothing.",
+      "See the live examples: [promptkeepers.com/tools/loop-and-schedule](https://promptkeepers.com/tools/loop-and-schedule/)"
+     ],
+     "todos": [],
+     "prose": "Use them when Claude should look at something again and again, so that you don’t have to."
     },
     "why it matters": {
      "items": [],
@@ -8782,6 +8847,19 @@
      "items": [],
      "todos": [],
      "prose": "Microsoft's command-line tool for Playwright browser automation, built for coding agents: open pages, click, take screenshots, record and generate test code. `playwright-cli install --skills` adds matching skills to .claude/skills. Apache-2.0, ~16K stars."
+    },
+    "what to use it for": {
+     "items": [
+      "**Testing your own page: yes, this is its main job.** It clicks, types and checks what comes back.",
+      "**Phone and laptop views: yes.** Look at the same page in many widths.",
+      "**Finding small changes: yes.** Compare today’s picture with yesterday’s.",
+      "**Tests that last: yes.** Look for buttons by their name, not by their place.",
+      "**Other people’s shops: only if they allow it.** Read their rules before you send a robot.",
+      "**Taste: no.** It sees that it fits, not that it is beautiful.",
+      "See the live examples: [promptkeepers.com/tools/playwright-cli](https://promptkeepers.com/tools/playwright-cli/)"
+     ],
+     "todos": [],
+     "prose": "Use it when Claude Code should open your website, click around like a visitor and show you pictures of what it saw."
     },
     "why it matters": {
      "items": [],

@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../assets/examples.css">
 </head>
 <body class="docpage cardpage sec-tools">
 <!-- pk-topbar --><div class="topbar"><div class="container tb"><a class="brand" href="../../"><b>Prompt Keepers</b><span>Claude learning library</span></a><nav class="menu" aria-label="Site"><a href="../../" aria-current=page>Library</a><a href="../../guide/">Guide</a><a href="../../blog/">Blog</a><a href="../../notes/">Notes</a><a href="../../about/">About</a><button class="theme-btn tbtheme" type="button" aria-label="Switch to the dark theme"></button></nav></div></div><!-- /pk-topbar -->
@@ -25,18 +26,56 @@
  <p class="nmeta postmeta"> <a class="btn" href="https://claude.com/resources/articles/getting-started-with-loops" target="_blank" rel="noopener">Open</a></p>
 <!-- pk-card-actions --><div class="card-actions"><button class="card-act card-share-btn" type="button" aria-haspopup="dialog" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 14.5V3M7.8 7.2L12 3l4.2 4.2M8.5 10.5H6v10h12v-10h-2.5"/></svg><span>Share pane</span></button><button class="card-act card-star-btn" type="button" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.4l2.65 5.37 5.93.86-4.29 4.18 1.01 5.9L12 16.92l-5.3 2.79 1.01-5.9-4.29-4.18 5.93-.86z"/></svg><span>Star</span></button></div><!-- /pk-card-actions -->
 </div></header>
-<div class="cardhero container"><svg class="ch" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="/loop and /schedule"><style>.ch .o{fill:none;stroke:#1b1a19;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}.ch .f{fill:#1b1a19}
-.ch *{transform-box:fill-box}.ch .spin{transform-origin:center;animation:sp 9s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
-.ch .pulse{transform-origin:center;animation:pu 2.4s ease-in-out infinite}@keyframes pu{50%{transform:scale(1.18)}}
-.ch .bar{transform-origin:left;animation:ba 6s linear infinite}@keyframes ba{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.ch .typ1{animation:t1 5s steps(12) infinite}.ch .typ2{animation:t2 5s steps(8) infinite}.ch .caret{animation:ca 5s infinite}
-@keyframes t1{0%{width:0}30%,100%{width:120px}}@keyframes t2{0%,30%{width:0}55%,100%{width:80px}}@keyframes ca{0%,30%{transform:translateX(0)}55%,100%{transform:translateX(82px)}}
-.ch .hop{animation:ho 4s ease-in-out infinite}@keyframes ho{0%,15%{transform:translate(0,0)}33%,48%{transform:translate(58px,-40px)}66%,85%{transform:translate(116px,-80px)}100%{transform:translate(0,0)}}
-.ch .tick{stroke-dasharray:90;stroke-dashoffset:90;animation:tk 4.5s infinite}.ch .t2{animation-delay:.6s}.ch .t3{animation-delay:1.2s}@keyframes tk{15%,80%{stroke-dashoffset:0}95%,100%{stroke-dashoffset:90}}
-.ch .link{stroke-dasharray:380;animation:li 5s ease-in-out infinite}@keyframes li{0%{stroke-dashoffset:380}40%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:380}}
-.ch .n1,.ch .n2,.ch .n3{transform-origin:center;animation:pu 2.5s ease-in-out infinite}.ch .n2{animation-delay:.4s}.ch .n3{animation-delay:.8s}
-.ch .drift{animation:dr 12s ease-in-out infinite alternate}@keyframes dr{to{transform:translate(-40px,14px) rotate(-4deg)}}
-@media (prefers-reduced-motion:reduce){.ch *{animation:none!important}.ch .typ1{width:120px}.ch .typ2{width:80px}.ch .tick{stroke-dashoffset:0}}</style><rect width="1200" height="300" fill="var(--series)"/><g class="drift" opacity=".18"><rect x="760" y="30" width="300" height="200" rx="8" fill="#fff" transform="rotate(8 900 130)"/><rect x="820" y="80" width="300" height="200" rx="8" fill="#fff" transform="rotate(-6 970 180)"/></g><g transform="translate(940 50)"><g class="ic"><g class="spin"><circle cx="100" cy="100" r="42" class="o"/><path d="M100 40v-20M100 180v-20M40 100h-20M180 100h-20M58 58l-14-14M156 156l-14-14M58 142l-14 14M156 44l-14 14" class="o"/></g><circle cx="100" cy="100" r="14" class="f"/></g></g><text x="60" y="110" font-family="Cabin,system-ui,sans-serif" font-weight="700" font-size="22" letter-spacing="3" fill="#1b1a19">TOOLS</text><text x="60" y="180" font-family="Cabin Condensed,Cabin,system-ui,sans-serif" font-weight="700" font-size="56" fill="#1b1a19">/loop and /schedule</text></svg></div>
+<section class="exs container" aria-labelledby="useTitle">
+<h2 id="useTitle">What to use it for</h2>
+<p>Use them when Claude should look at something again and again, so that you don’t have to.</p>
+<ul class="uses"><li><h3>Watching something</h3><b>Yes, this is their main job</b><p>Prices, parcels, a build, a page.</p><a href="#lift-the-lid">How often do you lift the lid?</a><a href="#bird-box">Forty-eight looks, how many letters?</a></li><li><h3>A daily or weekly job</h3><b>Yes, with /schedule</b><p>It also runs when your laptop is off.</p><a href="#close-the-laptop">And if you close the laptop?</a><a href="#next-five">When does it run next?</a></li><li><h3>A short watch at your desk</h3><b>Yes, with /loop</b><p>It ends when your computer sleeps.</p><a href="#close-the-laptop">And if you close the laptop?</a></li><li><h3>Reports</h3><b>Yes</b><p>Ask for news only, or you will stop reading.</p><a href="#bird-box">Forty-eight looks, how many letters?</a></li><li><h3>Alarms for real danger</h3><b>No</b><p>Use a real alarm for smoke, water or health.</p></li><li><h3>Every few seconds</h3><b>No</b><p>Looking too often costs money and finds nothing.</p><a href="#lift-the-lid">How often do you lift the lid?</a></li></ul>
+</section>
+<section class="exs container" aria-labelledby="exsTitle">
+<h2 id="exsTitle">See what it can do</h2>
+<p>Four small experiments with time. Nothing here is really scheduled.</p>
+<section class="ex" id="lift-the-lid" data-frame="../../assets/demos/loop-and-schedule/lift-the-lid.html">
+<p class="exfor">How often</p>
+<h3>How often do you lift the lid?</h3>
+<p>Soup, a parcel, bread dough or a plane. Find the right distance between two looks.</p>
+<p class="ask"><b>What you could ask</b>/loop 15m Look at the gate of the plane to Oslo. Tell me only if it changed.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page. The commands don’t run in it. The times of the changes are made up, and the rest is counted.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="close-the-laptop" data-frame="../../assets/demos/loop-and-schedule/close-the-laptop.html">
+<p class="exfor">/loop or /schedule</p>
+<h3>And if you close the laptop?</h3>
+<p>Tap the hours when your laptop is open. A fox comes at three in the morning.</p>
+<p class="ask"><b>What you could ask</b>/schedule Every hour, look at the garden camera page. Write to me if there is a fox.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page. The commands don’t run in it. Check in the official guide how often a cloud routine may run.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="bird-box" data-frame="../../assets/demos/loop-and-schedule/bird-box.html">
+<p class="exfor">Messages</p>
+<h3>Forty-eight looks, how many letters?</h3>
+<p>A bird box gets one look every half hour. How much do you want to hear about it?</p>
+<p class="ask"><b>What you could ask</b>/loop 30m Look at the bird box. Be quiet if nothing changed. Tell me at once about an egg or a cat.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page. The commands don’t run in it. The birds are drawn by code.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="next-five" data-frame="../../assets/demos/loop-and-schedule/next-five.html">
+<p class="exfor">Days and times</p>
+<h3>When does it run next?</h3>
+<p>Choose days and a time, and see the next five dates on a real calendar.</p>
+<p class="ask"><b>What you could ask</b>/schedule Every weekday at 7:30, sum up what is new in my project. Tell me the next three times first.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page. The commands don’t run in it. The dates come from your own clock and are really worked out.</p>
+<div class="exbar"></div>
+</section>
+</section>
+<section class="exs container" aria-labelledby="ideasTitle">
+<h2 id="ideasTitle">More ideas to try</h2>
+<p>Copy one, change the details, and see what you get.</p>
+<ul class="uses ideas"><li><h3>The first tomato</h3><p class="idea">/schedule Every Sunday at 18:00, ask me for one photo of the garden and compare it with last week.</p></li><li><h3>Broken shop window</h3><p class="idea">/schedule Every morning at 6, open my shop page and buy nothing. Tell me if something looks broken.</p></li><li><h3>While the oven runs</h3><p class="idea">/loop 10m Look if the long test run is finished. When it is, sum it up and stop.</p></li><li><h3>Forgotten loops</h3><p class="idea">Which of my scheduled jobs did I not read in the last month? Suggest which one to end.</p></li><li><h3>A word a day</h3><p class="idea">/schedule Every day at 8, one Italian word about food, and never one that we had before.</p></li></ul>
+</section>
 <div class="doc container">
 <main class="post cardbody">
 
@@ -62,8 +101,9 @@ const sync=()=>{const d=de.dataset.theme==='dark';bs.forEach(b=>{b.setAttribute(
 bs.forEach(b=>b.addEventListener('click',()=>{const n=de.dataset.theme==='dark'?'light':'dark';de.dataset.theme=n;try{localStorage.setItem('pk-theme',n)}catch(_){}sync()}));
 new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:['data-theme']});sync()}
 </script>
+<script src="../../assets/examples.js"></script>
 <!-- pk-card-js -->
-<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/loop-and-schedule.md","kind":"tools","title":"/loop and /schedule","sections":{"what it is":{"items":[],"todos":[],"prose":"Claude Code commands that repeat a task on a timer. /loop runs on your computer; /schedule runs it as a routine in the cloud."},"why it matters":{"items":[],"todos":[],"prose":"Handles recurring work and watching outside systems, like a pull request's reviews and checks."},"watch out":{"items":[],"todos":[],"prose":"/loop stops when your computer is off. /schedule is a research preview. Don't run a loop more often than the thing you're watching changes."},"things to try":{"items":[],"todos":[{"done":false,"text":"Try /loop 5m on something you'd otherwise keep checking by hand."}],"prose":""}},"link":"https://claude.com/resources/articles/getting-started-with-loops","creator":"","creator_url":"","format":"","added":"2026-12-05","status":"untried","label":"Official feature","level":"","cost":"","source":[{"title":"Loop Engineering: Getting Started with Loops","link":"https://claude.com/resources/articles/getting-started-with-loops"},{"title":"25 Claude Code Commands Ranked From Beginner to Deep End","link":"https://www.youtube.com/shorts/VOD4K-6j4bo"}],"tags":["automation","claude-code","loops","official"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/loop-and-schedule/"}</script>
+<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/loop-and-schedule.md","kind":"tools","title":"/loop and /schedule","sections":{"what it is":{"items":[],"todos":[],"prose":"Claude Code commands that repeat a task on a timer. /loop runs on your computer; /schedule runs it as a routine in the cloud."},"what to use it for":{"items":["**Watching something: yes, this is their main job.** Prices, parcels, a build, a page.","**A daily or weekly job: yes, with /schedule.** It also runs when your laptop is off.","**A short watch at your desk: yes, with /loop.** It ends when your computer sleeps.","**Reports: yes.** Ask for news only, or you will stop reading.","**Alarms for real danger: no.** Use a real alarm for smoke, water or health.","**Every few seconds: no.** Looking too often costs money and finds nothing.","See the live examples: [promptkeepers.com/tools/loop-and-schedule](https://promptkeepers.com/tools/loop-and-schedule/)"],"todos":[],"prose":"Use them when Claude should look at something again and again, so that you don’t have to."},"why it matters":{"items":[],"todos":[],"prose":"Handles recurring work and watching outside systems, like a pull request's reviews and checks."},"watch out":{"items":[],"todos":[],"prose":"/loop stops when your computer is off. /schedule is a research preview. Don't run a loop more often than the thing you're watching changes."},"things to try":{"items":[],"todos":[{"done":false,"text":"Try /loop 5m on something you'd otherwise keep checking by hand."}],"prose":""}},"link":"https://claude.com/resources/articles/getting-started-with-loops","creator":"","creator_url":"","format":"","added":"2026-12-05","status":"untried","label":"Official feature","level":"","cost":"","source":[{"title":"Loop Engineering: Getting Started with Loops","link":"https://claude.com/resources/articles/getting-started-with-loops"},{"title":"25 Claude Code Commands Ranked From Beginner to Deep End","link":"https://www.youtube.com/shorts/VOD4K-6j4bo"}],"tags":["automation","claude-code","loops","official"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/loop-and-schedule/"}</script>
 <script src="../../assets/share.js"></script>
 <!-- /pk-card-js -->
 </body>
