@@ -18,6 +18,10 @@
 .exbox{position:relative;margin-top:16px;border:2px solid var(--ink);border-radius:var(--r);overflow:hidden;background:var(--card)}
 .exbox iframe{display:block;width:100%;border:0;height:var(--h,560px)}
 .exbox.cut iframe{height:min(var(--h,720px),720px)}
+.exbox.phone{padding:24px 0;background:var(--series-soft)}
+.exbox.phone iframe{width:394px;max-width:100%;height:min(var(--h,780px),780px);margin:0 auto;border:2px solid var(--ink);border-radius:26px}
+.exbox.phone~.exbar .exwhole{display:none}
+@media(max-width:560px){.exphone{display:none}}
 .exwait{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:var(--muted);background:var(--card)}
 .exbar:empty{display:none}
 .exbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
