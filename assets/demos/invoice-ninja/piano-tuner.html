@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The hour that isn’t an hour</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Coustard:wght@900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:26px 24px;background:#edf2f4;color:#1b2432}h2{font:900 clamp(27px,4.6vw,42px)/1.08 Coustard,serif}.c{display:grid;grid-template-columns:1fr 1fr;gap:6px 26px;margin-top:14px}.c label{font-weight:700}.c input{width:100%;height:38px;accent-color:#ef233c}.s{display:flex;height:92px;margin-top:16px;gap:2px}.s i{font-style:normal;color:#fff;padding:8px;font-weight:700;line-height:1.15;overflow:hidden;font-size:15px;min-width:0;transition:flex .3s}.big{display:flex;gap:26px;flex-wrap:wrap;margin-top:16px}.big p{margin:0}.big b{display:block;font:900 54px/1 Coustard,serif}.big p+p b{color:#c9132a}#x{font-size:19px;min-height:3em;margin-top:12px}ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px}li{margin:0!important}li::before{content:"";display:inline-block;width:13px;height:13px;background:var(--c);margin-right:6px}
+@media(max-width:600px){main{padding:18px 14px}.c{grid-template-columns:minmax(0,1fr)}.s i{font-size:0}.big b{font-size:42px}}
+</style></head><body><main><h2>What does the piano tuner really earn?</h2><div class="c"><label><span id="o0"></span><input type="range" id="i0" min="60" max="240" step="10" value="120"></label><label><span id="o1"></span><input type="range" id="i1" min="30" max="180" step="10" value="90"></label><label><span id="o2"></span><input type="range" id="i2" min="0" max="120" step="10" value="50"></label><label><span id="o3"></span><input type="range" id="i3" min="0" max="60" step="5" value="25"></label></div><div class="s" id="s"></div><ul id="l"></ul><div class="big"><p><b id="a"></b>an hour, he thinks</p><p><b id="b"></b>an hour, says the clock</p></div><p id="x" aria-live="polite"></p></main>
+<script>
+const $ = (i) => document.getElementById(i), N = ["Tuning", "Driving", "Writing emails and the bill"], C = ["#1b2432", "#ef233c", "#b5651d"], show = () => { const [p, ...m] = [0, 1, 2, 3].map((i) => +$("i" + i).value), all = m.reduce((x, y) => x + y, 0), A = p / m[0] * 60, B = p / all * 60; $("o0").textContent = `He asks for $${p}`; $("o1").textContent = `Tuning: ${m[0]} min`; $("o2").textContent = `Driving: ${m[1]} min`; $("o3").textContent = `Emails and the bill: ${m[2]} min`; $("s").innerHTML = m.map((v, i) => `<i style="flex:${v};background:${C[i]}">${v > 14 ? N[i] : ""}</i>`).join(""); $("l").innerHTML = N.map((n, i) => `<li style="--c:${C[i]}">${n}</li>`).join(""); $("a").textContent = "$" + A.toFixed(0); $("b").textContent = "$" + B.toFixed(0); const need = Math.ceil(A * all / 60 / 5) * 5; $("x").textContent = B > A * .92 ? "Almost the same. He lives next door and hates emails." : `To really get $${A.toFixed(0)} an hour he would have to ask for about $${need}. ${m[1] > m[0] ? "He drives longer than he tunes! Two pianos in the same village would help." : "Or he puts the drive on the bill as its own line."}`; }; for (let i = 0; i < 4; i++) $("i" + i).oninput = show; show();
+</script></body></html>
