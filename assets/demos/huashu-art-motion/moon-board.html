@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Why the moon changes its shape</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Gaegu:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:0}canvas{display:block;width:100%;height:auto}.c{padding:16px 20px 20px}.c .bar{margin:0 0 12px}#s{min-height:3em}svg{display:block;width:100%;height:auto;background:#fdfdfb}svg text{font:700 40px Gaegu,cursive;fill:#22262e;opacity:0;transition:opacity .4s}svg text.on{opacity:1}svg path.d{fill:none;stroke:#22262e;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}@media(max-width:560px){svg text{font-size:46px}}
+</style>
+<script src="stage.js"></script>
+</head>
+<body>
+<main>
+<svg id="b" viewBox="0 0 1200 660" role="img" aria-label="A whiteboard drawing with the sun, the Earth, and the moon in four places"></svg><div class="c"><div class="bar"><button type="button" id="go">Draw it</button><span id="k" style="display:contents"></span></div><p id="s" aria-live="polite"></p></div></main>
+<script>
+const o = (x, y, r) => `M${x - r} ${y}a${r} ${r} 0 1 1 ${r * 2} 1a${r} ${r} 0 1 1 ${-r * 2} -2`, fillL = (x, y, r) => { let d = ""; for (let a = -r + 8; a < -2; a += 9) { const h = Math.sqrt(r * r - a * a) - 5; d += `M${x + a} ${y - h}L${x + a + 3} ${y + h}`; } return d; }, Y = "#eaa400", B = "#1f6fd1", RD = "#d8372a";
+const S = [["The sun shines from one side.", [[o(120, 300, 70), Y], ["M210 240l50-18M216 300h56M210 360l50 18M170 214l30-42M170 386l30 42", Y]], [["Sun", 88, 440]]],
+ ["So one half of the moon is always bright. Always the same half: the one next to the sun.", [[o(520, 300, 46), "#22262e"], [fillL(520, 300, 46), Y], [o(980, 300, 46), "#22262e"], [fillL(980, 300, 46), Y], [o(750, 110, 46), "#22262e"], [fillL(750, 110, 46), Y], [o(750, 500, 46), "#22262e"], [fillL(750, 500, 46), Y]], [["Moon", 706, 46]]],
+ ["The moon goes around us once a month.", [[o(750, 305, 62), B], ["M706 290q24-26 44-6t-14 34q-30-4-30-28M764 330q24-12 36-2-10 24-28 26z", "#2c9155"], ["M560 220Q600 150 680 118M820 118Q900 150 940 220M940 390Q900 460 820 496M680 496Q600 460 560 390", RD], ["M554 196l4 26 22-14M920 404l21-16 5 25", RD]], [["Us", 772, 396]]],
+ ["But we look from the middle. From here, we see more or less of the bright half.", [["M690 300H590M810 300H910M750 240V176M750 370V436", RD], [o(395, 590, 34), "#22262e"], [o(620, 590, 34), "#22262e"], ["M620 556v68", "#22262e"], [fillL(620, 590, 34), Y], [o(1080, 590, 34), "#22262e"], [fillL(1080, 590, 34) + "M1086 558v64M1095 562v56M1104 570v40", Y]], [["dark", 440, 602], ["half", 666, 602], ["full", 966, 602]]]]; let run = 0;
+$("b").innerHTML = S.map(([, p, w]) => `<g>${p.map(([d, k]) => `<path class="d" d="${d}" style="stroke:${k}"/>`).join("")}${w.map(([t, x, y]) => `<text x="${x}" y="${y}">${t}</text>`).join("")}</g>`).join("") + '<g id="pen" visibility="hidden"><path d="M0 0l10-30 20 12z" fill="#22262e"/><path d="M10-30L70-130l22 13-62 99z" fill="#d8372a"/><path d="M70-130l22 13 8-14-22-12z" fill="#22262e"/></g>';
+const G = [...$("b").querySelectorAll(":scope>g:not(#pen)")], set = (p, k) => { const l = p.getTotalLength(); p.style.strokeDasharray = l; p.style.strokeDashoffset = l * (1 - k); p.style.visibility = k ? "" : "hidden"; }, all = (n) => { G.forEach((g, i) => { g.querySelectorAll("path").forEach((p) => set(p, i <= n ? 1 : 0)); g.querySelectorAll("text").forEach((t) => t.classList.toggle("on", i <= n)); }); $("pen").setAttribute("visibility", "hidden"); };
+const mark = (n) => { $("s").textContent = S[n][0]; [...$("k").children].forEach((b, i) => b.setAttribute("aria-pressed", String(i === n))); }, still = (n) => { run++; all(n); mark(n); };
+const go = async () => { const me = ++run; if (matchMedia("(prefers-reduced-motion:reduce)").matches) return still(3); all(-1); for (let n = 0; n < 4; n++) { mark(n); const s0 = performance.now(); for (const p of G[n].querySelectorAll("path")) { const l = p.getTotalLength(), ms = Math.min(900, 160 + l * .9); await new Promise((r) => { const s = performance.now(), f = (t) => { if (me !== run) return r(); const k = Math.min(1, Math.max(0, t - s) / ms), q = p.getPointAtLength(l * k); set(p, Math.max(k, .001)); $("pen").setAttribute("visibility", "visible"); $("pen").setAttribute("transform", `translate(${q.x} ${q.y})`); k < 1 ? requestAnimationFrame(f) : r(); }; requestAnimationFrame(f); }); if (me !== run) return; } G[n].querySelectorAll("text").forEach((t) => t.classList.add("on")); $("pen").setAttribute("visibility", "hidden"); await new Promise((r) => setTimeout(r, Math.max(900, 3600 - (performance.now() - s0)))); if (me !== run) return; } };
+S.forEach((_, i) => { const b = document.createElement("button"); b.type = "button"; b.textContent = i + 1; b.setAttribute("aria-label", "Step " + (i + 1)); b.onclick = () => still(i); $("k").append(b); }); $("go").onclick = go; still(3);
+</script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Shapes that hear the beat</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:0}canvas{display:block;width:100%;height:auto}.c{padding:16px 20px 20px}.c .bar{margin:0 0 12px}#s{min-height:3em}#g{display:grid;grid-template-columns:64px repeat(16,minmax(0,1fr));gap:4px;align-items:center;margin:14px 0}#g button{min-height:36px;padding:0;border-width:1px}#g button[aria-pressed=true]{background:var(--k);border-color:var(--k)}#g button.n{box-shadow:0 0 0 3px var(--ink)}#g button:nth-child(17n+2),#g button:nth-child(17n+6),#g button:nth-child(17n+10),#g button:nth-child(17n+14){margin-left:3px}.r{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center}.r input{height:44px;vertical-align:middle;accent-color:var(--ink)}@media(max-width:560px){#g{grid-template-columns:repeat(8,minmax(0,1fr))}#g b{grid-column:1/-1;margin-top:4px}#g button{margin-left:0!important}}
+</style>
+<script src="stage.js"></script>
+</head>
+<body>
+<main>
+<canvas id="v" width="1200" height="480" role="img" aria-label="A circle, stripes and small triangles that jump on the beat"></canvas><div class="c"><div class="r"><button type="button" id="play">Play with sound</button><label><b id="bl"></b> <input type="range" id="bpm" min="70" max="160" value="104"></label></div><div id="g"></div><p>Select the squares to change the rhythm. Each row moves one kind of shape.</p></div></main>
+<script>
+const c = $("v").getContext("2d"), ROW = [["Drum", "#ff4d3d", [0, 6, 8, 14]], ["Clap", "#2f6bff", [4, 12]], ["Bells", "#ffb800", [0, 2, 3, 6, 8, 10, 11, 14]]], P = ROW.map((r) => Array.from({ length: 16 }, (_, i) => r[2].includes(i))), hit = [-9, -9, -9], cnt = [0, 0, 0]; let ac, on = false, next = 0, step = 0, q = [], bpm = 104, now = 0;
+$("g").innerHTML = ROW.map(([n, k], r) => `<b>${n}</b>${P[r].map((v, i) => `<button type="button" style="--k:${k}" data-r="${r}" data-i="${i}" aria-pressed="${v}" aria-label="${n}, step ${i + 1}"></button>`).join("")}`).join("");
+const tone = (t, r, i) => { const g = ac.createGain(); g.connect(ac.destination); if (r === 1) { const n = ac.createBufferSource(), b = ac.createBuffer(1, 6000, ac.sampleRate), d = b.getChannelData(0), f = ac.createBiquadFilter(); for (let j = 0; j < 6000; j++) d[j] = Math.random() * 2 - 1; n.buffer = b; f.type = "bandpass"; f.frequency.value = 1700; g.gain.setValueAtTime(.5, t); g.gain.exponentialRampToValueAtTime(.001, t + .13); n.connect(f).connect(g); n.start(t); return; } const o = ac.createOscillator(); o.start(t); if (r) { o.type = "triangle"; o.frequency.value = [523, 659, 784, 880, 1047][(i * 3) % 5]; g.gain.setValueAtTime(.16, t); g.gain.exponentialRampToValueAtTime(.001, t + .4); o.stop(t + .42); } else { o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(46, t + .16); g.gain.setValueAtTime(.7, t); g.gain.exponentialRampToValueAtTime(.001, t + .32); o.stop(t + .34); } o.connect(g); };
+const draw = () => {
+  const k = hit.map((h) => Math.exp(-(now - h) * 6)); c.fillStyle = "#ffe3dd"; c.fillRect(0, 0, 1200, 480);
+  for (let i = 0; i < 7; i++) { c.fillStyle = "#2f6bff"; const w = 14 + k[1] * 62 * (1 - Math.abs(i - 3) / 5); c.save(); c.translate(860 + i * 58, 240); c.rotate(.35 + (cnt[1] % 2 ? 1 : -1) * k[1] * .12); c.fillRect(-w / 2, -330, w, 660); c.restore(); }
+  c.fillStyle = "#ff4d3d"; c.beginPath(); c.arc(390, 250, 118 + k[0] * 74, 0, TAU); c.fill(); c.fillStyle = "#1c1330"; c.beginPath(); c.arc(390, 250, 46 - k[0] * 24, 0, TAU); c.fill(); c.strokeStyle = "#1c1330"; c.lineWidth = 9 * k[0]; if (k[0] > .03) { c.beginPath(); c.arc(390, 250, 200 + (1 - k[0]) * 130, 0, TAU); c.stroke(); }
+  for (let i = 0; i < 12; i++) { const a = i / 12 * TAU + cnt[2] * .26 - k[2] * .26, r = 258 + (i % 2) * 30 + k[2] * 26; c.save(); c.translate(390 + Math.cos(a) * r * 1.2, 250 + Math.sin(a) * r * .78); c.rotate(a + k[2] * 1.4); c.fillStyle = i % 3 ? "#ffb800" : "#1c1330"; line(c, [[-17, 15], [17, 15], [0, -18]], 1); c.fill(); c.restore(); }
+};
+const loop = () => { if (!on) return; now = ac.currentTime; const s = 60 / bpm / 4; if (now > next + .3) next = now + .05; while (next < now + .12) { P.forEach((r, j) => r[step] && tone(next, j, step)); q.push([next, step]); next += s; step = (step + 1) % 16; } while (q.length && q[0][0] <= now) { const [t, i] = q.shift(); P.forEach((r, j) => { if (r[i]) { hit[j] = t; cnt[j]++; } }); document.querySelectorAll("#g button").forEach((b) => b.classList.toggle("n", +b.dataset.i === i)); } if (!matchMedia("(prefers-reduced-motion:reduce)").matches) draw(); requestAnimationFrame(loop); };
+$("play").onclick = async () => { on = !on; $("play").textContent = on ? "Stop" : "Play with sound"; if (on) { ac ??= new (window.AudioContext || webkitAudioContext)(); await ac.resume(); next = ac.currentTime + .06; step = 0; q = []; loop(); } else document.querySelectorAll("#g .n").forEach((b) => b.classList.remove("n")); };
+$("g").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; const { r, i } = b.dataset; P[r][i] = !P[r][i]; b.setAttribute("aria-pressed", String(P[r][i])); }; const sp = () => { bpm = +$("bpm").value; $("bl").textContent = bpm + " beats a minute"; }; $("bpm").oninput = sp; sp(); hit[0] = hit[1] = -.12; draw();
+</script>
+</body>
+</html>

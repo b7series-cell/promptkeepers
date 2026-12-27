@@ -6630,6 +6630,19 @@
      "todos": [],
      "prose": "A skill that lets your coding agent turn art styles into paintings that move: 36 art styles, 9 explainer animation styles and reference code for narrated films. Install with `npx skills add alchaincyf/huashu-art-motion`. MIT, ~8,800 stars (2026-12-16)."
     },
+    "what to use it for": {
+     "items": [
+      "**Short films: yes, this is its main job.** It knows 36 art styles and nine ways to explain something.",
+      "**Explaining: yes.** For example, a hand that draws on a white board.",
+      "**Music videos: yes.** It makes simple music with code, so the pictures can move on the beat.",
+      "**Museums and schools: yes.** Walk through the history of art in one minute.",
+      "**Real people: no.** It draws. It doesn’t film anyone.",
+      "**Quick results: no.** It needs extra programs on your computer, and most of its text is in Chinese.",
+      "See the live examples: [promptkeepers.com/tools/huashu-art-motion](https://promptkeepers.com/tools/huashu-art-motion/)"
+     ],
+     "todos": [],
+     "prose": "Use it when you want a moving picture that looks like art, and not like a computer made it."
+    },
     "why it matters": {
      "items": [],
      "todos": [],
