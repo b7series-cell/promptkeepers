@@ -4906,6 +4906,19 @@
      "todos": [],
      "prose": "A free tool that turns a video (a URL or a file) into things a coding agent can read. `eyes index` builds five tracks: labelled contact sheets of frames, cuts, words said (a local whisper.cpp transcript or captions), words shown (on-screen text) and sound and color. Then the agent can `search`, `crop` a frame at full size to read small text, `burst` a fast moment, and `dna` to measure editing style (cuts per minute, shot length, captions, loudness). `compare` checks your own edit against a reference. Install (from the README): paste \"Install Eyes from https://github.com/moritzkremb/claude-eyes and set it up for yourself.\" into Claude Code. Or: `uv tool install git+https://github.com/moritzkremb/claude-eyes`, then `eyes setup --fix`, `eyes install-skill`, `eyes setup`."
     },
+    "what to use it for": {
+     "items": [
+      "**Videos: yes, this is its main job.** It turns a video into pictures, words and times that Claude can read.",
+      "**Small text on the screen: yes.** It cuts out one part of a picture at full size.",
+      "**Learning from good editing: yes.** It counts cuts and measures shots.",
+      "**Long lessons: yes.** Search for a word and get the minute.",
+      "**Making a video: no.** It only looks. Use a video-making skill for that.",
+      "**Tone of voice: no.** It reads the words, not how they were said.",
+      "See the live examples: [promptkeepers.com/tools/claude-eyes](https://promptkeepers.com/tools/claude-eyes/)"
+     ],
+     "todos": [],
+     "prose": "Use it when Claude should look at a video for you: read what is on the screen, find a moment, or study how it is cut."
+    },
     "why it matters": {
      "items": [],
      "todos": [],
@@ -5556,6 +5569,19 @@
      "items": [],
      "todos": [],
      "prose": "Gives Claude \"ears\". It can listen to a sound file and describe it, rank a set of sounds against a description (`rank`) and keep the best one, and make new sound effects in code (`make`, from a catalogue of 922 designs) or build missing ones from recorded parts (`build`). Runs on your CPU. Install (from the README): `npx skills add Leonxlnx/earshot` for the agent skills, and `pip install \"earshot @ git+https://github.com/Leonxlnx/earshot\"` for the tool. Not the `earshot` on PyPI, which is a different project."
+    },
+    "what to use it for": {
+     "items": [
+      "**Sounds for an app: yes, this is its main job.** It makes sounds that belong together.",
+      "**Choosing from many sounds: yes.** It puts them in order, from the best fit to the worst.",
+      "**Describing a sound: yes.** It writes down what it hears.",
+      "**Videos: yes.** It can listen to the sound in a video too.",
+      "**Whole songs: no.** It is made for short sounds.",
+      "**Speaking voices: no.** Use a voice tool for that.",
+      "See the live examples: [promptkeepers.com/tools/earshot](https://promptkeepers.com/tools/earshot/)"
+     ],
+     "todos": [],
+     "prose": "Use it when your app, video or game needs small sounds and Claude should pick or make the ones that fit."
     },
     "why it matters": {
      "items": [],
@@ -6210,6 +6236,19 @@
      "items": [],
      "todos": [],
      "prose": "A Python tool that installs a `/graphify` skill in Claude Code. Type `/graphify .` and it reads a folder (code, Markdown, PDFs, screenshots, diagrams) and builds a knowledge graph of what connects to what. It saves an interactive graph.html, a GRAPH_REPORT.md (key nodes, surprising links, suggested questions), a graph.json Claude can query later, and optionally an Obsidian vault or a wiki. Install: `uv tool install graphifyy` (note the double y), then `graphify install`. Needs Python 3.10+. Then `/graphify query \"...\"`, `/graphify path A B`, `/graphify explain X`. Extras: `--watch` keeps it current, `graphify hook install` rebuilds after each commit, `--mcp` starts an MCP server."
+    },
+    "what to use it for": {
+     "items": [
+      "**A big folder: yes, this is its main job.** It makes a map of what is linked to what.",
+      "**Code you didn’t write: yes.** See what depends on a file before you change it.",
+      "**Notes and research: yes.** Ask how two things are connected.",
+      "**Knowing what was guessed: yes.** Each link says if it was found, worked out or not sure.",
+      "**Five short files: no.** Claude can simply read them.",
+      "**Reports and texts: only as a start.** It gives you the map. You still write the story.",
+      "See the live examples: [promptkeepers.com/tools/graphify](https://promptkeepers.com/tools/graphify/)"
+     ],
+     "todos": [],
+     "prose": "Use it when you have a big folder of code, notes or documents and want to know what belongs together."
     },
     "why it matters": {
      "items": [],

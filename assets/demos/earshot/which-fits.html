@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Which one is a soft yes?</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Fredoka:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:26px 24px;background:#cdb8ff;color:#22143f}h2{font:700 clamp(28px,4.4vw,42px)/1.05 Fredoka,sans-serif}.bar button{border-color:#22143f;color:#22143f}.bar button:hover{background:#bda3fb}.bar button[aria-pressed=true]{background:#22143f;color:#fff}.bar{margin:16px 0}ol{list-style:none;padding:0;display:grid;gap:8px}li{margin:0!important;display:grid;grid-template-columns:44px 140px minmax(0,1fr) 120px;gap:14px;align-items:center;background:#fff;padding:10px 14px;border-radius:14px}li b{font:700 28px/1 Fredoka,sans-serif}li button{border-color:#22143f;color:#22143f}li button:hover{background:#ece4ff}li canvas{width:100%;height:46px}li .m{height:14px;background:#e6dcff;border-radius:7px;overflow:hidden}li .m i{display:block;height:100%;background:#7a4be0}li:first-child{background:#ffe98a}#s{margin-top:14px;font-size:18px;min-height:3em}
+@media(max-width:620px){main{padding:18px 14px}li{grid-template-columns:30px 118px minmax(0,1fr);gap:8px}li .m{grid-column:2/-1}}
+</style><script src="sounds.js"></script></head><body><main><h2>Eight sounds. Which one fits?</h2><div class="bar" id="b"></div><ol id="l"></ol><p id="s" aria-live="polite"></p></main>
+<script>
+const S = [["Marimba", { f: [523, 784], gap: .11, len: .4, harm: .2 }], ["Drop", { f: [420], len: .12, bend: 3 }], ["Buzzer", { f: [130], len: .45, harm: 1.4, wob: .02 }], ["Whoosh", { len: .5, soft: .2, noise: 1, low: .12 }], ["Soft chord", { f: [392, 494, 587], gap: .06, len: .8, soft: .05 }], ["Snap", { f: [900], len: .06, noise: .8 }], ["Sleigh bell", { f: [2400, 2700], gap: .05, len: .6, harm: .9 }], ["Thud", { f: [95], len: .25, bend: .5, noise: .15, low: .1 }]].map(([n, o]) => { const d = make(o); return { n, d, m: measure(d) }; });
+// The wish as a target: how long, how bright, how fast it starts
+const W = [["A soft yes", { len: .7, bright: 480, start: .035, air: .3 }, "Long enough to feel kind, and it starts gently."], ["A tiny tap", { len: .05, bright: 6000, start: .001, air: .7 }, "Short. If you use it a hundred times a day, it must not annoy."], ["Something heavy lands", { len: .17, bright: 210, start: .002, air: 1.3 }, "Low and quick. Bright sounds feel light."], ["Paper flies past", { len: .45, bright: 3300, start: .03, air: 1.2 }, "It has to grow and then fade, so a fast start is wrong."]]; let w = 0;
+const show = () => { const t = W[w][1], r = S.map((s) => ({ ...s, v: Math.exp(-(Math.abs(Math.log(s.m.len / t.len)) * .9 + Math.abs(Math.log(s.m.bright / t.bright)) * .7 + Math.abs(Math.log((s.m.start + .004) / (t.start + .004))) * .45 + Math.abs(s.m.air - t.air) * .9) * .6) })).sort((a, b) => b.v - a.v).slice(0, 5); $("b").innerHTML = W.map((x, i) => `<button type="button" data-w="${i}" aria-pressed="${i === w}">“${x[0]}”</button>`).join(""); $("l").innerHTML = r.map((s, i) => `<li><b>${i + 1}</b><button type="button" data-n="${s.n}">${s.n}</button><canvas width="400" height="46" aria-hidden="true"></canvas><span class="m" role="img" aria-label="Fits ${Math.round(s.v * 100)} percent"><i style="width:${s.v * 100}%"></i></span></li>`).join(""); $("l").querySelectorAll("canvas").forEach((c, i) => wave(c, r[i].d, "#7a4be0")); $("s").textContent = W[w][2] + " Listen to the first and the last one."; };
+$("b").onclick = (e) => { if (e.target.dataset.w) { w = +e.target.dataset.w; show(); } }; $("l").onclick = (e) => { const s = S.find((x) => x.n === e.target.dataset.n); if (s) play(s.d); }; show();
+</script></body></html>

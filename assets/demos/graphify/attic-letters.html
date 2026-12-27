@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Read everything, or ask the map</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Rammetto+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:26px 24px;background:#5b2be0;color:#fff}h2{font:400 clamp(24px,4vw,38px)/1.12 "Rammetto One",sans-serif}.bar{margin:16px 0}.bar button{border-color:#fff}.bar button:hover{background:#7549ee}.bar button[aria-pressed=true]{background:#fff;color:#2e1080}.two{gap:20px}.b h3{display:flex;justify-content:space-between;font-size:19px}.f{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:3px;margin:10px 0}.f i{aspect-ratio:.78;background:#7c57ec}.f i.on{background:#ffe14d}.f i.hit{background:#4df0a8}.b p{font-size:17px}#s{font-size:19px;margin-top:16px;min-height:3em}.go{background:#ffe14d;color:#2e1080;border-color:#ffe14d}.go:hover{background:#fff}
+@media(max-width:560px){main{padding:18px 14px}}
+</style></head><body><main><h2>One hundred and sixty letters from the attic</h2><div class="bar" id="b"></div><button type="button" class="go" id="go">Look it up</button><div class="two" style="margin-top:18px"><div class="b"><h3>Read them all<span id="n0"></span></h3><div class="f" id="f0"></div><p id="p0"></p></div><div class="b"><h3>Ask the map<span id="n1"></span></h3><div class="f" id="f1"></div><p id="p1"></p></div></div><p id="s" aria-live="polite"></p></main>
+<script>
+const $ = (i) => document.getElementById(i), N = 160, Q = [["Who was Anton’s sister?", [23, 24, 71], "Klara. Letter 24 says so, and letter 72 thanks her."], ["When did they sell the boat?", [88, 131], "Between May and August 1931. Two letters, one with the boat and one without."], ["What are all the letters about?", null, "This one needs all of them. The map gives you a first idea, but you have to read."]]; let q = 0, t = null; for (const i of [0, 1]) $("f" + i).innerHTML = "<i></i>".repeat(N);
+const paint = (k) => { const h = Q[q][1] || [], all = !Q[q][1]; [...$("f0").children].forEach((x, i) => (x.className = i < k ? (h.includes(i) ? "hit" : "on") : "")); const m = all ? k : Math.min(h.length, Math.floor(k / 12)); [...$("f1").children].forEach((x, i) => (x.className = all ? (i < k ? "on" : "") : h.slice(0, m).includes(i) ? "hit" : "")); $("n0").textContent = k; $("n1").textContent = m; $("p0").textContent = k >= N ? "Every letter, for every question." : "Letter by letter."; $("p1").textContent = all ? "Here the map saves nothing." : k ? "It knows which letters name them." : "Goes straight to the right ones."; $("s").textContent = k >= N ? Q[q][2] : "Pick a question, and look it up both ways."; };
+const pick = (i) => { clearInterval(t); q = i; document.querySelectorAll("[data-q]").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.q === i))); paint(0); }; $("b").innerHTML = Q.map((x, i) => `<button type="button" data-q="${i}">${x[0]}</button>`).join(""); $("b").onclick = (e) => { if (e.target.dataset.q) pick(+e.target.dataset.q); }; $("go").onclick = () => { clearInterval(t); let k = 0; if (matchMedia("(prefers-reduced-motion:reduce)").matches) return paint(N); t = setInterval(() => { k = Math.min(N, k + 2); paint(k); if (k >= N) clearInterval(t); }, 40); }; pick(0);
+</script></body></html>
