@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The camera follows the clicks</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:0}#film{display:block;width:100%;aspect-ratio:16/9}.player{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:14px 20px}.player button:first-child{background:var(--ink);color:var(--bg);min-width:88px}.player input{flex:1 1 120px;min-width:0;height:44px;accent-color:var(--ink)}
+#film{background:#f4b8c6}#film text{font-family:Cabin,sans-serif;fill:#2a1b3d}</style>
+<script src="motion.js"></script>
+</head>
+<body>
+<main>
+<svg id="film" role="img" aria-label="Someone books a bath for a dog in an online calendar"><rect x="-3000" y="-3000" width="9000" height="9000" fill="#f4b8c6"/><rect x="18" y="26" width="1600" height="960" rx="26" fill="#2a1b3d" opacity=".18"/><rect width="1600" height="960" rx="26" fill="#fff"/><path d="M0 26Q0 0 26 0H280V960H26Q0 960 0 934z" fill="#2a1b3d"/><g transform="translate(60 70)"><path d="M0 14q0-30 24-22 20-14 40 0 24-8 24 22-14 0-16-6 2 38-28 38T16 8Q14 14 0 14z" fill="#f4b8c6"/></g><g style="--c:#fff" font-size="30"><text x="60" y="190" style="fill:#fff;font-weight:700">Calendar</text><text x="60" y="250" style="fill:#c9b9dd">Dogs</text><text x="60" y="310" style="fill:#c9b9dd">Money</text></g>
+<text x="340" y="96" font-size="52" font-weight="700">Suds &amp; Tails</text><g id="cal"></g>
+<g id="slot"><rect x="1010" y="372" width="196" height="96" rx="10" fill="#7b4fd0"/><text id="sl" x="1028" y="416" font-size="28" font-weight="700" style="fill:#fff"></text><text id="sl2" x="1028" y="450" font-size="22" style="fill:#fff"></text></g>
+<g id="form"><rect x="620" y="250" width="470" height="470" rx="18" fill="#2a1b3d" opacity=".2" transform="translate(10 14)"/><rect x="620" y="250" width="470" height="470" rx="18" fill="#fff" stroke="#2a1b3d" stroke-width="3"/><text x="654" y="312" font-size="34" font-weight="700">Thursday, 10:00</text><rect x="654" y="340" width="402" height="68" rx="8" fill="#f3eff8"/><text id="nm" x="674" y="384" font-size="30"></text>
+<g font-size="26" font-weight="700" text-anchor="middle"><rect x="654" y="430" width="192" height="110" rx="10" fill="#f3eff8"/><text x="750" y="494">Bath</text><rect id="cut" x="864" y="430" width="192" height="110" rx="10"/><text id="cutt" x="960" y="494">Bath and cut</text></g><rect id="bk" x="654" y="600" width="402" height="80" rx="40" fill="#7b4fd0"/><text x="855" y="651" font-size="30" font-weight="700" text-anchor="middle" style="fill:#fff">Book it</text></g>
+<g id="phone"><rect x="1720" y="180" width="360" height="640" rx="46" fill="#2a1b3d"/><rect x="1740" y="204" width="320" height="592" rx="30" fill="#ffe9a8"/><g id="note"><rect x="1760" y="300" width="280" height="170" rx="18" fill="#fff"/><text x="1782" y="346" font-size="27" font-weight="700">Suds &amp; Tails</text><text x="1782" y="386" font-size="25">Biscuit is booked for</text><text x="1782" y="418" font-size="25">Thursday at 10.</text><text x="1782" y="450" font-size="25">Bring a towel!</text></g></g>
+<g id="ptr"><path d="M0 0v44l11-10 8 19 9-4-8-18h15z" fill="#2a1b3d" stroke="#fff" stroke-width="3"/></g><circle id="ring" r="30" fill="none" stroke="#7b4fd0" stroke-width="7"/></svg></main>
+<script>
+const D = ["Mon", "Tue", "Wed", "Thu", "Fri"], B = [[0, 0, "Max"], [0, 3, "Luna"], [1, 1, "Pepper"], [1, 4, "Otto"], [2, 0, "Mochi"], [2, 2, "Bella"], [3, 3, "Rex"], [4, 1, "Coco"], [4, 2, "Fig"]], C = ["#ffd98a", "#bfe3d0", "#f7c3cf", "#c7dcf5"];
+$("cal").innerHTML = D.map((d, i) => `<text x="${350 + i * 222}" y="176" font-size="30" font-weight="700">${d}</text>`).join("") + Array.from({ length: 6 }, (_, r) => `<path d="M340 ${200 + r * 110 - 6 + 54}H1540" stroke="#e4dcef" stroke-width="3"/>`).join("") + B.map(([d, r, n], i) => `<rect x="${344 + d * 222}" y="${262 + r * 110}" width="196" height="96" rx="10" fill="${C[i % 4]}"/><text x="${362 + d * 222}" y="${306 + r * 110}" font-size="28" font-weight="700">${n}</text>`).join("");
+const P = [[0, 700, 800], [1.6, 1100, 424], [2.4, 1100, 424], [3, 760, 380], [5, 760, 380], [5.6, 970, 500], [6.4, 970, 500], [7, 860, 650], [12, 860, 650]], CL = [1.8, 3.1, 5.8, 7.3];
+const draw = (t) => {
+  let i = P.findIndex(([a]) => a > t); if (i < 1) i = P.length - 1; const [a, x, y] = P[i - 1], [b, u, v] = P[i], k = span(t, a, b); at("ptr", `translate(${x + (u - x) * k} ${y + (v - y) * k})`); see("ptr", 1 - span(t, 7.7, 8));
+  const c = CL.find((q) => t >= q && t < q + .45); see("ring", c ? 1 - (t - c) / .45 : 0); if (c) at("ring", `translate(${x + (u - x) * k} ${y + (v - y) * k}) scale(${.4 + (t - c) * 3})`);
+  const f = out(t, 1.9, 2.4) * (1 - span(t, 7.45, 7.8)); see("form", f); at("form", `translate(${855 * (1 - f)} ${480 * (1 - f)}) scale(${f || .001})`); $("nm").textContent = "Biscuit".slice(0, Math.max(0, Math.floor((t - 3.3) * 5.5)));
+  const on = t > 5.8; $("cut").setAttribute("fill", on ? "#7b4fd0" : "#f3eff8"); $("cutt").style.fill = on ? "#fff" : "#2a1b3d"; const s = t > 1.8; see("slot", s ? 1 : 0); $("sl").textContent = t > 7.5 ? "Biscuit" : "10:00"; $("sl2").textContent = t > 7.5 ? "Bath and cut" : "";
+  const n = out(t, 9, 9.5); see("note", n); at("note", `translate(0 ${-60 * (1 - n)})`);
+};
+film({ dur: 12, poster: 6.3, draw, world: [-200, -200, 2500, 1406], cam: [[0, 800, 480, 1800], [.6, 800, 480, 1800], [1.7, 1080, 440, 760], [2.5, 855, 480, 900], [3.2, 800, 400, 620], [4.9, 800, 400, 620], [5.7, 900, 490, 640], [6.4, 900, 490, 640], [7.2, 860, 620, 640], [8.1, 1100, 420, 700], [8.6, 1100, 420, 700], [9.3, 1900, 400, 900], [10.6, 1900, 400, 900], [12, 1040, 480, 2450]] });
+</script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>How a boat climbs a hill</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Figtree:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:0}#film{display:block;width:100%;aspect-ratio:16/9}.player{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:14px 20px}.player button:first-child{background:var(--ink);color:var(--bg);min-width:88px}.player input{flex:1 1 120px;min-width:0;height:44px;accent-color:var(--ink)}
+#film text{font-family:Figtree,Cabin,sans-serif;font-weight:900}</style>
+<script src="motion.js"></script>
+</head>
+<body>
+<main>
+<svg id="film" role="img" aria-label="A canal lock cut open. The boat goes in, the water rises, and the boat goes out at the top."><rect x="-3000" y="-2000" width="8000" height="4000" fill="#fbe3b0"/><circle cx="2060" cy="-90" r="90" fill="#f28a3a"/><path d="M-3000 330q500-160 1100-40t1100-60 1200 40 1400-60 1200 60V900H-3000z" fill="#f3c987"/>
+<g id="water"></g>
+<g id="boat"><path d="M-170-6h330q-10 56-50 60h-240q-36-8-40-60z" fill="#c8372d"/><path d="M-110-66h190v60h-190z" fill="#fff"/><g fill="#1d4e7a"><rect x="-92" y="-50" width="36" height="26"/><rect x="-36" y="-50" width="36" height="26"/><rect x="20" y="-50" width="36" height="26"/></g><rect x="100" y="-44" width="10" height="38" fill="#7a4a2b"/><circle cx="118" cy="-58" r="13" fill="#7a4a2b"/><path d="M104-44h30v38h-30z" fill="#1d4e7a"/><rect x="-140" y="-96" width="16" height="90" fill="#33251c"/></g>
+<path d="M-3000 640H420V640H1180V340H5000V2000H-3000z" fill="#7d5a3c"/><path d="M-3000 640H1180V340H5000v26H1206V666H-3000z" fill="#a37b52"/>
+<g id="g1"><rect x="398" y="250" width="26" height="392" fill="#33251c"/></g><g id="g2"><rect x="1170" y="60" width="26" height="284" fill="#33251c"/></g>
+<path d="M1230 366v170H1130" fill="none" stroke="#33251c" stroke-width="54" stroke-linejoin="round"/><path id="pipe" d="M1230 350v186H1130" fill="none" stroke="#4aa3d8" stroke-width="34" stroke-dasharray="40 14"/>
+<g id="words" fill="#33251c" font-size="74"><text id="a" x="-560" y="90">A boat can’t climb.</text><text id="b" x="450" y="130" font-size="64">Close the gate.</text><text id="c" x="1290" y="560" font-size="42" fill="#fff">Open one small pipe.</text><text id="d" x="450" y="-60" font-size="64">The water does the work.</text><text id="e" x="1330" y="60">Up we go.</text></g></svg></main>
+<script>
+// Low water is at y 520, high water at y 220. The lock is the part between the two gates.
+const LOW = 520, HIGH = 220;
+const draw = (t) => {
+  const f = span(t, 5.2, 9.2), y = LOW + (HIGH - LOW) * f, w = (x) => Math.sin(t * 3 + x) * 3;
+  $("water").innerHTML = `<path d="M-3000 ${LOW + w(0)}H411V660H-3000z" fill="#4aa3d8"/><path d="M411 ${y + w(1)}H1183V660H411z" fill="#4aa3d8"/><path d="M1183 ${HIGH + w(2)}H5000V360H1183z" fill="#4aa3d8"/>`;
+  const x = -760 + 1540 * span(t, .3, 3.2) + 1300 * span(t, 10.2, 13); at("boat", `translate(${x} ${(x < 411 ? LOW : x > 1183 ? HIGH : y) - 26 + w(0)}) rotate(${Math.sin(t * 2) * .7})`);
+  at("g1", `translate(0 ${-400 * (1 - span(t, 3.3, 4.2))})`); at("g2", `translate(0 ${-290 * span(t, 9.4, 10.2)})`);
+  const p = t > 5 && t < 9.3; see("pipe", p ? 1 : .15); $("pipe").setAttribute("stroke-dashoffset", -t * 160);
+  for (const [i, a, b] of [["a", .3, 3], ["b", 3.3, 5], ["c", 5, 7], ["d", 7, 9.6], ["e", 10.6, 20]]) { const k = out(t, a, a + .5) * (1 - span(t, b, b + .4)); see(i, k); at(i, `translate(0 ${24 * (1 - k)})`); }
+};
+film({ dur: 14, poster: 8.3, draw, world: [-1300, -760, 3600, 2025], cam: [[0, -250, 300, 1500], [1, -250, 300, 1500], [3.2, 760, 330, 1300], [4.6, 760, 330, 1300], [5.4, 1330, 460, 900], [6.6, 1330, 460, 900], [7.8, 840, 220, 1350], [9.6, 860, 200, 1350], [12.2, 1700, 160, 1500], [14, 1300, 180, 2300]] });
+</script>
+</body>
+</html>
