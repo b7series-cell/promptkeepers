@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>A duck for a shop page</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;600;700&family=Cabin+Condensed:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(260px,1fr);gap:24px}
+#stage{height:480px;border-radius:4px;overflow:hidden;background:#a9dcec}#stage canvas{display:block;cursor:grab;touch-action:pan-y}
+.turn{margin:12px 0 0}figure{margin:0 0 16px}figure svg{display:block;width:100%;height:190px;border-radius:4px;background:#a9dcec}figcaption{margin-top:6px;font-size:15px;color:var(--muted)}
+#steps button,#hats button{padding:0 12px}.bar{margin-bottom:14px}#say{min-height:4.2em}
+label{display:block;font-weight:600}input{display:block;width:100%;height:44px;margin:0;accent-color:var(--ink)}h3{margin-bottom:8px}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}#stage{height:350px}figure svg{height:150px}}
+</style>
+</head>
+<body>
+<main>
+<div><div id="stage" data-model="duck"></div><div class="bar turn"><button id="tl" type="button">Turn left</button><button id="tr" type="button">Turn right</button></div></div>
+<div><h2>The Good Duck</h2><p>Floats the right way up, every time. $9</p><h3 style="margin-top:20px">Color</h3><div class="bar" id="steps"></div><h3>Hat</h3><div class="bar" id="hats"></div><div class="bar"><button type="button" id="poke">Push the duck</button></div></div>
+</main>
+<script type="module" src="objects.js"></script>
+</body>
+</html>

@@ -6191,6 +6191,19 @@
      "todos": [],
      "prose": "An agent skill that turns a reference picture of an object into a Three.js 3D model built entirely from code (shapes and shaders, no downloaded meshes), ready to animate. Works in Claude Code, Codex and others. Apache-2.0, ~23K stars."
     },
+    "what to use it for": {
+     "items": [
+      "**Websites: yes, this is its main job.** A 3D object that people can turn, with no 3D file to download.",
+      "**Online stores: yes, for simple products.** Show colors and extras. For exact products, use a real 3D scan.",
+      "**Teaching: yes.** Take a machine apart and give every part a name.",
+      "**Games and animation: yes.** It adds turning points, so arms, lids and wheels can move.",
+      "**Real people: no.** It makes a simple likeness, and you would need their permission.",
+      "**3D printing: no.** It is made for the screen. The sizes are guesses.",
+      "See the live examples: [promptkeepers.com/tools/img2threejs](https://promptkeepers.com/tools/img2threejs/)"
+     ],
+     "todos": [],
+     "prose": "Use it when you have a picture of one object, and you want to turn it, move it or take it apart on a web page."
+    },
     "why it matters": {
      "items": [],
      "todos": [],
