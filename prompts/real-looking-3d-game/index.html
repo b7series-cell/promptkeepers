@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Real-looking 3D game: six steps from toy to film | Prompts | Prompt Keepers</title>
+<script>(function(){var t;try{t=localStorage.getItem('pk-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
+<meta name="description" content="You have a 3D game or scene that already runs, and it looks plain. Use it in Claude Code, in the folder of the game. The steps also work for a 3D scene on a…">
+<link rel="canonical" href="https://promptkeepers.com/prompts/real-looking-3d-game/">
+<meta property="og:title" content="Real-looking 3D game: six steps from toy to film">
+<meta property="og:description" content="You have a 3D game or scene that already runs, and it looks plain. Use it in Claude Code, in the folder of the game. The steps also work for a 3D scene on a…">
+<meta property="og:url" content="https://promptkeepers.com/prompts/real-looking-3d-game/">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../assets/examples.css">
+</head>
+<body class="docpage cardpage sec-prompts">
+<!-- pk-topbar --><div class="topbar"><div class="container tb"><a class="brand" href="../../"><b>Prompt Keepers</b><span>Claude learning library</span></a><nav class="menu" aria-label="Site"><a href="../../" aria-current=page>Library</a><a href="../../guide/">Guide</a><a href="../../blog/">Blog</a><a href="../../notes/">Notes</a><a href="../../about/">About</a><button class="theme-btn tbtheme" type="button" aria-label="Switch to the dark theme"></button></nav></div></div><!-- /pk-topbar -->
+<header class="mast"><div class="container">
+ <a class="back" href="../../prompts/">Back to Prompts</a>
+ <p class="kicker">Prompts</p>
+ <h1>Real-looking 3D game: six steps from toy to film</h1>
+ <p class="nmeta postmeta"><span class="tag">creative</span></p>
+<!-- pk-card-actions --><div class="card-actions"><button class="card-act card-share-btn" type="button" aria-haspopup="dialog" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 14.5V3M7.8 7.2L12 3l4.2 4.2M8.5 10.5H6v10h12v-10h-2.5"/></svg><span>Share pane</span></button><button class="card-act card-star-btn" type="button" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.4l2.65 5.37 5.93.86-4.29 4.18 1.01 5.9L12 16.92l-5.3 2.79 1.01-5.9-4.29-4.18 5.93-.86z"/></svg><span>Star</span></button></div><!-- /pk-card-actions -->
+</div></header>
+<section class="exs container" aria-labelledby="exsTitle">
+<h2 id="exsTitle">See each step</h2>
+<p>One little world, seven looks. Pick a step, then move the Compare slider to see it next to the first version.</p>
+<section class="ex" id="flight" data-frame="../../assets/demos/flight-prompts/flight.html">
+<p class="exfor">Games and 3D web pages</p>
+<h3>A seaplane over a fjord</h3>
+<p>It flies by itself. To steer, drag on the picture, hold the buttons or use the arrow keys.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">This is not the game from the video. Claude made this one for this page and followed the same six steps, in a lighter form that runs in your browser. It uses 36 waves, for example, and a simpler sky. If your computer is slow, the picture gets less sharp so that it keeps moving.</p>
+<div class="exbar"></div>
+</section>
+</section>
+<section class="exs container" aria-labelledby="ideasTitle">
+<h2 id="ideasTitle">More ideas to try</h2>
+<p>Copy one, change the details, and see what you get.</p>
+<ul class="uses ideas"><li><h3>A hiking trail</h3><p class="idea">Build a 3D page of a mountain trail that people can walk with the arrow keys. Make the land with ridged noise and hydraulic erosion, and add height fog in the valleys.</p></li><li><h3>A sailing race</h3><p class="idea">Build a small sailing game in three.js. Start with the water: a wave shader that sums many waves, Fresnel reflection, and foam behind each boat.</p></li><li><h3>A night city</h3><p class="idea">My 3D street scene looks flat. Add wet asphalt with a low roughness, screen space reflections for the signs, and bloom only on the lights. Do one at a time and show me each one.</p></li><li><h3>A product page</h3><p class="idea">Show my watch in 3D on a web page. Use physically based materials, an environment map from a photo studio, and a shallow depth of field.</p></li><li><h3>A classroom globe</h3><p class="idea">Build a 3D globe for a geography lesson. Use atmospheric scattering for the thin blue edge, a cloud layer that turns slowly, and city lights on the night side.</p></li></ul>
+</section>
+<div class="doc container">
+<main class="post cardbody">
+
+<h2>Prompt</h2>
+<pre><code>My 3D game in this folder works, but it looks like a toy. Make it look real in six steps.
+
+MY GAME
+What it is: [A SEAPLANE OVER A FJORD]. Built with: [THREE.JS].
+The look I want: [LATE SUN, CALM WATER, SNOW ON THE PEAKS].
+
+RULES
+- Do not change the controls, the camera or how the game plays.
+- Do one step, then stop. Take a screenshot, look at it, and fix what looks wrong. Show me the picture and wait for my OK.
+- Skip a step if my game has nothing to use it on, and tell me.
+
+THE STEPS
+1. Land: replace simple shapes with one height map. Use ridged noise, then hydraulic erosion, so water cuts the gullies. Make it once and save it as a file.
+2. Surfaces: use physically based (PBR) materials. Rock on steep slopes, grass on gentle ones, snow only up high, and wear on the metal parts. One sun with soft shadows.
+3. Water: use a wave shader that sums many waves of different lengths. Add Fresnel reflection, lighter water where it is shallow, and foam at the shore.
+4. Air: use atmospheric scattering for the sky, with a low sun. Far things fade into the sky color. Mountains block the sun and leave shafts of shadow.
+5. Clouds: use ray-marched volumetric clouds. Put a broken layer up high and a few where the player goes.
+6. Film finish: add motion blur, bloom only on very bright things, a filmic tone curve and light color grading.
+
+AT THE END
+Measure how long each effect takes per frame and show me a list. Then make the slowest ones cheaper until the game runs at 60 frames per second on a normal laptop.</code></pre>
+<p><button class="copy" type="button">Copy prompt</button></p>
+<h2>Use it when</h2>
+<p>You have a 3D game or scene that already runs, and it looks plain. Use it in Claude Code, in the folder of the game. The steps also work for a 3D scene on a website.</p>
+<h2>Notes</h2>
+<p>We wrote this prompt from the idea in the video. It isn't a copy of his prompts: those are free on <a href="https://www.itsflxkzy.com/free/jet-prompts/?s=yt-jet">his own page</a>, one for each step, and they go into more detail.</p>
+<p>Do one step at a time. Each step builds on the one before, so a mistake in step 2 gets harder to see in step 5. If something looks wrong, send a screenshot and say what is wrong, for example "there is snow on the vertical rock".</p>
+
+<h2>Where it comes from</h2><ul><li><a href="../../sources/2026-12-27_hamza-shabbir_flying-game-six-prompts/">Claude coded this flying game, six prompts apart</a></li></ul>
+</main>
+<aside class="related" aria-labelledby="relTitle"><h2 id="relTitle">More in Prompts</h2><a class="relcard" href="../../prompts/hologram-business-card/"><b>Hologram business card: a web page where a glowing you says hello</b><span>creative</span></a><a class="relcard" href="../../prompts/goal-example/"><b>/goal: keep going until it&#x27;s done</b><span>claude-code</span></a><a class="relcard" href="../../prompts/loop-pr-watch/"><b>/loop: watch a pull request</b><span>claude-code</span></a><a class="relcard" href="../../prompts/ask-for-100x/"><b>Ask for 100x: push Claude past small tweaks</b><span>claude-code</span></a></aside>
+</div>
+<footer class="foot-page"><div class="container"><p>Updated 2026-12-27. <a href="../">All Prompts</a> · <a href="../../">Library home</a>.</p></div></footer>
+<script>
+document.addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;const t=document.querySelector('.cardbody pre code')?.textContent||'';let ok=false;
+ try{await navigator.clipboard.writeText(t);ok=true}catch(_){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{ok=document.execCommand('copy')}catch(_){}a.remove()}
+ b.textContent=ok?'Copied':'Select the text to copy';setTimeout(()=>{b.textContent='Copy prompt'},1800)});
+{const bs=document.querySelectorAll('.theme-btn'),de=document.documentElement;
+const sync=()=>{const d=de.dataset.theme==='dark';bs.forEach(b=>{b.setAttribute('aria-label',d?'Switch to the light theme':'Switch to the dark theme');b.title=d?'Switch to the light theme':'Switch to the dark theme'})};
+bs.forEach(b=>b.addEventListener('click',()=>{const n=de.dataset.theme==='dark'?'light':'dark';de.dataset.theme=n;try{localStorage.setItem('pk-theme',n)}catch(_){}sync()}));
+new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:['data-theme']});sync()}
+</script>
+<script src="../../assets/examples.js"></script>
+<!-- pk-card-js -->
+<script id="pk-card-data" type="application/json">{"v":"prompts","x":{"file":"prompts/real-looking-3d-game.md","title":"Real-looking 3D game: six steps from toy to film","text":"My 3D game in this folder works, but it looks like a toy. Make it look real in six steps.\n\nMY GAME\nWhat it is: [A SEAPLANE OVER A FJORD]. Built with: [THREE.JS].\nThe look I want: [LATE SUN, CALM WATER, SNOW ON THE PEAKS].\n\nRULES\n- Do not change the controls, the camera or how the game plays.\n- Do one step, then stop. Take a screenshot, look at it, and fix what looks wrong. Show me the picture and wait for my OK.\n- Skip a step if my game has nothing to use it on, and tell me.\n\nTHE STEPS\n1. Land: replace simple shapes with one height map. Use ridged noise, then hydraulic erosion, so water cuts the gullies. Make it once and save it as a file.\n2. Surfaces: use physically based (PBR) materials. Rock on steep slopes, grass on gentle ones, snow only up high, and wear on the metal parts. One sun with soft shadows.\n3. Water: use a wave shader that sums many waves of different lengths. Add Fresnel reflection, lighter water where it is shallow, and foam at the shore.\n4. Air: use atmospheric scattering for the sky, with a low sun. Far things fade into the sky color. Mountains block the sun and leave shafts of shadow.\n5. Clouds: use ray-marched volumetric clouds. Put a broken layer up high and a few where the player goes.\n6. Film finish: add motion blur, bloom only on very bright things, a filmic tone curve and light color grading.\n\nAT THE END\nMeasure how long each effect takes per frame and show me a list. Then make the slowest ones cheaper until the game runs at 60 frames per second on a normal laptop.","category":"creative","rating":"untested","source":"videos/2026-12-27_hamza-shabbir_flying-game-six-prompts.md","added":"2026-12-27","tags":["3d","animation","claude-code","games","graphics","websites"],"use":"You have a 3D game or scene that already runs, and it looks plain. Use it in Claude Code, in the folder of the game. The steps also work for a 3D scene on a website.","notes":"We wrote this prompt from the idea in the video. It isn't a copy of his prompts: those are free on [his own page](https://www.itsflxkzy.com/free/jet-prompts/?s=yt-jet), one for each step, and they go into more detail. Do one step at a time. Each step builds on the one before, so a mistake in step 2 gets harder to see in step 5. If something looks wrong, send a screenshot and say what is wrong, for example \"there is snow on the vertical rock\". See it work: [a flying example with a button for each step](https://promptkeepers.com/prompts/real-looking-3d-game/).","source_title":"Claude coded this flying game, six prompts apart","source_link":"https://www.youtube.com/shorts/yX46otdY6KE"},"section":"prompts","sectionName":"Prompts","url":"https://promptkeepers.com/prompts/real-looking-3d-game/"}</script>
+<script src="../../assets/share.js"></script>
+<!-- /pk-card-js -->
+</body>
+</html>
