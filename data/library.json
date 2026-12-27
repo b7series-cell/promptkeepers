@@ -4270,6 +4270,19 @@
      "todos": [],
      "prose": "A skill in the BuildPartner.ai plugin for Claude Code. Run `/buildpartner:improve-system` and it reads your past Claude Code sessions (on your computer), your CLAUDE.md and your git log. Then it tells you what Claude keeps getting wrong, which skills to make, and which repeated tasks to automate. It can also review your setup, recap your week and find stale rules. It shows each bigger change and asks before it edits your skills or CLAUDE.md. Install (from the README): `claude plugin marketplace add austinmarchese/buildpartner-plugin` `claude plugin install buildpartner@buildpartner`"
     },
+    "what to use it for": {
+     "items": [
+      "**Mistakes that come back: yes, this is its main job.** It reads your past talks and suggests a rule.",
+      "**Old rules: yes.** It finds the ones that are out of date.",
+      "**Ideas for new skills: yes.** It shows which jobs you do again and again.",
+      "**A look at your week: yes.** It can sum up what you worked on.",
+      "**Your very first day: no.** It needs some history to learn from.",
+      "**Private work: only after you read how it works.** The plugin makes an account and talks to its own website.",
+      "See the live examples: [promptkeepers.com/tools/buildpartner-improve-system](https://promptkeepers.com/tools/buildpartner-improve-system/)"
+     ],
+     "todos": [],
+     "prose": "Use it when Claude keeps making the same mistake and you are tired of repeating yourself."
+    },
     "why it matters": {
      "items": [],
      "todos": [],
@@ -4601,6 +4614,19 @@
      "todos": [],
      "prose": "Give Claude one big goal and it runs a team of AI agents in the background to get it done."
     },
+    "what to use it for": {
+     "items": [
+      "**A big goal with many parts: yes, this is its main job.** It splits the work and brings it together again.",
+      "**Work while you are away: yes.** You come back to a short report.",
+      "**Decisions: only if you set the limits.** Say what it may do alone.",
+      "**Putting results together: yes.** Somebody has to notice when two parts don’t fit.",
+      "**A small task: no.** Just ask Claude. A team costs more.",
+      "**Something you can’t check: no.** More helpers can also make more mistakes.",
+      "See the live examples: [promptkeepers.com/tools/chief-of-staff](https://promptkeepers.com/tools/chief-of-staff/)"
+     ],
+     "todos": [],
+     "prose": "Use it when a goal is too big for one answer, and several helpers should work on its parts at the same time."
+    },
     "why it matters": {
      "items": [],
      "todos": [],
@@ -4651,6 +4677,19 @@
      "items": [],
      "todos": [],
      "prose": "A bundle of 87 skills and 17 slash commands that makes Claude Code act like a bug hunter: it knows common web app holes, how to test for them and how to write up what it finds. Built from 681 public bug reports. MIT, ~39K stars (2026-12-17)."
+    },
+    "what to use it for": {
+     "items": [
+      "**Your own app: yes, this is its main job.** Test it on a copy before you open the doors.",
+      "**Logins and codes: yes.** It checks how easy they are to guess.",
+      "**Writing it down: yes.** It turns a find into a clear report.",
+      "**Learning how holes work: yes.** Look at one kind at a time.",
+      "**Other people’s websites: only with written permission.** Without it, testing can be a crime.",
+      "**A promise that all is safe: no.** It can miss things. Ask an expert for money or health apps.",
+      "See the live examples: [promptkeepers.com/tools/claude-bughunter](https://promptkeepers.com/tools/claude-bughunter/)"
+     ],
+     "todos": [],
+     "prose": "Use it when you built an app or a website yourself and want to find its holes before somebody else does."
     },
     "why it matters": {
      "items": [],
@@ -4905,6 +4944,19 @@
      "items": [],
      "todos": [],
      "prose": "A free tool that turns a video (a URL or a file) into things a coding agent can read. `eyes index` builds five tracks: labelled contact sheets of frames, cuts, words said (a local whisper.cpp transcript or captions), words shown (on-screen text) and sound and color. Then the agent can `search`, `crop` a frame at full size to read small text, `burst` a fast moment, and `dna` to measure editing style (cuts per minute, shot length, captions, loudness). `compare` checks your own edit against a reference. Install (from the README): paste \"Install Eyes from https://github.com/moritzkremb/claude-eyes and set it up for yourself.\" into Claude Code. Or: `uv tool install git+https://github.com/moritzkremb/claude-eyes`, then `eyes setup --fix`, `eyes install-skill`, `eyes setup`."
+    },
+    "what to use it for": {
+     "items": [
+      "**Videos: yes, this is its main job.** It turns a video into pictures, words and times that Claude can read.",
+      "**Small text on the screen: yes.** It cuts out one part of a picture at full size.",
+      "**Learning from good editing: yes.** It counts cuts and measures shots.",
+      "**Long lessons: yes.** Search for a word and get the minute.",
+      "**Making a video: no.** It only looks. Use a video-making skill for that.",
+      "**Tone of voice: no.** It reads the words, not how they were said.",
+      "See the live examples: [promptkeepers.com/tools/claude-eyes](https://promptkeepers.com/tools/claude-eyes/)"
+     ],
+     "todos": [],
+     "prose": "Use it when Claude should look at a video for you: read what is on the screen, find a moment, or study how it is cut."
     },
     "why it matters": {
      "items": [],
@@ -5556,6 +5608,19 @@
      "items": [],
      "todos": [],
      "prose": "Gives Claude \"ears\". It can listen to a sound file and describe it, rank a set of sounds against a description (`rank`) and keep the best one, and make new sound effects in code (`make`, from a catalogue of 922 designs) or build missing ones from recorded parts (`build`). Runs on your CPU. Install (from the README): `npx skills add Leonxlnx/earshot` for the agent skills, and `pip install \"earshot @ git+https://github.com/Leonxlnx/earshot\"` for the tool. Not the `earshot` on PyPI, which is a different project."
+    },
+    "what to use it for": {
+     "items": [
+      "**Sounds for an app: yes, this is its main job.** It makes sounds that belong together.",
+      "**Choosing from many sounds: yes.** It puts them in order, from the best fit to the worst.",
+      "**Describing a sound: yes.** It writes down what it hears.",
+      "**Videos: yes.** It can listen to the sound in a video too.",
+      "**Whole songs: no.** It is made for short sounds.",
+      "**Speaking voices: no.** Use a voice tool for that.",
+      "See the live examples: [promptkeepers.com/tools/earshot](https://promptkeepers.com/tools/earshot/)"
+     ],
+     "todos": [],
+     "prose": "Use it when your app, video or game needs small sounds and Claude should pick or make the ones that fit."
     },
     "why it matters": {
      "items": [],
@@ -6211,6 +6276,19 @@
      "todos": [],
      "prose": "A Python tool that installs a `/graphify` skill in Claude Code. Type `/graphify .` and it reads a folder (code, Markdown, PDFs, screenshots, diagrams) and builds a knowledge graph of what connects to what. It saves an interactive graph.html, a GRAPH_REPORT.md (key nodes, surprising links, suggested questions), a graph.json Claude can query later, and optionally an Obsidian vault or a wiki. Install: `uv tool install graphifyy` (note the double y), then `graphify install`. Needs Python 3.10+. Then `/graphify query \"...\"`, `/graphify path A B`, `/graphify explain X`. Extras: `--watch` keeps it current, `graphify hook install` rebuilds after each commit, `--mcp` starts an MCP server."
     },
+    "what to use it for": {
+     "items": [
+      "**A big folder: yes, this is its main job.** It makes a map of what is linked to what.",
+      "**Code you didn’t write: yes.** See what depends on a file before you change it.",
+      "**Notes and research: yes.** Ask how two things are connected.",
+      "**Knowing what was guessed: yes.** Each link says if it was found, worked out or not sure.",
+      "**Five short files: no.** Claude can simply read them.",
+      "**Reports and texts: only as a start.** It gives you the map. You still write the story.",
+      "See the live examples: [promptkeepers.com/tools/graphify](https://promptkeepers.com/tools/graphify/)"
+     ],
+     "todos": [],
+     "prose": "Use it when you have a big folder of code, notes or documents and want to know what belongs together."
+    },
     "why it matters": {
      "items": [],
      "todos": [],
@@ -6474,6 +6552,19 @@
      "items": [],
      "todos": [],
      "prose": "A skill plus a small local service that strips AI \"provenance marks\" from text and files you own: invisible Unicode characters and odd spaces, statistical text watermarks (by rewriting), and file metadata (C2PA, EXIF, document properties). Install in Claude Code with `/plugin marketplace add guillaumemeyer/watermarks-remover` then `/plugin install watermarks-remover@watermarks-remover`; the service must run locally. MIT license, ~30K stars (2026-12-13)."
+    },
+    "what to use it for": {
+     "items": [
+      "**Copied text: yes, this is its main job.** It finds characters that you can’t see.",
+      "**Your own photos: yes.** It takes out the notes inside the file, such as the place.",
+      "**Forms and codes: yes.** One invisible character can stop a code from working.",
+      "**Emoji and other languages: only with care.** Some hidden characters are needed.",
+      "**Hiding that AI helped: no.** Not when a teacher, client or reader has the right to know.",
+      "**Other people’s files: no.** Use it only on what is yours.",
+      "See the live examples: [promptkeepers.com/tools/hidden-text-scrubber](https://promptkeepers.com/tools/hidden-text-scrubber/)"
+     ],
+     "todos": [],
+     "prose": "Use it when copied text behaves strangely, or when you want to know what is hidden in your own files before you share them."
     },
     "why it matters": {
      "items": [],
@@ -7112,6 +7203,19 @@
      "items": [],
      "todos": [],
      "prose": "A Claude Code skill. Type `/lead-finder yourwebsite.com` and Claude reads your site to work out what you sell and who buys it. Then it scrolls TikTok, YouTube, Instagram and Facebook in your own browser (Claude in Chrome or the desktop app's built-in browser) for public posts and comments where people say they need something like it. For each person you get their biggest problem, what they wish they had and what stops them buying, quoted word for word with a link to the post, plus a personal message written from their own words. You get a list page (`lead-list.html`, with \"Open their post\" and \"Copy message\" buttons) and a spreadsheet (`lead-list.csv`), saved in a `lead-finder` folder. A Python script checks every quote against the page text before the list is made. To install, open the Code tab in the Claude desktop app and paste: `Install the lead-finder skill from https://github.com/maverickmaltin/lead-finder`. It ends up in `~/.claude/skills/lead-finder/`."
+    },
+    "what to use it for": {
+     "items": [
+      "**Finding customers: yes, this is its main job.** It makes a list of people, with what they said and a link.",
+      "**Learning what people want: yes.** Use their words on your page.",
+      "**A first message: yes, but you send it.** It writes from what the person said.",
+      "**Trusting the list: yes.** A script checks that each quote is really on the page.",
+      "**Writing to hundreds: no.** That is spam, and it can be against the law.",
+      "**Private groups and messages: no.** It is for public posts and comments.",
+      "See the live examples: [promptkeepers.com/tools/lead-finder](https://promptkeepers.com/tools/lead-finder/)"
+     ],
+     "todos": [],
+     "prose": "Use it when you sell something and want to find people who say in public that they need it."
     },
     "why it matters": {
      "items": [],
@@ -9227,6 +9331,19 @@
      "todos": [],
      "prose": "A Claude Code skill (`/delta-engage`) that searches Reddit and LinkedIn for posts where people describe the problem you solve, sorts them into buyer, peer, influencer or noise, and drafts a comment for each in your voice. You get a digest; you write and post the final comment yourself. It never posts for you. MIT license, ~6 stars (2026-12-13)."
     },
+    "what to use it for": {
+     "items": [
+      "**Finding real questions: yes, this is its main job.** It sorts posts into buyers, colleagues, stars and noise.",
+      "**A short daily list: yes.** You read three posts, not three hundred.",
+      "**A first draft: yes, then write it yourself.** Copied texts are often deleted, and people notice.",
+      "**Coming at the right time: yes.** See which question is still open.",
+      "**Posting by itself: no.** It never posts for you.",
+      "**Without extra cost: only a little.** It needs an account at Apify, a paid service with a free start.",
+      "See the live examples: [promptkeepers.com/tools/reddit-buyer-hunter](https://promptkeepers.com/tools/reddit-buyer-hunter/)"
+     ],
+     "todos": [],
+     "prose": "Use it when you want to find people on Reddit or LinkedIn who have the problem you solve, and answer them like a human."
+    },
     "why it matters": {
      "items": [],
      "todos": [],
@@ -9284,6 +9401,19 @@
      "items": [],
      "todos": [],
      "prose": "A project template with a `/clone-website <url>` skill. Give Claude Code a website and it inspects the page in a browser and rebuilds the design as a clean Next.js app. Also works with Codex, Cursor and OpenCode. Needs Node.js 24+. MIT license, ~41K stars (2026-12-13)."
+    },
+    "what to use it for": {
+     "items": [
+      "**Your own old website: yes, the best use.** The words and pictures are already yours.",
+      "**Learning web design: yes.** Take a good page apart and measure it.",
+      "**Starting a new page: yes.** Keep the order, and make everything else new.",
+      "**Checking a copy: yes.** The first copy is never perfect. Look closely.",
+      "**Someone else’s brand: no.** Don’t copy their logo, words or pictures.",
+      "**Login and shop parts: no.** You get the look, not what happens behind it.",
+      "See the live examples: [promptkeepers.com/tools/replica-skill](https://promptkeepers.com/tools/replica-skill/)"
+     ],
+     "todos": [],
+     "prose": "Use it when you want to learn how a web page is built, or rebuild an old page of your own."
     },
     "why it matters": {
      "items": [],

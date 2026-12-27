@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Who should I write to first?</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Oswald:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:26px 24px;background:#fff;color:#1b1b1b}h2{font:600 clamp(28px,4.6vw,44px)/1.05 Oswald,sans-serif}.bar{margin:14px 0}.bar button{border-color:#1b1b1b;color:#1b1b1b}.bar button:hover{background:#eee}.bar button[aria-pressed=true]{background:#0057d9;color:#fff;border-color:#0057d9}ol{list-style:none;padding:0}li{margin:0!important;display:grid;grid-template-columns:52px minmax(0,1fr) 150px 120px;gap:14px;align-items:start;padding:14px 0;border-top:2px solid #1b1b1b}li>b{font:600 34px/1 Oswald,sans-serif;color:#0057d9}li.d{opacity:.6}li h3{font-size:18px}li p{color:#4a4a4a}li small{color:#4a4a4a;display:block}li button{border-color:#1b1b1b;color:#1b1b1b;padding:0 10px}li button:hover{background:#eee}#s{font-size:18px;min-height:3em}
+@media(max-width:640px){main{padding:18px 14px}li{grid-template-columns:36px minmax(0,1fr)}li>*:nth-child(n+3){grid-column:2}}
+</style></head><body><main><h2>Six people need a bike trailer</h2><div class="bar" id="b"></div><p id="s" aria-live="polite"></p><ol id="l"></ol></main>
+<script>
+const $ = (i) => document.getElementById(i), P = [["Two kids and a hill", "“My knees say no more. Is there a trailer that is light?”", "needs it by Monday", 5, 1, "Weight"], ["Dog is 14 years old", "“He can’t walk to the lake now. I’d do anything.”", "this month", 4, 2, "Is it safe for a dog?"], ["Just looking", "“Trailers look cool. Maybe one day.”", "no date", 1, 0, "Nothing yet"], ["Market stall", "“Forty jars of honey every Saturday, and my car died.”", "needs it by Saturday", 5, 0, "Will jars break?"], ["Bought one, regrets it", "“Folding it takes me 20 minutes and a bad word.”", "no hurry", 3, 5, "Folding"], ["Asked last year", "“Did anybody ever find a trailer for a tall kid?”", "a year ago", 2, 370, "Height"]], K = [["Most urgent", (a, b) => b[3] - a[3] || a[4] - b[4], "Two people have a day in mind. Answer them today, or not at all."], ["Newest first", (a, b) => a[4] - b[4], "Easy to sort, but “just looking” is now near the top."], ["What stops them", (a, b) => a[5].localeCompare(b[5]), "Five different worries. Each one is a question your page should answer."]]; let k = 0; const done = new Set();
+const show = () => { $("b").innerHTML = K.map((x, i) => `<button type="button" data-k="${i}" aria-pressed="${i === k}">${x[0]}</button>`).join(""); $("s").textContent = done.size === 6 ? "All six answered. Close the page and build trailers." : K[k][2]; $("l").innerHTML = [...P].sort(K[k][1]).map((p, i) => { const j = P.indexOf(p); return `<li class="${done.has(j) ? "d" : ""}"><b>${i + 1}</b><div><h3>${p[0]}</h3><p>${p[1]}</p></div><div><small>What stops them</small>${p[5]}</div><div><small>${p[4] ? (p[4] > 300 ? "a year ago" : p[4] + (p[4] > 1 ? " days ago" : " day ago")) : "today"}</small><button type="button" data-j="${j}">${done.has(j) ? "Undo" : "Answered"}</button></div></li>`; }).join(""); };
+$("b").onclick = (e) => { if (e.target.dataset.k) { k = +e.target.dataset.k; show(); } }; $("l").onclick = (e) => { const j = e.target.dataset.j; if (j === undefined) return; done.has(+j) ? done.delete(+j) : done.add(+j); show(); $("l").querySelector(`[data-j="${j}"]`).focus(); }; show();
+</script></body></html>

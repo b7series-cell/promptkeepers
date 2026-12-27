@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>What happened while you were out</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:26px 24px;background:#7a8b6f;color:#1f2419}.p{background:#fffdf3;max-width:680px;margin:auto;padding:30px 30px 34px;box-shadow:0 14px 26px -16px #1f2419;font:400 18px/1.55 "Special Elite",monospace;min-height:370px}.p h2{font:400 26px/1.2 "Special Elite",monospace;margin-bottom:14px}.p li b{font-weight:400;border-bottom:2px solid #b4432a}.bar{max-width:680px;margin:0 auto 14px}.bar button{border-color:#1f2419;color:#1f2419}.bar button:hover{background:#94a589}.bar button[aria-pressed=true]{background:#1f2419;color:#fff}.q{background:#ffe9a8;padding:12px 14px;margin-top:16px}.q button{border-color:#1f2419;color:#1f2419;margin:8px 8px 0 0;font-family:Cabin,sans-serif}.q button:hover{background:#ffd866}
+@media(max-width:560px){main{padding:14px}.p{padding:22px 16px}}
+</style></head><body><main><div class="bar"><button type="button" data-n="0">Ten seconds</button><button type="button" data-n="1">One minute</button><button type="button" data-n="2">Everything</button></div><div class="p" id="p" aria-live="polite"></div></main>
+<script>
+const $ = (i) => document.getElementById(i), L = [["Move to the new flat", ["Four of six things are done. One needs you today.", "The van is booked for the 14th, 9 to 1.", "The old flat is cancelled. The letter arrived on the 2nd.", "The internet will be late. It starts on the 19th, not on the 14th.", "Not done: nobody has the key for the cellar."]], ["", ["How it went", "Three van companies asked. The cheapest had no van that day, so I took the second one, for 95.", "The internet company can’t do it earlier. I asked twice. Your phone can share its connection for five days.", "The cellar key was not with the landlord and not with the neighbour. I stopped there, because the next step is a locksmith, and that costs money."]]]; let n = 0, ans = "";
+const show = () => { document.querySelectorAll("[data-n]").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.n === n))); const [t, a] = L[0], d = L[1][1]; $("p").innerHTML = `<h2>${t}</h2><p>${a[0]}</p>` + (n ? `<ul style="margin-top:12px">${a.slice(1).map((x) => `<li>${x}</li>`).join("")}</ul>` : "") + (n > 1 ? `<h2 style="margin-top:20px">${d[0]}</h2>${d.slice(1).map((x) => `<p>${x}</p>`).join("")}` : "") + `<div class="q">${ans || "Your decision: may I call a locksmith for the cellar? About 80."}${ans ? "" : '<br><button type="button" data-a="Good. I will book one before the 14th.">Yes, call</button><button type="button" data-a="Fine. The cellar stays shut until you find the key. I put it on the list for the 15th.">No, wait</button>'}</div>`; };
+document.querySelectorAll("[data-n]").forEach((b) => (b.onclick = () => { n = +b.dataset.n; show(); })); $("p").onclick = (e) => { if (e.target.dataset.a) { ans = e.target.dataset.a; show(); } }; show();
+</script></body></html>

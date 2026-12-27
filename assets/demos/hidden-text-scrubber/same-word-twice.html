@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The code that doesn’t work</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Luckiest+Guy&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:0;background:#ff8fab;color:#3b0a1c;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.a{padding:26px 24px}.a h2{font:400 clamp(32px,5vw,50px)/1 "Luckiest Guy",sans-serif}.a p{font-size:18px}.cp{border:3px dashed #3b0a1c;background:#ffe5ec;padding:14px 16px;margin-top:14px;display:flex;justify-content:space-between;align-items:center;gap:10px}.cp b{font:400 30px/1 "Luckiest Guy",sans-serif}.cp button{border-color:#3b0a1c;color:#3b0a1c}.cp button:hover{background:#ffc2d1}.k{margin:26px 24px;background:#fff;padding:24px 22px;align-self:start}.k div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #f1c9d5}.k label{display:block;font-weight:700;margin:16px 0 6px}.k input{width:100%;min-height:48px;border:2px solid #3b0a1c;background:#fff;color:#3b0a1c;padding:0 12px;font-size:19px;border-radius:4px}.k button{border-color:#3b0a1c;color:#3b0a1c;margin:10px 8px 0 0}.k button:hover{background:#ffe5ec}#s{margin-top:14px;min-height:6em;font-size:17px}
+@media(max-width:700px){main{grid-template-columns:minmax(0,1fr)}.k{margin:0 14px 18px}.a{padding:20px 14px}}
+</style></head><body><main><div class="a"><h2>Same word, twice</h2><p style="margin-top:10px">The bakery sent you a code by email, and there is one on the poster too. Try both.</p><div class="cp"><span>Email<b style="display:block">BUNS20</b></span><button type="button" data-c="0">Use it</button></div><div class="cp"><span>Poster<b style="display:block">BUNS20</b></span><button type="button" data-c="1">Use it</button></div></div><div class="k"><div><span>Six cinnamon buns</span><span>$18.00</span></div><div id="d" hidden><span>20% off</span><span>−$3.60</span></div><div><b>Together</b><b id="t">$18.00</b></div><label for="q">Your code</label><input id="q" autocomplete="off"><button type="button" id="g">Check</button><button type="button" id="l">Count the letters</button><p id="s" aria-live="polite"></p></div></main>
+<script>
+const $ = (i) => document.getElementById(i), C = ["BUNS\u200b20", "BUNS20"]; const check = () => { const v = $("q").value, ok = v === "BUNS20"; $("d").hidden = !ok; $("t").textContent = ok ? "$14.40" : "$18.00"; $("s").textContent = ok ? "It works. 20% off." : v ? `“${v}” is not a code we know. But it looks right, doesn’t it? Count the letters.` : "Type a code first."; };
+document.querySelectorAll("[data-c]").forEach((b) => (b.onclick = () => { $("q").value = C[+b.dataset.c]; check(); })); $("g").onclick = check; $("l").onclick = () => { const v = $("q").value, h = [...v].filter((x) => /[\u200b-\u200f\u2060\ufeff\u00ad]/.test(x)).length; $("s").textContent = v ? `You see ${[...v].length - h} letters and numbers. The computer counts ${[...v].length}.${h ? " There is a character with no width between S and 2. It came along when somebody copied the email. Delete it, or type the code yourself." : " Both are the same, so nothing is hiding."}` : "There is nothing to count yet."; };
+</script></body></html>

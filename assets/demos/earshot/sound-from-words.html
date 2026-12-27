@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Make a sound from words</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Righteous&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:26px 24px;background:#0d3b66;color:#faf0ca}h2{font:400 clamp(28px,4.6vw,44px)/1.05 Righteous,sans-serif}.bar{margin:16px 0}.bar button{border-color:#faf0ca}.bar button:hover{background:#1c5488}.bar button[aria-pressed=true]{background:#f4d35e;color:#0d3b66;border-color:#f4d35e}#w{width:100%;height:150px;display:block}.c{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:6px 24px;margin-top:14px}.c label{font-weight:600;display:grid;grid-template-columns:1fr auto}.c input{grid-column:1/-1;width:100%;height:34px;accent-color:#f4d35e}.go{margin-top:16px}.go button{border-color:#faf0ca;margin:0 8px 8px 0}.go button:hover{background:#1c5488}.go #p{background:#ee964b;color:#0d3b66;border-color:#ee964b}.go a{color:#f4d35e}
+@media(max-width:600px){main{padding:18px 14px}}
+</style><script src="sounds.js"></script></head><body><main><h2 id="h"></h2><div class="bar" id="b"></div><canvas id="w" width="1100" height="150" role="img" aria-label="The shape of the sound"></canvas><div class="c" id="c"></div><div class="go"><button type="button" id="p">Play</button><a id="d" download="sound.wav">Save as a file</a></div></main>
+<script>
+const K = [["note", "Height", 60, 2400, 1, "low", "high"], ["len", "Length", .05, 1.6, .01, "short", "long"], ["soft", "Start", .002, .4, .002, "hard", "gentle"], ["bend", "Glide", .3, 3, .05, "falls", "rises"], ["noise", "Air", 0, 1, .02, "a tone", "only air"], ["harm", "Metal", 0, 1.5, .05, "round", "metal"]];
+const P = [["a bubble in a fish tank", { note: 300, len: .14, soft: .01, bend: 2.8, noise: 0, harm: 0 }], ["a spoon on a glass", { note: 1900, len: 1.3, soft: .002, bend: 1, noise: 0, harm: .9 }], ["a sleepy robot", { note: 220, len: .9, soft: .08, bend: .45, noise: .05, harm: .5 }], ["wind under a door", { note: 400, len: 1.6, soft: .4, bend: 1.3, noise: .92, harm: 0 }], ["a cork", { note: 420, len: .09, soft: .002, bend: 1.6, noise: .35, harm: 0 }]]; let v = { ...P[0][1] }, n = 0, u;
+const buf = () => make({ f: [v.note], len: v.len, soft: v.soft, bend: v.bend, noise: v.noise, harm: v.harm, low: v.noise > .8 ? .09 : .5 });
+const wav = (d) => { const b = new DataView(new ArrayBuffer(44 + d.length * 2)), s = (o, t) => [...t].forEach((c, i) => b.setUint8(o + i, c.charCodeAt(0))); s(0, "RIFF"); b.setUint32(4, 36 + d.length * 2, true); s(8, "WAVEfmt "); b.setUint32(16, 16, true); b.setUint16(20, 1, true); b.setUint16(22, 1, true); b.setUint32(24, SR, true); b.setUint32(28, SR * 2, true); b.setUint16(32, 2, true); b.setUint16(34, 16, true); s(36, "data"); b.setUint32(40, d.length * 2, true); d.forEach((x, i) => b.setInt16(44 + i * 2, x * 32767, true)); return new Blob([b], { type: "audio/wav" }); };
+const word = ([k, , a, b, , l, h]) => { const q = k === "note" || k === "bend" ? Math.log(v[k] / a) / Math.log(b / a) : (v[k] - a) / (b - a); return q < .33 ? l : q > .66 ? h : "middle"; };
+const show = () => { const d = buf(); $("h").textContent = n < 0 ? "Your own sound" : `“${P[n][0][0].toUpperCase() + P[n][0].slice(1)}”`; wave($("w"), d, "#f4d35e", "#0a2f52"); K.forEach((k) => ($("o" + k[0]).textContent = word(k))); document.querySelectorAll("[data-i]").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.i === n))); if (u) URL.revokeObjectURL(u); $("d").href = u = URL.createObjectURL(wav(d)); return d; };
+$("b").innerHTML = P.map((p, i) => `<button type="button" data-i="${i}">${p[0]}</button>`).join(""); $("c").innerHTML = K.map(([k, t, a, b, s]) => `<label>${t}<output id="o${k}"></output><input type="range" data-k="${k}" min="${a}" max="${b}" step="${s}"></label>`).join(""); const fill = () => document.querySelectorAll("[data-k]").forEach((x) => (x.value = v[x.dataset.k])); fill();
+$("b").onclick = (e) => { const i = e.target.dataset.i; if (i === undefined) return; n = +i; v = { ...P[n][1] }; fill(); play(show()); }; $("c").oninput = (e) => { v[e.target.dataset.k] = +e.target.value; n = -1; show(); }; $("c").onchange = () => play(buf()); $("p").onclick = () => play(buf()); show();
+</script></body></html>

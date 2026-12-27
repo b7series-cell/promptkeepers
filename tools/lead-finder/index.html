@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../assets/examples.css">
 </head>
 <body class="docpage cardpage sec-tools">
 <!-- pk-topbar --><div class="topbar"><div class="container tb"><a class="brand" href="../../"><b>Prompt Keepers</b><span>Claude learning library</span></a><nav class="menu" aria-label="Site"><a href="../../" aria-current=page>Library</a><a href="../../guide/">Guide</a><a href="../../blog/">Blog</a><a href="../../notes/">Notes</a><a href="../../about/">About</a><button class="theme-btn tbtheme" type="button" aria-label="Switch to the dark theme"></button></nav></div></div><!-- /pk-topbar -->
@@ -25,18 +26,56 @@
  <p class="nmeta postmeta"><span class="tag">Community skill (Claude Code)</span> <a class="btn" href="https://github.com/maverickmaltin/lead-finder" target="_blank" rel="noopener">Open</a></p>
 <!-- pk-card-actions --><div class="card-actions"><button class="card-act card-share-btn" type="button" aria-haspopup="dialog" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 14.5V3M7.8 7.2L12 3l4.2 4.2M8.5 10.5H6v10h12v-10h-2.5"/></svg><span>Share pane</span></button><button class="card-act card-star-btn" type="button" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.4l2.65 5.37 5.93.86-4.29 4.18 1.01 5.9L12 16.92l-5.3 2.79 1.01-5.9-4.29-4.18 5.93-.86z"/></svg><span>Star</span></button></div><!-- /pk-card-actions -->
 </div></header>
-<div class="cardhero container"><svg class="ch" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Lead Finder (find customers on social media)"><style>.ch .o{fill:none;stroke:#1b1a19;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}.ch .f{fill:#1b1a19}
-.ch *{transform-box:fill-box}.ch .spin{transform-origin:center;animation:sp 9s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
-.ch .pulse{transform-origin:center;animation:pu 2.4s ease-in-out infinite}@keyframes pu{50%{transform:scale(1.18)}}
-.ch .bar{transform-origin:left;animation:ba 6s linear infinite}@keyframes ba{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.ch .typ1{animation:t1 5s steps(12) infinite}.ch .typ2{animation:t2 5s steps(8) infinite}.ch .caret{animation:ca 5s infinite}
-@keyframes t1{0%{width:0}30%,100%{width:120px}}@keyframes t2{0%,30%{width:0}55%,100%{width:80px}}@keyframes ca{0%,30%{transform:translateX(0)}55%,100%{transform:translateX(82px)}}
-.ch .hop{animation:ho 4s ease-in-out infinite}@keyframes ho{0%,15%{transform:translate(0,0)}33%,48%{transform:translate(58px,-40px)}66%,85%{transform:translate(116px,-80px)}100%{transform:translate(0,0)}}
-.ch .tick{stroke-dasharray:90;stroke-dashoffset:90;animation:tk 4.5s infinite}.ch .t2{animation-delay:.6s}.ch .t3{animation-delay:1.2s}@keyframes tk{15%,80%{stroke-dashoffset:0}95%,100%{stroke-dashoffset:90}}
-.ch .link{stroke-dasharray:380;animation:li 5s ease-in-out infinite}@keyframes li{0%{stroke-dashoffset:380}40%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:380}}
-.ch .n1,.ch .n2,.ch .n3{transform-origin:center;animation:pu 2.5s ease-in-out infinite}.ch .n2{animation-delay:.4s}.ch .n3{animation-delay:.8s}
-.ch .drift{animation:dr 12s ease-in-out infinite alternate}@keyframes dr{to{transform:translate(-40px,14px) rotate(-4deg)}}
-@media (prefers-reduced-motion:reduce){.ch *{animation:none!important}.ch .typ1{width:120px}.ch .typ2{width:80px}.ch .tick{stroke-dashoffset:0}}</style><rect width="1200" height="300" fill="var(--series)"/><g class="drift" opacity=".18"><rect x="760" y="30" width="300" height="200" rx="8" fill="#fff" transform="rotate(8 900 130)"/><rect x="820" y="80" width="300" height="200" rx="8" fill="#fff" transform="rotate(-6 970 180)"/></g><g transform="translate(940 50)"><g class="ic"><g class="spin"><circle cx="100" cy="100" r="42" class="o"/><path d="M100 40v-20M100 180v-20M40 100h-20M180 100h-20M58 58l-14-14M156 156l-14-14M58 142l-14 14M156 44l-14 14" class="o"/></g><circle cx="100" cy="100" r="14" class="f"/></g></g><text x="60" y="110" font-family="Cabin,system-ui,sans-serif" font-weight="700" font-size="22" letter-spacing="3" fill="#1b1a19">TOOLS</text><text x="60" y="180" font-family="Cabin Condensed,Cabin,system-ui,sans-serif" font-weight="700" font-size="56" fill="#1b1a19"></text></svg></div>
+<section class="exs container" aria-labelledby="useTitle">
+<h2 id="useTitle">What to use it for</h2>
+<p>Use it when you sell something and want to find people who say in public that they need it.</p>
+<ul class="uses"><li><h3>Finding customers</h3><b>Yes, this is its main job</b><p>It makes a list of people, with what they said and a link.</p><a href="#who-first">Who should I write to first?</a></li><li><h3>Learning what people want</h3><b>Yes</b><p>Use their words on your page.</p><a href="#their-words">Their words, not yours</a></li><li><h3>A first message</h3><b>Yes, but you send it</b><p>It writes from what the person said.</p><a href="#own-words">A message from their own words</a></li><li><h3>Trusting the list</h3><b>Yes</b><p>A script checks that each quote is really on the page.</p><a href="#really-said">Did they really say that?</a></li><li><h3>Writing to hundreds</h3><b>No</b><p>That is spam, and it can be against the law.</p></li><li><h3>Private groups and messages</h3><b>No</b><p>It is for public posts and comments.</p></li></ul>
+</section>
+<section class="exs container" aria-labelledby="exsTitle">
+<h2 id="exsTitle">See what it can do</h2>
+<p>Four steps from a comment to a kind message. All people, posts and shops are made up.</p>
+<section class="ex" id="their-words" data-frame="../../assets/demos/lead-finder/their-words.html">
+<p class="exfor">Listening</p>
+<h3>Their words, not yours</h3>
+<p>A shoemaker reads forty comments. Tap a phrase and get a better headline.</p>
+<p class="ask"><b>What you could ask</b>Read the comments you found about sore feet. Which five phrases come up most often? Write one headline from each.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page with invented comments. We didn’t run the skill for it.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="really-said" data-frame="../../assets/demos/lead-finder/really-said.html">
+<p class="exfor">Checking</p>
+<h3>Did they really say that?</h3>
+<p>Four quotes, and one was made nicer than it was. Check them against the post.</p>
+<p class="ask"><b>What you could ask</b>Check every quote in the list against the page. Throw out each one that isn’t there word for word.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page with invented comments. We didn’t run the skill for it. The check really runs on this page. Try it with your own words.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="own-words" data-frame="../../assets/demos/lead-finder/own-words.html">
+<p class="exfor">First message</p>
+<h3>A message from their own words</h3>
+<p>A lost puzzle piece, a piano and a shy cat. See which words from the post come back in the message.</p>
+<p class="ask"><b>What you could ask</b>Write a short message to this person. Use three details from their post and ask one question. No price and no pressure.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page with invented comments. We didn’t run the skill for it.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="who-first" data-frame="../../assets/demos/lead-finder/who-first.html">
+<p class="exfor">The list</p>
+<h3>Who should I write to first?</h3>
+<p>Six people, three ways to sort them. Tick off the ones you answered.</p>
+<p class="ask"><b>What you could ask</b>Sort the list by how much they need it, not by date. Tell me what stops each of them.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page with invented comments. We didn’t run the skill for it.</p>
+<div class="exbar"></div>
+</section>
+</section>
+<section class="exs container" aria-labelledby="ideasTitle">
+<h2 id="ideasTitle">More ideas to try</h2>
+<p>Copy one, change the details, and see what you get.</p>
+<ul class="uses ideas"><li><h3>Violin teacher</h3><p class="idea">Find parents near me who write that their child wants to learn the violin. At most ten.</p></li><li><h3>Is there a market?</h3><p class="idea">Before I build this lamp, find twenty people who complain about their reading light.</p></li><li><h3>Questions for my page</h3><p class="idea">Collect the questions people ask before they buy a rain barrel. I’ll answer them on my page.</p></li><li><h3>What did they try?</h3><p class="idea">What have these people already tried, and why didn’t it work for them?</p></li><li><h3>No thank you</h3><p class="idea">Take out everybody who sounds sad, ill or under 18. I don’t want to sell to them.</p></li></ul>
+</section>
 <div class="doc container">
 <main class="post cardbody">
 
@@ -64,8 +103,9 @@ const sync=()=>{const d=de.dataset.theme==='dark';bs.forEach(b=>{b.setAttribute(
 bs.forEach(b=>b.addEventListener('click',()=>{const n=de.dataset.theme==='dark'?'light':'dark';de.dataset.theme=n;try{localStorage.setItem('pk-theme',n)}catch(_){}sync()}));
 new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:['data-theme']});sync()}
 </script>
+<script src="../../assets/examples.js"></script>
 <!-- pk-card-js -->
-<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/lead-finder.md","kind":"tools","title":"Lead Finder (find customers on social media)","sections":{"what it is":{"items":[],"todos":[],"prose":"A Claude Code skill. Type `/lead-finder yourwebsite.com` and Claude reads your site to work out what you sell and who buys it. Then it scrolls TikTok, YouTube, Instagram and Facebook in your own browser (Claude in Chrome or the desktop app's built-in browser) for public posts and comments where people say they need something like it. For each person you get their biggest problem, what they wish they had and what stops them buying, quoted word for word with a link to the post, plus a personal message written from their own words. You get a list page (`lead-list.html`, with \"Open their post\" and \"Copy message\" buttons) and a spreadsheet (`lead-list.csv`), saved in a `lead-finder` folder. A Python script checks every quote against the page text before the list is made. To install, open the Code tab in the Claude desktop app and paste: `Install the lead-finder skill from https://github.com/maverickmaltin/lead-finder`. It ends up in `~/.claude/skills/lead-finder/`."},"why it matters":{"items":[],"todos":[],"prose":"It's free market research and a lead list in one run: no API keys, no extra accounts. It only reads. It never likes, follows, comments or sends, and you send each message yourself. That keeps you clear of spam rules and account bans. It's a good example of a skill that drives the browser step by step with hard rules written into `SKILL.md`."},"watch out":{"items":["Instagram and Facebook search need you logged in to them in that browser. TikTok and YouTube work either way. Reddit is not included (it blocks Claude's tools).","Needs the Code tab (Claude Pro and up) and Python 3 for the list page; without Python you get a plain table.","Cold messages in bulk can break spam laws. Reply where people posted when you can, and check group rules on promotion.","Same idea as [Reddit Buyer Hunter](https://github.com/newan2001/delta-engage) (Reddit and LinkedIn, own card).","MIT license, about 6 stars, created and last updated 2026-11-18 (checked 2026-12-19). Solo builder (Maverick Maltin, @mavgpt)."],"todos":[],"prose":""},"things to try":{"items":[],"todos":[{"done":false,"text":"Install it and run `/lead-finder thetrademethod.com`."},{"done":false,"text":"Read `SKILL.md` to see how it keeps Claude read-only in the browser."},{"done":false,"text":"Compare its list with a Reddit Buyer Hunter run for the same site."}],"prose":""}},"link":"https://github.com/maverickmaltin/lead-finder","creator":"","creator_url":"","format":"","added":"2026-12-19","status":"untried","label":"Community skill (Claude Code)","level":"","cost":"","source":[{"title":"Added directly by Bryant (2026-12-19)","link":""}],"tags":["browser","claude-code","marketing","open-source","skills"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/lead-finder/"}</script>
+<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/lead-finder.md","kind":"tools","title":"Lead Finder (find customers on social media)","sections":{"what it is":{"items":[],"todos":[],"prose":"A Claude Code skill. Type `/lead-finder yourwebsite.com` and Claude reads your site to work out what you sell and who buys it. Then it scrolls TikTok, YouTube, Instagram and Facebook in your own browser (Claude in Chrome or the desktop app's built-in browser) for public posts and comments where people say they need something like it. For each person you get their biggest problem, what they wish they had and what stops them buying, quoted word for word with a link to the post, plus a personal message written from their own words. You get a list page (`lead-list.html`, with \"Open their post\" and \"Copy message\" buttons) and a spreadsheet (`lead-list.csv`), saved in a `lead-finder` folder. A Python script checks every quote against the page text before the list is made. To install, open the Code tab in the Claude desktop app and paste: `Install the lead-finder skill from https://github.com/maverickmaltin/lead-finder`. It ends up in `~/.claude/skills/lead-finder/`."},"what to use it for":{"items":["**Finding customers: yes, this is its main job.** It makes a list of people, with what they said and a link.","**Learning what people want: yes.** Use their words on your page.","**A first message: yes, but you send it.** It writes from what the person said.","**Trusting the list: yes.** A script checks that each quote is really on the page.","**Writing to hundreds: no.** That is spam, and it can be against the law.","**Private groups and messages: no.** It is for public posts and comments.","See the live examples: [promptkeepers.com/tools/lead-finder](https://promptkeepers.com/tools/lead-finder/)"],"todos":[],"prose":"Use it when you sell something and want to find people who say in public that they need it."},"why it matters":{"items":[],"todos":[],"prose":"It's free market research and a lead list in one run: no API keys, no extra accounts. It only reads. It never likes, follows, comments or sends, and you send each message yourself. That keeps you clear of spam rules and account bans. It's a good example of a skill that drives the browser step by step with hard rules written into `SKILL.md`."},"watch out":{"items":["Instagram and Facebook search need you logged in to them in that browser. TikTok and YouTube work either way. Reddit is not included (it blocks Claude's tools).","Needs the Code tab (Claude Pro and up) and Python 3 for the list page; without Python you get a plain table.","Cold messages in bulk can break spam laws. Reply where people posted when you can, and check group rules on promotion.","Same idea as [Reddit Buyer Hunter](https://github.com/newan2001/delta-engage) (Reddit and LinkedIn, own card).","MIT license, about 6 stars, created and last updated 2026-11-18 (checked 2026-12-19). Solo builder (Maverick Maltin, @mavgpt)."],"todos":[],"prose":""},"things to try":{"items":[],"todos":[{"done":false,"text":"Install it and run `/lead-finder thetrademethod.com`."},{"done":false,"text":"Read `SKILL.md` to see how it keeps Claude read-only in the browser."},{"done":false,"text":"Compare its list with a Reddit Buyer Hunter run for the same site."}],"prose":""}},"link":"https://github.com/maverickmaltin/lead-finder","creator":"","creator_url":"","format":"","added":"2026-12-19","status":"untried","label":"Community skill (Claude Code)","level":"","cost":"","source":[{"title":"Added directly by Bryant (2026-12-19)","link":""}],"tags":["browser","claude-code","marketing","open-source","skills"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/lead-finder/"}</script>
 <script src="../../assets/share.js"></script>
 <!-- /pk-card-js -->
 </body>

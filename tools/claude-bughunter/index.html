@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../assets/examples.css">
 </head>
 <body class="docpage cardpage sec-tools">
 <!-- pk-topbar --><div class="topbar"><div class="container tb"><a class="brand" href="../../"><b>Prompt Keepers</b><span>Claude learning library</span></a><nav class="menu" aria-label="Site"><a href="../../" aria-current=page>Library</a><a href="../../guide/">Guide</a><a href="../../blog/">Blog</a><a href="../../notes/">Notes</a><a href="../../about/">About</a><button class="theme-btn tbtheme" type="button" aria-label="Switch to the dark theme"></button></nav></div></div><!-- /pk-topbar -->
@@ -25,18 +26,56 @@
  <p class="nmeta postmeta"><span class="tag">Community skill bundle (Claude Code plugin)</span> <a class="btn" href="https://github.com/elementalsouls/Claude-BugHunter" target="_blank" rel="noopener">Open</a></p>
 <!-- pk-card-actions --><div class="card-actions"><button class="card-act card-share-btn" type="button" aria-haspopup="dialog" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 14.5V3M7.8 7.2L12 3l4.2 4.2M8.5 10.5H6v10h12v-10h-2.5"/></svg><span>Share pane</span></button><button class="card-act card-star-btn" type="button" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.4l2.65 5.37 5.93.86-4.29 4.18 1.01 5.9L12 16.92l-5.3 2.79 1.01-5.9-4.29-4.18 5.93-.86z"/></svg><span>Star</span></button></div><!-- /pk-card-actions -->
 </div></header>
-<div class="cardhero container"><svg class="ch" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Claude BugHunter (security testing skills)"><style>.ch .o{fill:none;stroke:#1b1a19;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}.ch .f{fill:#1b1a19}
-.ch *{transform-box:fill-box}.ch .spin{transform-origin:center;animation:sp 9s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
-.ch .pulse{transform-origin:center;animation:pu 2.4s ease-in-out infinite}@keyframes pu{50%{transform:scale(1.18)}}
-.ch .bar{transform-origin:left;animation:ba 6s linear infinite}@keyframes ba{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.ch .typ1{animation:t1 5s steps(12) infinite}.ch .typ2{animation:t2 5s steps(8) infinite}.ch .caret{animation:ca 5s infinite}
-@keyframes t1{0%{width:0}30%,100%{width:120px}}@keyframes t2{0%,30%{width:0}55%,100%{width:80px}}@keyframes ca{0%,30%{transform:translateX(0)}55%,100%{transform:translateX(82px)}}
-.ch .hop{animation:ho 4s ease-in-out infinite}@keyframes ho{0%,15%{transform:translate(0,0)}33%,48%{transform:translate(58px,-40px)}66%,85%{transform:translate(116px,-80px)}100%{transform:translate(0,0)}}
-.ch .tick{stroke-dasharray:90;stroke-dashoffset:90;animation:tk 4.5s infinite}.ch .t2{animation-delay:.6s}.ch .t3{animation-delay:1.2s}@keyframes tk{15%,80%{stroke-dashoffset:0}95%,100%{stroke-dashoffset:90}}
-.ch .link{stroke-dasharray:380;animation:li 5s ease-in-out infinite}@keyframes li{0%{stroke-dashoffset:380}40%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:380}}
-.ch .n1,.ch .n2,.ch .n3{transform-origin:center;animation:pu 2.5s ease-in-out infinite}.ch .n2{animation-delay:.4s}.ch .n3{animation-delay:.8s}
-.ch .drift{animation:dr 12s ease-in-out infinite alternate}@keyframes dr{to{transform:translate(-40px,14px) rotate(-4deg)}}
-@media (prefers-reduced-motion:reduce){.ch *{animation:none!important}.ch .typ1{width:120px}.ch .typ2{width:80px}.ch .tick{stroke-dashoffset:0}}</style><rect width="1200" height="300" fill="var(--series)"/><g class="drift" opacity=".18"><rect x="760" y="30" width="300" height="200" rx="8" fill="#fff" transform="rotate(8 900 130)"/><rect x="820" y="80" width="300" height="200" rx="8" fill="#fff" transform="rotate(-6 970 180)"/></g><g transform="translate(940 50)"><g class="ic"><g class="spin"><circle cx="100" cy="100" r="42" class="o"/><path d="M100 40v-20M100 180v-20M40 100h-20M180 100h-20M58 58l-14-14M156 156l-14-14M58 142l-14 14M156 44l-14 14" class="o"/></g><circle cx="100" cy="100" r="14" class="f"/></g></g><text x="60" y="110" font-family="Cabin,system-ui,sans-serif" font-weight="700" font-size="22" letter-spacing="3" fill="#1b1a19">TOOLS</text><text x="60" y="180" font-family="Cabin Condensed,Cabin,system-ui,sans-serif" font-weight="700" font-size="56" fill="#1b1a19"></text></svg></div>
+<section class="exs container" aria-labelledby="useTitle">
+<h2 id="useTitle">What to use it for</h2>
+<p>Use it when you built an app or a website yourself and want to find its holes before somebody else does.</p>
+<ul class="uses"><li><h3>Your own app</h3><b>Yes, this is its main job</b><p>Test it on a copy before you open the doors.</p><a href="#ticket-number">The number in the address</a><a href="#guest-book">The guest book that obeys</a></li><li><h3>Logins and codes</h3><b>Yes</b><p>It checks how easy they are to guess.</p><a href="#shed-code">How long does a PIN hold?</a></li><li><h3>Writing it down</h3><b>Yes</b><p>It turns a find into a clear report.</p><a href="#good-report">A report that gets repaired</a></li><li><h3>Learning how holes work</h3><b>Yes</b><p>Look at one kind at a time.</p><a href="#ticket-number">The number in the address</a><a href="#guest-book">The guest book that obeys</a><a href="#shed-code">How long does a PIN hold?</a></li><li><h3>Other people’s websites</h3><b>Only with written permission</b><p>Without it, testing can be a crime.</p></li><li><h3>A promise that all is safe</h3><b>No</b><p>It can miss things. Ask an expert for money or health apps.</p></li></ul>
+</section>
+<section class="exs container" aria-labelledby="exsTitle">
+<h2 id="exsTitle">See what it can do</h2>
+<p>Four holes and habits to understand. Everything here is pretend, and no real site is touched.</p>
+<section class="ex" id="ticket-number" data-frame="../../assets/demos/claude-bughunter/ticket-number.html">
+<p class="exfor">Cinema tickets</p>
+<h3>The number in the address</h3>
+<p>Change one number and you see a stranger’s ticket. Then close the hole with one tick.</p>
+<p class="ask"><b>What you could ask</b>Test my ticket page on this local copy. Can one visitor open the ticket of another? Show me the repair too.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page. We didn’t run the bundle for it. The cinema, its address and the names are made up.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="guest-book" data-frame="../../assets/demos/claude-bughunter/guest-book.html">
+<p class="exfor">Hotel guest book</p>
+<h3>The guest book that obeys</h3>
+<p>A loud guest writes code instead of words, and the page follows it.</p>
+<p class="ask"><b>What you could ask</b>Check every place in my app where people can type. Does the page show it as text, or does it obey?</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page. We didn’t run the bundle for it. Only size, colour and bold work in this box, so nothing harmful can run.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="shed-code" data-frame="../../assets/demos/claude-bughunter/shed-code.html">
+<p class="exfor">Codes and logins</p>
+<h3>How long does a PIN hold?</h3>
+<p>Four digits, no limit: gone in a minute. See what really helps.</p>
+<p class="ask"><b>What you could ask</b>How many wrong tries does my login allow? Work out how long a four-digit code would hold.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page. We didn’t run the bundle for it. The sum counts 100 tries a second when nothing slows them down.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="good-report" data-frame="../../assets/demos/claude-bughunter/good-report.html">
+<p class="exfor">Telling somebody</p>
+<h3>A report that gets repaired</h3>
+<p>You found a hole in the library’s website. Pick what goes in the letter and read the answer.</p>
+<p class="ask"><b>What you could ask</b>Write a calm report about this hole: where, steps, what I saw, who it touches, and what I didn’t do.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page. We didn’t run the bundle for it. The library and its answers are made up.</p>
+<div class="exbar"></div>
+</section>
+</section>
+<section class="exs container" aria-labelledby="ideasTitle">
+<h2 id="ideasTitle">More ideas to try</h2>
+<p>Copy one, change the details, and see what you get.</p>
+<ul class="uses ideas"><li><h3>Before the launch</h3><p class="idea">My recipe app goes online on Friday. Test this local copy and give me the three worst holes first.</p></li><li><h3>Secrets in the code</h3><p class="idea">Look through my own project for passwords and keys that I forgot to take out.</p></li><li><h3>The upload button</h3><p class="idea">What could a visitor upload to my site that isn’t a photo? Try it on the test copy.</p></li><li><h3>Explain it like a house</h3><p class="idea">Explain this hole as if my app were a house with doors and windows.</p></li><li><h3>After the repair</h3><p class="idea">I repaired it. Test the same hole again, and look for the same mistake in other places.</p></li></ul>
+</section>
 <div class="doc container">
 <main class="post cardbody">
 
@@ -62,8 +101,9 @@ const sync=()=>{const d=de.dataset.theme==='dark';bs.forEach(b=>{b.setAttribute(
 bs.forEach(b=>b.addEventListener('click',()=>{const n=de.dataset.theme==='dark'?'light':'dark';de.dataset.theme=n;try{localStorage.setItem('pk-theme',n)}catch(_){}sync()}));
 new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:['data-theme']});sync()}
 </script>
+<script src="../../assets/examples.js"></script>
 <!-- pk-card-js -->
-<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/claude-bughunter.md","kind":"tools","title":"Claude BugHunter (security testing skills)","sections":{"what it is":{"items":[],"todos":[],"prose":"A bundle of 87 skills and 17 slash commands that makes Claude Code act like a bug hunter: it knows common web app holes, how to test for them and how to write up what it finds. Built from 681 public bug reports. MIT, ~39K stars (2026-12-17)."},"why it matters":{"items":[],"todos":[],"prose":"Lets you check your own app for security holes before you ship it, in plain English (\"test the login page for weak spots\")."},"watch out":{"items":[],"todos":[],"prose":"It is a red-team and bug-bounty toolkit, not a simple code checker. Only test apps you own or have written permission to test. The install asks for a HackerOne login; you can leave it blank. Plugin install: `/plugin marketplace add elementalsouls/Claude-BugHunter`."},"things to try":{"items":[],"todos":[{"done":false,"text":"Read the README, then point it at a local copy of one of your own projects."}],"prose":""}},"link":"https://github.com/elementalsouls/Claude-BugHunter","creator":"","creator_url":"","format":"","added":"2026-12-17","status":"untried","label":"Community skill bundle (Claude Code plugin)","level":"","cost":"","source":[{"title":"The seven fastest growing skills on GitHub in the last 30 days (Claude BugHunter, Last 30 Days, CLI-Anything, Anthropic's skills, Lemo-Opuscar, FFmpeg Skill, Superpowers)","link":"https://www.youtube.com/shorts/IBuAX275SLU"}],"tags":["claude-code","open-source","plugins","security","skills","tools"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/claude-bughunter/"}</script>
+<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/claude-bughunter.md","kind":"tools","title":"Claude BugHunter (security testing skills)","sections":{"what it is":{"items":[],"todos":[],"prose":"A bundle of 87 skills and 17 slash commands that makes Claude Code act like a bug hunter: it knows common web app holes, how to test for them and how to write up what it finds. Built from 681 public bug reports. MIT, ~39K stars (2026-12-17)."},"what to use it for":{"items":["**Your own app: yes, this is its main job.** Test it on a copy before you open the doors.","**Logins and codes: yes.** It checks how easy they are to guess.","**Writing it down: yes.** It turns a find into a clear report.","**Learning how holes work: yes.** Look at one kind at a time.","**Other people’s websites: only with written permission.** Without it, testing can be a crime.","**A promise that all is safe: no.** It can miss things. Ask an expert for money or health apps.","See the live examples: [promptkeepers.com/tools/claude-bughunter](https://promptkeepers.com/tools/claude-bughunter/)"],"todos":[],"prose":"Use it when you built an app or a website yourself and want to find its holes before somebody else does."},"why it matters":{"items":[],"todos":[],"prose":"Lets you check your own app for security holes before you ship it, in plain English (\"test the login page for weak spots\")."},"watch out":{"items":[],"todos":[],"prose":"It is a red-team and bug-bounty toolkit, not a simple code checker. Only test apps you own or have written permission to test. The install asks for a HackerOne login; you can leave it blank. Plugin install: `/plugin marketplace add elementalsouls/Claude-BugHunter`."},"things to try":{"items":[],"todos":[{"done":false,"text":"Read the README, then point it at a local copy of one of your own projects."}],"prose":""}},"link":"https://github.com/elementalsouls/Claude-BugHunter","creator":"","creator_url":"","format":"","added":"2026-12-17","status":"untried","label":"Community skill bundle (Claude Code plugin)","level":"","cost":"","source":[{"title":"The seven fastest growing skills on GitHub in the last 30 days (Claude BugHunter, Last 30 Days, CLI-Anything, Anthropic's skills, Lemo-Opuscar, FFmpeg Skill, Superpowers)","link":"https://www.youtube.com/shorts/IBuAX275SLU"}],"tags":["claude-code","open-source","plugins","security","skills","tools"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/claude-bughunter/"}</script>
 <script src="../../assets/share.js"></script>
 <!-- /pk-card-js -->
 </body>

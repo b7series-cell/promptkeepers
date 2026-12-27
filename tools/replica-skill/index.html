@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../assets/examples.css">
 </head>
 <body class="docpage cardpage sec-tools">
 <!-- pk-topbar --><div class="topbar"><div class="container tb"><a class="brand" href="../../"><b>Prompt Keepers</b><span>Claude learning library</span></a><nav class="menu" aria-label="Site"><a href="../../" aria-current=page>Library</a><a href="../../guide/">Guide</a><a href="../../blog/">Blog</a><a href="../../notes/">Notes</a><a href="../../about/">About</a><button class="theme-btn tbtheme" type="button" aria-label="Switch to the dark theme"></button></nav></div></div><!-- /pk-topbar -->
@@ -25,18 +26,56 @@
  <p class="nmeta postmeta"><span class="tag">Community template + skill (Claude Code)</span> <a class="btn" href="https://github.com/JCodesMore/ai-website-cloner-template" target="_blank" rel="noopener">Open</a></p>
 <!-- pk-card-actions --><div class="card-actions"><button class="card-act card-share-btn" type="button" aria-haspopup="dialog" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 14.5V3M7.8 7.2L12 3l4.2 4.2M8.5 10.5H6v10h12v-10h-2.5"/></svg><span>Share pane</span></button><button class="card-act card-star-btn" type="button" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.4l2.65 5.37 5.93.86-4.29 4.18 1.01 5.9L12 16.92l-5.3 2.79 1.01-5.9-4.29-4.18 5.93-.86z"/></svg><span>Star</span></button></div><!-- /pk-card-actions -->
 </div></header>
-<div class="cardhero container"><svg class="ch" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Replica Skill (AI Website Cloner Template)"><style>.ch .o{fill:none;stroke:#1b1a19;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}.ch .f{fill:#1b1a19}
-.ch *{transform-box:fill-box}.ch .spin{transform-origin:center;animation:sp 9s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
-.ch .pulse{transform-origin:center;animation:pu 2.4s ease-in-out infinite}@keyframes pu{50%{transform:scale(1.18)}}
-.ch .bar{transform-origin:left;animation:ba 6s linear infinite}@keyframes ba{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.ch .typ1{animation:t1 5s steps(12) infinite}.ch .typ2{animation:t2 5s steps(8) infinite}.ch .caret{animation:ca 5s infinite}
-@keyframes t1{0%{width:0}30%,100%{width:120px}}@keyframes t2{0%,30%{width:0}55%,100%{width:80px}}@keyframes ca{0%,30%{transform:translateX(0)}55%,100%{transform:translateX(82px)}}
-.ch .hop{animation:ho 4s ease-in-out infinite}@keyframes ho{0%,15%{transform:translate(0,0)}33%,48%{transform:translate(58px,-40px)}66%,85%{transform:translate(116px,-80px)}100%{transform:translate(0,0)}}
-.ch .tick{stroke-dasharray:90;stroke-dashoffset:90;animation:tk 4.5s infinite}.ch .t2{animation-delay:.6s}.ch .t3{animation-delay:1.2s}@keyframes tk{15%,80%{stroke-dashoffset:0}95%,100%{stroke-dashoffset:90}}
-.ch .link{stroke-dasharray:380;animation:li 5s ease-in-out infinite}@keyframes li{0%{stroke-dashoffset:380}40%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:380}}
-.ch .n1,.ch .n2,.ch .n3{transform-origin:center;animation:pu 2.5s ease-in-out infinite}.ch .n2{animation-delay:.4s}.ch .n3{animation-delay:.8s}
-.ch .drift{animation:dr 12s ease-in-out infinite alternate}@keyframes dr{to{transform:translate(-40px,14px) rotate(-4deg)}}
-@media (prefers-reduced-motion:reduce){.ch *{animation:none!important}.ch .typ1{width:120px}.ch .typ2{width:80px}.ch .tick{stroke-dashoffset:0}}</style><rect width="1200" height="300" fill="var(--series)"/><g class="drift" opacity=".18"><rect x="760" y="30" width="300" height="200" rx="8" fill="#fff" transform="rotate(8 900 130)"/><rect x="820" y="80" width="300" height="200" rx="8" fill="#fff" transform="rotate(-6 970 180)"/></g><g transform="translate(940 50)"><g class="ic"><g class="spin"><circle cx="100" cy="100" r="42" class="o"/><path d="M100 40v-20M100 180v-20M40 100h-20M180 100h-20M58 58l-14-14M156 156l-14-14M58 142l-14 14M156 44l-14 14" class="o"/></g><circle cx="100" cy="100" r="14" class="f"/></g></g><text x="60" y="110" font-family="Cabin,system-ui,sans-serif" font-weight="700" font-size="22" letter-spacing="3" fill="#1b1a19">TOOLS</text><text x="60" y="180" font-family="Cabin Condensed,Cabin,system-ui,sans-serif" font-weight="700" font-size="56" fill="#1b1a19"></text></svg></div>
+<section class="exs container" aria-labelledby="useTitle">
+<h2 id="useTitle">What to use it for</h2>
+<p>Use it when you want to learn how a web page is built, or rebuild an old page of your own.</p>
+<ul class="uses"><li><h3>Your own old website</h3><b>Yes, the best use</b><p>The words and pictures are already yours.</p><a href="#bakery-2003">A bakery page from 2003</a></li><li><h3>Learning web design</h3><b>Yes</b><p>Take a good page apart and measure it.</p><a href="#measure-page">Measure a page before you build</a></li><li><h3>Starting a new page</h3><b>Yes</b><p>Keep the order, and make everything else new.</p><a href="#same-bones">Same bones, new page</a></li><li><h3>Checking a copy</h3><b>Yes</b><p>The first copy is never perfect. Look closely.</p><a href="#what-the-copy-missed">Spot what the copy missed</a></li><li><h3>Someone else’s brand</h3><b>No</b><p>Don’t copy their logo, words or pictures.</p></li><li><h3>Login and shop parts</h3><b>No</b><p>You get the look, not what happens behind it.</p></li></ul>
+</section>
+<section class="exs container" aria-labelledby="exsTitle">
+<h2 id="exsTitle">See what it can do</h2>
+<p>Four examples with invented pages. Two of them are small games.</p>
+<section class="ex" id="measure-page" data-frame="../../assets/demos/replica-skill/measure-page.html">
+<p class="exfor">Learning</p>
+<h3>Measure a page before you build</h3>
+<p>Tap any part of the tea house page and read its size, letters and colours.</p>
+<p class="ask"><b>What you could ask</b>Open my page and measure it: letters, sizes, colours and spaces. Give me a table before you build anything.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made these pages and this example. We didn’t run the skill for it. The numbers are measured live from the page above them.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="same-bones" data-frame="../../assets/demos/replica-skill/same-bones.html">
+<p class="exfor">New design</p>
+<h3>Same bones, new page</h3>
+<p>One order of things, three businesses. Look at the bones, then change the page.</p>
+<p class="ask"><b>What you could ask</b>Study how this page is put together. Then use only the order of its parts for my ski school, with new words, colours and pictures.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made these pages and this example. We didn’t run the skill for it. All three businesses are made up.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="what-the-copy-missed" data-frame="../../assets/demos/replica-skill/what-the-copy-missed.html">
+<p class="exfor">Checking</p>
+<h3>Spot what the copy missed</h3>
+<p>Two tea houses next to each other. Six things are different. Can you find them?</p>
+<p class="ask"><b>What you could ask</b>Compare your copy with the original, side by side. List every difference, the smallest one too, and repair them.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made these pages and this example. We didn’t run the skill for it. Claude put the six mistakes in on purpose.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="bakery-2003" data-frame="../../assets/demos/replica-skill/bakery-2003.html">
+<p class="exfor">Old websites</p>
+<h3>A bakery page from 2003</h3>
+<p>Slide from the old page to the new one. Prices, hours and phone number stay the same.</p>
+<p class="ask"><b>What you could ask</b>This is our own page from 2003. Rebuild it for phones. Keep every price, the hours and the phone number.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made these pages and this example. We didn’t run the skill for it. The bakery is made up.</p>
+<div class="exbar"></div>
+</section>
+</section>
+<section class="exs container" aria-labelledby="ideasTitle">
+<h2 id="ideasTitle">More ideas to try</h2>
+<p>Copy one, change the details, and see what you get.</p>
+<ul class="uses ideas"><li><h3>Save my old blog</h3><p class="idea">My blog from 2009 only works on a wide screen. Rebuild it so my grandchildren can read it on a phone.</p></li><li><h3>Learn one trick</h3><p class="idea">How does this page make its menu stay at the top? Build only that part, and explain it.</p></li><li><h3>Our club’s page</h3><p class="idea">We lost the password for our club’s old page. Rebuild it from what everyone can still see.</p></li><li><h3>Two on paper</h3><p class="idea">Draw the bones of these two pages as plain boxes, so I can compare them.</p></li><li><h3>Make it truly mine</h3><p class="idea">This is too close to the page I liked. Change it until nobody would think of the other one.</p></li></ul>
+</section>
 <div class="doc container">
 <main class="post cardbody">
 
@@ -62,8 +101,9 @@ const sync=()=>{const d=de.dataset.theme==='dark';bs.forEach(b=>{b.setAttribute(
 bs.forEach(b=>b.addEventListener('click',()=>{const n=de.dataset.theme==='dark'?'light':'dark';de.dataset.theme=n;try{localStorage.setItem('pk-theme',n)}catch(_){}sync()}));
 new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:['data-theme']});sync()}
 </script>
+<script src="../../assets/examples.js"></script>
 <!-- pk-card-js -->
-<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/replica-skill.md","kind":"tools","title":"Replica Skill (AI Website Cloner Template)","sections":{"what it is":{"items":[],"todos":[],"prose":"A project template with a `/clone-website <url>` skill. Give Claude Code a website and it inspects the page in a browser and rebuilds the design as a clean Next.js app. Also works with Codex, Cursor and OpenCode. Needs Node.js 24+. MIT license, ~41K stars (2026-12-13)."},"why it matters":{"items":[],"todos":[],"prose":"A fast way to learn how a good site is built, then change it into your own design."},"watch out":{"items":[],"todos":[],"prose":"Copying another company's design, text or brand can break copyright, trademark or a site's terms. The README itself says to check terms first. Use it to study, then make something original."},"things to try":{"items":[],"todos":[{"done":false,"text":"Clone a site you like, then ask Claude to restyle it into a new, original design."}],"prose":""}},"link":"https://github.com/JCodesMore/ai-website-cloner-template","creator":"","creator_url":"","format":"","added":"2026-12-13","status":"untried","label":"Community template + skill (Claude Code)","level":"","cost":"","source":[{"title":"6 Claude Skills That Feel Like They Shouldn't Be Allowed","link":"https://www.youtube.com/shorts/PejX0K9-N0Y"}],"tags":["claude-code","design","open-source","skills","websites"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/replica-skill/"}</script>
+<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/replica-skill.md","kind":"tools","title":"Replica Skill (AI Website Cloner Template)","sections":{"what it is":{"items":[],"todos":[],"prose":"A project template with a `/clone-website <url>` skill. Give Claude Code a website and it inspects the page in a browser and rebuilds the design as a clean Next.js app. Also works with Codex, Cursor and OpenCode. Needs Node.js 24+. MIT license, ~41K stars (2026-12-13)."},"what to use it for":{"items":["**Your own old website: yes, the best use.** The words and pictures are already yours.","**Learning web design: yes.** Take a good page apart and measure it.","**Starting a new page: yes.** Keep the order, and make everything else new.","**Checking a copy: yes.** The first copy is never perfect. Look closely.","**Someone else’s brand: no.** Don’t copy their logo, words or pictures.","**Login and shop parts: no.** You get the look, not what happens behind it.","See the live examples: [promptkeepers.com/tools/replica-skill](https://promptkeepers.com/tools/replica-skill/)"],"todos":[],"prose":"Use it when you want to learn how a web page is built, or rebuild an old page of your own."},"why it matters":{"items":[],"todos":[],"prose":"A fast way to learn how a good site is built, then change it into your own design."},"watch out":{"items":[],"todos":[],"prose":"Copying another company's design, text or brand can break copyright, trademark or a site's terms. The README itself says to check terms first. Use it to study, then make something original."},"things to try":{"items":[],"todos":[{"done":false,"text":"Clone a site you like, then ask Claude to restyle it into a new, original design."}],"prose":""}},"link":"https://github.com/JCodesMore/ai-website-cloner-template","creator":"","creator_url":"","format":"","added":"2026-12-13","status":"untried","label":"Community template + skill (Claude Code)","level":"","cost":"","source":[{"title":"6 Claude Skills That Feel Like They Shouldn't Be Allowed","link":"https://www.youtube.com/shorts/PejX0K9-N0Y"}],"tags":["claude-code","design","open-source","skills","websites"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/replica-skill/"}</script>
 <script src="../../assets/share.js"></script>
 <!-- /pk-card-js -->
 </body>

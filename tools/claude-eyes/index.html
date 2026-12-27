@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../assets/examples.css">
 </head>
 <body class="docpage cardpage sec-tools">
 <!-- pk-topbar --><div class="topbar"><div class="container tb"><a class="brand" href="../../"><b>Prompt Keepers</b><span>Claude learning library</span></a><nav class="menu" aria-label="Site"><a href="../../" aria-current=page>Library</a><a href="../../guide/">Guide</a><a href="../../blog/">Blog</a><a href="../../notes/">Notes</a><a href="../../about/">About</a><button class="theme-btn tbtheme" type="button" aria-label="Switch to the dark theme"></button></nav></div></div><!-- /pk-topbar -->
@@ -39,6 +40,56 @@
 <g transform="translate(320 105)"><rect width="110" height="70" class="w"/><rect x="120" width="110" height="70" class="w"/><rect x="240" width="110" height="70" class="w"/><rect x="0" y="85" width="110" height="70" class="w"/><rect x="120" y="85" width="110" height="70" class="w"/><rect x="240" y="85" width="110" height="70" class="w"/><rect class="scan" x="0" y="-6" width="6" height="167" fill="#c0262b"/></g>
 <g class="ln"><text x="740" y="135" class="m">0:12  "open settings"</text></g><g class="ln l2"><text x="740" y="185" class="m">0:31  ON SCREEN: /eyes</text></g><g class="ln l3"><text x="740" y="235" class="m">0:47  cut, captions on</text></g></svg>
 </div>
+<section class="exs container" aria-labelledby="useTitle">
+<h2 id="useTitle">What to use it for</h2>
+<p>Use it when Claude should look at a video for you: read what is on the screen, find a moment, or study how it is cut.</p>
+<ul class="uses"><li><h3>Videos</h3><b>Yes, this is its main job</b><p>It turns a video into pictures, words and times that Claude can read.</p><a href="#fish-thief">The half second nobody saw</a><a href="#soup-search">Search inside a video</a></li><li><h3>Small text on the screen</h3><b>Yes</b><p>It cuts out one part of a picture at full size.</p><a href="#tiny-sign">Read the tiny sign</a></li><li><h3>Learning from good editing</h3><b>Yes</b><p>It counts cuts and measures shots.</p><a href="#shot-rhythm">The rhythm of a video</a></li><li><h3>Long lessons</h3><b>Yes</b><p>Search for a word and get the minute.</p><a href="#soup-search">Search inside a video</a></li><li><h3>Making a video</h3><b>No</b><p>It only looks. Use a video-making skill for that.</p></li><li><h3>Tone of voice</h3><b>No</b><p>It reads the words, not how they were said.</p></li></ul>
+</section>
+<section class="exs container" aria-labelledby="exsTitle">
+<h2 id="exsTitle">See what it can do</h2>
+<p>Four ways of looking at a video. Claude drew all the videos and pictures.</p>
+<section class="ex" id="fish-thief" data-frame="../../assets/demos/claude-eyes/fish-thief.html">
+<p class="exfor">Finding a moment</p>
+<h3>The half second nobody saw</h3>
+<p>A film becomes a sheet of still pictures. The thief isn’t on it, until you look closer.</p>
+<p class="ask"><b>What you could ask</b>Index this kitchen video. The fish is gone after 13 seconds. Look closer at that moment and tell me who took it.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page. We didn’t run Claude Eyes on it.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="soup-search" data-frame="../../assets/demos/claude-eyes/soup-search.html">
+<p class="exfor">Cooking video</p>
+<h3>Search inside a video</h3>
+<p>Words said, words shown and sounds, all with their time. Search for “vinegar”.</p>
+<p class="ask"><b>What you could ask</b>When does she add the vinegar in this soup video? She never says it, so look at the screen as well.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page. We didn’t run Claude Eyes on it. The recipe is made up.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="shot-rhythm" data-frame="../../assets/demos/claude-eyes/shot-rhythm.html">
+<p class="exfor">Editing</p>
+<h3>The rhythm of a video</h3>
+<p>Each block is one shot. Cut your video faster and compare the two.</p>
+<p class="ask"><b>What you could ask</b>Compare my cut with this travel film. How many cuts a minute, and where does it rest?</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page. We didn’t run Claude Eyes on it. The numbers are worked out from made-up shots.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="tiny-sign" data-frame="../../assets/demos/claude-eyes/tiny-sign.html">
+<p class="exfor">Small text</p>
+<h3>Read the tiny sign</h3>
+<p>A market street in a small, blurry picture. Move over it, or ask one of four questions.</p>
+<p class="ask"><b>What you could ask</b>Go to minute 2:14 and cut out the bus sign at full size. When does bus 12 leave?</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page. We didn’t run Claude Eyes on it.</p>
+<div class="exbar"></div>
+</section>
+</section>
+<section class="exs container" aria-labelledby="ideasTitle">
+<h2 id="ideasTitle">More ideas to try</h2>
+<p>Copy one, change the details, and see what you get.</p>
+<ul class="uses ideas"><li><h3>The code on the screen</h3><p class="idea">Write down every command that is typed in this lesson, with its time.</p></li><li><h3>School play</h3><p class="idea">Find every moment in this recording when the audience laughs.</p></li><li><h3>First three seconds</h3><p class="idea">Look at the start of these five videos. What is on the screen before anybody speaks?</p></li><li><h3>Bird box camera</h3><p class="idea">Look through this night from the bird box and give me the times when something moves.</p></li><li><h3>Was it said?</h3><p class="idea">Did the speaker really say we get a refund? Give me the exact words and the minute.</p></li></ul>
+</section>
 <div class="doc container">
 <main class="post cardbody">
 <section class="take"><h2>Our take</h2><p>Proven here, not just promised: it watched a 2-hour, 43-repo video for this library and read every repo name off the screen. The built-in transcription was slow on a video that long, so a GPU speech-to-text tool helped. For Shorts and tutorials, it's the best way to stop guessing what was on screen.</p><p class="takenote">An opinion, written with Claude from the sources on this page.</p></section>
@@ -65,8 +116,9 @@ const sync=()=>{const d=de.dataset.theme==='dark';bs.forEach(b=>{b.setAttribute(
 bs.forEach(b=>b.addEventListener('click',()=>{const n=de.dataset.theme==='dark'?'light':'dark';de.dataset.theme=n;try{localStorage.setItem('pk-theme',n)}catch(_){}sync()}));
 new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:['data-theme']});sync()}
 </script>
+<script src="../../assets/examples.js"></script>
 <!-- pk-card-js -->
-<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/claude-eyes.md","kind":"tools","title":"Claude Eyes (let Claude watch videos)","sections":{"what it is":{"items":[],"todos":[],"prose":"A free tool that turns a video (a URL or a file) into things a coding agent can read. `eyes index` builds five tracks: labelled contact sheets of frames, cuts, words said (a local whisper.cpp transcript or captions), words shown (on-screen text) and sound and color. Then the agent can `search`, `crop` a frame at full size to read small text, `burst` a fast moment, and `dna` to measure editing style (cuts per minute, shot length, captions, loudness). `compare` checks your own edit against a reference. Install (from the README): paste \"Install Eyes from https://github.com/moritzkremb/claude-eyes and set it up for yourself.\" into Claude Code. Or: `uv tool install git+https://github.com/moritzkremb/claude-eyes`, then `eyes setup --fix`, `eyes install-skill`, `eyes setup`."},"why it matters":{"items":[],"todos":[],"prose":"Claude can't watch a video from a link on its own. This lets it read every word said and shown, with timestamps, so it can pull exact steps from a tutorial or study a competitor's hooks and pacing. It fits this library: it could read on-screen prompts and repo names from the Shorts you save."},"watch out":{"items":["Runs on your computer (needs Python 3.10+, ffmpeg, whisper.cpp and a speech model). Video stays local unless you opt in to the ElevenLabs transcriber.","Downloads URLs with yt-dlp. Respect creators' terms when you analyze their videos.","Contact sheets are samples, not every frame, and it can't judge tone of voice. Slow dissolves can be missed as cuts.","MIT license, ~215 stars, created 2026-10-15 (checked 2026-12-13). Young project: read it before you install."],"todos":[],"prose":""},"things to try":{"items":[],"todos":[{"done":false,"text":"Ask Claude to read the repo's AGENTS.md and skill file and summarize what it installs."},{"done":false,"text":"Index one saved Short and ask Claude for every on-screen command with its timestamp."}],"prose":""},"my take":{"items":[],"todos":[],"prose":"Proven here, not just promised: it watched a 2-hour, 43-repo video for this library and read every repo name off the screen. The built-in transcription was slow on a video that long, so a GPU speech-to-text tool helped. For Shorts and tutorials, it's the best way to stop guessing what was on screen."}},"link":"https://github.com/moritzkremb/claude-eyes","creator":"","creator_url":"","format":"","added":"2026-12-13","status":"untried","label":"Open-source command-line tool + skill (Claude Code, Codex, Cursor)","level":"","cost":"","source":[{"title":"This Free AI Tool Lets Claude Analyze Any Video Frame by Frame (Claude Eyes)","link":"https://www.youtube.com/shorts/EKpjOFDJ_kQ"}],"tags":["claude-code","open-source","skills","tools","video"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/claude-eyes/"}</script>
+<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/claude-eyes.md","kind":"tools","title":"Claude Eyes (let Claude watch videos)","sections":{"what it is":{"items":[],"todos":[],"prose":"A free tool that turns a video (a URL or a file) into things a coding agent can read. `eyes index` builds five tracks: labelled contact sheets of frames, cuts, words said (a local whisper.cpp transcript or captions), words shown (on-screen text) and sound and color. Then the agent can `search`, `crop` a frame at full size to read small text, `burst` a fast moment, and `dna` to measure editing style (cuts per minute, shot length, captions, loudness). `compare` checks your own edit against a reference. Install (from the README): paste \"Install Eyes from https://github.com/moritzkremb/claude-eyes and set it up for yourself.\" into Claude Code. Or: `uv tool install git+https://github.com/moritzkremb/claude-eyes`, then `eyes setup --fix`, `eyes install-skill`, `eyes setup`."},"what to use it for":{"items":["**Videos: yes, this is its main job.** It turns a video into pictures, words and times that Claude can read.","**Small text on the screen: yes.** It cuts out one part of a picture at full size.","**Learning from good editing: yes.** It counts cuts and measures shots.","**Long lessons: yes.** Search for a word and get the minute.","**Making a video: no.** It only looks. Use a video-making skill for that.","**Tone of voice: no.** It reads the words, not how they were said.","See the live examples: [promptkeepers.com/tools/claude-eyes](https://promptkeepers.com/tools/claude-eyes/)"],"todos":[],"prose":"Use it when Claude should look at a video for you: read what is on the screen, find a moment, or study how it is cut."},"why it matters":{"items":[],"todos":[],"prose":"Claude can't watch a video from a link on its own. This lets it read every word said and shown, with timestamps, so it can pull exact steps from a tutorial or study a competitor's hooks and pacing. It fits this library: it could read on-screen prompts and repo names from the Shorts you save."},"watch out":{"items":["Runs on your computer (needs Python 3.10+, ffmpeg, whisper.cpp and a speech model). Video stays local unless you opt in to the ElevenLabs transcriber.","Downloads URLs with yt-dlp. Respect creators' terms when you analyze their videos.","Contact sheets are samples, not every frame, and it can't judge tone of voice. Slow dissolves can be missed as cuts.","MIT license, ~215 stars, created 2026-10-15 (checked 2026-12-13). Young project: read it before you install."],"todos":[],"prose":""},"things to try":{"items":[],"todos":[{"done":false,"text":"Ask Claude to read the repo's AGENTS.md and skill file and summarize what it installs."},{"done":false,"text":"Index one saved Short and ask Claude for every on-screen command with its timestamp."}],"prose":""},"my take":{"items":[],"todos":[],"prose":"Proven here, not just promised: it watched a 2-hour, 43-repo video for this library and read every repo name off the screen. The built-in transcription was slow on a video that long, so a GPU speech-to-text tool helped. For Shorts and tutorials, it's the best way to stop guessing what was on screen."}},"link":"https://github.com/moritzkremb/claude-eyes","creator":"","creator_url":"","format":"","added":"2026-12-13","status":"untried","label":"Open-source command-line tool + skill (Claude Code, Codex, Cursor)","level":"","cost":"","source":[{"title":"This Free AI Tool Lets Claude Analyze Any Video Frame by Frame (Claude Eyes)","link":"https://www.youtube.com/shorts/EKpjOFDJ_kQ"}],"tags":["claude-code","open-source","skills","tools","video"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/claude-eyes/"}</script>
 <script src="../../assets/share.js"></script>
 <!-- /pk-card-js -->
 </body>

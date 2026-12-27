@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Clean too much, and it breaks</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Baloo+2:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:26px 24px;background:#ffe066;color:#262013}h2{font:800 clamp(30px,5vw,48px)/1 "Baloo 2",sans-serif}table{margin-top:18px}td,th{border-color:#d9b830;color:#262013;vertical-align:middle}td:nth-child(2){font-size:44px;line-height:1.2;white-space:nowrap}td:first-child{font-weight:700}tr.b td:nth-child(2){background:#ffb3a7}.bar{margin:18px 0 0}.bar button{border-color:#262013;color:#262013}.bar button:hover{background:#ffd21f}.bar button[aria-pressed=true]{background:#262013;color:#fff}#s{margin-top:12px;font-size:19px;min-height:3em}
+@media(max-width:560px){main{padding:18px 14px}td:nth-child(2){font-size:32px}}
+</style></head><body><main><h2>Some hidden characters have a job</h2><div class="bar"><button type="button" data-m="0">As written</button><button type="button" data-m="1">Remove everything</button><button type="button" data-m="2">Remove with care</button></div><p id="s" aria-live="polite"></p><table><thead><tr><th>What</th><th>You see</th><th>What the hidden one does</th></tr></thead><tbody id="t"></tbody></table></main>
+<script>
+const $ = (i) => document.getElementById(i), T = [["Family", "\u{1F468}\u200d\u{1F469}\u200d\u{1F467}", "Joins three people into one picture"], ["Astronaut", "\u{1F469}\u200d\u{1F680}", "Joins a woman and a rocket"], ["Polar bear", "\u{1F43B}\u200d\u2744\ufe0f", "Joins a bear and a snowflake"], ["“I want”, in Persian", "\u0645\u06cc\u200c\u062e\u0648\u0627\u0647\u0645", "Keeps two parts of the word from joining"], ["A plain word", "but\u200bter", "Nothing. It just came along"]], S = ["The characters between them have no width. You only see what they do.", "Now the family has split up, the bear is standing next to its snow, and the Persian word is written wrong.", "Only the useless one is gone. A cleaner has to look at the neighbours first."];
+const show = (m) => { document.querySelectorAll("[data-m]").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.m === m))); $("s").textContent = S[m]; $("t").innerHTML = T.map(([n, v, w], i) => { const x = m === 1 ? v.replace(/[\u200b-\u200d]/g, "") : m === 2 ? v.replace(/\u200b/g, "") : v; return `<tr class="${m === 1 && i < 4 ? "b" : ""}"><td>${n}</td><td><bdi>${x}</bdi></td><td>${w}</td></tr>`; }).join(""); }; document.querySelectorAll("[data-m]").forEach((b) => (b.onclick = () => show(+b.dataset.m))); show(0);
+</script></body></html>

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>A report that gets repaired</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=IBM+Plex+Serif:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:0;background:#e8e3d5;color:#25211a;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}.l{padding:24px}.l h2{font:700 clamp(25px,3.6vw,34px)/1.1 "IBM Plex Serif",serif}.l label{display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;padding:11px 0;border-top:1px solid #c3baa3;cursor:pointer;align-items:center}.l input{width:22px;height:22px;accent-color:#8c2f1b}.r{padding:24px 24px 24px 0}.pa{background:#fff;padding:24px 26px;min-height:420px}.pa h3{font:700 22px/1.2 "IBM Plex Serif",serif}.pa h4{margin:16px 0 2px;font-size:16px;color:#8c2f1b}.pa p{margin:0}.an{background:#25211a;color:#fff;padding:16px 20px;font-size:18px;min-height:88px}
+@media(max-width:700px){main{grid-template-columns:minmax(0,1fr)}.l{padding:18px 14px 8px}.r{padding:14px}}
+</style></head><body><main><div class="l"><h2>You found a hole in the library’s website</h2><p style="margin:8px 0 14px">What do you put in the letter?</p><div id="f"></div></div><div class="r"><div class="pa" id="p"></div><p class="an" id="a" aria-live="polite"></p></div></main>
+<script>
+const $ = (i) => document.getElementById(i), P = [["Where it is", "Where", "library.example/loans/5512"], ["The steps, one by one", "How to see it", "1. Sign in with your own card. 2. Open your loans. 3. Change the last number in the address."], ["What you saw and what you expected", "What happens", "I see the loans and the name of another reader. I expected “not found”."], ["Why it matters", "Who it touches", "Everybody with a card. Books can say a lot about a person’s health or worries."], ["How to repair it", "Idea", "Check on the server that the loan belongs to the person who is signed in."], ["What you did not do", "What I didn’t do", "I looked at one other loan, my sister’s, with her yes. I saved nothing and told nobody else."], ["THIS IS A CATASTROPHE!!!", "", ""]], on = new Set([6]);
+const show = () => { $("f").innerHTML = P.map((p, i) => `<label><input type="checkbox" data-i="${i}" ${on.has(i) ? "checked" : ""}><span>${p[0]}</span></label>`).join(""); const n = [0, 1, 2, 3, 4, 5].filter((i) => on.has(i)).length, loud = on.has(6); $("p").innerHTML = `<h3>${loud ? "URGENT!!! YOUR SITE IS A CATASTROPHE!!!" : on.has(0) ? "Readers can see each other’s loans" : "A problem with your website"}</h3>` + (n ? P.slice(0, 6).map((p, i) => (on.has(i) ? `<h4>${p[1]}</h4><p>${p[2]}</p>` : "")).join("") : "<p style='margin-top:14px'>Your site is not safe. Please repair it.</p>"); $("a").textContent = "The library answers: " + (loud && n < 3 ? "“We get ten of these a week. Is it an advert?”" : !on.has(0) || !on.has(1) ? "“Thank you, but we can’t find it. Where exactly?”" : !on.has(5) ? "“Oh. We see it. But who are you, and what else did you look at?”" : loud ? "“We found it, thank you. You can stop shouting.”" : n === 6 ? "“Repaired this afternoon. Thank you! Would you like a library card for life?”" : "“We see it. We’ll look into it next week.”"); }; $("f").onchange = (e) => { const i = +e.target.dataset.i; e.target.checked ? on.add(i) : on.delete(i); show(); $("f").querySelector(`[data-i="${i}"]`).focus(); }; show();
+</script></body></html>

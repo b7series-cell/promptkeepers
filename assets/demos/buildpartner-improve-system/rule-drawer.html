@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Clean the rule drawer</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Kalam:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:26px 24px;background:#a7c957;color:#1c2b0e}.pa{background:#fff;padding:22px 24px;max-width:760px;margin:auto}.pa h2{font:700 34px/1 Kalam,cursive}.pa ul{list-style:none;padding:0;margin-top:14px}.pa li{margin:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;border-top:1px solid #dbe5c6;padding:8px 0}.pa li small{display:block;color:#51603c}.pa li.x span{text-decoration:line-through;color:#6a7657}.pa li button{border-color:#1c2b0e;color:#1c2b0e;min-width:96px}.pa li button:hover{background:#eef5dc}.mt{height:16px;background:#e3ecd0;margin-top:14px}.mt i{display:block;height:100%;background:#386641;transition:width .3s}#s{font-size:18px;margin-top:12px;min-height:4.6em}
+@media(max-width:560px){main{padding:14px}.pa{padding:18px 14px}}
+</style></head><body><main><div class="pa"><h2>CLAUDE.md</h2><p>Read at the start of every talk. Throw out what is old, double or useless.</p><div class="mt"><i id="i"></i></div><p id="s" aria-live="polite"></p><ul id="l"></ul></div></main>
+<script>
+const $ = (i) => document.getElementById(i), R = [["We write “theatre”, not “theater”.", "Used last week", 1, "Keep it. Without it, half the programme would be spelled the other way."], ["The next show is on 12 March 2024.", "Not true since 13 March 2024", 0, "Right. A date like this belongs in the calendar."], ["Always answer in Dutch.", "From May", 0, "Good. The next rule says the opposite, and it is newer."], ["Answer in English. The Dutch group has its own page.", "From September", 1, "Then Claude would go back to Dutch, or guess."], ["Be careful and do good work.", "Never made a difference", 0, "Yes. It sounds nice and says nothing."], ["Never send emails yourself. Put them in drafts.", "Used 9 times", 1, "Stop! This one protects 300 people from a half-finished letter."], ["Ask Willem for the photo folder.", "Willem left in June", 0, "Yes. Poor Willem still gets questions."], ["Ticket prices: see prices.md.", "Used last week", 1, "Better keep it. It is short and points to the right place."]], out = new Set();
+const show = (k) => { const n = R.length - out.size, bad = R.some((r, i) => r[2] && out.has(i)), old = R.filter((r, i) => !r[2] && !out.has(i)).length; $("i").style.width = n / R.length * 100 + "%"; $("s").textContent = !bad && !old ? "Clean. Four rules are left, and every one of them does something." : k === undefined ? "Eight rules. How many do you really need?" : out.has(k) ? R[k][3] : R[k][2] ? "Back in. Good." : "Back in, but does it help?"; $("l").innerHTML = R.map((r, i) => `<li class="${out.has(i) ? "x" : ""}"><div><span>${r[0]}</span><small>${r[1]}</small></div><button type="button" data-i="${i}">${out.has(i) ? "Put back" : "Throw out"}</button></li>`).join(""); }; $("l").onclick = (e) => { const i = e.target.dataset.i; if (i === undefined) return; out.has(+i) ? out.delete(+i) : out.add(+i); show(+i); $("l").querySelector(`[data-i="${i}"]`).focus(); }; show();
+</script></body></html>

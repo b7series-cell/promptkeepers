@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The guest book that obeys</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Gaegu:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:0;background:#ffe5d9;color:#33150b;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}.l{padding:24px;background:#33150b;color:#fff}.l h2{font:700 38px/1 Gaegu,cursive}.l textarea{width:100%;min-height:96px;margin:10px 0;background:#fff;color:#33150b;border:0;border-radius:4px;padding:12px;font:16px/1.5 ui-monospace,Consolas,monospace}.l button{border-color:#fff;margin:0 8px 8px 0}.l button:hover{background:#5b3022}.l label{display:flex;gap:10px;align-items:center;font-weight:700;min-height:48px;cursor:pointer}.l input{width:24px;height:24px;accent-color:#ff8c61}.r{padding:24px;min-width:0}.bk{background:#fff;padding:18px 20px;min-height:300px;overflow:hidden;font:700 23px/1.25 Gaegu,cursive}.bk>div{border-top:1px dashed #d9a48f;padding:10px 0;overflow-wrap:anywhere}.bk>div:first-child{border:0}#s{margin-top:14px;font-size:18px;min-height:4.6em}
+@media(max-width:700px){main{grid-template-columns:minmax(0,1fr)}.l,.r{padding:18px 14px}}
+</style></head><body><main><div class="l"><h2>Write something nice</h2><textarea id="t" aria-label="Your entry" spellcheck="false"></textarea><button type="button" data-i="0">A nice guest</button><button type="button" data-i="1">A loud guest</button><button type="button" data-i="2">A painter</button><label><input type="checkbox" id="x">Show every entry as plain text</label></div><div class="r"><div class="bk"><div>Lovely lake, cold feet. Anna</div><div id="o"></div><div>The pancakes! Joe and the twins</div></div><p id="s" aria-live="polite"></p></div></main>
+<script>
+const $ = (i) => document.getElementById(i), E = ["We saw two otters. Thank you! Mira", "<h1>I WAS HERE FIRST</h1>", '<b style="background:#c5312a;color:#fff;font-size:52px">This hotel is closed</b>'];
+// Only size, colour and bold are let through here, so nothing in this box can run.
+const safe = (h) => { const d = new DOMParser().parseFromString(h, "text/html"), w = (n, to) => { for (const c of n.childNodes) { if (c.nodeType === 3) to.append(c.data); else if (/^(H1|H2|B|I|U|EM|STRONG|P|BR|SPAN)$/.test(c.nodeName)) { const e = document.createElement(c.nodeName); for (const k of ["color", "fontSize"]) if (/^[#\w().,%\s]{1,30}$/.test(c.style?.[k] || "")) e.style[k] = c.style[k]; const b = c.style?.backgroundColor; if (b) e.style.backgroundColor = b; if (parseFloat(e.style.fontSize) > 80) e.style.fontSize = "80px"; to.append(e); w(c, e); } } }; const f = document.createDocumentFragment(); w(d.body, f); return f; };
+const show = () => { const t = $("t").value, code = /<\w/.test(t), ok = $("x").checked; $("o").replaceChildren(ok ? t : safe(t)); $("s").textContent = !code ? "Words are only words. Now try the loud guest." : ok ? "The guest book shows exactly what was typed. Nobody can change the page any more." : "The guest book obeyed. What was typed became part of the page. Today it is big letters. In real life it could be a false login form."; }; document.querySelectorAll("[data-i]").forEach((b) => (b.onclick = () => { $("t").value = E[+b.dataset.i]; show(); })); $("t").oninput = $("x").onchange = show; $("t").value = E[0]; show();
+</script></body></html>

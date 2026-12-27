@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>You have said that before</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Rowdies:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:0;background:#ffcdb2;color:#3d1f17;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.l{padding:24px}.l h2{font:700 clamp(26px,4vw,37px)/1.08 Rowdies,sans-serif}.m{margin-top:14px;display:grid;gap:7px}.m p{margin:0;background:#fff;padding:8px 12px;border-radius:12px 12px 12px 2px;justify-self:start;font-size:16px;border-left:8px solid var(--c);transition:opacity .3s}.m p.o{opacity:.35}.r{background:#6d3b47;color:#fff;padding:24px}.r label{font-weight:600}.r input{width:100%;height:38px;accent-color:#ffcdb2}.r ul{list-style:none;padding:0}.r li{margin:12px 0 0;background:#fff;color:#3d1f17;padding:13px 15px;border-left:10px solid var(--c)}.r li small{display:block;color:#6b4a40}#s{margin-top:14px;font-size:18px;min-height:3em}
+@media(max-width:700px){main{grid-template-columns:minmax(0,1fr)}.l,.r{padding:18px 14px}}
+</style></head><body><main><div class="l"><h2>Twelve things you told Claude this month</h2><div class="m" id="m"></div></div><div class="r"><label><span id="o"></span><input type="range" id="n" min="1" max="5" value="3"></label><ul id="l"></ul><p id="s" aria-live="polite"></p></div></main>
+<script>
+const $ = (i) => document.getElementById(i), G = [["#d1495b", "Give weights in grams. No cups and no ounces.", ["Grams please, not cups!", "What is a stick of butter in grams?", "Again: grams.", "No ounces. I’m in Europe."]], ["#2a9d8f", "Answer in three sentences first. Ask before you write more.", ["Shorter.", "Too long, I’m in the kitchen.", "Can you say that in two lines?"]], ["#e9a23b", "Don’t suggest anything with nuts. My son is allergic.", ["No nuts, remember?", "Pesto has nuts in it…"]], ["#7b6fd0", "", ["Make it funnier."]], ["#4a90c2", "", ["Use a French name for the dish."]], ["#8a9a5b", "", ["This one without garlic."]]], O = [0, 1, 0, 3, 2, 0, 1, 4, 0, 1, 5, 2];
+const c = G.map(() => 0); $("m").innerHTML = O.map((g) => `<p data-g="${g}" style="--c:${G[g][0]}">${G[g][2][c[g]++]}</p>`).join(""); const show = () => { const n = +$("n").value, on = G.map((g) => g[2].length >= n); $("o").textContent = n === 1 ? "Make a rule from everything" : `Make a rule when I said it ${n} times`; document.querySelectorAll("[data-g]").forEach((p) => p.classList.toggle("o", !on[+p.dataset.g])); $("l").innerHTML = G.filter((_, i) => on[i]).map((g) => `<li style="--c:${g[0]}">${g[1] || `Always: ${g[2][0].toLowerCase()}`}<small>Said ${g[2].length} time${g[2].length > 1 ? "s" : ""}</small></li>`).join(""); $("s").textContent = n === 1 ? "Six rules, and three of them are nonsense. You wanted one funny recipe, not a funny life." : n === 2 ? "Good. The nut rule was only said twice, but it is the most important one." : n === 3 ? "Two good rules. But look at the pale ones on the left. Is one of them too important to wait?" : n === 4 ? "Only one rule. You will say “shorter” again tomorrow." : "Nothing was said five times. Too strict."; }; $("n").oninput = show; show();
+</script></body></html>

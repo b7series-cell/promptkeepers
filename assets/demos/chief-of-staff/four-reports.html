@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Four reports, three problems</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Abhaya+Libre:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:26px 24px;background:#2f4858;color:#fff}h2{font:800 clamp(30px,4.8vw,46px)/1.02 "Abhaya Libre",serif}.g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}.g div{background:#fdf8ec;color:#22323c;padding:16px 14px}.g h3{font:800 24px/1 "Abhaya Libre",serif;margin-bottom:8px}.g button{display:block;width:100%;text-align:left;border:0;border-top:1px solid #d8cfb8;border-radius:0;padding:10px 4px;font-weight:500;color:#22323c;line-height:1.3}.g button:hover{background:#f0e6ca}.g button.p{background:#ffd76a}.g button.f{background:#c0392b;color:#fff}#s{font-size:19px;min-height:4.6em}.x{border-color:#fff}.x:hover{background:#48667a}
+@media(max-width:760px){main{padding:18px 14px}.g{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}@media(max-width:430px){.g{gap:8px}.g div{padding:12px 9px}}
+</style></head><body><main><h2>Four good reports that don’t fit together</h2><p style="margin-top:8px">A concert in the old barn. Tap two sentences that can’t both be true. There are three pairs.</p><div class="g" id="g"></div><p id="s" aria-live="polite"></p><button type="button" class="x" id="h">Show me one</button></main>
+<script>
+const $ = (i) => document.getElementById(i), R = [["Barn", ["Room for 80 chairs", "Doors open at 7", "No power after 10"]], ["Band", ["Sound check from 6:30 to 7:30", "We need two sockets", "Last song at 9:45"]], ["Tickets", ["120 tickets are printed", "12 dollars each", "Children come free"]], ["Kitchen", ["Soup for 90 people", "Soup is served at 10:15, on electric plates", "One cook can’t eat nuts"]]], M = [["0.0", "2.0", "80 chairs, 120 tickets. Forty people would stand, or go home."], ["0.1", "1.0", "Doors open at 7, and the band is still testing until 7:30. The first guests would hear “one two, one two”."], ["0.2", "3.1", "The power stops at 10. The soup is warm at 10:15? No."]]; let a = null; const f = new Set();
+const show = (t) => { const h = [...f].flatMap((i) => M[i].slice(0, 2)); $("g").innerHTML = R.map(([n, l], i) => `<div><h3>${n}</h3>${l.map((x, j) => `<button type="button" data-k="${i}.${j}" class="${h.includes(`${i}.${j}`) ? "f" : a === `${i}.${j}` ? "p" : ""}">${x}</button>`).join("")}</div>`).join(""); $("s").textContent = (t || "Each helper did a good job. Somebody still has to read all four.") + (f.size === 3 ? " All three found. That is what the one in the middle is for." : ""); };
+$("g").onclick = (e) => { const k = e.target.dataset.k; if (!k) return; if (a === null || a === k) { a = a === k ? null : k; show(a ? "Now tap the one it doesn’t fit with." : ""); } else { const i = M.findIndex((m) => m.includes(a) && m.includes(k)); a = null; if (i >= 0) f.add(i); show(i >= 0 ? M[i][2] : "Those two can both be true."); } $("g").querySelector(`[data-k="${k}"]`).focus(); }; $("h").onclick = () => { const i = M.findIndex((_, j) => !f.has(j)); a = null; if (i >= 0) f.add(i); show(i >= 0 ? M[i][2] : ""); }; show();
+</script></body></html>

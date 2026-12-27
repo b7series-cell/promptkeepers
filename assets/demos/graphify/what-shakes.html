@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Touch one file, see what shakes</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Major+Mono+Display&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:0;background:#0c1a12;color:#d8f5df}.t{padding:22px 22px 0;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}.t h2{font:400 clamp(21px,3.4vw,31px)/1.15 "Major Mono Display",monospace;max-width:20ch}.t b{font:400 54px/1 "Major Mono Display",monospace;color:#ffb84d;display:block;text-align:right}.g{padding:22px;display:grid;gap:26px}.r{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px}.r button{min-height:64px;padding:4px 6px;border-color:#3f6b4d;background:#14281b;font:600 16px/1.2 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}.r button:hover{background:#1f3d2a}.r button.me{background:#d8f5df;color:#0c1a12}.r button.h1{background:#ffb84d;color:#0c1a12;border-color:#ffb84d}.r button.h2{background:#8a5a12;border-color:#ffb84d;color:#fff}#s{padding:0 22px 24px;font-size:18px;min-height:5.4em;max-width:none}
+@media(max-width:600px){.g{padding:16px 10px;gap:14px}.r{gap:5px}.r button{font-size:12.5px;min-height:58px}.t{padding:18px 12px 0}#s{padding:0 12px 18px}}
+</style></head><body><main><div class="t"><h2>Touch a file. What shakes?</h2><p style="margin:0"><b id="n"></b>files to check</p></div><div class="g" id="g"></div><p id="s" aria-live="polite"></p></main>
+<script>
+const $ = (i) => document.getElementById(i), R = [["checkout", "calendar", "emails", "poster"], ["price", "seats", "tickets", "shows"], ["money", "dates", "login", "colours"]], U = { checkout: ["price", "seats", "login"], calendar: ["shows", "dates"], emails: ["tickets", "dates", "colours"], poster: ["shows", "colours"], price: ["money", "dates"], seats: ["shows"], tickets: ["seats", "price"], shows: ["dates"], money: [], dates: [], login: [], colours: [] }, T = { dates: "It is small and boring, and almost everything stands on it. Test this one well.", colours: "Two pages will look different. Nothing breaks.", money: "One rounding mistake here, and it shows on the bill and on the ticket.", checkout: "Nobody needs this file, so you can change it freely. But it is what people pay with.", login: "Only the checkout asks who you are.", shows: "The seats and the calendar both read it.", seats: "Two people could get the same chair. Check the tickets too.", price: "Look at the checkout and at the ticket.", tickets: "Only the emails use it.", calendar: "Nothing else needs it.", emails: "Nothing else needs it.", poster: "Nothing else needs it." }; let id = "dates";
+const up = (k) => Object.keys(U).filter((x) => U[x].includes(k)), show = () => { const a = new Set(up(id)), all = new Set(a); let q = [...a]; while (q.length) { const x = q.pop(); for (const y of up(x)) if (!all.has(y)) { all.add(y); q.push(y); } } $("n").textContent = all.size; $("g").innerHTML = R.map((r) => `<div class="r">${r.map((k) => `<button type="button" data-k="${k}" class="${k === id ? "me" : a.has(k) ? "h1" : all.has(k) ? "h2" : ""}">${k}</button>`).join("")}</div>`).join(""); $("s").textContent = `${id}: ${a.size ? `${[...a].join(", ")} use${a.size === 1 ? "s" : ""} it directly${all.size > a.size ? `, and ${[...all].filter((x) => !a.has(x)).join(", ")} through another file` : ""}.` : "no other file uses it."} ${T[id]}`; };
+$("g").onclick = (e) => { const k = e.target.dataset.k; if (k) { id = k; show(); $("g").querySelector(`[data-k="${k}"]`).focus(); } }; show();
+</script></body></html>
