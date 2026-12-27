@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The morning inbox</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>.q{margin-top:8px;padding:20px;border:1.5px solid var(--ink);border-radius:4px;min-height:330px}
+.q h2+p{margin-top:10px}.opts{display:grid;gap:10px;margin-top:16px}
+.opts button{display:block;width:100%;padding:12px 16px;text-align:left}.opts small{display:block;font-weight:400}
+.opts button:hover small{color:inherit}
+@media(max-width:560px){.q{min-height:440px}}</style>
+</head>
+<body>
+<main>
+<p class="muted" id="count"></p>
+<div class="q" id="q" aria-live="polite"></div>
+<h3 style="margin-top:20px">Finished while you slept</h3><ul id="done" style="margin-top:8px"></ul>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const el = (tag, text, cls) => Object.assign(document.createElement(tag), { textContent: text, className: cls || "" });
+
+const Q = [
+  ["A recipe website", "Which word should the button have?", "The agent made the “cook mode” page. It would take “Start cooking”. This job waits, and all the others continue.", [["Start cooking", "The job continues with this."], ["Cook mode", "The job continues with this."], ["You decide", "The agent chooses, and tells you how."]]],
+  ["A bike rental app", "The check broke. Try again?", "The test computer lost its connection. So nobody knows if the change is good.", [["Try again", "The next agent with room continues."], ["Cancel it", "Nothing from this job is used."]]],
+  ["A choir’s ticket page", "Can this change go in?", "Student tickets now show the lower price. The check failed before, and it passes now.", [["Yes, use it", "It goes into the project."], ["Send it back", "You write what must change."]]],
+];
+const DONE = ["Recipe website: 14 broken links repaired", "Bike rental app: the app no longer stops when the date is empty", "Choir page: the total is correct for 10 or more tickets"];
+let at = 0; const said = [];
+DONE.forEach((d) => $("done").append(el("li", d)));
+const draw = () => {
+  const q = $("q"); q.replaceChildren();
+  $("count").textContent = at < Q.length ? (Q.length - at) + (Q.length - at === 1 ? " thing waits" : " things wait") + " for you" : "Nothing waits for you";
+  if (at === Q.length) {
+    q.append(el("h2", "That is all")); const u = el("ul", ""); u.style.marginTop = "12px"; said.forEach((s) => u.append(el("li", s))); q.append(u, el("p", "Three answers, and the agents continue. You didn’t read every line that they wrote, so look at the changes before you publish them."));
+    const b = el("button", "Start again"); b.type = "button"; b.style.marginTop = "16px"; b.onclick = () => { at = 0; said.length = 0; draw(); }; q.append(b); return;
+  }
+  const [where, title, why, opts] = Q[at], o = el("div", "", "opts");
+  q.append(el("p", where, "muted"), el("h2", title), el("p", why));
+  for (const [t, s] of opts) { const b = el("button", t); b.type = "button"; b.append(el("small", s)); b.onclick = () => { said.push(where + ": " + t); at++; draw(); }; o.append(b); }
+  q.append(o);
+};
+draw();
+</script>
+</body>
+</html>

@@ -1,6 +1,71 @@
 {
  "sources": [
   {
+   "file": "videos/2026-12-27_gittrend_spool-one-shared-team.md",
+   "kind": "videos",
+   "title": "Spool: turn your coding agents into one shared team",
+   "sections": {
+    "key takeaways": {
+     "items": [
+      "**It shares out the work [0:11]:** each job goes to an agent, a model or a computer that you already have and that has room.",
+      "**It keeps only what is proven [0:15]:** a change stays only when a test shows that it works.",
+      "**It can work at night [0:05]:** in one two-hour night it started 35 times and merged 19 changes, while nobody was awake.",
+      "**It starts with one line [0:18]:** you install it with one command, and then you can give it an issue to work on."
+     ],
+     "todos": [],
+     "prose": "[Spool](https://promptkeepers.com/tools/spool/) is a free tool that lets Claude Code, Codex and other coding agents work through one list of jobs. The video scrolls through the project's page on GitHub and makes four points."
+    },
+    "context worth knowing": {
+     "items": [
+      "**It is very new.** The project went on GitHub on 2026-12-21, six days before we looked, and it had 2 stars. The video's channel is about trending projects, but few people have tried this one.",
+      "**The night is the project's own report.** Spool was working on its own code. Of the other 16 starts, six broke another check, two were turned down by a second agent, and eight found nothing worth changing.",
+      "**\"Free\" is the tool, not the agents.** You still need your own Claude, Codex or other plans, or a model on your computer.",
+      "**\"One line\" installs it.** Then you connect your agents and write a check for each job. That is where the work is."
+     ],
+     "todos": [],
+     "prose": "Checked 2026-12-27 in the project's own files: [ashlrai/spool](https://github.com/ashlrai/spool). We didn't install it."
+    },
+    "things to try": {
+     "items": [],
+     "todos": [
+      {
+       "done": false,
+       "text": "Read the examples on the [Spool page](https://promptkeepers.com/tools/spool/) before you install anything."
+      },
+      {
+       "done": false,
+       "text": "Write a check for one small job: it must fail now, and pass when the job is done. This helps with Claude Code alone, too."
+      }
+     ],
+     "prose": ""
+    },
+    "my notes / verdict": {
+     "items": [],
+     "todos": [],
+     "prose": ""
+    }
+   },
+   "link": "https://www.youtube.com/shorts/Q59Q56n25F8",
+   "creator": "Trending Open Source Projects",
+   "creator_url": "https://www.youtube.com/@gittrend_io",
+   "format": "YouTube Short (25s), posted 2026-12-26",
+   "added": "2026-12-27",
+   "status": "reviewed",
+   "label": "",
+   "level": "",
+   "cost": "",
+   "source": [],
+   "tags": [
+    "agents",
+    "automation",
+    "claude-code",
+    "codex",
+    "coding",
+    "open-source",
+    "tools"
+   ]
+  },
+  {
    "file": "videos/2026-12-27_sami_claude-quick-write.md",
    "kind": "videos",
    "title": "Claude just added Quick Write to its desktop app",
@@ -9883,6 +9948,97 @@
    ]
   },
   {
+   "file": "tools/spool.md",
+   "kind": "tools",
+   "title": "Spool (one list of jobs for all your coding agents)",
+   "sections": {
+    "what it is": {
+     "items": [],
+     "todos": [],
+     "prose": "You put jobs on one list. Spool gives each job to a coding agent that has room, such as Claude Code, Codex, Grok Build or a model on your own computer. When one plan is used up, another agent continues the job. Each job comes with a check, which is a command that proves the work. Spool doesn't believe an agent that says \"done\". It runs the check, and keeps the change only if the check passes. Things that only you can decide wait in an inbox. The other jobs continue. It works on Mac, Linux and Windows, and it is free under the MIT license (checked 2026-12-27)."
+    },
+    "what to use it for": {
+     "items": [
+      "See the live examples: [promptkeepers.com/tools/spool](https://promptkeepers.com/tools/spool/)",
+      "**Websites: yes, if a test can prove the change.** Broken links, wrong prices and slow pages are good jobs. \"Make it prettier\" isn't.",
+      "**Phone apps: yes, for the code.** Bugs with a failing test are the best jobs.",
+      "**Overnight work: yes, that is what it is made for.** Start small, and read the results in the morning.",
+      "**Reports: only the numbers.** A check can prove that a total is right. It can't prove that a text is good.",
+      "**Chat apps: only to follow the work.** It can send news to Telegram, Slack or Discord.",
+      "**Videos and email: no.** It works on files in a project, not on your mail or your clips."
+     ],
+     "todos": [],
+     "prose": "Use it when you have more than one coding agent, and a list of small jobs that a command can check."
+    },
+    "how we made the examples": {
+     "items": [],
+     "todos": [],
+     "prose": "We didn't run Spool. The rules and the numbers come from its own files on GitHub. Claude made the examples with code, and the jobs in them are invented."
+    },
+    "why it matters": {
+     "items": [],
+     "todos": [],
+     "prose": "Two ideas here are useful even if you never install it. A check that fails before and passes after is better proof than an agent that says \"done\". And what is left of a weekly plan when it starts again is lost, so use that plan first."
+    },
+    "watch out": {
+     "items": [
+      "The install command downloads a script and runs it immediately. Read the script first, or ask Claude to read it.",
+      "Its `--all-in` setting uses your plans to the end. Then nothing is left for your own work. You can set a limit, such as 80%.",
+      "It can't see your bill. Switch off extra paid usage at each provider first.",
+      "Read the rules of each plan before you let a tool run it all night.",
+      "A weak check lets a bad change through. The check is the part that you must write with care.",
+      "By default, changes wait for you. Leave it that way until you trust it: a setting can also merge them without you.",
+      "For one agent and a few jobs, Claude Code's own subagents are simpler."
+     ],
+     "todos": [],
+     "prose": "It is very new, and it runs commands on your computer with your rights. When we looked on 2026-12-27, it was six days old and had 2 stars."
+    },
+    "things to try": {
+     "items": [],
+     "todos": [
+      {
+       "done": false,
+       "text": "Run its demo first. It needs no account, and it stays on your computer: `spool up spool-demo`."
+      },
+      {
+       "done": false,
+       "text": "Give it one small job in a copy of a project, with the limit at 50%."
+      },
+      {
+       "done": false,
+       "text": "Without Spool: ask Claude Code to write a failing test first, and then to fix the bug."
+      }
+     ],
+     "prose": ""
+    }
+   },
+   "link": "https://github.com/ashlrai/spool",
+   "creator": "",
+   "creator_url": "",
+   "format": "",
+   "added": "2026-12-27",
+   "status": "untried",
+   "label": "Open-source app for the terminal and desktop, from Ashlr.AI. It is not a Claude skill: it starts Claude Code, Codex and others for you",
+   "level": "",
+   "cost": "",
+   "source": [
+    {
+     "title": "Spool: turn your coding agents into one shared team",
+     "link": "https://www.youtube.com/shorts/Q59Q56n25F8"
+    }
+   ],
+   "tags": [
+    "agents",
+    "automation",
+    "claude-code",
+    "codex",
+    "coding",
+    "open-source",
+    "tokens",
+    "tools"
+   ]
+  },
+  {
    "file": "tools/sprite-stacking.md",
    "kind": "tools",
    "title": "Sprite Stacking (pixel art that turns like 3D)",
@@ -11626,6 +11782,10 @@
     {
      "title": "Loop Engineering: Getting Started with Loops",
      "link": "https://claude.com/resources/articles/getting-started-with-loops"
+    },
+    {
+     "title": "Spool: turn your coding agents into one shared team",
+     "link": "https://www.youtube.com/shorts/Q59Q56n25F8"
     }
    ],
    "tags": [

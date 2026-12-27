@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Who gets the next job?</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>#plans{margin:12px 0 18px;display:grid;gap:12px}
+.pl{display:grid;grid-template-columns:150px 1fr 56px;gap:6px 14px;align-items:center;padding:14px 16px;border:1.5px solid var(--line);border-radius:4px}
+.pl.next{border-color:var(--go);background:var(--go-soft)}
+.pl small{grid-column:1/-1}.pl input{width:100%;min-height:32px;accent-color:var(--ink)}
+#say{min-height:104px}
+@media(max-width:560px){.pl{grid-template-columns:1fr 56px}.pl b:first-child{grid-column:1/-1}#say{min-height:150px}}</style>
+</head>
+<body>
+<main>
+<p><b>How much of each plan is left?</b></p>
+<div id="plans"></div>
+<div class="say" id="say" aria-live="polite"></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const el = (tag, text, cls) => Object.assign(document.createElement(tag), { textContent: text, className: cls || "" });
+
+// The order in docs/all-in.md, "Who gets the next job": plans with something left over at their reset first,
+// the soonest reset among those, then plans that run out anyway, and your own model last.
+const P = [["Claude", 60, 20, 2, "Sunday"], ["Codex", 45, 60, 5, "Wednesday"], ["Grok", 30, 40, 4, "Tuesday"]];
+const over = (p) => Math.max(0, p[1] - p[2]);
+const rows = P.map((p) => {
+  const d = el("div", "", "pl"), r = el("input", ""), n = el("b", "", "num"), s = el("small", "");
+  Object.assign(r, { type: "range", min: 0, max: 100, step: 5, value: p[1] }); r.setAttribute("aria-label", p[0] + ", percent left");
+  r.oninput = () => { p[1] = +r.value; draw(); };
+  d.append(el("b", p[0]), r, n, s); $("plans").append(d); return { d, n, s };
+});
+const own = el("div", "", "pl"); own.append(el("b", "Your own model"), el("small", "Runs on your computer. It has no weekly limit.")); $("plans").append(own);
+const draw = () => {
+  const have = P.filter((p) => p[1] > 0), extra = have.filter((p) => over(p) > 0).sort((a, b) => a[3] - b[3]);
+  const win = extra[0] || have.sort((a, b) => a[3] - b[3])[0];
+  P.forEach((p, i) => {
+    rows[i].n.textContent = p[1] + "%"; rows[i].d.classList.toggle("next", p === win);
+    rows[i].s.textContent = "Starts again on " + p[4] + ". " + (!p[1] ? "Used up until then." : over(p) ? "At this pace, " + over(p) + "% will be lost." : "At this pace, it runs out before that.");
+  });
+  own.classList.toggle("next", !win);
+  $("say").replaceChildren(el("b", (win ? win[0] : "Your own model") + " gets the next job."), el("p", !win ? "All the plans are used up, so your own computer does the work." : over(win) ? "It would lose " + over(win) + "% on " + win[4] + (extra.length > 1 ? ". The others that would lose something start again later." : ". No other plan would lose anything.") : "No plan would lose anything, so the one that starts again soonest goes first."));
+};
+draw();
+</script>
+</body>
+</html>
