@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>One price, five ways to say it</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Archivo+Black&family=Archivo:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:0}.p{min-height:330px;padding:34px 26px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,220px);gap:20px;align-items:center;font-family:Archivo,sans-serif;background:var(--b);color:var(--f)}.p b{display:block;font:400 clamp(58px,12vw,132px)/.9 "Archivo Black",sans-serif;letter-spacing:-.04em}.p h2{font:600 clamp(20px,2.6vw,28px)/1.25 Archivo,sans-serif;margin-top:16px}.p svg{width:100%;max-height:220px}
+.d{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:22px 26px 26px}.bar{padding:16px 20px;margin:0}
+@media(max-width:560px){.p{grid-template-columns:minmax(0,1fr)}.p svg{max-height:120px}.d{grid-template-columns:minmax(0,1fr);gap:14px}}
+</style>
+</head>
+<body>
+<main><div class="bar" id="k"></div><div id="o" aria-live="polite"></div></main>
+<script>
+const day = `<circle cx="100" cy="100" r="60" fill="none" stroke="currentColor" stroke-width="13"/><path d="M100 60v42l26 18" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round"/>`, note = (d) => `<g fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">${d}</g>`;
+const K = [["Plain", "$365", "for a year of piano lessons online", "#f1f1ec", "#111", "Easy to understand, and easy to compare. It is also the number that hurts most.", "Always. The full price must be easy to find, whatever else you write.", note('<rect x="30" y="50" width="140" height="100"/><path d="M58 50v58M86 50v58M114 50v58M142 50v58"/>')],
+ ["Per day", "$1", "a day for piano lessons. You pay $365 once a year.", "#ffcc1a", "#141414", "A dollar is easy to spend. The big number becomes a small one.", "Fair only if “once a year” stands beside it, in letters that people can read.", day],
+ ["Compared", "8", "lessons with a teacher cost about the same as our whole year.", "#0d5c3f", "#e9ffd9", "A price means little alone. People look for something to put next to it.", "Fair if the comparison is true. Say what the teacher does better, too.", note('<path d="M100 30v130M60 160h80M40 60h120M40 60l-22 52h44zM160 60l-22 52h44z"/>')],
+ ["Loss", "0", "is what you play next June if you wait for the right moment.", "#c22f1d", "#fff", "People work harder to avoid a loss than to win the same amount.", "Careful. Speak of a real loss, once. Never make people feel stupid or afraid.", note('<path d="M56 34h88M56 166h88M66 34c0 50 68 82 68 132M134 34c0 50-68 82-68 132"/>')],
+ ["No risk", "30", "days to try it. If you stop, you get all your money back.", "#1c2fb8", "#fff", "The fear of a mistake is often bigger than the price.", "The best one here, if you really pay back fast and without questions.", note('<path d="M100 24l62 24v46c0 40-28 66-62 82-34-16-62-42-62-82V48z"/><path d="M72 96l20 22 38-42"/>')]];
+const $ = (i) => document.getElementById(i), pick = (i) => { const [, n, h, b, f, w, fair, a] = K[i]; $("o").innerHTML = `<div class="p" style="--b:${b};--f:${f}"><div><b>${n}</b><h2>${h}</h2></div><svg viewBox="0 0 200 200" aria-hidden="true">${a}</svg></div><div class="d"><div><h3>Why it works</h3><p>${w}</p></div><div><h3>Is it fair?</h3><p>${fair}</p></div></div>`; [...$("k").children].forEach((q, j) => q.setAttribute("aria-pressed", String(i === j))); };
+K.forEach(([n], i) => { const b = document.createElement("button"); b.type = "button"; b.textContent = n; b.onclick = () => pick(i); $("k").append(b); }); pick(1);
+</script>
+</body>
+</html>

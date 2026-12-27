@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Find the six mistakes</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Rubik:wght@400;600;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:0}.p{background:#fff;color:#2c1440;font-family:Rubik,sans-serif;padding:26px;position:relative}.p [data-f]{all:unset;box-sizing:border-box;cursor:pointer;display:block}.p [data-f]:hover,.p [data-f]:focus-visible{outline:3px dashed #2c1440;outline-offset:4px}.p [data-f].ok{cursor:default;outline:0}
+.t{display:grid;grid-template-columns:1.1fr 1fr;gap:26px;align-items:center}.p h2{font:900 clamp(32px,5vw,56px)/1 Rubik,sans-serif}.p .lo{font-size:18px;margin-top:14px;color:#d9cfe2}.p .lo.ok{color:#2c1440}.p .cta{display:inline-block;margin-top:18px;background:#ff5c39;color:#2c1440;padding:13px 20px;font-weight:600}
+.im{height:230px;background:#eee8f2}.im svg{width:100%;height:100%;display:block}.c{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}.c>div{border-top:5px solid #2c1440;padding-top:12px;min-width:0}.c .m{margin-top:26px}.c .m.ok{margin-top:0}.c b{font-size:20px;display:block}.ft{margin-top:26px;padding-top:14px;border-top:1px solid #d9cfe2;display:flex;flex-wrap:wrap;gap:8px 24px}
+.r{padding:18px 26px 22px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px 20px;align-items:center}.r b{font:700 30px/1 "Cabin Condensed",sans-serif}#l{min-height:3em}
+@media(max-width:600px){.t{grid-template-columns:minmax(0,1fr)}.c{grid-template-columns:minmax(0,1fr)}.c .m{margin-left:26px;margin-top:0}.c .m.ok{margin-left:0}.r{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<main><div class="p" id="p"></div><div class="r"><b id="n"></b><p id="l" aria-live="polite"></p><button type="button" id="all">Fix them all</button></div></main>
+<script>
+const pic = '<svg viewBox="0 0 400 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="230" fill="#7fd1c1"/><rect y="180" width="400" height="50" fill="#2c1440"/><g fill="#ffb629"><rect x="60" y="120" width="70" height="60"/><rect x="142" y="86" width="70" height="94"/><rect x="224" y="136" width="70" height="44"/></g><path d="M50 122q45-46 90 0zM132 88q45-46 90 0zM214 138q45-46 90 0z" fill="#ff5c39"/><g fill="#fff"><circle cx="95" cy="146" r="13"/><circle cx="177" cy="118" r="13"/><circle cx="259" cy="158" r="11"/></g><path d="M330 180V60M330 100l34-30M330 124l-30-24" stroke="#2c1440" stroke-width="9" stroke-linecap="round"/></svg>';
+const F = { low: ["The text is almost invisible.", "Light gray on white is hard to read. Now it is dark."], pic: ["The picture is an empty box.", "Now it shows the birdhouses."], col: ["The columns don’t line up.", "All three start on the same line again."], lor: ["This is filler text.", "“Lorem ipsum” is for printers. Now it says something true."], btn: ["The button says nothing.", "“Learn more” about what? Now it names the next step."], adr: ["Nobody gave this address.", "The computer made it up. It is gone until the owner sends the real one."] };
+let done = new Set(); const $ = (i) => document.getElementById(i), k = (i) => (done.has(i) ? "ok" : "");
+const show = (m) => {
+  const f = (i, c, bad, ok) => `<button type="button" data-f="${i}" class="${c} ${k(i)}">${done.has(i) ? ok : bad}</button>`;
+  $("p").innerHTML = `<div class="t"><div><h2>A better home for small birds</h2>${f("low", "lo", "Birdhouses from old roof wood, made by a school class.", "Birdhouses from old roof wood, made by a school class.")}${f("btn", "cta", "Learn more", "Order one for $18")}</div>${f("pic", "im", "", pic)}</div><div class="c"><div><b>For wrens</b>A door of 1⅛ inches keeps bigger birds out.</div><div>${f("lor", "", "<b>For chickadees</b>Lorem ipsum dolor sit amet, consectetur.", "<b>For chickadees</b>Hang it six feet high, away from the sun.")}</div><div class="${"m " + k("col")}">${f("col", "", "<b>For robins</b>An open front, because robins like to look out.", "<b>For robins</b>An open front, because robins like to look out.")}</div></div><div class="ft"><span>Every Friday after school</span>${f("adr", "", "128 Maple Street, Suite 4", "Pick-up place: please send it to us")}</div>`;
+  $("n").textContent = done.size === 6 ? "PASS" : `${6 - done.size} left`; $("l").textContent = m || "Six things are wrong with this page. Select what looks wrong to you.";
+};
+$("p").onclick = (e) => { const b = e.target.closest("[data-f]"); if (!b || done.has(b.dataset.f)) return; done.add(b.dataset.f); show(F[b.dataset.f].join(" ")); };
+$("all").onclick = () => { if (done.size === 6) { done = new Set(); $("all").textContent = "Fix them all"; show(); } else { done = new Set(Object.keys(F)); $("all").textContent = "Start again"; show("All six are fixed. The page has the same words and the same design, but nothing looks broken."); } };
+show();
+</script>
+</body>
+</html>

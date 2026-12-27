@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>A card with a head start</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Lilita+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:0}.two{display:grid;grid-template-columns:1fr 1fr}.two>div{padding:26px 22px;background:#bfe9ff;color:#07304a}.two>div+div{background:#ffe45c}.k{background:#fff;padding:18px;margin-top:14px;box-shadow:0 6px 0 rgba(7,48,74,.18)}.k h3{font:400 24px/1.1 "Lilita One",sans-serif}.g{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}.g i{aspect-ratio:1;border:2.5px dashed #8fb3c6;border-radius:50%;display:grid;place-items:center}.g i.on{border:0;background:#0a7fc2}.g i.on.f{background:#e4572e}.g svg{width:62%}
+.bar{padding:18px 22px 0;margin:0}.b{padding:18px 22px 24px}.row{display:grid;grid-template-columns:170px minmax(0,1fr) 52px;gap:12px;align-items:center;margin-top:10px}.row i{height:26px;background:#0a7fc2;display:block;width:0;transition:width .9s}.row:nth-of-type(2) i{background:#e4a800}.row b{font-size:20px}
+@media(max-width:560px){.two>div{padding:16px 10px}.k{padding:12px 10px}.k h3{font-size:19px}.g{gap:5px}.row{grid-template-columns:minmax(0,1fr) 48px}.row span{grid-column:1/-1}}@media(prefers-reduced-motion:reduce){.row i{transition:none}}
+</style>
+</head>
+<body>
+<main><div class="two" id="t"></div><div class="bar"><button type="button" id="w">Wash the car</button><button type="button" id="r">Start again</button></div>
+<div class="b"><p id="s" aria-live="polite"></p><div id="q" hidden><div class="row"><span>Eight empty places</span><i data-v="19"></i><b>19%</b></div><div class="row"><span>Ten places, two filled</span><i data-v="34"></i><b>34%</b></div><p style="margin-top:14px">So many people filled the whole card in a real test at a car wash. Both cards needed the same eight washes. <small>Nunes and Drèze, Journal of Consumer Research, 2006</small></p></div></div></main>
+<script>
+const $ = (i) => document.getElementById(i), car = '<svg viewBox="0 0 40 26" aria-hidden="true"><path d="M3 18v-5l5-2 5-8h13l6 8 6 2v5z" fill="#fff"/><circle cx="11" cy="19" r="4.5" fill="#07304a"/><circle cx="30" cy="19" r="4.5" fill="#07304a"/></svg>'; let n = 0;
+const show = () => {
+  $("t").innerHTML = [[8, 0, "Card A"], [10, 2, "Card B"]].map(([m, f, h]) => `<div><b>${h}</b><div class="k"><h3>${m} stamps, one free wash</h3><div class="g">${Array.from({ length: m }, (_, i) => `<i class="${i < f ? "on f" : i < n + f ? "on" : ""}">${i < n + f ? car : ""}</i>`).join("")}</div></div></div>`).join("");
+  $("s").textContent = n === 0 ? "Both cards need eight washes. Card B has two gift stamps on it. Which one would you keep in your wallet?" : n < 8 ? `${n} ${n === 1 ? "wash" : "washes"}. Card A is ${Math.round(n / 8 * 100)}% full, card B is ${Math.round((n + 2) / 10 * 100)}% full. On both cards, ${8 - n} are left.` : "Both are full at the same moment. But which card gets that far more often?";
+  $("w").disabled = n === 8; $("q").hidden = n < 8; if (n === 8) setTimeout(() => document.querySelectorAll(".row i").forEach((i) => (i.style.width = i.dataset.v * 2.6 + "%")), 60); else document.querySelectorAll(".row i").forEach((i) => (i.style.width = 0));
+};
+$("w").onclick = () => { n++; show(); }; $("r").onclick = () => { n = 0; show(); }; show();
+</script>
+</body>
+</html>

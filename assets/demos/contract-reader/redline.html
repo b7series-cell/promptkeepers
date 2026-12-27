@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>A designer's contract, before and after</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+.paper{background:#fffdf7;color:#23201b;font-family:"Source Serif 4",Georgia,serif;font-size:18px;box-shadow:0 2px 14px #0002;padding:clamp(18px,3vw,36px);max-width:860px;margin:0 auto}.paper h2{font:600 25px/1.2 "Source Serif 4",serif;margin-bottom:8px}
+.c{padding:16px 0;border-top:1px solid #ddd5c4}del{color:#a3281c;text-decoration-thickness:2px}ins{background:#d3efdc;color:#12402a;text-decoration:none;padding:1px 3px}.c .b{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;font:15px Cabin,sans-serif}.c .b span{flex:1 1 260px;color:#5a5853}.c button{min-height:44px;color:#23201b;border-color:#23201b}.c button:hover{background:#f2eee2}.c button[aria-pressed=true]{background:#23201b;color:#fffdf7}
+.yes del,.no ins{display:none}.yes ins{background:none;padding:0;color:inherit}.no del{text-decoration:none;color:inherit}
+#n{max-width:860px;margin:18px auto 0;font-weight:700}
+</style>
+</head>
+<body>
+<main>
+<div class="paper"><h2>Design work for a new café</h2><div id="c"></div></div><p id="n" aria-live="polite"></p>
+</main>
+<script>
+const C = [
+ ["The client pays ", "when the work is approved", "half at the start and half within 14 days of delivery", ".", "“Approved” has no date. The client could wait for months."],
+ ["The price includes ", "all changes the client asks for", "two rounds of changes. More changes cost $70 an hour", ".", "Without a number, the work never ends."],
+ ["The designer pays for ", "any loss connected to the work, without limit", "losses that the designer causes, up to the price of this contract", ".", "One printing mistake could cost more than you earn in a year."],
+ ["The client owns the final design ", "from the first day", "once the full price is paid", ".", "If they own it first, you have nothing to hold back when they don’t pay."],
+];
+const pick = C.map(() => null), root = document.getElementById("c");
+const show = () => { const n = pick.filter((x) => x !== null).length, y = pick.filter(Boolean).length; document.getElementById("n").textContent = n < C.length ? `${C.length - n} changes left to decide.` : y === C.length ? "Ready to send back. All four changes are in." : `Ready to send back, with ${y} of 4 changes.`; [...root.children].forEach((d, i) => { d.className = "c " + (pick[i] === null ? "" : pick[i] ? "yes" : "no"); d.querySelectorAll("button").forEach((b, j) => b.setAttribute("aria-pressed", String(pick[i] === !j))); }); };
+C.forEach(([a, d, n, z, why], i) => { const e = document.createElement("div"); e.innerHTML = `<p>${a}<del>${d}</del><ins> ${n}</ins>${z}</p><div class="b"><span>${why}</span><button type="button">Use the change</button><button type="button">Keep the old words</button></div>`; e.querySelectorAll("button").forEach((b, j) => (b.onclick = () => { pick[i] = !j; show(); })); root.append(e); });
+show();
+</script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The same shop, twice</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Inter:wght@400;700&family=Bagel+Fat+One&family=Hanken+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:0}.bar{padding:16px 20px;margin:0}.p{min-height:540px;overflow:hidden;position:relative}
+.a{background:linear-gradient(135deg,#f5f3ff,#e0e7ff);color:#1e1b4b;font-family:Inter,sans-serif;padding:52px 24px;text-align:center}.a span.pl{display:inline-block;background:#fff;border-radius:99px;padding:5px 14px;font-size:14px;color:#6d28d9}.a h2{font:700 clamp(30px,5vw,50px)/1.1 Inter,sans-serif;margin:16px auto;max-width:15em;background:linear-gradient(90deg,#6d28d9,#db2777);-webkit-background-clip:text;color:transparent}.a p{margin:auto}.a .cta{display:inline-block;margin:20px 0 32px;background:#6d28d9;color:#fff;border-radius:10px;padding:12px 22px;font-weight:700}.a .g{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:820px;margin:auto}.a .g div{background:#fff;border-radius:16px;padding:18px;text-align:left}.a .g i{display:block;width:34px;height:34px;border-radius:9px;background:#ddd6fe;margin-bottom:10px}
+.b{background:#ffd21f;color:#10233f;font-family:"Hanken Grotesk",sans-serif}.b nav{display:flex;gap:22px;padding:20px 28px;font-weight:700;position:relative;z-index:2}.b nav b{margin-right:auto;font:400 24px "Bagel Fat One",sans-serif}.b h2{font:400 clamp(58px,12.5vw,150px)/.84 "Bagel Fat One",sans-serif;padding:10px 28px 0;position:relative;z-index:1}.b svg{position:absolute;right:0;bottom:-4%;width:min(48%,500px)}.b .t{position:absolute;left:28px;bottom:28px;max-width:270px;font-size:18px;z-index:2}.b .t b{display:inline-block;background:#10233f;color:#ffd21f;padding:12px 18px;margin-top:14px}
+@media(max-width:620px){.a .g{grid-template-columns:1fr}.b{min-height:600px}.b nav span:nth-child(3){display:none}.b svg{width:78%;bottom:150px;right:-6%}.b .t{bottom:20px}}
+</style>
+</head>
+<body>
+<main><div class="bar" id="k"></div><div id="o"></div></main>
+<script>
+const A = `<div class="p a"><span class="pl">Welcome to the future of repair</span><h2>Bring your umbrella back to life</h2><p>We provide quality umbrella solutions for all your needs, with passion and care.</p><span class="cta">Get started</span><div class="g">${["Fast", "Reliable", "Trusted"].map((x) => `<div><i></i><b>${x}</b><br>We deliver the best results for you.</div>`).join("")}</div></div>`;
+const rib = [0, 1, 2, 3, 4, 5, 6, 7], P = (r, a) => `${(300 + r * Math.cos(a)).toFixed(0)} ${(300 + r * Math.sin(a)).toFixed(0)}`;
+const cloth = rib.map((i) => { const a = i * Math.PI / 4 + .2, b = a + Math.PI / 4; return i === 5 ? `<path d="M${P(0, 0)}L${P(280, a)}M${P(0, 0)}L${P(280, b)}" stroke="#10233f" stroke-width="7"/>` : `<path d="M${P(0, 0)}L${P(280, a)}Q${P(222, a + .39)} ${P(280, b)}z" fill="${["#e2372b", "#fff"][i % 2]}" stroke="#10233f" stroke-width="7" stroke-linejoin="round"/>`; }).join("");
+const B = `<div class="p b"><nav><b>Umbrella Dept.</b><span>Prices</span><span>Post it to us</span></nav><h2>One rib<br>broke.</h2><svg viewBox="0 0 600 600" aria-hidden="true">${cloth}<circle cx="300" cy="300" r="16" fill="#10233f"/></svg><div class="t">We fix it for $12 while you wait. Rainy days have a longer line.<br><b>See what a repair costs</b></div></div>`;
+const $ = (i) => document.getElementById(i), pick = (i) => { $("o").innerHTML = [A, B][i]; [...$("k").children].forEach((b, j) => b.setAttribute("aria-pressed", String(i === j))); };
+["Without taste", "With taste"].forEach((n, i) => { const b = document.createElement("button"); b.type = "button"; b.textContent = n; b.onclick = () => pick(i); $("k").append(b); }); pick(1);
+</script>
+</body>
+</html>

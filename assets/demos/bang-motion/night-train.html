@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The night train to the sea</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Big+Shoulders+Display:wght@900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:0}#film{display:block;width:100%;aspect-ratio:16/9}.player{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:14px 20px}.player button:first-child{background:var(--ink);color:var(--bg);min-width:88px}.player input{flex:1 1 120px;min-width:0;height:44px;accent-color:var(--ink)}
+#film text{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;text-transform:uppercase}</style>
+<script src="motion.js"></script>
+</head>
+<body>
+<main>
+<svg id="film" preserveAspectRatio="xMidYMid meet" role="img" aria-label="A train leaves a dark city and arrives at the sea in the morning. The words stand in the landscape."><rect id="sky" x="-1500" y="-900" width="11000" height="2700"/><g id="stars" fill="#fff"></g><circle id="sun" cx="6900" cy="560" r="250" fill="#ffd35c"/>
+<g id="far"></g><g id="near"></g><path id="land" d="M-1500 640H5700q300 0 420 5000H-1500z"/><path id="sea" d="M5600 700H9500V5700H5600z"/><g id="waves" stroke="#fff" stroke-width="9" stroke-linecap="round" fill="none"></g><path d="M-1500 640H9500" stroke="#11152c" stroke-width="14"/><g id="posts" fill="#11152c"></g><g id="words"></g>
+<g id="train"><g id="car"></g></g></svg></main>
+<script>
+const R = ((s) => () => (s = (s * 16807) % 2147483647) / 2147483647)(11);
+$("stars").innerHTML = Array.from({ length: 150 }, () => `<circle cx="${-800 + R() * 5200}" cy="${-420 + R() * 760}" r="${2 + R() * 4}"/>`).join("");
+$("far").innerHTML = Array.from({ length: 24 }, (_, i) => { const h = 150 + R() * 330, x = -900 + i * 105; return `<rect x="${x}" y="${640 - h}" width="112" height="${h}" fill="#232a55"/>`; }).join("") + '<path d="M1500 640q300-260 620-60t700-120 640 180z" fill="#30407a"/>';
+$("near").innerHTML = Array.from({ length: 11 }, (_, i) => { const h = 130 + R() * 200, x = -900 + i * 210; let w = ""; for (let a = 0; a < 4; a++) for (let b = 0; b < Math.floor(h / 50) - 1; b++) if (R() < .45) w += `<rect x="${x + 20 + a * 38}" y="${660 - h + b * 48}" width="20" height="26" fill="#ffcf5a"/>`; return `<rect x="${x}" y="${640 - h}" width="172" height="${h}" fill="#171c3d"/>${w}`; }).join("") + Array.from({ length: 16 }, (_, i) => { const x = 1700 + i * 230 + R() * 90, h = 120 + R() * 130; return `<path d="M${x} 640l45-${h} 45 ${h}z" fill="#1f5a55"/>`; }).join("");
+$("posts").innerHTML = Array.from({ length: 14 }, (_, i) => `<rect x="${5650 + i * 260}" y="640" width="30" height="500"/>`).join("");
+$("waves").innerHTML = Array.from({ length: 40 }, () => { const x = 5800 + R() * 3300, y = 760 + R() * 330; return `<path d="M${x} ${y}q30-18 60 0t60 0" opacity="${.25 + R() * .5}"/>`; }).join("");
+$("words").innerHTML = '<text id="a" x="-240" y="80" font-size="330" fill="#ffcf5a">Go to bed</text><text id="b" x="1130" y="190" font-size="170" fill="#fff">in the city</text><text id="c" x="3150" y="250" font-size="330" fill="#ffe9c9">Wake up</text><text id="d" x="6020" y="330" font-size="360" fill="#143c66">by the sea</text>';
+$("car").innerHTML = [0, 1, 2].map((i) => `<g transform="translate(${-i * 330} 0)"><path d="${i ? "M-150 500h310v112h-310z" : "M-150 500h200q80 0 110 80v32h-310z"}" fill="#e5402f"/><path d="M-150 584h${i ? 310 : 308}v12h-310z" fill="#fff"/>${[-120, -50, 20].map((x) => `<rect x="${x}" y="522" width="48" height="36" rx="6" fill="#ffe9a8"/>`).join("")}<circle cx="-90" cy="620" r="18"/><circle cx="80" cy="620" r="18"/></g>`).join("");
+const X = (t) => -300 + 7000 * (.12 * t / 12 + .88 * span(t, .6, 11.2));
+const draw = (t) => {
+  const x = X(t), day = clamp((x - 2300) / 3300);
+  $("sky").setAttribute("fill", day < .5 ? mix("#0f1433", "#e77b5a", day * 2) : mix("#e77b5a", "#9fd6e8", day * 2 - 1)); $("land").setAttribute("fill", mix("#0c1029", "#2f6b52", day)); $("sea").setAttribute("fill", mix("#14305c", "#2a7fb0", day)); see("stars", 1 - clamp(day * 2.4));
+  $("sun").setAttribute("cy", 760 - 420 * span(t, 6.6, 10.8)); at("train", `translate(${x} ${Math.sin(t * 22) * 1.6})`);
+  const up = (id, a) => { const k = out(t, a, a + 1); see(id, clamp((t - a) * 4)); at(id, `translate(0 ${(1 - k) * 150})`); }; up("a", .1); up("b", 2.4); up("c", 4.7); up("d", 7.6);
+};
+// The camera stays a little in front of the train, and goes back at the end.
+const cam = [[0, 280, 210, 1500], [2, 420, 230, 1500]]; for (let t = 2.5; t <= 9; t += .5) cam.push([t, X(t) + 480, 270, 1700]); cam.push([11, 6800, 300, 2100], [13, 6800, 300, 2250]);
+film({ dur: 13, poster: 11.4, cam, draw, world: [-1100, -1300, 9600, 5400 * .95] });
+</script>
+</body>
+</html>

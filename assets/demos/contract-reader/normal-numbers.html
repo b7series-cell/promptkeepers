@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Is that number normal?</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+.q{padding:20px 0;border-top:1px solid var(--line)}.q:first-of-type{border:0;padding-top:0}.q header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;align-items:center}.q h3{font-size:21px}
+.sc{position:relative;height:18px;margin:16px 11px 0;display:flex;border-radius:9px;overflow:hidden}.sc i{height:100%}.R{background:#d9594a}.Y{background:#f0c03f}.G{background:#3f9a68}
+input{display:block;width:100%;height:44px;margin:-31px 0 0;position:relative;background:none;-webkit-appearance:none;appearance:none}input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:36px;border-radius:5px;background:var(--ink);border:3px solid var(--bg);cursor:grab}input::-moz-range-thumb{width:20px;height:30px;border-radius:5px;background:var(--ink);border:3px solid var(--bg)}
+output{font:700 26px/1 "Cabin Condensed",sans-serif}.q p{margin-top:2px}
+</style>
+</head>
+<body>
+<main><div id="r"></div></main>
+<script>
+// Bands from the table on the skill's page (Contract Reader, evolsb/claude-legal-skill): where a number stops being standard.
+const Q = [
+ ["The most they pay you if it goes wrong", "months of fees", 0, 18, 3, [["R", 6], ["Y", 12], ["G", 18]], ["Less than six months is low. You could lose far more than you get back.", "Common in small contracts, but you can ask for twelve.", "Twelve months of fees is the usual limit."]],
+ ["Warning before the contract renews", "days", 0, 120, 30, [["R", 60], ["Y", 90], ["G", 120]], ["You can miss this in a busy month, and then you pay for another year.", "Possible, if you put it in your calendar today.", "You have time to compare other offers."]],
+ ["How long you may not work for a competitor", "years", 0, 7, 5, [["G", 2.5], ["Y", 4.5], ["R", 7]], ["This is long. Ask for one year, or ask to be paid for it.", "Longer than usual. Ask why they need it.", "Usual for the sale of a business. For a job, some places don’t allow it at all."]],
+];
+const NAME = { R: ["stop", "Red flag"], Y: ["warn", "Ask about it"], G: ["go", "Standard"] };
+Q.forEach(([t, u, lo, hi, v, bands, say], n) => {
+  const d = document.createElement("div"); d.className = "q"; let last = lo;
+  d.innerHTML = `<header><h3 id="t${n}">${t}</h3><span><output></output> <span class="tag"></span></span></header><div class="sc">${bands.map(([k, e]) => { const w = (e - last) / (hi - lo) * 100; last = e; return `<i class="${k}" style="width:${w}%"></i>`; }).join("")}</div><input type="range" aria-labelledby="t${n}" min="${lo}" max="${hi}" value="${v}"><p></p>`;
+  const i = d.querySelector("input"), show = () => { const x = +i.value, k = (bands.find(([, e]) => x < e) || bands[bands.length - 1])[0], tag = d.querySelector(".tag"); d.querySelector("output").textContent = `${x} ${x === 1 && u !== "months of fees" ? u.slice(0, -1) : u}`; tag.className = "tag " + NAME[k][0]; tag.textContent = NAME[k][1]; d.querySelector("p").textContent = say["RYG".indexOf(k)]; };
+  i.oninput = show; show(); document.getElementById("r").append(d);
+});
+</script>
+</body>
+</html>
