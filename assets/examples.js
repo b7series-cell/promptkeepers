@@ -50,8 +50,17 @@
       else box.dataset.open = "1";
       b.textContent = cut ? "Show the whole example" : "Show less";
     });
+    whole.className = "exwhole";
     whole.hidden = true;
+    // Mobile view: the same frame, as narrow as a phone. The example then uses its own phone layout.
+    const phone = button("Show in mobile view", (b) => {
+      const on = box.classList.toggle("phone");
+      b.textContent = on ? "Show in computer view" : "Show in mobile view";
+      box.scrollIntoView({ block: "nearest" });
+    });
+    phone.className = "exphone";
     const bar = ex.querySelector(".exbar");
+    bar.append(phone);
     if (ex.dataset.code) bar.append(codeButton(ex));
     bar.append(whole);
     boxes.set(frame, { box, whole });
