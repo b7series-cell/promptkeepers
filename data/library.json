@@ -5688,6 +5688,19 @@
      "todos": [],
      "prose": "Gives Claude Code (or Cursor, Codex, any MCP client) 41 video tools built on FFmpeg: cuts, captions, audio levels, export. It runs on your computer and checks its own output (length, size, loudness). MIT, ~17K stars (2026-12-17)."
     },
+    "what to use it for": {
+     "items": [
+      "**Videos for phones: yes.** It turns a wide clip into a tall one. You say where to cut.",
+      "**Long recordings: yes, this is a good place to start.** It takes the silences out.",
+      "**Sound: yes.** It makes clips equally loud and measures them again.",
+      "**Playing with a clip: yes.** Slow, fast, backwards or in a loop.",
+      "**Following a person: no.** It cuts where you say. It doesn’t find faces or dogs.",
+      "**Making a new video from nothing: no.** It edits what you have. Use a video-making skill for that.",
+      "See the live examples: [promptkeepers.com/tools/ffmpeg-skill](https://promptkeepers.com/tools/ffmpeg-skill/)"
+     ],
+     "todos": [],
+     "prose": "Use it when you have your own video or sound and want it cut, shortened, turned or made louder, just by asking."
+    },
     "why it matters": {
      "items": [],
      "todos": [],

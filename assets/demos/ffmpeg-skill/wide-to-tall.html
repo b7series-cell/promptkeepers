@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The dog runs out of the picture</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Shrikhand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:0;background:#ffe1c2;color:#33201a}.g{display:grid;grid-template-columns:minmax(0,1fr) 236px;gap:26px;padding:26px;align-items:start}h2{font:400 30px/1.05 Shrikhand,serif;margin-bottom:12px}canvas{display:block;width:100%;height:auto}#v{touch-action:pan-y;cursor:ew-resize}#p{border:7px solid #33201a;border-radius:22px;background:#33201a}
+.bar{margin:16px 0 10px}.bar button{border-color:#33201a;color:#33201a}.bar button:hover{background:#ffd0a0}.bar button[aria-pressed=true]{background:#33201a;color:#fff}#s{font-size:18px;min-height:4.6em}#x{width:100%;accent-color:#c9412b;height:32px}
+@media(max-width:700px){.g{grid-template-columns:minmax(0,1fr);padding:18px 14px}#p{width:200px;margin:auto}}
+</style><script src="stage.js"></script></head><body><main><div class="g"><div><h2>Wide video, tall phone</h2><canvas id="v" role="img" aria-label="A drawn wide clip: a dog runs along a beach after a ball"></canvas><div class="bar"><button type="button" data-m="0">Cut out the middle</button><button type="button" data-m="1">I choose the place</button><button type="button" data-m="2">Keep it all</button><button type="button" id="go">Stop</button></div><input type="range" id="x" min="0" max="1" step=".005" value=".25" aria-label="Place of the cut"><p id="s" aria-live="polite"></p></div><canvas id="p" width="450" height="800" role="img" aria-label="The same clip on a phone"></canvas></div></main>
+<script>
+const W = 1280, H = 720, CW = H * 9 / 16, D = 7, src = sheet(W, H, () => {}), sc = src.getContext("2d"), pc = $("p").getContext("2d"); let mode = 0;
+const back = sheet(W, H, (c) => { const g = c.createLinearGradient(0, 0, 0, 400); g.addColorStop(0, "#8fd0e6"); g.addColorStop(1, "#fff1cf"); c.fillStyle = g; c.fillRect(0, 0, W, H); c.fillStyle = "#fff6"; for (const [x, y, r] of [[200, 110, 50], [260, 100, 66], [330, 118, 44], [900, 150, 40], [960, 138, 56], [1020, 152, 36]]) { c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); } c.fillStyle = "#2f8fa8"; c.fillRect(0, 330, W, 130); c.fillStyle = "#f2cf94"; c.fillRect(0, 440, W, 280); const r = rng(4); c.fillStyle = "#d9ae6c"; for (let i = 0; i < 260; i++) c.fillRect(r() * W, 470 + r() * 240, 3 + r() * 5, 2); c.fillStyle = "#e4553a"; c.beginPath(); c.moveTo(1010, 470); c.arc(1080, 470, 90, Math.PI, 0); c.fill(); c.fillStyle = "#fff"; for (const a of [0, 60, 120]) { c.beginPath(); c.moveTo(1080, 380); c.quadraticCurveTo(990 + a * 1, 400, 990 + a, 470); c.lineTo(1020 + a, 470); c.quadraticCurveTo(1020 + a, 410, 1080, 380); c.fill(); } c.strokeStyle = "#8a5a34"; c.lineWidth = 8; line(c, [[1080, 380], [1080, 560]]); c.stroke(); });
+const dogX = (t) => { const k = (t % D) / D; return k < .5 ? 130 + 1010 * ease2(k * 2) : 1140 - 1010 * ease2(k * 2 - 1); }, ease2 = (x) => x * x * (3 - 2 * x);
+const dog = (c, t) => {
+  const x = dogX(t), dir = (t % D) / D < .5 ? 1 : -1, r = t * 15, hop = Math.abs(Math.sin(r / 2)) * 16; c.fillStyle = "#0002"; c.beginPath(); c.ellipse(x, 616, 92, 12, 0, 0, TAU); c.fill();
+  c.save(); c.translate(x, 545 - hop); c.scale(dir, 1); c.lineCap = "round"; c.strokeStyle = "#c46a28"; c.lineWidth = 21; for (const [a, p] of [[-52, 0], [-34, 2.2], [40, 1.1], [58, 3.3]]) { const s = Math.sin(r + p) * 26; line(c, [[a, 24], [a + s, 66 + (s > 0 ? -8 : 0)]]); c.stroke(); }
+  c.lineWidth = 17; c.beginPath(); c.moveTo(-74, -6); c.quadraticCurveTo(-112, -30, -106, -58 + Math.sin(r) * 10); c.stroke(); c.fillStyle = "#dd8238"; c.beginPath(); c.roundRect(-84, -30, 158, 66, 33); c.fill(); c.fillStyle = "#fff3e2"; c.beginPath(); c.ellipse(-4, 28, 60, 13, 0, 0, TAU); c.fill(); c.fillStyle = "#c9412b"; c.fillRect(54, -42, 17, 56);
+  c.fillStyle = "#dd8238"; c.beginPath(); c.arc(88, -46, 38, 0, TAU); c.fill(); c.fillStyle = "#fff3e2"; c.beginPath(); c.roundRect(94, -48, 58, 30, 15); c.fill(); c.fillStyle = "#33201a"; c.beginPath(); c.arc(149, -44, 8, 0, TAU); c.arc(98, -58, 5.5, 0, TAU); c.fill(); c.fillStyle = "#e4647c"; c.beginPath(); c.roundRect(112, -20, 17, 22 + Math.sin(r) * 4, 8); c.fill(); c.fillStyle = "#a3521b"; c.beginPath(); c.ellipse(66, -56 + Math.sin(r) * 5, 14, 30, .5 + Math.sin(r) * .2, 0, TAU); c.fill(); c.restore();
+  const bx = x + dir * 215, by = 600 - Math.abs(Math.sin(t * 5)) * 90; c.fillStyle = "#d9f03a"; c.beginPath(); c.arc(bx, by, 17, 0, TAU); c.fill(); c.strokeStyle = "#fff"; c.lineWidth = 4; c.beginPath(); c.arc(bx - 14, by, 17, -.8, .8); c.stroke();
+};
+const cut = () => (mode === 1 ? +$("x").value * (W - CW) : (W - CW) / 2), seen = () => { let n = 0; for (let i = 0; i < 200; i++) { const x = dogX(i / 200 * D), a = cut(); if (x > a + 60 && x < a + CW - 60) n++; } return Math.round(n / 2); };
+const draw = (c, t) => {
+  sc.drawImage(back, 0, 0); sc.fillStyle = "#fff9"; for (let i = 0; i < 3; i++) { sc.beginPath(); for (let x = 0; x <= W; x += 20) sc.lineTo(x, 436 + i * 7 + Math.sin(x / 70 + t * 1.4 + i) * 5); for (let x = W; x >= 0; x -= 20) sc.lineTo(x, 440 + i * 7 + Math.sin(x / 70 + t * 1.4 + i) * 5); sc.fill(); } dog(sc, t);
+  c.drawImage(src, 0, 0); if (mode < 2) { const a = cut(); c.fillStyle = "#33201a99"; c.fillRect(0, 0, a, H); c.fillRect(a + CW, 0, W, H); c.strokeStyle = "#fff"; c.lineWidth = 6; c.strokeRect(a, 3, CW, H - 6); pc.drawImage(src, a, 0, CW, H, 0, 0, 450, 800); }
+  else { pc.filter = "blur(18px) brightness(.7)"; pc.drawImage(src, (W - CW) / 2, 0, CW, H, -30, -40, 510, 880); pc.filter = "none"; pc.drawImage(src, 0, (800 - 253) / 2, 450, 253); }
+};
+const st = stage({ w: W, h: H, poster: 1.1, draw }); 
+const pick = (m) => { mode = m; document.querySelectorAll("[data-m]").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.m === m))); $("x").style.visibility = m === 1 ? "" : "hidden"; $("s").textContent = m === 2 ? "Nothing is lost, but the dog is small. The space around it is the same clip, blurred." : `You see the dog ${seen()}% of the time. ${m ? "Move the frame and try to beat the middle." : "It keeps running out. The tool cuts where you say. It does not look for the dog."}`; st.paint(); };
+document.querySelectorAll("[data-m]").forEach((b) => (b.onclick = () => pick(+b.dataset.m))); $("x").oninput = () => pick(1);
+$("v").onpointerdown = $("v").onpointermove = (e) => { if (!e.buttons || mode === 2) return; const r = $("v").getBoundingClientRect(); $("x").value = ((e.clientX - r.left) / r.width * W - CW / 2) / (W - CW); pick(1); }; pick(0);
+</script></body></html>

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Waiting for the owl</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:28px 26px;background:#101c2c;color:#e8eee9}h2{font:600 clamp(30px,4.6vw,46px)/1.05 Fraunces,serif}.tm{display:flex;gap:36px;margin:16px 0;flex-wrap:wrap}.tm b{display:block;font:600 40px/1 Fraunces,serif;font-variant-numeric:tabular-nums}.tm .n b{color:#ffcf6b}canvas{width:100%;height:auto;display:block;margin-bottom:6px}.two{margin:14px 0}.two label{display:block;font-weight:600}.two input{width:100%;height:36px;accent-color:#ffcf6b}.bar button{border-color:#e8eee9}.bar button:hover{background:#22364f}.bar .y{background:#ffcf6b;color:#101c2c;border-color:#ffcf6b}.bar .y:hover{background:#ffdc92}#s{min-height:3em;font-size:18px;margin-top:12px}.k{color:#a9bbc6;margin-top:14px}
+</style></head><body><main><h2>Half a minute in the woods, and four short calls</h2><div class="tm"><p style="margin:0">Before<b id="a"></b></p><p class="n" style="margin:0">After<b id="b"></b></p><p style="margin:0">Pieces kept<b id="c"></b></p></div><p class="k">The whole recording. Grey parts go away.</p><canvas id="v" width="1200" height="150" role="img" aria-label="The loudness of the recording over time"></canvas><p class="k">What is left</p><canvas id="w" width="1200" height="110" role="img" aria-label="The shorter recording"></canvas><div class="two"><label><span id="l1"></span><input type="range" id="q" min=".3" max="6" step=".1" value="1"></label><label><span id="l2"></span><input type="range" id="m" min="0" max="1" step=".05" value=".25"></label></div><div class="bar" style="margin:0"><button type="button" id="p0">Play it all</button><button type="button" id="p1" class="y">Play the short one</button><button type="button" id="st">Stop</button></div><p id="s" aria-live="polite"></p></main>
+<script>
+const $ = (i) => document.getElementById(i), R = 22050, L = 32, buf = new Float32Array(R * L); let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647) * 2 - 1;
+// The recording: soft wind, and calls at these seconds.
+{ let w = 0; for (let i = 0; i < buf.length; i++) { w += (rnd() - w) * .03; buf[i] = w * .09 * (1 + .5 * Math.sin(i / R * .7)); } }
+const add = (t, d, f) => { for (let i = 0; i < d * R; i++) { const x = i / R; buf[Math.floor(t * R) + i] += f(x, Math.sin(Math.PI * Math.min(1, x / d)) ** .7); } };
+const hoot = (t, d = .5, f = 370) => add(t, d, (x, e) => (Math.sin(TAU * f * x + 1.6 * Math.sin(x * 9)) + .25 * Math.sin(TAU * f * 2 * x)) * e * .42), TAU = Math.PI * 2;
+hoot(4.2, .55); hoot(5.1, .18); hoot(5.4, .18); hoot(5.75, .8, 350); // tawny owl
+for (let k = 0; k < 9; k++) add(12.3 + k * .13, .1, (x, e) => Math.sin(TAU * (900 + 260 * Math.sin(x * 260)) * x) * e * .3); // frog
+for (const t of [19.4, 20.1, 20.75]) add(t, .2, (x, e) => (Math.sin(TAU * (720 - 900 * x) * x) + rnd() * .5) * e * .4); // fox
+hoot(27.1, .5, 400); hoot(28, .9, 380);
+const F = .05, lv = Array.from({ length: L / F }, (_, i) => { let s = 0; for (let j = 0; j < F * R; j++) s += buf[Math.floor(i * F * R) + j] ** 2; return Math.sqrt(s / (F * R)); }), loud = lv.map((x) => x > .045);
+let keep = [];
+const work = () => { const q = +$("q").value, m = +$("m").value, quiet = []; let a = -1; for (let i = 0; i <= loud.length; i++) { if (i < loud.length && !loud[i]) { if (a < 0) a = i; } else { if (a >= 0 && (i - a) * F >= q) quiet.push([a * F + (a ? m : 0), i * F - (i < loud.length ? m : 0)]); a = -1; } } keep = []; let t = 0; for (const [x, y] of quiet) if (y > x) { if (x > t) keep.push([t, x]); t = y; } if (t < L) keep.push([t, L]);
+  const n = keep.reduce((s, [x, y]) => s + y - x, 0); $("a").textContent = L.toFixed(1) + " s"; $("b").textContent = n.toFixed(1) + " s"; $("c").textContent = keep.length; $("l1").textContent = `Cut a silence when it is longer than ${q.toFixed(1)} seconds`; $("l2").textContent = `Leave ${m.toFixed(2)} seconds of air around each sound`; $("s").textContent = !m ? "No air at all. Listen to the short one: each call starts so suddenly that it sounds chopped." : keep.length > 6 ? "Now it also cuts between the notes of one call, and the owl loses its rhythm." : keep.length < 4 ? "Long waits stay in. That may be what you want for a quiet film." : "Every call is still there, and the waiting is gone."; paint(0, -1); return n; };
+const bars = (id, map, len, on, head) => { const cv = $(id), c = cv.getContext("2d"), h = cv.height; c.clearRect(0, 0, 1200, h); c.fillStyle = "#1a2c42"; c.fillRect(0, 0, 1200, h); for (let i = 0; i < 300; i++) { const t = i / 300 * L, s = map(t); if (s === null) continue; let p = 0; for (let j = 0; j < 2; j++) p = Math.max(p, lv[Math.min(lv.length - 1, Math.floor(s / F) + j)]); const y = Math.max(3, Math.min(1, p * 3) * h * .9); c.fillStyle = on(s) ? "#ffcf6b" : "#50637a"; c.fillRect(i * 4, (h - y) / 2, 3, y); } if (head >= 0) { c.fillStyle = "#fff"; c.fillRect(head / L * 1200, 0, 3, h); } };
+const paint = (k, t) => { const inn = (s) => keep.some(([a, b]) => s >= a && s < b); bars("v", (t) => t, L, inn, k ? -1 : t); bars("w", (t) => { for (const [a, b] of keep) { if (t < b - a) return a + t; t -= b - a; } return null; }, L, () => true, k ? t : -1); };
+let AC, src, raf; const stop = () => { cancelAnimationFrame(raf); try { src && src.stop(); } catch (_) {} src = null; paint(0, -1); };
+const play = async (k) => { stop(); try { AC ??= new AudioContext(); await AC.resume(); } catch (_) { return; } const parts = k ? keep : [[0, L]], n = parts.reduce((s, [a, b]) => s + Math.floor((b - a) * R), 0), ab = AC.createBuffer(1, n, R), d = ab.getChannelData(0); let o = 0; for (const [a, b] of parts) { const x = buf.subarray(Math.floor(a * R), Math.floor(a * R) + Math.floor((b - a) * R)); d.set(x, o); o += x.length; } const me = (src = AC.createBufferSource()); me.buffer = ab; me.connect(AC.destination); const t0 = AC.currentTime; me.start(); const step = () => { if (src !== me) return; const t = AC.currentTime - t0; if (t >= n / R) return stop(); paint(k, t); raf = requestAnimationFrame(step); }; step(); };
+$("p0").onclick = () => play(0); $("p1").onclick = () => play(1); $("st").onclick = stop; $("q").oninput = $("m").oninput = () => { stop(); work(); }; work();
+</script></body></html>
