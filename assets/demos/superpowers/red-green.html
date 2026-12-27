@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Red, green, tidy</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Bowlby+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:0;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+.l{padding:26px;color:#fff;min-height:470px;display:flex;flex-direction:column;justify-content:space-between;gap:18px;background:#3d4350;transition:background .3s}.l.r{background:#b3261e}.l.g{background:#157347}.l.t{background:#1c5a94}
+.l b{font:400 clamp(44px,7vw,84px)/.95 "Bowlby One",sans-serif;display:block}.l p{font-size:19px;max-width:32ch}.l button{border-color:#fff;color:#fff;margin:0 8px 8px 0}.l button.go{background:#fff;color:#1b1a19}.l button.go:hover{background:#eee}.l button.no:hover{background:#0003}
+.c{padding:26px}.c ul{list-style:none;padding:0;margin:10px 0 22px;min-height:180px}.c li{margin:0;padding:9px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:26px minmax(0,1fr);gap:6px}.c li b{font-size:18px}.ok b{color:var(--go)}.bad b{color:var(--stop)}.c li small{grid-column:2}pre{min-height:150px}
+@media(max-width:680px){main{grid-template-columns:minmax(0,1fr)}.l{min-height:320px}}
+</style></head><body><main><div class="l" id="l"><div><b id="w"></b><p id="s" aria-live="polite" style="margin-top:14px"></p></div><div><button class="go" id="n"></button><button class="no" id="skip">Write the code first</button></div></div><div class="c"><h3>The tests, run just now</h3><ul id="t"></ul><h3>The code</h3><pre id="k" style="margin-top:10px"></pre></div></main>
+<script>
+const $ = (i) => document.getElementById(i), T = [["A toy that is back on time costs nothing", 0, 0], ["Five days late costs 50 cents", 5, 50], ["Ninety days late never costs more than 3 dollars", 90, 300], ["Two days early costs nothing", -2, 0]];
+const C = ["", "function fee(days) {\n  return 0;\n}", "function fee(days) {\n  return days * 10;\n}", "function fee(days) {\n  return Math.min(days * 10, 300);\n}", "function fee(days) {\n  if (days < 0) return 0;\n  return Math.min(days * 10, 300);\n}", "const PER_DAY = 10, MOST = 300; // cents\n\nfunction fee(days) {\n  const late = Math.max(days, 0);\n  return Math.min(late * PER_DAY, MOST);\n}"];
+// [how many tests, which code, big word, text, next button]
+const S = [[0, 0, "Start", "A toy library wants a late fee. No code yet, and no test yet.", "Write the first test"], [1, 0, "Red", "The test fails, because there is no code. That is good: now we know the test can fail.", "Write just enough code"], [1, 1, "Green", "One line is enough to pass. It looks silly, and it is all this test asks for.", "Write the next test"], [2, 1, "Red", "Five days late should cost something.", "Write just enough code"], [2, 2, "Green", "Both pass.", "Write the next test"], [3, 2, "Red", "Nine dollars for a wooden duck? The library wants a limit.", "Write just enough code"], [3, 3, "Green", "Three pass.", "Write the next test"], [4, 3, "Red", "Bring it back early and the library owes you money. Nobody had thought of that.", "Write just enough code"], [4, 4, "Green", "All four pass. Now it is safe to clean up.", "Tidy the code"], [4, 5, "Tidy", "Cleaner code, and the same four tests still pass. Small, checked and finished.", "Start again"]];
+let i = 0;
+const show = (extra) => {
+  const [n, c, w, s, b] = S[i], fee = C[c] ? new Function(C[c] + "\nreturn fee;")() : null;
+  $("t").innerHTML = n ? T.slice(0, n).map(([t, d, want]) => { const got = fee ? fee(d) : null, ok = got === want; return `<li class="${ok ? "ok" : "bad"}"><b>${ok ? "✓" : "✕"}</b><span>${t}</span><small>${got === null ? "There is no fee() yet" : `fee(${d}) gave ${got} cents, wanted ${want}`}</small></li>`; }).join("") : "<li><b></b><span class='muted'>None yet</span></li>";
+  $("k").textContent = C[c] || "// nothing here"; $("w").textContent = extra ? "Deleted" : w; $("s").textContent = extra || s; $("n").textContent = b; $("l").className = "l " + (extra ? "" : { Red: "r", Green: "g", Tidy: "t" }[w] || "");
+};
+$("n").onclick = () => { i = (i + 1) % S.length; show(); }; $("skip").onclick = () => show("Superpowers throws away code that was written before its test. Write the test, watch it fail, then start again."); show();
+</script></body></html>

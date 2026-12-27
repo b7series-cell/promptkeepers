@@ -10415,6 +10415,19 @@
      "todos": [],
      "prose": "A set of skills that makes Claude follow a senior engineer's process: brainstorm, write a plan, write tests first, then build in small steps with reviews. MIT, ~340K stars (2026-12-17), the most-starred skills project on GitHub."
     },
+    "what to use it for": {
+     "items": [
+      "**Building an app: yes, this is its main job.** It asks questions, writes a plan and builds in small steps.",
+      "**Repairing something: yes.** It looks for the cause before it changes anything.",
+      "**Sums and rules: yes.** Money, dates and limits get a test first.",
+      "**Learning to code: yes.** You see why each step is there.",
+      "**A quick one-line change: only if it matters.** It is slower and uses more tokens.",
+      "**Texts and pictures: no.** It is made for code.",
+      "See the live examples: [promptkeepers.com/tools/superpowers](https://promptkeepers.com/tools/superpowers/)"
+     ],
+     "todos": [],
+     "prose": "Use it when Claude builds something you want to keep: an app, a tool or a big change. It asks first, plans, tests and checks."
+    },
     "why it matters": {
      "items": [],
      "todos": [],
