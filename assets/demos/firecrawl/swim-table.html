@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Four pages become one table</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Yeseva+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:26px 24px;background:#d8f3dc;color:#081c15}h2{font:400 clamp(27px,4.4vw,41px)/1.1 "Yeseva One",serif}.p{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}.p div{background:#fff;padding:14px;font-size:16px;line-height:1.45}.p h3{font:400 21px/1.15 "Yeseva One",serif;margin-bottom:6px}.p mark{background:none;color:inherit;border-bottom:2px dotted #52b788}.p mark.h{background:#ffd60a;border-color:#081c15}.tw{background:#1b4332;color:#fff;padding:6px 14px 12px}table{width:100%;border-collapse:collapse}th{text-align:left;padding:10px 6px;color:#b7e4c7;font-size:15px}td{padding:2px;border-top:1px solid #40916c}td:first-child{font-weight:700;padding:6px}td button{border:0;background:none;color:#fff;width:100%;text-align:left;padding:8px 6px;font-weight:500}td button:hover{background:#2d6a4f}td button.h{background:#ffd60a;color:#081c15}td button.q{color:#ffb4a2}#s{margin-top:12px;font-size:18px;min-height:3em}
+@media(max-width:760px){main{padding:18px 14px}.p{grid-template-columns:1fr 1fr;gap:8px}.p div{padding:10px;font-size:15px}.tw{padding:4px 4px 8px}th,td button{font-size:14.5px;padding-left:4px;padding-right:2px}td:first-child{padding:4px;font-size:14.5px}}
+</style></head><body><main><h2>Where can I learn to swim?</h2><p style="margin-top:6px">Tap a cell to see the sentence it came from.</p><div class="p" id="p"></div><div class="tw"><table><thead><tr><th>Pool</th><th>Price</th><th>Group</th><th>Water</th></tr></thead><tbody id="t"></tbody></table></div><p id="s" aria-live="polite"></p></main>
+<script>
+const $ = (i) => document.getElementById(i), D = [["Old Bath", "Come and join us! [0|Ten lessons are 120 dollars.] We keep groups small, [1|never more than six people]. [2|The water is always 30 degrees.]", ["$12", "6", "30°"], ["Ten lessons for 120, so one is 12."]], ["Lake Club", "We swim outside, [2|from 16 degrees up]. [0|18 dollars a lesson, tea is included.] [1|You learn alone with a teacher.]", ["$18", "1", "16°+"], []], ["City Pool", "[1|Twelve in a group.] Bring a coin for the locker. [0|Lessons are 7 dollars.] Closed on Mondays.", ["$7", "12", "?"], [, , "The page says nothing about the water. An honest table leaves a question mark and doesn’t guess."]], ["Hotel Blue", "Feel like a dolphin. [2|Warm as a bath at 32.] [1|Groups of four.] Ask us for our price.", ["?", "4", "32°"], ["“Ask us for our price.” It is often a sign that it is not the cheapest."]]]; let c = [0, 0];
+const show = () => { $("p").innerHTML = D.map(([n, t], i) => `<div><h3>${n}</h3>${t.replace(/\[(\d)\|(.*?)\]/g, (_, k, x) => `<mark class="${c[0] === i && c[1] === +k ? "h" : ""}">${x}</mark>`)}</div>`).join(""); $("t").innerHTML = D.map(([n, , v], i) => `<tr><td>${n}</td>${v.map((x, k) => `<td><button type="button" data-c="${i},${k}" class="${c[0] === i && c[1] === k ? "h" : x === "?" ? "q" : ""}" aria-label="${n}, ${["price", "group", "water"][k]}: ${x}">${x}</button></td>`).join("")}</tr>`).join(""); $("s").textContent = D[c[0]][3][c[1]] || "This one is written on the page just like that."; }; $("t").onclick = (e) => { const d = e.target.dataset.c; if (d) { c = d.split(",").map(Number); show(); $("t").querySelector(`[data-c="${d}"]`).focus(); } }; show();
+</script></body></html>

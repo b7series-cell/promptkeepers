@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Cut the film by cutting words</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Shrikhand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:26px 24px;background:#ffbe0b;color:#2b1a00}h2{font:400 clamp(27px,4.5vw,42px)/1.12 Shrikhand,serif}.w{background:#fff;padding:18px;margin:16px 0;line-height:1.2;display:flex;flex-wrap:wrap;gap:5px 3px}.w button{border:0;padding:5px 7px;min-height:38px;font-size:19px;font-weight:500;color:#2b1a00;border-radius:4px}.w button:hover{background:#ffe59a}.w button.x{text-decoration:line-through;color:#8a6d3b;background:#f3ead6}.w button.on{background:#fb5607;color:#fff}.tl{display:flex;height:46px;gap:1px;background:#2b1a00;padding:4px}.tl i{background:#fb5607;min-width:1px}.tl i.x{background:#5c4726}.big{font:400 40px/1 Shrikhand,serif}.bar{margin:14px 0 0}.bar button{border-color:#2b1a00;color:#2b1a00}.bar button:hover{background:#ffd460}#s{font-size:18px;margin-top:10px;min-height:3em}
+@media(max-width:600px){main{padding:18px 14px}.w{padding:12px 8px}.w button{font-size:18px}}
+</style></head><body><main><h2>Tap a word, and it leaves the film</h2><div class="w" id="w"></div><div class="tl" id="t" aria-hidden="true"></div><div class="bar"><span class="big" id="b" aria-live="polite"></span><button type="button" id="p">Play</button><button type="button" id="u">Cut every um</button><button type="button" id="r">Put all back</button></div><p id="s" aria-live="polite"></p></main>
+<script>
+const $ = (i) => document.getElementById(i), T = "Hi! So um today I um want to show you how my grandfather sorry wait how my grandfather folds a um paper boat. First you um take a square no a long piece of paper. Fold it like you know in the middle. And um that is it basically you have um a hat.".split(" "), L = T.map((x) => /^um$/i.test(x) ? .9 : /^wait$|^sorry$/.test(x) ? .8 : .16 + x.length * .055 + (/[.!]/.test(x) ? .35 : 0)), F = new Set(T.map((x, i) => (/^um$/i.test(x) ? i : -1)).filter((i) => i >= 0)), cut = new Set(); let tm = 0, at = -1; const len = () => L.reduce((a, l, i) => a + (cut.has(i) ? 0 : l), 0), full = L.reduce((a, b) => a + b);
+const show = (m) => { $("w").innerHTML = T.map((x, i) => `<button type="button" data-i="${i}" class="${cut.has(i) ? "x" : ""}${at === i ? " on" : ""}">${x}</button>`).join(""); $("t").innerHTML = L.map((l, i) => `<i class="${cut.has(i) ? "x" : ""}" style="flex:${l};${at === i ? "background:#fff" : ""}"></i>`).join(""); const n = len(); $("b").textContent = n.toFixed(1) + " s"; $("s").textContent = m || (n === full ? `The whole film. ${F.size} times “um”, one “sorry wait” and one “no”.` : n < 3 ? "Now it is only a hello." : [...F].every((i) => cut.has(i)) ? `${(full - n).toFixed(1)} seconds shorter. Now read the rest aloud. Is one more sentence said twice?` : `${(full - n).toFixed(1)} seconds shorter.`); };
+const stop = () => { clearTimeout(tm); at = -1; $("p").textContent = "Play"; }; $("w").onclick = (e) => { const i = e.target.dataset.i; if (i === undefined) return; stop(); cut.has(+i) ? cut.delete(+i) : cut.add(+i); show(); $("w").children[i].focus({ preventScroll: true }); }; $("u").onclick = () => { stop(); F.forEach((i) => cut.add(i)); show(); }; $("r").onclick = () => { stop(); cut.clear(); show(); }; $("p").onclick = () => { if (at >= 0) { stop(); show(); return; } $("p").textContent = "Stop"; const go = (i) => { while (i < T.length && cut.has(i)) i++; if (i >= T.length) { stop(); show(); return; } at = i; show(); tm = setTimeout(() => go(i + 1), L[i] * 1000); }; go(0); }; show();
+</script></body></html>

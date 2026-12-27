@@ -4398,6 +4398,19 @@
      "todos": [],
      "prose": "An open-source screen recorder that makes shareable video links. The video lists it as AGPL-3.0."
     },
+    "what to use it for": {
+     "items": [
+      "**Showing how something works: yes, this is its main job.** One short film saves a long letter.",
+      "**Questions and answers: yes.** Others can comment at the right second.",
+      "**Cutting a film: only simple cuts.** For more, use a real video editor.",
+      "**Private screens: be careful.** Look at your screen first. A link is quickly passed on.",
+      "**Films with actors: no.** It records screens and your camera, not a movie set.",
+      "**Without cost: partly.** Check what is free on your own server and what needs their paid cloud.",
+      "See the live examples: [promptkeepers.com/tools/cap](https://promptkeepers.com/tools/cap/)"
+     ],
+     "todos": [],
+     "prose": "Use it when showing is easier than writing: record your screen, send a link, and get questions back."
+    },
     "why it matters": {
      "items": [],
      "todos": [],
@@ -5833,6 +5846,19 @@
      "items": [],
      "todos": [],
      "prose": "Turns any website into clean text an AI can read: scrape, crawl, search and watch pages for changes. AGPL-3.0, ~221,000 stars. There's an official MCP server ([firecrawl/firecrawl-mcp-server](https://github.com/firecrawl/firecrawl-mcp-server)) so Claude can use it directly."
+    },
+    "what to use it for": {
+     "items": [
+      "**Reading a web page: yes, this is its main job.** You get the text without menus and adverts.",
+      "**A whole website: yes, with a limit.** Say how deep it may go and what to skip.",
+      "**Watching for changes: yes.** Prices, opening hours, new jobs.",
+      "**Comparing: yes.** Many pages become one table.",
+      "**Pages behind a login: usually no.** Read the rules of the site first.",
+      "**Without extra cost: only on your own server.** The hosted service has paid plans.",
+      "See the live examples: [promptkeepers.com/tools/firecrawl](https://promptkeepers.com/tools/firecrawl/)"
+     ],
+     "todos": [],
+     "prose": "Use it when Claude should read real websites: one page, a whole site, or the same page again every week."
     },
     "why it matters": {
      "items": [],
@@ -8157,6 +8183,19 @@
      "items": [],
      "todos": [],
      "prose": "Downloads and runs open AI models (DeepSeek, Qwen, Gemma, Llama, Mistral, gpt-oss and more) on your own computer, with a simple chat app and a local API other tools can use. Works on macOS, Windows and Linux, and offline once a model is downloaded. MIT license, ~190K stars (2026-12-12)."
+    },
+    "what to use it for": {
+     "items": [
+      "**Private texts: yes, this is its main strength.** The words stay on your computer.",
+      "**Big piles of easy work: yes.** Sorting, naming and short summaries, with no bill.",
+      "**Working offline: yes, after one download.** It also works on a train or in a cabin.",
+      "**Hard thinking: no.** Models at home are much weaker than Claude.",
+      "**An old laptop: only small models.** Look at your memory first.",
+      "**Other tools: yes.** Many open tools can use it as their free model.",
+      "See the live examples: [promptkeepers.com/tools/ollama](https://promptkeepers.com/tools/ollama/)"
+     ],
+     "todos": [],
+     "prose": "Use it when you want an AI that runs on your own computer: for private notes, for simple jobs in large numbers, or with no internet."
     },
     "why it matters": {
      "items": [],
