@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Seven scarves at once</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Chango&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:24px;background:#ffafcc;color:#3c096c}h2{font:400 clamp(24px,4vw,36px)/1.15 Chango,sans-serif}label{display:block;font-weight:700;margin-top:12px}input{width:100%;height:38px;accent-color:#3c096c}.g{background:#fff;padding:14px;margin-top:8px}.g div{display:grid;grid-template-columns:82px minmax(0,1fr) 70px;gap:10px;align-items:center;height:40px}.t{display:flex!important;height:24px!important;background:#f3e8ff;overflow:hidden}.t i{height:24px;background:var(--c)}.t i.w{background:repeating-linear-gradient(45deg,#3c096c 0 3px,#c9b6e4 3px 7px)}.t i.n{background:none}.g b{text-align:right}.big{font:400 28px/1.2 Chango,sans-serif;margin-top:14px}#s{font-size:18px;min-height:4.6em}
+@media(max-width:600px){main{padding:18px 14px}.g{padding:10px}.g div{grid-template-columns:62px minmax(0,1fr) 62px;gap:6px}.big{font-size:23px}}
+</style></head><body><main><h2>Seven scarves for seven aunts</h2><label><span id="o"></span><input type="range" id="n" min="1" max="7" value="7"></label><label><span id="o2"></span><input type="range" id="w" min="0" max="60" step="5" value="20"></label><div class="g" id="g"></div><p class="big" id="b" aria-live="polite"></p><p id="s">Striped parts are for finding the wool, the needles and the right row again.</p></main>
+<script>
+const $ = (i) => document.getElementById(i), A = ["Ada", "Bea", "Cleo", "Dot", "Edna", "Flo", "Gigi"], C = ["#f72585", "#7209b7", "#3a86ff", "#ff9e00", "#2ec4b6", "#ef476f", "#8ac926"], H = 6; // each scarf needs six hours, in turns of one hour
+const show = () => { const n = +$("n").value, w = +$("w").value / 60, q = [0, 1, 2, 3, 4, 5, 6], left = A.map(() => H), seg = A.map(() => []), done = []; let t = 0, prev = -1, open = q.splice(0, n), k = 0; while (open.length) { k %= open.length; const j = open[k]; if (j !== prev) { if (w) seg[j].push([t, w, 1]); t += w; } seg[j].push([t, 1, 0]); t += 1; left[j]--; prev = j; if (!left[j]) { done[j] = t; open.splice(k, 1); if (q.length) open.splice(k, 0, q.shift()); } else k++; } const all = t; $("g").innerHTML = A.map((a, i) => { let p = 0; return `<div><span>${a}</span><span class="t">${seg[i].map(([s, l, z]) => { const h = `${s > p + 1e-9 ? `<i class="n" style="width:${(s - p) / all * 100}%"></i>` : ""}<i${z ? ' class="w"' : ` style="--c:${C[i]};width:${l / all * 100}%"`}${z ? ` style="width:${l / all * 100}%"` : ""}></i>`; p = s + l; return h; }).join("")}</span><b>${Math.round(done[i])} h</b></div>`; }).join(""); $("o").textContent = `${n} scar${n > 1 ? "ves" : "f"} at the same time`; $("o2").textContent = `${Math.round(w * 60)} minutes to get back into it`; $("b").textContent = `First gift after ${Math.round(Math.min(...done))} hours, last after ${Math.round(all)}`; $("s").textContent = `${Math.round(all - 42)} hours went into searching. ` + (n === 1 ? "Ada is warm while you still knit for Bea." : n > 4 ? "For days nobody gets anything. Then all of them come at once." : "Better. Now try one at a time."); }; $("n").oninput = $("w").oninput = show; show();
+</script></body></html>

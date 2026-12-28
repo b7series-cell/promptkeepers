@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../assets/examples.css">
 </head>
 <body class="docpage cardpage sec-tools">
 <!-- pk-topbar --><div class="topbar"><div class="container tb"><a class="brand" href="../../"><b>Prompt Keepers</b><span>Claude learning library</span></a><nav class="menu" aria-label="Site"><a href="../../" aria-current=page>Library</a><a href="../../guide/">Guide</a><a href="../../blog/">Blog</a><a href="../../notes/">Notes</a><a href="../../about/">About</a><button class="theme-btn tbtheme" type="button" aria-label="Switch to the dark theme"></button></nav></div></div><!-- /pk-topbar -->
@@ -25,18 +26,56 @@
  <p class="nmeta postmeta"><span class="tag">Open-source app (also a Claude plugin)</span> <a class="btn" href="https://github.com/mutonby/openshorts" target="_blank" rel="noopener">Open</a></p>
 <!-- pk-card-actions --><div class="card-actions"><button class="card-act card-share-btn" type="button" aria-haspopup="dialog" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 14.5V3M7.8 7.2L12 3l4.2 4.2M8.5 10.5H6v10h12v-10h-2.5"/></svg><span>Share pane</span></button><button class="card-act card-star-btn" type="button" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.4l2.65 5.37 5.93.86-4.29 4.18 1.01 5.9L12 16.92l-5.3 2.79 1.01-5.9-4.29-4.18 5.93-.86z"/></svg><span>Star</span></button></div><!-- /pk-card-actions -->
 </div></header>
-<div class="cardhero container"><svg class="ch" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="OpenShorts (cut long videos into Shorts)"><style>.ch .o{fill:none;stroke:#1b1a19;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}.ch .f{fill:#1b1a19}
-.ch *{transform-box:fill-box}.ch .spin{transform-origin:center;animation:sp 9s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
-.ch .pulse{transform-origin:center;animation:pu 2.4s ease-in-out infinite}@keyframes pu{50%{transform:scale(1.18)}}
-.ch .bar{transform-origin:left;animation:ba 6s linear infinite}@keyframes ba{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.ch .typ1{animation:t1 5s steps(12) infinite}.ch .typ2{animation:t2 5s steps(8) infinite}.ch .caret{animation:ca 5s infinite}
-@keyframes t1{0%{width:0}30%,100%{width:120px}}@keyframes t2{0%,30%{width:0}55%,100%{width:80px}}@keyframes ca{0%,30%{transform:translateX(0)}55%,100%{transform:translateX(82px)}}
-.ch .hop{animation:ho 4s ease-in-out infinite}@keyframes ho{0%,15%{transform:translate(0,0)}33%,48%{transform:translate(58px,-40px)}66%,85%{transform:translate(116px,-80px)}100%{transform:translate(0,0)}}
-.ch .tick{stroke-dasharray:90;stroke-dashoffset:90;animation:tk 4.5s infinite}.ch .t2{animation-delay:.6s}.ch .t3{animation-delay:1.2s}@keyframes tk{15%,80%{stroke-dashoffset:0}95%,100%{stroke-dashoffset:90}}
-.ch .link{stroke-dasharray:380;animation:li 5s ease-in-out infinite}@keyframes li{0%{stroke-dashoffset:380}40%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:380}}
-.ch .n1,.ch .n2,.ch .n3{transform-origin:center;animation:pu 2.5s ease-in-out infinite}.ch .n2{animation-delay:.4s}.ch .n3{animation-delay:.8s}
-.ch .drift{animation:dr 12s ease-in-out infinite alternate}@keyframes dr{to{transform:translate(-40px,14px) rotate(-4deg)}}
-@media (prefers-reduced-motion:reduce){.ch *{animation:none!important}.ch .typ1{width:120px}.ch .typ2{width:80px}.ch .tick{stroke-dashoffset:0}}</style><rect width="1200" height="300" fill="var(--series)"/><g class="drift" opacity=".18"><rect x="760" y="30" width="300" height="200" rx="8" fill="#fff" transform="rotate(8 900 130)"/><rect x="820" y="80" width="300" height="200" rx="8" fill="#fff" transform="rotate(-6 970 180)"/></g><g transform="translate(940 50)"><g class="ic"><g class="spin"><circle cx="100" cy="100" r="42" class="o"/><path d="M100 40v-20M100 180v-20M40 100h-20M180 100h-20M58 58l-14-14M156 156l-14-14M58 142l-14 14M156 44l-14 14" class="o"/></g><circle cx="100" cy="100" r="14" class="f"/></g></g><text x="60" y="110" font-family="Cabin,system-ui,sans-serif" font-weight="700" font-size="22" letter-spacing="3" fill="#1b1a19">TOOLS</text><text x="60" y="180" font-family="Cabin Condensed,Cabin,system-ui,sans-serif" font-weight="700" font-size="56" fill="#1b1a19"></text></svg></div>
+<section class="exs container" aria-labelledby="useTitle">
+<h2 id="useTitle">What to use it for</h2>
+<p>Use it when you have long videos, and you want short, tall clips from them without hours of cutting.</p>
+<ul class="uses"><li><h3>Shorts from long videos</h3><b>Yes, this is its main job</b><p>It looks for the strong moments and cuts them out.</p><a href="#bees-in-the-organ">Find the good 30 seconds</a></li><li><h3>From wide to tall</h3><b>Yes</b><p>It follows the faces, so nobody is cut in half.</p><a href="#two-potters">Who is talking?</a></li><li><h3>Words on the picture</h3><b>Yes</b><p>Many people watch without sound.</p><a href="#high-note">Words that dance</a></li><li><h3>Other languages</h3><b>Yes</b><p>It can put another voice on the clip. Check if it fits.</p><a href="#baker-abroad">The baker learns three languages</a></li><li><h3>Videos of other people</h3><b>Only with a yes</b><p>Ask before you cut up somebody’s film.</p></li><li><h3>Clips without looking</h3><b>No</b><p>It finds loud moments. You know which ones are good.</p><a href="#bees-in-the-organ">Find the good 30 seconds</a></li></ul>
+</section>
+<section class="exs container" aria-labelledby="exsTitle">
+<h2 id="exsTitle">See what it can do</h2>
+<p>Four things that happen between a long film and a good short one.</p>
+<section class="ex" id="bees-in-the-organ" data-frame="../../assets/demos/openshorts/bees-in-the-organ.html">
+<p class="exfor">Choosing</p>
+<h3>Find the good 30 seconds</h3>
+<p>A beekeeper talks for an hour. Move the window until all three points are ticked.</p>
+<p class="ask"><b>What you could ask</b>Find three clips in this talk. Each must start with a surprise, have an ending and make sense alone. Tell me why you chose them.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page. OpenShorts wasn’t run for it, and the people in it are drawn and invented.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="two-potters" data-frame="../../assets/demos/openshorts/two-potters.html">
+<p class="exfor">Framing</p>
+<h3>Who is talking?</h3>
+<p>Two potters at a table, and a narrow phone. Try four ways to show them.</p>
+<p class="ask"><b>What you could ask</b>Make this wide interview tall. Cut to the person who speaks, but don’t jump for a short “yes”.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page. OpenShorts wasn’t run for it, and the people in it are drawn and invented.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="high-note" data-frame="../../assets/demos/openshorts/high-note.html">
+<p class="exfor">Captions</p>
+<h3>Words that dance</h3>
+<p>An opera singer explains a note. Choose the look and the number of words.</p>
+<p class="ask"><b>What you could ask</b>Put words on this clip. Three or four at a time, the spoken one in yellow, and never over the face.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page. OpenShorts wasn’t run for it, and the people in it are drawn and invented. There is no sound; the words follow a rhythm for speaking.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="baker-abroad" data-frame="../../assets/demos/openshorts/baker-abroad.html">
+<p class="exfor">Dubbing</p>
+<h3>The baker learns three languages</h3>
+<p>The translation is longer than her mouth moves. Make it fit.</p>
+<p class="ask"><b>What you could ask</b>Translate this clip into Spanish. Each sentence must fit the time that she speaks. Shorten it if you must, but keep the recipe right.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page. OpenShorts wasn’t run for it, and the people in it are drawn and invented. The seconds are worked out from the syllables, so they are only close.</p>
+<div class="exbar"></div>
+</section>
+</section>
+<section class="exs container" aria-labelledby="ideasTitle">
+<h2 id="ideasTitle">More ideas to try</h2>
+<p>Copy one, change the details, and see what you get.</p>
+<ul class="uses ideas"><li><h3>Five from one</h3><p class="idea">Cut this talk into five clips for five days. No two may tell the same thing.</p></li><li><h3>Better first line</h3><p class="idea">Write three first sentences for this clip, at most eight words each. No shouting.</p></li><li><h3>The quiet one</h3><p class="idea">Find the calmest beautiful moment in this film, not the loudest. Make a clip of twenty seconds.</p></li><li><h3>Grandpa tells</h3><p class="idea">We filmed grandpa for two hours. Cut out his ten best stories and give each one a title.</p></li><li><h3>What to leave out</h3><p class="idea">Go through these clips and tell me which ones I shouldn’t post, and why.</p></li></ul>
+</section>
 <div class="doc container">
 <main class="post cardbody">
 
@@ -62,8 +101,9 @@ const sync=()=>{const d=de.dataset.theme==='dark';bs.forEach(b=>{b.setAttribute(
 bs.forEach(b=>b.addEventListener('click',()=>{const n=de.dataset.theme==='dark'?'light':'dark';de.dataset.theme=n;try{localStorage.setItem('pk-theme',n)}catch(_){}sync()}));
 new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:['data-theme']});sync()}
 </script>
+<script src="../../assets/examples.js"></script>
 <!-- pk-card-js -->
-<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/openshorts.md","kind":"tools","title":"OpenShorts (cut long videos into Shorts)","sections":{"what it is":{"items":[],"todos":[],"prose":"An AI clip maker: it finds the best moments in a long video and turns them into 9:16 Shorts with face tracking, subtitles and dubbing. MIT, ~10,600 stars. Self-host free with Docker, or use their cloud (from $12/mo)."},"why it matters":{"items":[],"todos":[],"prose":"The video's idea: give creators a batch of Shorts from every video they post, as a paid service. There's also a Claude plugin ([mutonby/openshorts-plugin](https://github.com/mutonby/openshorts-plugin)): give Claude a YouTube link and it returns captioned clips."},"watch out":{"items":[],"todos":[],"prose":"The Claude plugin uses their hosted server (sign-in needed), not your own copy."},"things to try":{"items":[],"todos":[{"done":false,"text":"Install the plugin (`/plugin install openshorts --marketplace mutonby/openshorts-plugin`) and clip one long video."}],"prose":""}},"link":"https://github.com/mutonby/openshorts","creator":"","creator_url":"","format":"","added":"2026-12-16","status":"untried","label":"Open-source app (also a Claude plugin)","level":"","cost":"","source":[{"title":"Start an AI service business with free GitHub repos (Pipecat, Firecrawl, OpenShorts, Uptime Kuma, Invoice Ninja)","link":"https://www.youtube.com/shorts/oTILvJBvtUk"},{"title":"I investigated 43 open-source GitHub repos that print $$$ (43 free repos, each with a service to sell)","link":"https://www.youtube.com/watch?v=Vp_4em-d7SE"}],"tags":["business","mcp","open-source","plugins","shorts","video"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/openshorts/"}</script>
+<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/openshorts.md","kind":"tools","title":"OpenShorts (cut long videos into Shorts)","sections":{"what it is":{"items":[],"todos":[],"prose":"An AI clip maker: it finds the best moments in a long video and turns them into 9:16 Shorts with face tracking, subtitles and dubbing. MIT, ~10,600 stars. Self-host free with Docker, or use their cloud (from $12/mo)."},"what to use it for":{"items":["**Shorts from long videos: yes, this is its main job.** It looks for the strong moments and cuts them out.","**From wide to tall: yes.** It follows the faces, so nobody is cut in half.","**Words on the picture: yes.** Many people watch without sound.","**Other languages: yes.** It can put another voice on the clip. Check if it fits.","**Videos of other people: only with a yes.** Ask before you cut up somebody’s film.","**Clips without looking: no.** It finds loud moments. You know which ones are good.","See the live examples: [promptkeepers.com/tools/openshorts](https://promptkeepers.com/tools/openshorts/)"],"todos":[],"prose":"Use it when you have long videos, and you want short, tall clips from them without hours of cutting."},"why it matters":{"items":[],"todos":[],"prose":"The video's idea: give creators a batch of Shorts from every video they post, as a paid service. There's also a Claude plugin ([mutonby/openshorts-plugin](https://github.com/mutonby/openshorts-plugin)): give Claude a YouTube link and it returns captioned clips."},"watch out":{"items":[],"todos":[],"prose":"The Claude plugin uses their hosted server (sign-in needed), not your own copy."},"things to try":{"items":[],"todos":[{"done":false,"text":"Install the plugin (`/plugin install openshorts --marketplace mutonby/openshorts-plugin`) and clip one long video."}],"prose":""}},"link":"https://github.com/mutonby/openshorts","creator":"","creator_url":"","format":"","added":"2026-12-16","status":"untried","label":"Open-source app (also a Claude plugin)","level":"","cost":"","source":[{"title":"Start an AI service business with free GitHub repos (Pipecat, Firecrawl, OpenShorts, Uptime Kuma, Invoice Ninja)","link":"https://www.youtube.com/shorts/oTILvJBvtUk"},{"title":"I investigated 43 open-source GitHub repos that print $$$ (43 free repos, each with a service to sell)","link":"https://www.youtube.com/watch?v=Vp_4em-d7SE"}],"tags":["business","mcp","open-source","plugins","shorts","video"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/openshorts/"}</script>
 <script src="../../assets/share.js"></script>
 <!-- /pk-card-js -->
 </body>

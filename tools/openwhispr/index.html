@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../assets/examples.css">
 </head>
 <body class="docpage cardpage sec-tools">
 <!-- pk-topbar --><div class="topbar"><div class="container tb"><a class="brand" href="../../"><b>Prompt Keepers</b><span>Claude learning library</span></a><nav class="menu" aria-label="Site"><a href="../../" aria-current=page>Library</a><a href="../../guide/">Guide</a><a href="../../blog/">Blog</a><a href="../../notes/">Notes</a><a href="../../about/">About</a><button class="theme-btn tbtheme" type="button" aria-label="Switch to the dark theme"></button></nav></div></div><!-- /pk-topbar -->
@@ -25,18 +26,56 @@
  <p class="nmeta postmeta"> <a class="btn" href="https://github.com/OpenWhispr/openwhispr" target="_blank" rel="noopener">Open</a></p>
 <!-- pk-card-actions --><div class="card-actions"><button class="card-act card-share-btn" type="button" aria-haspopup="dialog" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 14.5V3M7.8 7.2L12 3l4.2 4.2M8.5 10.5H6v10h12v-10h-2.5"/></svg><span>Share pane</span></button><button class="card-act card-star-btn" type="button" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.4l2.65 5.37 5.93.86-4.29 4.18 1.01 5.9L12 16.92l-5.3 2.79 1.01-5.9-4.29-4.18 5.93-.86z"/></svg><span>Star</span></button></div><!-- /pk-card-actions -->
 </div></header>
-<div class="cardhero container"><svg class="ch" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="OpenWhispr (replaces Wispr Flow)"><style>.ch .o{fill:none;stroke:#1b1a19;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}.ch .f{fill:#1b1a19}
-.ch *{transform-box:fill-box}.ch .spin{transform-origin:center;animation:sp 9s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
-.ch .pulse{transform-origin:center;animation:pu 2.4s ease-in-out infinite}@keyframes pu{50%{transform:scale(1.18)}}
-.ch .bar{transform-origin:left;animation:ba 6s linear infinite}@keyframes ba{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.ch .typ1{animation:t1 5s steps(12) infinite}.ch .typ2{animation:t2 5s steps(8) infinite}.ch .caret{animation:ca 5s infinite}
-@keyframes t1{0%{width:0}30%,100%{width:120px}}@keyframes t2{0%,30%{width:0}55%,100%{width:80px}}@keyframes ca{0%,30%{transform:translateX(0)}55%,100%{transform:translateX(82px)}}
-.ch .hop{animation:ho 4s ease-in-out infinite}@keyframes ho{0%,15%{transform:translate(0,0)}33%,48%{transform:translate(58px,-40px)}66%,85%{transform:translate(116px,-80px)}100%{transform:translate(0,0)}}
-.ch .tick{stroke-dasharray:90;stroke-dashoffset:90;animation:tk 4.5s infinite}.ch .t2{animation-delay:.6s}.ch .t3{animation-delay:1.2s}@keyframes tk{15%,80%{stroke-dashoffset:0}95%,100%{stroke-dashoffset:90}}
-.ch .link{stroke-dasharray:380;animation:li 5s ease-in-out infinite}@keyframes li{0%{stroke-dashoffset:380}40%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:380}}
-.ch .n1,.ch .n2,.ch .n3{transform-origin:center;animation:pu 2.5s ease-in-out infinite}.ch .n2{animation-delay:.4s}.ch .n3{animation-delay:.8s}
-.ch .drift{animation:dr 12s ease-in-out infinite alternate}@keyframes dr{to{transform:translate(-40px,14px) rotate(-4deg)}}
-@media (prefers-reduced-motion:reduce){.ch *{animation:none!important}.ch .typ1{width:120px}.ch .typ2{width:80px}.ch .tick{stroke-dashoffset:0}}</style><rect width="1200" height="300" fill="var(--series)"/><g class="drift" opacity=".18"><rect x="760" y="30" width="300" height="200" rx="8" fill="#fff" transform="rotate(8 900 130)"/><rect x="820" y="80" width="300" height="200" rx="8" fill="#fff" transform="rotate(-6 970 180)"/></g><g transform="translate(940 50)"><g class="ic"><g class="spin"><circle cx="100" cy="100" r="42" class="o"/><path d="M100 40v-20M100 180v-20M40 100h-20M180 100h-20M58 58l-14-14M156 156l-14-14M58 142l-14 14M156 44l-14 14" class="o"/></g><circle cx="100" cy="100" r="14" class="f"/></g></g><text x="60" y="110" font-family="Cabin,system-ui,sans-serif" font-weight="700" font-size="22" letter-spacing="3" fill="#1b1a19">TOOLS</text><text x="60" y="180" font-family="Cabin Condensed,Cabin,system-ui,sans-serif" font-weight="700" font-size="56" fill="#1b1a19">OpenWhispr (replaces Wispr Flow)</text></svg></div>
+<section class="exs container" aria-labelledby="useTitle">
+<h2 id="useTitle">What to use it for</h2>
+<p>Use it when you think faster than you type, and your words should stay on your own computer.</p>
+<ul class="uses"><li><h3>Requests to Claude</h3><b>Yes</b><p>Spoken requests are longer, and longer is often better.</p><a href="#knight-letter">The knight dictates a letter</a></li><li><h3>Letters and notes</h3><b>Yes, this is its main job</b><p>Speak, and look over it once.</p><a href="#knight-letter">The knight dictates a letter</a><a href="#moon-poem">Say it, and it writes a poem</a></li><li><h3>Private things</h3><b>Yes, with a local model</b><p>Then nothing leaves your computer. With a cloud model it does.</p><a href="#big-ear">A small ear or a big one?</a></li><li><h3>Names and special words</h3><b>Only with a list</b><p>Your family name isn’t in its dictionary.</p><a href="#beekeeper-words">Teach it your words</a></li><li><h3>A loud room</h3><b>Only with care</b><p>First close the door, then try a bigger model.</p><a href="#big-ear">A small ear or a big one?</a></li><li><h3>Two apps for the same job</h3><b>No</b><p>Handy does almost the same. Try both, and keep one.</p></li></ul>
+</section>
+<section class="exs container" aria-labelledby="exsTitle">
+<h2 id="exsTitle">See what it can do</h2>
+<p>Four small lessons about speaking instead of typing. You don’t need a microphone.</p>
+<section class="ex" id="knight-letter" data-frame="../../assets/demos/openwhispr/knight-letter.html">
+<p class="exfor">Cleaning up</p>
+<h3>The knight dictates a letter</h3>
+<p>He says “um”, repeats himself and changes his mind. Tick four boxes.</p>
+<p class="ask"><b>What you could ask</b>Clean up what I dictated: no “um”, no repeats, and when I correct myself, keep only what I meant. Don’t add anything.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page. OpenWhispr wasn’t run for it, and nothing listens to you. Four simple rules do the work, and you can test them on your own words. Real tools let an AI do it.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="beekeeper-words" data-frame="../../assets/demos/openwhispr/beekeeper-words.html">
+<p class="exfor">Your own words</p>
+<h3>Teach it your words</h3>
+<p>It writes “Shove on” and means Siobhan. Give it a list.</p>
+<p class="ask"><b>What you could ask</b>Go through my last ten dictations. Which names and special words were wrong each time? Make a word list from them.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page. OpenWhispr wasn’t run for it, and nothing listens to you.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="moon-poem" data-frame="../../assets/demos/openwhispr/moon-poem.html">
+<p class="exfor">Spoken orders</p>
+<h3>Say it, and it writes a poem</h3>
+<p>“Comma”, “new line”, “scratch that”: some words are orders.</p>
+<p class="ask"><b>What you could ask</b>When I say “new line” or “scratch that”, do it and don’t write it down.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page. OpenWhispr wasn’t run for it, and nothing listens to you. You type what you would say, and the page follows the orders.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="big-ear" data-frame="../../assets/demos/openwhispr/big-ear.html">
+<p class="exfor">Choosing a model</p>
+<h3>A small ear or a big one?</h3>
+<p>Choose the size of the model and the noise in the kitchen.</p>
+<p class="ask"><b>What you could ask</b>My laptop is five years old, and I dictate in a loud kitchen. Which size of model should I try first, and why?</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page. OpenWhispr wasn’t run for it, and nothing listens to you. The sentence and its mistakes are invented. The sizes are close to those of the Whisper models.</p>
+<div class="exbar"></div>
+</section>
+</section>
+<section class="exs container" aria-labelledby="ideasTitle">
+<h2 id="ideasTitle">More ideas to try</h2>
+<p>Copy one, change the details, and see what you get.</p>
+<ul class="uses ideas"><li><h3>Walk and talk</h3><p class="idea">I talked for ten minutes on a walk. Find the three thoughts that are worth keeping.</p></li><li><h3>Three tones</h3><p class="idea">Take this dictation and write it three times: for my boss, for my sister, for a sign on the door.</p></li><li><h3>Ask me first</h3><p class="idea">I will dictate a request. Before you start, ask me up to three questions if something is unclear.</p></li><li><h3>Diary at night</h3><p class="idea">Every evening I speak for one minute. Make a short entry with a title out of it, in my own words.</p></li><li><h3>Say the recipe</h3><p class="idea">I will talk while I cook. Write down the recipe, with times and amounts, and leave out my swearing.</p></li></ul>
+</section>
 <div class="doc container">
 <main class="post cardbody">
 
@@ -62,8 +101,9 @@ const sync=()=>{const d=de.dataset.theme==='dark';bs.forEach(b=>{b.setAttribute(
 bs.forEach(b=>b.addEventListener('click',()=>{const n=de.dataset.theme==='dark'?'light':'dark';de.dataset.theme=n;try{localStorage.setItem('pk-theme',n)}catch(_){}sync()}));
 new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:['data-theme']});sync()}
 </script>
+<script src="../../assets/examples.js"></script>
 <!-- pk-card-js -->
-<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/openwhispr.md","kind":"tools","title":"OpenWhispr (replaces Wispr Flow)","sections":{"what it is":{"items":[],"todos":[],"prose":"A voice-to-text dictation app with local models (Whisper, Parakeet) or cloud models with your own key. MIT license."},"why it matters":{"items":[],"todos":[],"prose":"A free alternative to Wispr Flow that can work offline. Handy for dictating prompts to Claude."},"watch out":{"items":[],"todos":[],"prose":"Offline accuracy depends on the model size and your computer. Cloud mode needs your own API key. Similar to Handy (also in the library): try both and keep one."},"things to try":{"items":[],"todos":[{"done":false,"text":"Ask Claude to read the README and list the setup steps and costs before installing."}],"prose":""}},"link":"https://github.com/OpenWhispr/openwhispr","creator":"","creator_url":"","format":"","added":"2026-12-06","status":"untried","label":"Open-source app","level":"","cost":"","source":[{"title":"9 GitHub Repos That Replace Expensive Paid Software","link":"https://www.facebook.com/reel/1848611732875032"}],"tags":["dictation","open-source","productivity","voice"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/openwhispr/"}</script>
+<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/openwhispr.md","kind":"tools","title":"OpenWhispr (replaces Wispr Flow)","sections":{"what it is":{"items":[],"todos":[],"prose":"A voice-to-text dictation app with local models (Whisper, Parakeet) or cloud models with your own key. MIT license."},"what to use it for":{"items":["**Requests to Claude: yes.** Spoken requests are longer, and longer is often better.","**Letters and notes: yes, this is its main job.** Speak, and look over it once.","**Private things: yes, with a local model.** Then nothing leaves your computer. With a cloud model it does.","**Names and special words: only with a list.** Your family name isn’t in its dictionary.","**A loud room: only with care.** First close the door, then try a bigger model.","**Two apps for the same job: no.** Handy does almost the same. Try both, and keep one.","See the live examples: [promptkeepers.com/tools/openwhispr](https://promptkeepers.com/tools/openwhispr/)"],"todos":[],"prose":"Use it when you think faster than you type, and your words should stay on your own computer."},"why it matters":{"items":[],"todos":[],"prose":"A free alternative to Wispr Flow that can work offline. Handy for dictating prompts to Claude."},"watch out":{"items":[],"todos":[],"prose":"Offline accuracy depends on the model size and your computer. Cloud mode needs your own API key. Similar to Handy (also in the library): try both and keep one."},"things to try":{"items":[],"todos":[{"done":false,"text":"Ask Claude to read the README and list the setup steps and costs before installing."}],"prose":""}},"link":"https://github.com/OpenWhispr/openwhispr","creator":"","creator_url":"","format":"","added":"2026-12-06","status":"untried","label":"Open-source app","level":"","cost":"","source":[{"title":"9 GitHub Repos That Replace Expensive Paid Software","link":"https://www.facebook.com/reel/1848611732875032"}],"tags":["dictation","open-source","productivity","voice"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/openwhispr/"}</script>
 <script src="../../assets/share.js"></script>
 <!-- /pk-card-js -->
 </body>

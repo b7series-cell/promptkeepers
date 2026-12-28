@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Poor Nils</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Modak&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:24px;background:#2d6a4f;color:#fff}h2{font:400 clamp(34px,5.6vw,54px)/1 Modak,sans-serif}.g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}.p{background:#d8f3dc;color:#0b2b1d;padding:12px;min-height:360px}.p h3{font-size:19px}.m{height:16px;background:#fff;margin:6px 0 10px;overflow:hidden}.m i{display:block;height:100%;background:#40916c;transition:width .3s}.p.o{background:#ffd6d6}.p.o .m i{background:#d00000}.p button{display:block;width:100%;text-align:left;border:0;background:#fff;color:#0b2b1d;margin-bottom:7px;padding:8px 10px;font-weight:600;min-height:52px;line-height:1.25}.p button:hover{background:#fff6cf}.p button small{display:block;color:inherit;font-weight:400}.p button.no{box-shadow:inset 6px 0 #f48c06}#s{font-size:18px;min-height:3em;margin-top:12px}
+@media(max-width:700px){main{padding:18px 14px}.g{grid-template-columns:minmax(0,1fr)}.p{min-height:0}}
+</style></head><body><main><h2>Poor Nils</h2><p>The museum opens on Monday. Tap a job to give it to the next person.</p><div class="g" id="g"></div><p id="s" aria-live="polite"></p></main>
+<script>
+const $ = (i) => document.getElementById(i), P = [["Nils", 30, "lift"], ["Farah", 30, "write"], ["Otto", 16, "light"]], T = [["Hang the whale", 12, "lift", 0], ["Write 40 small signs", 14, "write", 0], ["Aim the lamps", 8, "light", 0], ["Paint the wall blue", 10, "", 0], ["Call the newspaper", 4, "write", 1], ["Dust the mammoth", 6, "", 0], ["Test the talking parrot", 6, "", 1]], K = { lift: "needs a ladder card", write: "needs a good writer", light: "needs an electrician" };
+const show = () => { const S = P.map((_, i) => T.reduce((a, t) => a + (t[3] === i ? t[1] : 0), 0)), bad = T.filter((t) => t[2] && P[t[3]][2] !== t[2]); $("g").innerHTML = P.map((p, i) => `<div class="p ${S[i] > p[1] ? "o" : ""}"><h3>${p[0]}: ${S[i]} of ${p[1]} hours</h3><div class="m"><i style="width:${Math.min(100, S[i] / p[1] * 100)}%"></i></div>${T.map((t, j) => (t[3] === i ? `<button type="button" data-j="${j}" class="${bad.includes(t) ? "no" : ""}">${t[0]}<small>${t[1]} h${t[2] ? `, ${K[t[2]]}` : ", anybody can"}</small></button>` : "")).join("")}</div>`).join(""); const over = P.filter((p, i) => S[i] > p[1]).map((p) => p[0]); $("s").textContent = over.length ? `${over.join(" and ")} ${over.length > 1 ? "have" : "has"} too much.${bad.length ? ` And ${bad.length} job${bad.length > 1 ? "s are" : " is"} with somebody who can’t do ${bad.length > 1 ? "them" : "it"} (orange).` : ""}` : bad.length ? `The hours fit. But ${bad.length > 1 ? "these jobs are" : "one job is"} in the wrong hands: ${bad.map((t) => t[0].toLowerCase()).join(", ")}.` : "It fits! Everybody can do their jobs, and Nils sleeps at night."; }; $("g").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; const t = T[+b.dataset.j]; t[3] = (t[3] + 1) % 3; show(); $("g").querySelector(`[data-j="${b.dataset.j}"]`).focus(); }; show();
+</script></body></html>

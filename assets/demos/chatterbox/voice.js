@@ -14,7 +14,7 @@ const Voice = (() => {
   // parts: [{text, rate, pitch, volume, pause (seconds after it)}]
   const play = async (parts, on, end) => {
     stop(); const me = run;
-    for (let i = 0; i < parts.length; i++) { on?.(i); await one(parts[i]); clearTimeout(timer); if (me !== run) return; if (parts[i].pause) { on?.(-1 - i); await wait(parts[i].pause * 1000); if (me !== run) return; } }
+    for (let i = 0; i < parts.length; i++) { on?.(i); await one(parts[i]); if (me !== run) return; clearTimeout(timer); if (parts[i].pause) { on?.(-1 - i); await wait(parts[i].pause * 1000); if (me !== run) return; } }
     end?.();
   };
   addEventListener("pagehide", stop); return { play, stop, has: () => list().length > 0 };

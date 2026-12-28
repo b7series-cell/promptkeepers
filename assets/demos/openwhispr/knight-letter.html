@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The knight dictates a letter</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Pirata+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:24px;background:#780000;color:#fdf0d5}h2{font:400 clamp(34px,5.8vw,54px)/1 "Pirata One",serif}.k{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:2px 22px;margin-top:10px}.k label{display:flex;gap:9px;align-items:center;min-height:44px;font-weight:700;cursor:pointer}.k input{width:22px;height:22px;accent-color:#ffb703}.g{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}.g label,.g>div{font-weight:700;display:block;min-width:0}textarea,.o{display:block;width:100%;height:300px;margin-top:6px;border:0;border-radius:0;background:#fdf0d5;color:#2b0a05;padding:16px;font:18px/1.55 Cabin,sans-serif;resize:none;overflow:auto}.o{font-weight:400;white-space:pre-wrap;overflow-wrap:anywhere}#s{font-size:18px;min-height:3em;margin-top:10px}
+@media(max-width:600px){main{padding:18px 14px}.k{grid-template-columns:1fr 1fr}.g{grid-template-columns:minmax(0,1fr)}textarea,.o{height:280px}}
+</style></head><body><main><h2>The knight dictates a letter</h2><div class="k" id="k"></div><div class="g"><label>What he says (you can change it)<textarea id="a" spellcheck="false"></textarea></label><div>What arrives<div class="o" id="o" aria-live="polite" tabindex="0"></div></div></div><p id="s"></p></main>
+<script>
+const $ = (i) => document.getElementById(i), R = [["No “um”", (t) => t.replace(/,?\s*\b(u+m+|u+h+|e+r+m*|hm+|you know|sort of|like,)(?=[\s,.!?]|$),?/gi, "")], ["No repeats", (t) => { let p; do { p = t; t = t.replace(/\b(\w+(?:\s+\w+){0,2})[\s,]+\1\b/gi, "$1"); } while (t !== p); return t; }], ["Keep what he means", (t) => t.replace(/\b(?:on |at )?(\w+),? (?:no wait|no, I mean|I mean|sorry),? (\w+)/gi, (m, a, b) => (/^(on|at) /i.test(m) ? m.slice(0, 3) : "") + b)], ["Full stops and capitals", (t) => { t = t.replace(/\s+/g, " ").trim().replace(/\s+([,.!?])/g, "$1").replace(/\bi\b/g, "I").replace(/\b(mon|tues|wednes|thurs|fri|satur|sun)day\b/g, (d) => d[0].toUpperCase() + d.slice(1)); if (t && !/[.!?]$/.test(t)) t += "."; return t.replace(/(^|[.!?]\s+)([a-z])/g, (m, a, b) => a + b.toUpperCase()); }]], on = [0, 0, 0, 0]; $("a").value = "um dear dear dragon, i hope you are, uh, well. i would like to to fight you on tuesday, no wait, thursday, because on tuesday my, erm, my horse has the dentist. please bring, you know, not so much fire. the the last time we needed three, I mean, four new curtains. with, um, friendly greetings, sir ulrich";
+$("k").innerHTML = R.map((r, i) => `<label><input type="checkbox" data-i="${i}">${r[0]}</label>`).join(""); const show = () => { let t = $("a").value; R.forEach((r, i) => { if (on[i]) t = r[1](t); }); t = t.replace(/ {2,}/g, " ").trim(); $("o").textContent = t; const w = (s) => (s.match(/[\p{L}’']+/gu) || []).length, n = on.filter(Boolean).length; $("s").textContent = n === 0 ? `${w($("a").value)} words, exactly as he said them. Tick the boxes above.` : n === 4 ? `${w(t)} words are left, and all of them are his own. The dragon has no more questions.` : `${w(t)} words. ${!on[2] ? "Is it Tuesday or Thursday? The dragon is confused." : "One day only. That could save a life."}`; }; $("k").onchange = (e) => { on[+e.target.dataset.i] = e.target.checked; show(); }; $("a").oninput = show; show();
+</script></body></html>

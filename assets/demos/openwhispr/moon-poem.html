@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Say it, and it writes a poem</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:24px;background:#0077b6;color:#fff}h2{font:400 clamp(26px,4.4vw,40px)/1.15 "Special Elite",serif}label{display:block;font-weight:700;margin-top:12px}textarea{display:block;width:100%;height:130px;margin-top:4px;border:0;border-radius:0;background:#caf0f8;color:#03263c;padding:12px 14px;font:18px/1.5 Cabin,sans-serif;resize:none}.bar{margin-top:10px}.bar button{border-color:#fff}.bar button:hover{background:#0096c7}.p{background:#fffdf5;color:#222;padding:24px 22px;margin-top:14px;min-height:230px;font:21px/1.6 "Special Elite",serif;white-space:pre-wrap;overflow-wrap:anywhere;max-width:none}#s{font-size:17px;min-height:3em;margin-top:10px}
+@media(max-width:600px){main{padding:18px 14px}textarea{height:200px}.p{font-size:18px;padding:18px 14px}}
+</style></head><body><main><h2>Talk to the typewriter</h2><label>What you say<textarea id="a" spellcheck="false"></textarea></label><div class="bar" id="b"></div><p class="p" id="p" aria-live="polite"></p><p id="s"></p></main>
+<script>
+const $ = (i) => document.getElementById(i), C = ["comma", "full stop", "question mark", "new line", "new paragraph", "capital", "scratch that"]; $("a").value = "the moon came down to buy some bread comma new line the baker asked question mark no scratch that the baker sighed and shook his head full stop new paragraph we’re closed comma my lord capital moon comma he said full stop";
+// Words such as "new line" are orders. "Scratch that" removes what you said since the last order.
+const run = (t) => { const K = t.trim().split(/\s+/).filter(Boolean), out = []; let cap = false, orders = 0; for (let i = 0; i < K.length; i++) { const w = K[i].toLowerCase(), two = w + " " + (K[i + 1] || "").toLowerCase(), M = { "full stop": ".", "question mark": "?", "exclamation mark": "!", "new line": "\n", "new paragraph": "\n\n" }; if (M[two]) { out.push({ o: M[two] }); i++; orders++; } else if (two === "scratch that") { while (out.length && !out.at(-1).o) out.pop(); if (out.length && /[?!.]/.test(out.at(-1).o)) { out.pop(); while (out.length && !out.at(-1).o) out.pop(); } i++; orders++; } else if (w === "comma") { out.push({ o: "," }); orders++; } else if (w === "capital") { cap = true; orders++; } else { out.push({ w: cap ? K[i][0].toUpperCase() + K[i].slice(1) : K[i] }); cap = false; } } let s = ""; for (const x of out) s += x.o ? x.o : (s && !/\n$/.test(s) ? " " : "") + x.w; return [s.replace(/(^|[.?!]\s+|\n)(\p{L})/gu, (m, a, b) => a + b.toUpperCase()), orders]; };
+$("b").innerHTML = C.map((c) => `<button type="button">${c}</button>`).join(""); const show = () => { const [s, n] = run($("a").value); $("p").textContent = s || "…"; $("s").textContent = n ? `${n} spoken orders. None of them is in the text. (How do you write a poem about a comma?)` : "No orders yet. Tap a button to say one."; }; $("b").onclick = (e) => { if (e.target.tagName !== "BUTTON") return; const a = $("a"), i = a.selectionStart ?? a.value.length, w = e.target.textContent; const L = a.value.slice(0, i).replace(/\s*$/, " "); a.value = L + w + " " + a.value.slice(i).trimStart(); a.selectionStart = a.selectionEnd = L.length + w.length + 1; show(); }; $("a").oninput = show; show(); $("a").selectionStart = $("a").value.length;
+</script></body></html>

@@ -5266,6 +5266,19 @@
      "todos": [],
      "prose": "An open-source GitHub project. Claude Code studies a piece of software and builds its own command-line tool to control it."
     },
+    "what to use it for": {
+     "items": [
+      "**Programs without a connector: yes, this is its main job.** Claude studies the program and builds commands for it.",
+      "**Things at home: yes, some of them.** People use it for TVs and air conditioners.",
+      "**The same steps every day: yes.** Put several commands behind one word.",
+      "**Things you can’t undo: only with a question first.** Decide what it may do alone.",
+      "**Well-known apps: better not.** For those, take Claude’s own connectors.",
+      "**Without reading first: no.** It is code by strangers that runs on your computer.",
+      "See the live examples: [promptkeepers.com/tools/cli-anything](https://promptkeepers.com/tools/cli-anything/)"
+     ],
+     "todos": [],
+     "prose": "Use it when Claude should control a program or a machine that has no connector, only buttons."
+    },
     "why it matters": {
      "items": [],
      "todos": [],
@@ -6062,6 +6075,19 @@
      "items": [],
      "todos": [],
      "prose": "Google's open-source AI agent for the terminal (Apache-2.0, ~110K stars). Install with `npm install -g @google/gemini-cli`, then type `gemini` and sign in with Google."
+    },
+    "what to use it for": {
+     "items": [
+      "**A second opinion: yes.** Where two helpers differ, look yourself.",
+      "**Work in the terminal: yes, this is its main job.** It reads files and runs commands, as Claude Code does.",
+      "**Small fun programs: yes.** A good way to learn what a terminal is.",
+      "**Private files: no.** What you hand over goes to Google.",
+      "**Without limits: no.** It counts against the limits of your Google account.",
+      "**In place of Claude: better together.** Let one build and the other check.",
+      "See the live examples: [promptkeepers.com/tools/gemini-cli](https://promptkeepers.com/tools/gemini-cli/)"
+     ],
+     "todos": [],
+     "prose": "Use it when you want a second AI in your terminal: one builds, and the other one looks at the result."
     },
     "why it matters": {
      "items": [],
@@ -8463,6 +8489,19 @@
      "todos": [],
      "prose": "Open-source project management: tasks, boards, Gantt charts, time tracking. GPL-3.0 license."
     },
+    "what to use it for": {
+     "items": [
+      "**Plans with many steps: yes, this is its main job.** Bars on a calendar show what must wait for what.",
+      "**Boards: yes.** See what is open, and don’t start everything at once.",
+      "**Writing down hours: yes.** Your next guess gets better.",
+      "**Sharing work fairly: yes.** See who has too much before that person tells you.",
+      "**Your own shopping list: no.** It is much too big for that.",
+      "**Without a server: not by yourself.** Your own copy needs a machine that runs all day, and updates.",
+      "See the live examples: [promptkeepers.com/tools/openproject](https://promptkeepers.com/tools/openproject/)"
+     ],
+     "todos": [],
+     "prose": "Use it when several people work on something for weeks, and nobody knows any more who waits for whom."
+    },
     "why it matters": {
      "items": [],
      "todos": [],
@@ -8514,6 +8553,19 @@
      "items": [],
      "todos": [],
      "prose": "An open-source SEO tool: rank tracking, backlinks, keyword research and site audits. MIT license."
+    },
+    "what to use it for": {
+     "items": [
+      "**Finding the right words: yes.** Small words that you can win are better than big ones.",
+      "**Checking your own site: yes.** It looks for mistakes, page by page.",
+      "**Watching your place: yes.** See if you go up or down, and ask why.",
+      "**Titles that people click: yes, with Claude.** Two lines decide whether somebody comes.",
+      "**Without any cost: no.** The program is free, but the search data comes from a paid service.",
+      "**First place next week: no.** No tool can promise that.",
+      "See the live examples: [promptkeepers.com/tools/openseo](https://promptkeepers.com/tools/openseo/)"
+     ],
+     "todos": [],
+     "prose": "Use it when people should find your website in a search, and the well-known tools cost too much."
     },
     "why it matters": {
      "items": [],
@@ -8570,6 +8622,19 @@
      "items": [],
      "todos": [],
      "prose": "An AI clip maker: it finds the best moments in a long video and turns them into 9:16 Shorts with face tracking, subtitles and dubbing. MIT, ~10,600 stars. Self-host free with Docker, or use their cloud (from $12/mo)."
+    },
+    "what to use it for": {
+     "items": [
+      "**Shorts from long videos: yes, this is its main job.** It looks for the strong moments and cuts them out.",
+      "**From wide to tall: yes.** It follows the faces, so nobody is cut in half.",
+      "**Words on the picture: yes.** Many people watch without sound.",
+      "**Other languages: yes.** It can put another voice on the clip. Check if it fits.",
+      "**Videos of other people: only with a yes.** Ask before you cut up somebody’s film.",
+      "**Clips without looking: no.** It finds loud moments. You know which ones are good.",
+      "See the live examples: [promptkeepers.com/tools/openshorts](https://promptkeepers.com/tools/openshorts/)"
+     ],
+     "todos": [],
+     "prose": "Use it when you have long videos, and you want short, tall clips from them without hours of cutting."
     },
     "why it matters": {
      "items": [],
@@ -8801,6 +8866,19 @@
      "items": [],
      "todos": [],
      "prose": "A voice-to-text dictation app with local models (Whisper, Parakeet) or cloud models with your own key. MIT license."
+    },
+    "what to use it for": {
+     "items": [
+      "**Requests to Claude: yes.** Spoken requests are longer, and longer is often better.",
+      "**Letters and notes: yes, this is its main job.** Speak, and look over it once.",
+      "**Private things: yes, with a local model.** Then nothing leaves your computer. With a cloud model it does.",
+      "**Names and special words: only with a list.** Your family name isn’t in its dictionary.",
+      "**A loud room: only with care.** First close the door, then try a bigger model.",
+      "**Two apps for the same job: no.** Handy does almost the same. Try both, and keep one.",
+      "See the live examples: [promptkeepers.com/tools/openwhispr](https://promptkeepers.com/tools/openwhispr/)"
+     ],
+     "todos": [],
+     "prose": "Use it when you think faster than you type, and your words should stay on your own computer."
     },
     "why it matters": {
      "items": [],
