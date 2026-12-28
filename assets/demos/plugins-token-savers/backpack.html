@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pack the backpack</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Bowlby+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:22px;background:#90be6d;color:#132a13}h2{font:400 clamp(26px,4.8vw,42px)/1.12 "Bowlby One",sans-serif}.g{display:grid;grid-template-columns:250px minmax(0,1fr);gap:24px;margin-top:12px;align-items:start}svg{display:block;width:100%;height:auto}.i{display:grid;gap:8px}.i button{display:flex;justify-content:space-between;gap:10px;width:100%;border:0;background:#ecf39e;color:#132a13;text-align:left;font-size:17px;padding:10px 14px}.i button:hover{background:#f8fbc4}.i button[aria-pressed=true]{background:#132a13;color:#fff}.i span:last-child{white-space:nowrap}.bar{margin:12px 0 0}.bar button{border-color:#132a13}.bar button:hover{background:#b5d99c}#s{font-size:20px;min-height:4.4em;margin-top:12px}
+@media(max-width:700px){main{padding:18px 14px}.g{grid-template-columns:minmax(0,1fr)}#v{max-width:200px;margin:auto}#s{min-height:6em}}
+</style></head><body><main><h2>What goes into the backpack?</h2><p>Claude can only carry so much at once. The task: “Why did the web shop stop at 3:12 last night?”</p><div class="g"><svg id="v" viewBox="0 0 250 290" role="img" aria-label="A backpack that gets full"></svg><div><div class="i" id="i"></div><div class="bar"><button type="button" id="k">Press the log small</button><button type="button" id="r">Empty it</button></div></div></div><p id="s" aria-live="polite"></p></main>
+<script>
+const $ = (i) => document.getElementById(i);
+const I = [["The whole log of the night", 70, "log"], ["The part of the shop that stopped", 12, "code"], ["All the other code", 55, ""], ["Your talk from this morning", 25, ""], ["What changed yesterday", 8, "diff"], ["A manual with 300 pages", 48, ""]];
+let on = new Set(), small = false; const size = (i) => i === 0 && small ? 6 : I[i][1];
+const show = () => { const sum = [...on].reduce((a, i) => a + size(i), 0), C = ["#f94144", "#f8961e", "#f9c74f", "#277da1", "#9b5de5", "#577590"]; let y = 262; const over = sum > 100;
+  $("v").innerHTML = `<path d="M84 60Q84 18 125 18T166 60" fill="none" stroke="#132a13" stroke-width="13"/><path d="M26 118Q26 52 92 52H158Q224 52 224 118V252Q224 278 198 278H52Q26 278 26 252Z" fill="${over ? "#bc4749" : "#31572c"}"/><clipPath id="q"><path d="M44 78H206V262H44Z"/></clipPath><rect x="44" y="78" width="162" height="184" fill="#ecf39e"/><g clip-path="url(#q)">${[...on].map((i) => { const h = size(i) * 1.84; y -= h; return `<rect x="44" y="${y}" width="162" height="${h}" fill="${C[i]}" stroke="#132a13" stroke-width="2"/>`; }).join("")}</g><text x="125" y="70" text-anchor="middle" font-family="Bowlby One" font-size="17" fill="#fff">${sum} of 100</text>${over ? '<path d="M206 78L236 48M214 100L246 92M196 66L206 30" stroke="#bc4749" stroke-width="7" stroke-linecap="round"/>' : ""}`;
+  $("i").innerHTML = I.map((x, i) => `<button type="button" data-i="${i}" aria-pressed="${on.has(i)}"><span>${i === 0 && small ? "Only the lines around 3:12" : x[0]}</span><span>${size(i)}</span></button>`).join(""); $("k").textContent = small ? "Take the whole log again" : "Press the log small";
+  const need = [0, 1, 4].filter((i) => !on.has(i)).length; $("s").textContent = !on.size ? "Empty. It knows the question and nothing else, so it would guess." : over ? `Too full by ${sum - 100}. Something falls out, and nobody tells you what.` : need === 0 ? (sum < 40 ? `${sum} of 100, and everything it needs. Yesterday’s change emptied the price list, and at 3:12 the shop looked for a price.` : `It fits, with ${100 - sum} left. It will find the answer, but there’s little room to think. Try pressing the log small.`) : `It fits. But ${need === 1 ? "one thing is" : `${need} things are`} missing that it needs for this question.`; };
+$("i").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; const i = +b.dataset.i; if (on.has(i)) on.delete(i); else on.add(i); show(); $("i").children[i].focus(); }; $("k").onclick = () => { small = !small; show(); }; $("r").onclick = () => { on = new Set(); small = false; show(); }; show();
+</script></body></html>

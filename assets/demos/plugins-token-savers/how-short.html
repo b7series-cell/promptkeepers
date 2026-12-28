@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>How short can it get?</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Londrina+Solid:wght@900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:22px;background:#5f0f40;color:#fff}h2{font:900 clamp(34px,6vw,54px)/1 "Londrina Solid",sans-serif}.x{background:#fff;color:#2b061e;padding:20px;margin-top:14px;min-height:300px;font-size:20px;line-height:1.45}.x p{margin:0;max-width:none}.x.cave{font:900 38px/1.15 "Londrina Solid",sans-serif}label{display:block;font-weight:700;margin-top:14px}input{width:100%;height:38px;accent-color:#fb8b24}.f{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.f span{padding:7px 12px;font-weight:700;font-size:16px;background:#0f8b5f}.f span.no{background:#e36414;color:#fff;text-decoration:line-through}#s{font-size:20px;min-height:3em;margin-top:12px}
+@media(max-width:600px){main{padding:18px 14px}.x{min-height:440px;font-size:18px}.x.cave{font-size:32px}#s{min-height:4.6em}}
+</style></head><body><main><h2>How short can it get before it’s wrong?</h2><p>The question was: “I have mushrooms from the forest. Can I eat them?”</p><div class="x" id="x"><p id="t"></p></div><label><span id="o"></span><input type="range" id="r" min="0" max="4" value="0"></label><div class="f" id="f"></div><p id="s" aria-live="polite"></p></main>
+<script>
+const $ = (i) => document.getElementById(i);
+const T = ["What a great question! Collecting mushrooms is a wonderful hobby that connects us with nature, and many people have enjoyed it for generations. There are, of course, several things to think about. First of all, it’s important to understand that some mushrooms are edible, while others are not, and some can be deadly. As I can’t see or examine your mushrooms, I’m not able to say whether they are safe. It would therefore be a good idea to take them to an expert, and until then you shouldn’t eat them. Cooking, by the way, doesn’t make the deadly ones safe. If somebody has already eaten some and feels ill, please call the poison centre straight away. I hope this helps, and happy collecting!", "Don’t eat them until an expert has looked at them. Some are deadly, and I can’t tell from here. Cooking doesn’t make the deadly ones safe. If somebody has eaten some and feels ill, call the poison centre straight away.", "Don’t eat. Show expert first. Some deadly, cooking not help. Already eaten and ill: call poison centre.", "NO EAT. ASK EXPERT.", "MUSHROOM MAYBE."];
+const F = ["Don’t eat them yet", "Ask an expert", "Cooking doesn’t help", "Who to call"], H = [[1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 0, 0], [0, 0, 0, 0]], S = ["Everything is in there. You just have to find it.", "A third of the words, and all four facts. For most answers this is the best place to stop.", "No grammar, and still nothing is missing. Fine for a machine or a hurry.", "It still keeps you alive today. But why, and what if it’s too late?", "Very cheap. And wrong."];
+const show = () => { const k = +$("r").value, n = T[k].split(" ").length; $("t").textContent = T[k]; $("x").className = "x" + (k > 2 ? " cave" : ""); $("o").textContent = `${n} words`; $("f").innerHTML = F.map((f, i) => `<span class="${H[k][i] ? "" : "no"}">${f}</span>`).join(""); $("s").textContent = S[k]; }; $("r").oninput = show; show();
+</script></body></html>

@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../assets/examples.css">
 </head>
 <body class="docpage cardpage sec-tools">
 <!-- pk-topbar --><div class="topbar"><div class="container tb"><a class="brand" href="../../"><b>Prompt Keepers</b><span>Claude learning library</span></a><nav class="menu" aria-label="Site"><a href="../../" aria-current=page>Library</a><a href="../../guide/">Guide</a><a href="../../blog/">Blog</a><a href="../../notes/">Notes</a><a href="../../about/">About</a><button class="theme-btn tbtheme" type="button" aria-label="Switch to the dark theme"></button></nav></div></div><!-- /pk-topbar -->
@@ -25,18 +26,56 @@
  <p class="nmeta postmeta"><span class="tag">Plugin list (6 plugins, 1 official)</span> <a class="btn" href="https://github.com/anthropics/skills" target="_blank" rel="noopener">Open</a></p>
 <!-- pk-card-actions --><div class="card-actions"><button class="card-act card-share-btn" type="button" aria-haspopup="dialog" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 14.5V3M7.8 7.2L12 3l4.2 4.2M8.5 10.5H6v10h12v-10h-2.5"/></svg><span>Share pane</span></button><button class="card-act card-star-btn" type="button" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.4l2.65 5.37 5.93.86-4.29 4.18 1.01 5.9L12 16.92l-5.3 2.79 1.01-5.9-4.29-4.18 5.93-.86z"/></svg><span>Star</span></button></div><!-- /pk-card-actions -->
 </div></header>
-<div class="cardhero container"><svg class="ch" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Plugin row: writing, marketing and video"><style>.ch .o{fill:none;stroke:#1b1a19;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}.ch .f{fill:#1b1a19}
-.ch *{transform-box:fill-box}.ch .spin{transform-origin:center;animation:sp 9s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
-.ch .pulse{transform-origin:center;animation:pu 2.4s ease-in-out infinite}@keyframes pu{50%{transform:scale(1.18)}}
-.ch .bar{transform-origin:left;animation:ba 6s linear infinite}@keyframes ba{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.ch .typ1{animation:t1 5s steps(12) infinite}.ch .typ2{animation:t2 5s steps(8) infinite}.ch .caret{animation:ca 5s infinite}
-@keyframes t1{0%{width:0}30%,100%{width:120px}}@keyframes t2{0%,30%{width:0}55%,100%{width:80px}}@keyframes ca{0%,30%{transform:translateX(0)}55%,100%{transform:translateX(82px)}}
-.ch .hop{animation:ho 4s ease-in-out infinite}@keyframes ho{0%,15%{transform:translate(0,0)}33%,48%{transform:translate(58px,-40px)}66%,85%{transform:translate(116px,-80px)}100%{transform:translate(0,0)}}
-.ch .tick{stroke-dasharray:90;stroke-dashoffset:90;animation:tk 4.5s infinite}.ch .t2{animation-delay:.6s}.ch .t3{animation-delay:1.2s}@keyframes tk{15%,80%{stroke-dashoffset:0}95%,100%{stroke-dashoffset:90}}
-.ch .link{stroke-dasharray:380;animation:li 5s ease-in-out infinite}@keyframes li{0%{stroke-dashoffset:380}40%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:380}}
-.ch .n1,.ch .n2,.ch .n3{transform-origin:center;animation:pu 2.5s ease-in-out infinite}.ch .n2{animation-delay:.4s}.ch .n3{animation-delay:.8s}
-.ch .drift{animation:dr 12s ease-in-out infinite alternate}@keyframes dr{to{transform:translate(-40px,14px) rotate(-4deg)}}
-@media (prefers-reduced-motion:reduce){.ch *{animation:none!important}.ch .typ1{width:120px}.ch .typ2{width:80px}.ch .tick{stroke-dashoffset:0}}</style><rect width="1200" height="300" fill="var(--series)"/><g class="drift" opacity=".18"><rect x="760" y="30" width="300" height="200" rx="8" fill="#fff" transform="rotate(8 900 130)"/><rect x="820" y="80" width="300" height="200" rx="8" fill="#fff" transform="rotate(-6 970 180)"/></g><g transform="translate(940 50)"><g class="ic"><g class="spin"><circle cx="100" cy="100" r="42" class="o"/><path d="M100 40v-20M100 180v-20M40 100h-20M180 100h-20M58 58l-14-14M156 156l-14-14M58 142l-14 14M156 44l-14 14" class="o"/></g><circle cx="100" cy="100" r="14" class="f"/></g></g><text x="60" y="110" font-family="Cabin,system-ui,sans-serif" font-weight="700" font-size="22" letter-spacing="3" fill="#1b1a19">TOOLS</text><text x="60" y="180" font-family="Cabin Condensed,Cabin,system-ui,sans-serif" font-weight="700" font-size="56" fill="#1b1a19"></text></svg></div>
+<section class="exs container" aria-labelledby="useTitle">
+<h2 id="useTitle">What to use it for</h2>
+<p>Use one of these when you write for people: letters, posts, scripts and short films.</p>
+<ul class="uses"><li><h3>Texts that sound like you</h3><b>Yes</b><p>Humanizer finds the habits of AI writing. You add what only you know.</p><a href="#spot-the-robot">Take the robot out of this letter</a></li><li><h3>Long answers</h3><b>Yes</b><p>The ADHD skill puts the answer at the top.</p><a href="#answer-first">How long do people read?</a></li><li><h3>Videos</h3><b>Yes</b><p>OpenMontage plans and cuts. HyperFrames moves words and pictures.</p><a href="#three-shots">Three shots, six stories</a><a href="#acting-words">Words that do what they say</a></li><li><h3>Learning to make skills</h3><b>Yes</b><p>Anthropic’s own skills are good models to read.</p></li><li><h3>Hiding that AI helped</h3><b>No</b><p>If a school or a boss asks, tell them.</p></li><li><h3>Facts</h3><b>No</b><p>A nicer sentence isn’t a truer one. Check first.</p></li></ul>
+</section>
+<section class="exs container" aria-labelledby="exsTitle">
+<h2 id="exsTitle">See what it can do</h2>
+<p>A letter, a message, a film with three shots and words that act. All four are about people who read or watch.</p>
+<section class="ex" id="spot-the-robot" data-frame="../../assets/demos/plugins-writing-video/spot-the-robot.html">
+<p class="exfor">Writing</p>
+<h3>Take the robot out of this letter</h3>
+<p>Four habits, four buttons.</p>
+<p class="ask"><b>What you could ask</b>Mark every sentence in my text that could stand in any other text. Ask me for one true detail for each of them.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page with its own code. None of the six plugins was installed for it. The letter and the people in it are invented.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="answer-first" data-frame="../../assets/demos/plugins-writing-video/answer-first.html">
+<p class="exfor">Writing</p>
+<h3>How long do people read?</h3>
+<p>The same message twice. See what’s read after five seconds.</p>
+<p class="ask"><b>What you could ask</b>Rewrite this so that somebody who stops after one sentence still does the right thing.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page with its own code. None of the six plugins was installed for it. It counts about four words a second.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="three-shots" data-frame="../../assets/demos/plugins-writing-video/three-shots.html">
+<p class="exfor">Film</p>
+<h3>Three shots, six stories</h3>
+<p>Change the order, and the dog is guilty or not.</p>
+<p class="ask"><b>What you could ask</b>Here are my clips. Suggest three different orders, and tell me which story each one tells.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page with its own code. None of the six plugins was installed for it.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="acting-words" data-frame="../../assets/demos/plugins-writing-video/acting-words.html">
+<p class="exfor">Film</p>
+<h3>Words that do what they say</h3>
+<p>Type a sentence. The words with a movement in them will move.</p>
+<p class="ask"><b>What you could ask</b>Make a video of my sentence with only letters. Move just the two words that matter, and keep the rest still.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page with its own code. None of the six plugins was installed for it. It knows about 60 words.</p>
+<div class="exbar"></div>
+</section>
+</section>
+<section class="exs container" aria-labelledby="ideasTitle">
+<h2 id="ideasTitle">More ideas to try</h2>
+<p>Copy one, change the details, and see what you get.</p>
+<ul class="uses ideas"><li><h3>Read it out loud</h3><p class="idea">Read my text like somebody at a kitchen table. Mark each place where you’d run out of breath.</p></li><li><h3>For one person</h3><p class="idea">Rewrite my newsletter as a letter to one reader, a nurse on the night bus.</p></li><li><h3>My own voice</h3><p class="idea">Here are five mails I wrote by myself. Describe how I write, then use that for this text.</p></li><li><h3>Ten first lines</h3><p class="idea">Give me ten first lines for my video. None of them may be a question.</p></li><li><h3>Without music</h3><p class="idea">Plan a film of 30 seconds where silence does the work. Tell me where people hold their breath.</p></li></ul>
+</section>
 <div class="doc container">
 <main class="post cardbody">
 
@@ -63,8 +102,9 @@ const sync=()=>{const d=de.dataset.theme==='dark';bs.forEach(b=>{b.setAttribute(
 bs.forEach(b=>b.addEventListener('click',()=>{const n=de.dataset.theme==='dark'?'light':'dark';de.dataset.theme=n;try{localStorage.setItem('pk-theme',n)}catch(_){}sync()}));
 new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:['data-theme']});sync()}
 </script>
+<script src="../../assets/examples.js"></script>
 <!-- pk-card-js -->
-<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/plugins-writing-video.md","kind":"tools","title":"Plugin row: writing, marketing and video","sections":{"what it is":{"items":["[anthropics/skills](https://github.com/anthropics/skills): Anthropic's official public skills (the only official item in the list).","[OpenMontageInc/OpenMontage](https://github.com/OpenMontageInc/OpenMontage): agentic video production.","[heygen-com/hyperframes](https://github.com/heygen-com/hyperframes): HeyGen's open-source AI video editor (own card: HyperFrames).","[blader/humanizer](https://github.com/blader/humanizer): removes signs of AI-written text.","[ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd): makes the agent put the answer first.","Marketing Skills: no repo named; maybe [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) (guess)."],"todos":[],"prose":"Row 5 of AI Boost Lab's 30 plugins, for writing, marketing and video:"},"why it matters":{"items":[],"todos":[],"prose":"Start with Anthropic's own skills: lowest risk, and a model for how good skills are written."},"watch out":{"items":[],"todos":[],"prose":"Video tools may need API keys or paid services. \"Humanizer\" output is still your responsibility."},"things to try":{"items":[],"todos":[{"done":false,"text":"Browse anthropics/skills and pick one to try."}],"prose":""}},"link":"https://github.com/anthropics/skills","creator":"","creator_url":"","format":"","added":"2026-12-07","status":"untried","label":"Plugin list (6 plugins, 1 official)","level":"","cost":"","source":[{"title":"30 Top Claude Code Plugins On GitHub, Sorted By Job","link":"https://www.youtube.com/shorts/k0M1zxQWLcA"},{"title":"10 GitHub repos that get progressively more powerful (image post)","link":"https://www.youtube.com/post/UgkxBtIEU6yGB3Hebn7VFCLBs3a1edvsuweg"},{"title":"The seven fastest growing skills on GitHub in the last 30 days (Claude BugHunter, Last 30 Days, CLI-Anything, Anthropic's skills, Lemo-Opuscar, FFmpeg Skill, Superpowers)","link":"https://www.youtube.com/shorts/IBuAX275SLU"}],"tags":["claude-code","marketing","plugins","skills","video","writing"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/plugins-writing-video/"}</script>
+<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/plugins-writing-video.md","kind":"tools","title":"Plugin row: writing, marketing and video","sections":{"what it is":{"items":["[anthropics/skills](https://github.com/anthropics/skills): Anthropic's official public skills (the only official item in the list).","[OpenMontageInc/OpenMontage](https://github.com/OpenMontageInc/OpenMontage): agentic video production.","[heygen-com/hyperframes](https://github.com/heygen-com/hyperframes): HeyGen's open-source AI video editor (own card: HyperFrames).","[blader/humanizer](https://github.com/blader/humanizer): removes signs of AI-written text.","[ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd): makes the agent put the answer first.","Marketing Skills: no repo named; maybe [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) (guess)."],"todos":[],"prose":"Row 5 of AI Boost Lab's 30 plugins, for writing, marketing and video:"},"what to use it for":{"items":["**Texts that sound like you: yes.** Humanizer finds the habits of AI writing. You add what only you know.","**Long answers: yes.** The ADHD skill puts the answer at the top.","**Videos: yes.** OpenMontage plans and cuts. HyperFrames moves words and pictures.","**Learning to make skills: yes.** Anthropic’s own skills are good models to read.","**Hiding that AI helped: no.** If a school or a boss asks, tell them.","**Facts: no.** A nicer sentence isn’t a truer one. Check first.","See the live examples: [promptkeepers.com/tools/plugins-writing-video](https://promptkeepers.com/tools/plugins-writing-video/)"],"todos":[],"prose":"Use one of these when you write for people: letters, posts, scripts and short films."},"why it matters":{"items":[],"todos":[],"prose":"Start with Anthropic's own skills: lowest risk, and a model for how good skills are written."},"watch out":{"items":[],"todos":[],"prose":"Video tools may need API keys or paid services. \"Humanizer\" output is still your responsibility."},"things to try":{"items":[],"todos":[{"done":false,"text":"Browse anthropics/skills and pick one to try."}],"prose":""}},"link":"https://github.com/anthropics/skills","creator":"","creator_url":"","format":"","added":"2026-12-07","status":"untried","label":"Plugin list (6 plugins, 1 official)","level":"","cost":"","source":[{"title":"30 Top Claude Code Plugins On GitHub, Sorted By Job","link":"https://www.youtube.com/shorts/k0M1zxQWLcA"},{"title":"10 GitHub repos that get progressively more powerful (image post)","link":"https://www.youtube.com/post/UgkxBtIEU6yGB3Hebn7VFCLBs3a1edvsuweg"},{"title":"The seven fastest growing skills on GitHub in the last 30 days (Claude BugHunter, Last 30 Days, CLI-Anything, Anthropic's skills, Lemo-Opuscar, FFmpeg Skill, Superpowers)","link":"https://www.youtube.com/shorts/IBuAX275SLU"}],"tags":["claude-code","marketing","plugins","skills","video","writing"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/plugins-writing-video/"}</script>
 <script src="../../assets/share.js"></script>
 <!-- /pk-card-js -->
 </body>
