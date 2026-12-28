@@ -9358,6 +9358,19 @@
      "todos": [],
      "prose": "Row 1 of AI Boost Lab's 30 plugins, for people who write code. They push Claude to work like a senior developer:"
     },
+    "what to use it for": {
+     "items": [
+      "**A real project: yes.** Planning, testing and review make the biggest difference when the code has to last.",
+      "**Unclear wishes: yes.** Several of them make Claude ask before it builds.",
+      "**A first try: only a small one.** The Karpathy file is one page. A whole method is too much for an evening.",
+      "**Two of them together: no.** Their rules fight. Pick one.",
+      "**If you can’t code: yes, to ask better.** You learn which questions to put to Claude.",
+      "**Writing and design: no.** There are other plugin rows for that.",
+      "See the live examples: [promptkeepers.com/tools/plugins-coding](https://promptkeepers.com/tools/plugins-coding/)"
+     ],
+     "todos": [],
+     "prose": "Use one of these when Claude writes code for you and you want better habits: ask first, test, review, keep it small."
+    },
     "why it matters": {
      "items": [],
      "todos": [],
@@ -9422,6 +9435,19 @@
      "todos": [],
      "prose": "Row 4 of AI Boost Lab's 30 plugins, for design and visuals:"
     },
+    "what to use it for": {
+     "items": [
+      "**Websites: yes.** UI/UX Pro Max, Taste Skill and Impeccable push for a look of its own.",
+      "**Slides: yes.** PPT Master makes real PowerPoint slides you can edit.",
+      "**Diagrams: yes.** Archify and Diagram Design draw how things connect.",
+      "**Checking a design: yes.** Impeccable has commands that criticise before they change.",
+      "**Three of them at once: no.** Each has its own taste, and they’ll fight.",
+      "**Photos: no.** They work with layout, type and shapes.",
+      "See the live examples: [promptkeepers.com/tools/plugins-design](https://promptkeepers.com/tools/plugins-design/)"
+     ],
+     "todos": [],
+     "prose": "Use one of these when what Claude makes works but looks like everything else, or is hard to read."
+    },
     "why it matters": {
      "items": [],
      "todos": [],
@@ -9485,6 +9511,19 @@
      ],
      "todos": [],
      "prose": "Row 2 of AI Boost Lab's 30 plugins, for researching or understanding something big:"
+    },
+    "what to use it for": {
+     "items": [
+      "**A big code project: yes.** Graphify and Understand Anything draw a map you can ask questions.",
+      "**What people say: yes.** Agent Reach and Last 30 Days read posts and videos for you.",
+      "**Looking for a job: yes.** Career Ops compares jobs with your CV.",
+      "**Before a big change: yes.** See first what hangs together.",
+      "**Private accounts: only with care.** Agent Reach uses social sites. Check what it may open.",
+      "**One short text: no.** Just paste it into the chat.",
+      "See the live examples: [promptkeepers.com/tools/plugins-research](https://promptkeepers.com/tools/plugins-research/)"
+     ],
+     "todos": [],
+     "prose": "Use one of these when there’s too much to read: a big code project, a pile of documents, or a month of opinions."
     },
     "why it matters": {
      "items": [],

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Test first: the fair ride</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Rye&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:22px;background:#7209b7;color:#fff}h2{font:400 clamp(27px,5vw,44px)/1.15 Rye,serif}.g{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:14px}.p{background:#fff;color:#240046;padding:8px;text-align:center;font-size:15px;line-height:1.25}.p svg{display:block;width:100%;height:96px}.p b{display:block;font-size:17px}.p .r{display:block;margin-top:6px;padding:4px;font-weight:700;background:#2d6a4f;color:#fff}.p.bad .r{background:#c1121f}.bar{margin:14px 0 0}.bar button{border-color:#fff}.bar button:hover{background:#9d4edd}.bar button[aria-pressed=true]{background:#ffd60a;color:#240046;border-color:#ffd60a}.c{font:700 17px/1.5 monospace;background:#240046;padding:12px 16px;margin-top:14px;white-space:pre-wrap;min-height:5em}#s{font-size:20px;min-height:3em;margin-top:12px}
+@media(max-width:680px){main{padding:18px 14px}.g{grid-template-columns:repeat(3,minmax(0,1fr))}.c{font-size:15px}#s{min-height:4.4em}}
+</style></head><body><main><h2>Who may ride the roller coaster?</h2><p>The six guests are the test. They stood there before the first line of code. Try the versions one after another.</p><div class="g" id="g"></div><div class="bar" id="b"></div><div class="c" id="c"></div><p id="s" aria-live="polite"></p></main>
+<script>
+const $ = (i) => document.getElementById(i);
+// name, height in cm, comes with an adult, may ride, colour, what the rule on the sign says
+const P = [["Ada", 152, false, true, "#ff9f1c"], ["Bo", 118, true, true, "#2ec4b6"], ["Cem", 118, false, false, "#e71d36"], ["Dot", 98, true, false, "#ff70a6"], ["Eli", 120, false, true, "#3a86ff"], ["Fay", 197, false, false, "#80b918"]];
+const V = [["Version 1", "allowed = true", () => true, "It runs, so it’s finished? The guests say no."], ["Version 2", "allowed = height >= 120", (h) => h >= 120, "Better. But Bo came with his dad, and the sign says that’s fine."], ["Version 3", "allowed = height > 120\n       or (height >= 100 and with_adult)", (h, a) => h > 120 || h >= 100 && a, "Bo is happy. Eli isn’t: exactly 120 is tall enough. One small sign, and a child cries."], ["Version 4", "allowed = height >= 120\n       or (height >= 100 and with_adult)", (h, a) => h >= 120 || h >= 100 && a, "Nearly. Fay is 197 cm, and her head would touch the beam."], ["Version 5", "tall_enough = height >= 120\n           or (height >= 100 and with_adult)\nallowed = tall_enough and height <= 195", (h, a) => (h >= 120 || h >= 100 && a) && h <= 195, "Six out of six. Now somebody can change the code next year, and the guests will still stand there and check."]];
+let k = 0;
+const show = () => { let ok = 0; $("g").innerHTML = P.map(([n, h, a, may, c]) => { const r = V[k][2](h, a), good = r === may, z = h / 200 * 88; ok += good; const m = (x, h, c, f) => `<circle cx="${x}" cy="${94 - h + 9}" r="9" fill="#f2c4a0"/><path d="M${x - 11} 94V${94 - h + 32}q0-13 11-13t11 13V94Z" fill="${c}"/>${f}`; return `<div class="p${good ? "" : " bad"}"><svg viewBox="0 0 100 96" aria-hidden="true"><path d="M8 94V${94 - 52.8}M4 ${94 - 52.8}H14" stroke="#7209b7" stroke-width="3"/>${a ? m(76, 78, "#adb5bd", "") : ""}${m(46, z, c, `<path d="M${42} ${94 - z + 12}q4 ${good ? 4 : -4} 8 0" stroke="#240046" stroke-width="2" fill="none"/>`)}</svg><b>${n}</b>${h} cm${a ? ", with dad" : ""}<br>should ${may ? "ride" : "wait"}<span class="r">${r ? "rides" : "waits"} ${good ? "✓" : "✗"}</span></div>`; }).join(""); $("b").innerHTML = V.map((v, i) => `<button type="button" data-i="${i}" aria-pressed="${i === k}">${v[0]}</button>`).join(""); $("c").textContent = V[k][1]; $("s").textContent = `${ok} of 6 right. ${V[k][3]}`; };
+$("b").onclick = (e) => { if (e.target.dataset.i) { k = +e.target.dataset.i; show(); $("b").children[k].focus(); } }; show();
+</script></body></html>

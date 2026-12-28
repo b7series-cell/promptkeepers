@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../assets/examples.css">
 </head>
 <body class="docpage cardpage sec-tools">
 <!-- pk-topbar --><div class="topbar"><div class="container tb"><a class="brand" href="../../"><b>Prompt Keepers</b><span>Claude learning library</span></a><nav class="menu" aria-label="Site"><a href="../../" aria-current=page>Library</a><a href="../../guide/">Guide</a><a href="../../blog/">Blog</a><a href="../../notes/">Notes</a><a href="../../about/">About</a><button class="theme-btn tbtheme" type="button" aria-label="Switch to the dark theme"></button></nav></div></div><!-- /pk-topbar -->
@@ -25,18 +26,56 @@
  <p class="nmeta postmeta"><span class="tag">Plugin list (6 community plugins)</span> <a class="btn" href="https://github.com/obra/superpowers" target="_blank" rel="noopener">Open</a></p>
 <!-- pk-card-actions --><div class="card-actions"><button class="card-act card-share-btn" type="button" aria-haspopup="dialog" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 14.5V3M7.8 7.2L12 3l4.2 4.2M8.5 10.5H6v10h12v-10h-2.5"/></svg><span>Share pane</span></button><button class="card-act card-star-btn" type="button" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.4l2.65 5.37 5.93.86-4.29 4.18 1.01 5.9L12 16.92l-5.3 2.79 1.01-5.9-4.29-4.18 5.93-.86z"/></svg><span>Star</span></button></div><!-- /pk-card-actions -->
 </div></header>
-<div class="cardhero container"><svg class="ch" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Plugin row: coding (senior-dev workflows)"><style>.ch .o{fill:none;stroke:#1b1a19;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}.ch .f{fill:#1b1a19}
-.ch *{transform-box:fill-box}.ch .spin{transform-origin:center;animation:sp 9s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
-.ch .pulse{transform-origin:center;animation:pu 2.4s ease-in-out infinite}@keyframes pu{50%{transform:scale(1.18)}}
-.ch .bar{transform-origin:left;animation:ba 6s linear infinite}@keyframes ba{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.ch .typ1{animation:t1 5s steps(12) infinite}.ch .typ2{animation:t2 5s steps(8) infinite}.ch .caret{animation:ca 5s infinite}
-@keyframes t1{0%{width:0}30%,100%{width:120px}}@keyframes t2{0%,30%{width:0}55%,100%{width:80px}}@keyframes ca{0%,30%{transform:translateX(0)}55%,100%{transform:translateX(82px)}}
-.ch .hop{animation:ho 4s ease-in-out infinite}@keyframes ho{0%,15%{transform:translate(0,0)}33%,48%{transform:translate(58px,-40px)}66%,85%{transform:translate(116px,-80px)}100%{transform:translate(0,0)}}
-.ch .tick{stroke-dasharray:90;stroke-dashoffset:90;animation:tk 4.5s infinite}.ch .t2{animation-delay:.6s}.ch .t3{animation-delay:1.2s}@keyframes tk{15%,80%{stroke-dashoffset:0}95%,100%{stroke-dashoffset:90}}
-.ch .link{stroke-dasharray:380;animation:li 5s ease-in-out infinite}@keyframes li{0%{stroke-dashoffset:380}40%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:380}}
-.ch .n1,.ch .n2,.ch .n3{transform-origin:center;animation:pu 2.5s ease-in-out infinite}.ch .n2{animation-delay:.4s}.ch .n3{animation-delay:.8s}
-.ch .drift{animation:dr 12s ease-in-out infinite alternate}@keyframes dr{to{transform:translate(-40px,14px) rotate(-4deg)}}
-@media (prefers-reduced-motion:reduce){.ch *{animation:none!important}.ch .typ1{width:120px}.ch .typ2{width:80px}.ch .tick{stroke-dashoffset:0}}</style><rect width="1200" height="300" fill="var(--series)"/><g class="drift" opacity=".18"><rect x="760" y="30" width="300" height="200" rx="8" fill="#fff" transform="rotate(8 900 130)"/><rect x="820" y="80" width="300" height="200" rx="8" fill="#fff" transform="rotate(-6 970 180)"/></g><g transform="translate(940 50)"><g class="ic"><g class="spin"><circle cx="100" cy="100" r="42" class="o"/><path d="M100 40v-20M100 180v-20M40 100h-20M180 100h-20M58 58l-14-14M156 156l-14-14M58 142l-14 14M156 44l-14 14" class="o"/></g><circle cx="100" cy="100" r="14" class="f"/></g></g><text x="60" y="110" font-family="Cabin,system-ui,sans-serif" font-weight="700" font-size="22" letter-spacing="3" fill="#1b1a19">TOOLS</text><text x="60" y="180" font-family="Cabin Condensed,Cabin,system-ui,sans-serif" font-weight="700" font-size="56" fill="#1b1a19"></text></svg></div>
+<section class="exs container" aria-labelledby="useTitle">
+<h2 id="useTitle">What to use it for</h2>
+<p>Use one of these when Claude writes code for you and you want better habits: ask first, test, review, keep it small.</p>
+<ul class="uses"><li><h3>A real project</h3><b>Yes</b><p>Planning, testing and review make the biggest difference when the code has to last.</p><a href="#roller-coaster">Who may ride the roller coaster?</a><a href="#be-the-reviewer">Four mistakes hide here</a></li><li><h3>Unclear wishes</h3><b>Yes</b><p>Several of them make Claude ask before it builds.</p><a href="#what-timer">“Make me a timer.”</a></li><li><h3>A first try</h3><b>Only a small one</b><p>The Karpathy file is one page. A whole method is too much for an evening.</p></li><li><h3>Two of them together</h3><b>No</b><p>Their rules fight. Pick one.</p><a href="#two-coaches">Two coaches, one player</a></li><li><h3>If you can’t code</h3><b>Yes, to ask better</b><p>You learn which questions to put to Claude.</p><a href="#be-the-reviewer">Four mistakes hide here</a></li><li><h3>Writing and design</h3><b>No</b><p>There are other plugin rows for that.</p></li></ul>
+</section>
+<section class="exs container" aria-labelledby="exsTitle">
+<h2 id="exsTitle">See what it can do</h2>
+<p>Good habits of programmers, shown with tea, a roller coaster and a restaurant bill.</p>
+<section class="ex" id="what-timer" data-frame="../../assets/demos/plugins-coding/what-timer.html">
+<p class="exfor">Asking first</p>
+<h3>“Make me a timer.”</h3>
+<p>One side guesses, the other asks. Answer three questions and get the right timer.</p>
+<p class="ask"><b>What you could ask</b>Before you build anything, ask me at most three questions whose answers would change the result. Then say what you assume.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page with its own code. None of the six plugins was installed for it.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="roller-coaster" data-frame="../../assets/demos/plugins-coding/roller-coaster.html">
+<p class="exfor">Testing first</p>
+<h3>Who may ride the roller coaster?</h3>
+<p>Six guests check every version of the code.</p>
+<p class="ask"><b>What you could ask</b>Write the tests before the code. Use real cases, and one that sits exactly on the limit. Show me red first, then green.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page with its own code. None of the six plugins was installed for it. The ride and its rules are invented.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="be-the-reviewer" data-frame="../../assets/demos/plugins-coding/be-the-reviewer.html">
+<p class="exfor">Reviewing</p>
+<h3>Four mistakes hide here</h3>
+<p>Find them, even if you’ve never written a line of code.</p>
+<p class="ask"><b>What you could ask</b>Review what you just wrote as if a stranger wrote it. Name the worst problem first, and every line I didn’t ask for.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page with its own code. None of the six plugins was installed for it. The program was written with mistakes on purpose.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="two-coaches" data-frame="../../assets/demos/plugins-coding/two-coaches.html">
+<p class="exfor">Choosing one</p>
+<h3>Two coaches, one player</h3>
+<p>Two good rule books, opened at the same time.</p>
+<p class="ask"><b>What you could ask</b>Read all my rules and plugins. List the rules that contradict each other, and suggest which one goes.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page with its own code. None of the six plugins was installed for it. The two rule books are invented and stand for no real plugin.</p>
+<div class="exbar"></div>
+</section>
+</section>
+<section class="exs container" aria-labelledby="ideasTitle">
+<h2 id="ideasTitle">More ideas to try</h2>
+<p>Copy one, change the details, and see what you get.</p>
+<ul class="uses ideas"><li><h3>What did you leave out?</h3><p class="idea">After each task, tell me in three lines what you didn’t do, what you didn’t test and what you guessed.</p></li><li><h3>Smallest version</h3><p class="idea">Build the smallest version that is useful tomorrow. List the rest, but don’t build it.</p></li><li><h3>My own rules</h3><p class="idea">Look at the last ten times I corrected you. Turn them into at most eight rules for my project.</p></li><li><h3>Explain it to a baker</h3><p class="idea">Explain what this program does to somebody who bakes bread. If you can’t, it’s too complicated.</p></li><li><h3>Break it</h3><p class="idea">Try to break what you built: empty fields, huge numbers, emoji, no internet. Tell me what happened.</p></li></ul>
+</section>
 <div class="doc container">
 <main class="post cardbody">
 
@@ -63,8 +102,9 @@ const sync=()=>{const d=de.dataset.theme==='dark';bs.forEach(b=>{b.setAttribute(
 bs.forEach(b=>b.addEventListener('click',()=>{const n=de.dataset.theme==='dark'?'light':'dark';de.dataset.theme=n;try{localStorage.setItem('pk-theme',n)}catch(_){}sync()}));
 new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:['data-theme']});sync()}
 </script>
+<script src="../../assets/examples.js"></script>
 <!-- pk-card-js -->
-<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/plugins-coding.md","kind":"tools","title":"Plugin row: coding (senior-dev workflows)","sections":{"what it is":{"items":["[obra/superpowers](https://github.com/obra/superpowers): a skills framework and development method (own card: Superpowers).","[mattpocock/skills](https://github.com/mattpocock/skills): Matt Pocock's own engineering skills (own card: Matt Pocock's skills).","[affaan-m/ECC](https://github.com/affaan-m/ECC): skills, memory, security and research-first habits for Claude Code (own card: ECC).","[multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills): one CLAUDE.md based on Karpathy's notes on LLM coding mistakes.","[DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail): makes the agent write less code (own card: Ponytail).","[addyosmani/agent-skills](https://github.com/addyosmani/agent-skills): production engineering skills."],"todos":[],"prose":"Row 1 of AI Boost Lab's 30 plugins, for people who write code. They push Claude to work like a senior developer:"},"why it matters":{"items":[],"todos":[],"prose":"Better planning, testing and review habits without writing your own instructions."},"watch out":{"items":[],"todos":[],"prose":"They overlap. Two \"methodology\" plugins at once give Claude conflicting rules. Add one, and read it first."},"things to try":{"items":[],"todos":[{"done":false,"text":"Try the Karpathy CLAUDE.md first: it is one readable file, nothing runs."}],"prose":""}},"link":"https://github.com/obra/superpowers","creator":"","creator_url":"","format":"","added":"2026-12-07","status":"untried","label":"Plugin list (6 community plugins)","level":"","cost":"","source":[{"title":"30 Top Claude Code Plugins On GitHub, Sorted By Job","link":"https://www.youtube.com/shorts/k0M1zxQWLcA"},{"title":"10 GitHub repos that get progressively more powerful (image post)","link":"https://www.youtube.com/post/UgkxBtIEU6yGB3Hebn7VFCLBs3a1edvsuweg"}],"tags":["claude-code","coding","plugins","skills"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/plugins-coding/"}</script>
+<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/plugins-coding.md","kind":"tools","title":"Plugin row: coding (senior-dev workflows)","sections":{"what it is":{"items":["[obra/superpowers](https://github.com/obra/superpowers): a skills framework and development method (own card: Superpowers).","[mattpocock/skills](https://github.com/mattpocock/skills): Matt Pocock's own engineering skills (own card: Matt Pocock's skills).","[affaan-m/ECC](https://github.com/affaan-m/ECC): skills, memory, security and research-first habits for Claude Code (own card: ECC).","[multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills): one CLAUDE.md based on Karpathy's notes on LLM coding mistakes.","[DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail): makes the agent write less code (own card: Ponytail).","[addyosmani/agent-skills](https://github.com/addyosmani/agent-skills): production engineering skills."],"todos":[],"prose":"Row 1 of AI Boost Lab's 30 plugins, for people who write code. They push Claude to work like a senior developer:"},"what to use it for":{"items":["**A real project: yes.** Planning, testing and review make the biggest difference when the code has to last.","**Unclear wishes: yes.** Several of them make Claude ask before it builds.","**A first try: only a small one.** The Karpathy file is one page. A whole method is too much for an evening.","**Two of them together: no.** Their rules fight. Pick one.","**If you can’t code: yes, to ask better.** You learn which questions to put to Claude.","**Writing and design: no.** There are other plugin rows for that.","See the live examples: [promptkeepers.com/tools/plugins-coding](https://promptkeepers.com/tools/plugins-coding/)"],"todos":[],"prose":"Use one of these when Claude writes code for you and you want better habits: ask first, test, review, keep it small."},"why it matters":{"items":[],"todos":[],"prose":"Better planning, testing and review habits without writing your own instructions."},"watch out":{"items":[],"todos":[],"prose":"They overlap. Two \"methodology\" plugins at once give Claude conflicting rules. Add one, and read it first."},"things to try":{"items":[],"todos":[{"done":false,"text":"Try the Karpathy CLAUDE.md first: it is one readable file, nothing runs."}],"prose":""}},"link":"https://github.com/obra/superpowers","creator":"","creator_url":"","format":"","added":"2026-12-07","status":"untried","label":"Plugin list (6 community plugins)","level":"","cost":"","source":[{"title":"30 Top Claude Code Plugins On GitHub, Sorted By Job","link":"https://www.youtube.com/shorts/k0M1zxQWLcA"},{"title":"10 GitHub repos that get progressively more powerful (image post)","link":"https://www.youtube.com/post/UgkxBtIEU6yGB3Hebn7VFCLBs3a1edvsuweg"}],"tags":["claude-code","coding","plugins","skills"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/plugins-coding/"}</script>
 <script src="../../assets/share.js"></script>
 <!-- /pk-card-js -->
 </body>

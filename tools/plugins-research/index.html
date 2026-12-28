@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../assets/examples.css">
 </head>
 <body class="docpage cardpage sec-tools">
 <!-- pk-topbar --><div class="topbar"><div class="container tb"><a class="brand" href="../../"><b>Prompt Keepers</b><span>Claude learning library</span></a><nav class="menu" aria-label="Site"><a href="../../" aria-current=page>Library</a><a href="../../guide/">Guide</a><a href="../../blog/">Blog</a><a href="../../notes/">Notes</a><a href="../../about/">About</a><button class="theme-btn tbtheme" type="button" aria-label="Switch to the dark theme"></button></nav></div></div><!-- /pk-topbar -->
@@ -25,18 +26,56 @@
  <p class="nmeta postmeta"><span class="tag">Plugin list (6 community plugins)</span> <a class="btn" href="https://github.com/Graphify-Labs/graphify" target="_blank" rel="noopener">Open</a></p>
 <!-- pk-card-actions --><div class="card-actions"><button class="card-act card-share-btn" type="button" aria-haspopup="dialog" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 14.5V3M7.8 7.2L12 3l4.2 4.2M8.5 10.5H6v10h12v-10h-2.5"/></svg><span>Share pane</span></button><button class="card-act card-star-btn" type="button" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.4l2.65 5.37 5.93.86-4.29 4.18 1.01 5.9L12 16.92l-5.3 2.79 1.01-5.9-4.29-4.18 5.93-.86z"/></svg><span>Star</span></button></div><!-- /pk-card-actions -->
 </div></header>
-<div class="cardhero container"><svg class="ch" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Plugin row: research and big codebases"><style>.ch .o{fill:none;stroke:#1b1a19;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}.ch .f{fill:#1b1a19}
-.ch *{transform-box:fill-box}.ch .spin{transform-origin:center;animation:sp 9s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
-.ch .pulse{transform-origin:center;animation:pu 2.4s ease-in-out infinite}@keyframes pu{50%{transform:scale(1.18)}}
-.ch .bar{transform-origin:left;animation:ba 6s linear infinite}@keyframes ba{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.ch .typ1{animation:t1 5s steps(12) infinite}.ch .typ2{animation:t2 5s steps(8) infinite}.ch .caret{animation:ca 5s infinite}
-@keyframes t1{0%{width:0}30%,100%{width:120px}}@keyframes t2{0%,30%{width:0}55%,100%{width:80px}}@keyframes ca{0%,30%{transform:translateX(0)}55%,100%{transform:translateX(82px)}}
-.ch .hop{animation:ho 4s ease-in-out infinite}@keyframes ho{0%,15%{transform:translate(0,0)}33%,48%{transform:translate(58px,-40px)}66%,85%{transform:translate(116px,-80px)}100%{transform:translate(0,0)}}
-.ch .tick{stroke-dasharray:90;stroke-dashoffset:90;animation:tk 4.5s infinite}.ch .t2{animation-delay:.6s}.ch .t3{animation-delay:1.2s}@keyframes tk{15%,80%{stroke-dashoffset:0}95%,100%{stroke-dashoffset:90}}
-.ch .link{stroke-dasharray:380;animation:li 5s ease-in-out infinite}@keyframes li{0%{stroke-dashoffset:380}40%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:380}}
-.ch .n1,.ch .n2,.ch .n3{transform-origin:center;animation:pu 2.5s ease-in-out infinite}.ch .n2{animation-delay:.4s}.ch .n3{animation-delay:.8s}
-.ch .drift{animation:dr 12s ease-in-out infinite alternate}@keyframes dr{to{transform:translate(-40px,14px) rotate(-4deg)}}
-@media (prefers-reduced-motion:reduce){.ch *{animation:none!important}.ch .typ1{width:120px}.ch .typ2{width:80px}.ch .tick{stroke-dashoffset:0}}</style><rect width="1200" height="300" fill="var(--series)"/><g class="drift" opacity=".18"><rect x="760" y="30" width="300" height="200" rx="8" fill="#fff" transform="rotate(8 900 130)"/><rect x="820" y="80" width="300" height="200" rx="8" fill="#fff" transform="rotate(-6 970 180)"/></g><g transform="translate(940 50)"><g class="ic"><g class="spin"><circle cx="100" cy="100" r="42" class="o"/><path d="M100 40v-20M100 180v-20M40 100h-20M180 100h-20M58 58l-14-14M156 156l-14-14M58 142l-14 14M156 44l-14 14" class="o"/></g><circle cx="100" cy="100" r="14" class="f"/></g></g><text x="60" y="110" font-family="Cabin,system-ui,sans-serif" font-weight="700" font-size="22" letter-spacing="3" fill="#1b1a19">TOOLS</text><text x="60" y="180" font-family="Cabin Condensed,Cabin,system-ui,sans-serif" font-weight="700" font-size="56" fill="#1b1a19"></text></svg></div>
+<section class="exs container" aria-labelledby="useTitle">
+<h2 id="useTitle">What to use it for</h2>
+<p>Use one of these when there’s too much to read: a big code project, a pile of documents, or a month of opinions.</p>
+<ul class="uses"><li><h3>A big code project</h3><b>Yes</b><p>Graphify and Understand Anything draw a map you can ask questions.</p><a href="#cinderella-map">From the pumpkin to the shoe</a><a href="#move-the-wedding">What happens if you change this?</a></li><li><h3>What people say</h3><b>Yes</b><p>Agent Reach and Last 30 Days read posts and videos for you.</p><a href="#goldfish">Who said it first?</a></li><li><h3>Looking for a job</h3><b>Yes</b><p>Career Ops compares jobs with your CV.</p><a href="#job-match">Which job fits your life?</a></li><li><h3>Before a big change</h3><b>Yes</b><p>See first what hangs together.</p><a href="#move-the-wedding">What happens if you change this?</a></li><li><h3>Private accounts</h3><b>Only with care</b><p>Agent Reach uses social sites. Check what it may open.</p></li><li><h3>One short text</h3><b>No</b><p>Just paste it into the chat.</p></li></ul>
+</section>
+<section class="exs container" aria-labelledby="exsTitle">
+<h2 id="exsTitle">See what it can do</h2>
+<p>Four ways to get to know something big: a fairy tale, a wedding, a rumour and five strange jobs.</p>
+<section class="ex" id="cinderella-map" data-frame="../../assets/demos/plugins-research/cinderella-map.html">
+<p class="exfor">Maps</p>
+<h3>From the pumpkin to the shoe</h3>
+<p>A whole fairy tale as a net. Ask how two things hang together.</p>
+<p class="ask"><b>What you could ask</b>Read all my notes and draw a map of people, things and how they’re connected. Then tell me the shortest way from one to another.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page with its own code. None of the six plugins was installed for it. The links were written by hand from the old story.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="move-the-wedding" data-frame="../../assets/demos/plugins-research/move-the-wedding.html">
+<p class="exfor">Before a change</p>
+<h3>What happens if you change this?</h3>
+<p>Tap the date, the band or the guests and see who has to be called.</p>
+<p class="ask"><b>What you could ask</b>Before you change anything, list what depends on it, what depends on that, and what can’t be undone.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page with its own code. None of the six plugins was installed for it. The wedding is invented.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="goldfish" data-frame="../../assets/demos/plugins-research/goldfish.html">
+<p class="exfor">Checking sources</p>
+<h3>Who said it first?</h3>
+<p>Eight sources agree. Follow them back to the start.</p>
+<p class="ask"><b>What you could ask</b>Follow this claim back to where it began. Show me who copied from whom, and count only sources that looked for themselves.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page with its own code. None of the six plugins was installed for it. The eight sources are invented. That goldfish remember for months was shown in real experiments.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="job-match" data-frame="../../assets/demos/plugins-research/job-match.html">
+<p class="exfor">Choosing</p>
+<h3>Which job fits your life?</h3>
+<p>Move what matters to you, and the list sorts itself.</p>
+<p class="ask"><b>What you could ask</b>Compare these jobs with what matters to me. Show the points, and tell me when two are too close to call.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page with its own code. None of the six plugins was installed for it. The jobs and the points are invented.</p>
+<div class="exbar"></div>
+</section>
+</section>
+<section class="exs container" aria-labelledby="ideasTitle">
+<h2 id="ideasTitle">More ideas to try</h2>
+<p>Copy one, change the details, and see what you get.</p>
+<ul class="uses ideas"><li><h3>Read it backwards</h3><p class="idea">Read this contract from the last page to the first and tell me what’s only mentioned at the end.</p></li><li><h3>What nobody asked</h3><p class="idea">Read the last month of comments about my topic. Which question comes up again and again without an answer?</p></li><li><h3>Two camps</h3><p class="idea">Find the best argument of both sides in this debate, each in the words of somebody who believes it.</p></li><li><h3>Family archive</h3><p class="idea">Read forty letters from my grandfather and make a map of the people, places and years in them.</p></li><li><h3>First day at work</h3><p class="idea">I start on this project on Monday. Give me the ten files to read, in order, and why.</p></li></ul>
+</section>
 <div class="doc container">
 <main class="post cardbody">
 
@@ -63,8 +102,9 @@ const sync=()=>{const d=de.dataset.theme==='dark';bs.forEach(b=>{b.setAttribute(
 bs.forEach(b=>b.addEventListener('click',()=>{const n=de.dataset.theme==='dark'?'light':'dark';de.dataset.theme=n;try{localStorage.setItem('pk-theme',n)}catch(_){}sync()}));
 new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:['data-theme']});sync()}
 </script>
+<script src="../../assets/examples.js"></script>
 <!-- pk-card-js -->
-<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/plugins-research.md","kind":"tools","title":"Plugin row: research and big codebases","sections":{"what it is":{"items":["[Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify): turns a codebase, docs and PDFs into a knowledge graph you can query (own card: Graphify).","[Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach): lets the agent read and search Twitter, Reddit, YouTube, GitHub and more.","[Egonex-AI/Understand-Anything](https://github.com/Egonex-AI/Understand-Anything): an interactive graph of any code that you can ask questions about.","[mvanhorn/last30days-skill](https://github.com/mvanhorn/last30days-skill): what people said about a topic in the last month (own card: Last 30 Days).","[career-ops-hq/career-ops](https://github.com/career-ops-hq/career-ops): job-search agent that scores jobs against your CV.","[morluto/rea](https://github.com/morluto/rea): reverse engineering, from app behavior down to binaries (own card: REA)."],"todos":[],"prose":"Row 2 of AI Boost Lab's 30 plugins, for researching or understanding something big:"},"why it matters":{"items":[],"todos":[],"prose":"Gets Claude up to speed on a large codebase or topic faster than reading files one by one."},"watch out":{"items":[],"todos":[],"prose":"Agent Reach and Last 30 Days reach out to social sites; REA runs low-level tools. Check what each can access."},"things to try":{"items":[],"todos":[{"done":false,"text":"Run Graphify or Understand Anything on the promptkeepers repo as a small test."}],"prose":""}},"link":"https://github.com/Graphify-Labs/graphify","creator":"","creator_url":"","format":"","added":"2026-12-07","status":"untried","label":"Plugin list (6 community plugins)","level":"","cost":"","source":[{"title":"30 Top Claude Code Plugins On GitHub, Sorted By Job","link":"https://www.youtube.com/shorts/k0M1zxQWLcA"}],"tags":["claude-code","plugins","research","skills"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/plugins-research/"}</script>
+<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/plugins-research.md","kind":"tools","title":"Plugin row: research and big codebases","sections":{"what it is":{"items":["[Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify): turns a codebase, docs and PDFs into a knowledge graph you can query (own card: Graphify).","[Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach): lets the agent read and search Twitter, Reddit, YouTube, GitHub and more.","[Egonex-AI/Understand-Anything](https://github.com/Egonex-AI/Understand-Anything): an interactive graph of any code that you can ask questions about.","[mvanhorn/last30days-skill](https://github.com/mvanhorn/last30days-skill): what people said about a topic in the last month (own card: Last 30 Days).","[career-ops-hq/career-ops](https://github.com/career-ops-hq/career-ops): job-search agent that scores jobs against your CV.","[morluto/rea](https://github.com/morluto/rea): reverse engineering, from app behavior down to binaries (own card: REA)."],"todos":[],"prose":"Row 2 of AI Boost Lab's 30 plugins, for researching or understanding something big:"},"what to use it for":{"items":["**A big code project: yes.** Graphify and Understand Anything draw a map you can ask questions.","**What people say: yes.** Agent Reach and Last 30 Days read posts and videos for you.","**Looking for a job: yes.** Career Ops compares jobs with your CV.","**Before a big change: yes.** See first what hangs together.","**Private accounts: only with care.** Agent Reach uses social sites. Check what it may open.","**One short text: no.** Just paste it into the chat.","See the live examples: [promptkeepers.com/tools/plugins-research](https://promptkeepers.com/tools/plugins-research/)"],"todos":[],"prose":"Use one of these when there’s too much to read: a big code project, a pile of documents, or a month of opinions."},"why it matters":{"items":[],"todos":[],"prose":"Gets Claude up to speed on a large codebase or topic faster than reading files one by one."},"watch out":{"items":[],"todos":[],"prose":"Agent Reach and Last 30 Days reach out to social sites; REA runs low-level tools. Check what each can access."},"things to try":{"items":[],"todos":[{"done":false,"text":"Run Graphify or Understand Anything on the promptkeepers repo as a small test."}],"prose":""}},"link":"https://github.com/Graphify-Labs/graphify","creator":"","creator_url":"","format":"","added":"2026-12-07","status":"untried","label":"Plugin list (6 community plugins)","level":"","cost":"","source":[{"title":"30 Top Claude Code Plugins On GitHub, Sorted By Job","link":"https://www.youtube.com/shorts/k0M1zxQWLcA"}],"tags":["claude-code","plugins","research","skills"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/plugins-research/"}</script>
 <script src="../../assets/share.js"></script>
 <!-- /pk-card-js -->
 </body>

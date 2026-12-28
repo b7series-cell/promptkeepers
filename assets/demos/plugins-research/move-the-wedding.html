@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Move the wedding</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Playfair+Display:ital,wght@1,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:22px;background:#ffcad4;color:#3a0713}h2{font:italic 800 clamp(29px,5.4vw,48px)/1.05 "Playfair Display",serif}.g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}.g button{min-height:118px;padding:12px;border:0;border-radius:0;background:#fff;color:#3a0713;text-align:left;font-size:16px;line-height:1.3;display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;gap:6px;transition:background .3s,color .3s,transform .3s}.g button b{font:italic 800 22px/1.1 "Playfair Display",serif}.g button:hover{background:#fff0f3}.g button.me{background:#3a0713;color:#fff}.g button.d1{background:#e5383b;color:#fff;transform:rotate(-1.5deg)}.g button.d2{background:#ff9f7a}.g button.d3{background:#ffe0a3}#s{font-size:20px;min-height:4.4em;margin-top:14px}
+@media(max-width:700px){main{padding:18px 14px}.g{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.g button{padding:10px;min-height:124px}#s{min-height:7.4em}}@media(prefers-reduced-motion:reduce){.g button{transition:none}}
+</style></head><body><main><h2>What happens if you change this?</h2><p>A wedding is a big system. Tap something, and see who has to be called.</p><div class="g" id="g"></div><p id="s" aria-live="polite"></p></main>
+<script>
+const $ = (i) => document.getElementById(i);
+// name, small text, and what depends on it directly
+const N = { date: ["The date", "14 June", ["hall", "band", "invite", "aunt"]], hall: ["The hall", "for 80 people", ["food", "tables", "light"]], guests: ["The guests", "76 so far", ["food", "tables", "invite", "bus"]], food: ["The food", "two dishes", ["menu"]], tables: ["The tables", "who sits where", ["cards"]], invite: ["The invitations", "printed on Friday", []], band: ["The band", "plays until one", ["light"]], light: ["The lights", "red, not blue", []], menu: ["The menu cards", "with a drawing", []], cards: ["The name cards", "Uncle Bob twice", []], bus: ["The bus", "from the station", []], aunt: ["Aunt Rosa’s flight", "can’t be changed", []] };
+let k = null; const K = Object.keys(N);
+const reach = (s) => { const d = { [s]: 0 }, q = [s]; while (q.length) { const a = q.shift(); for (const b of N[a][2]) if (d[b] === undefined) { d[b] = d[a] + 1; q.push(b); } } return d; };
+const T = { date: "Everything but the guests and their bus hangs on the date, and Aunt Rosa’s flight can’t be changed. Ask her first.", invite: "Nothing hangs on the invitations. Change them as often as you like, until Friday.", guests: "Ten more people sound harmless. They need food, chairs, cards and a second bus." };
+const show = () => { const d = k ? reach(k) : {}; $("g").innerHTML = K.map((n) => `<button type="button" data-n="${n}" class="${k === n ? "me" : d[n] ? "d" + Math.min(3, d[n]) : ""}" aria-pressed="${k === n}"><b>${N[n][0]}</b>${k && d[n] ? ["", "call today", "check it, too", "look at the end"][Math.min(3, d[n])] : N[n][1]}</button>`).join(""); if (!k) { $("s").textContent = "Try the date, then the lights."; return; } const n = Object.keys(d).length - 1; $("s").textContent = `${N[k][0]}: ${n ? `${n} other thing${n > 1 ? "s" : ""} would move${n > 1 ? `, ${N[k][2].length} of them at once` : ""}.` : "nothing else moves."} ${T[k] || (n > 2 ? "Look before you change it." : n ? "A small change, but don’t forget it." : "Go ahead.")}`; };
+$("g").onclick = (e) => { const b = e.target.closest("button"); if (b) { k = k === b.dataset.n ? null : b.dataset.n; const n = b.dataset.n; show(); $("g").querySelector(`[data-n=${n}]`).focus(); } }; show();
+</script></body></html>

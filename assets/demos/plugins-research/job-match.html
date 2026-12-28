@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Which job fits?</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Unbounded:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:22px;background:#3c096c;color:#fff}h2{font:800 clamp(24px,4.6vw,38px)/1.12 Unbounded,sans-serif}.g{display:grid;grid-template-columns:270px minmax(0,1fr);gap:26px;margin-top:14px}label{display:block;font-weight:700;margin-bottom:6px}input[type=range]{width:100%;height:36px;accent-color:#ff9e00}.j{position:relative;height:460px}.c{position:absolute;left:0;right:0;height:84px;background:#fff;color:#240046;padding:9px 14px;transition:top .5s,opacity .3s;overflow:hidden}.c b{font:800 17px/1.3 Unbounded,sans-serif}.c .m{font-size:16px;line-height:1.3}.c .p{position:absolute;right:14px;top:10px;font:800 24px/1 Unbounded,sans-serif}.c i{position:absolute;left:0;bottom:0;height:6px;background:#ff9e00;transition:width .5s}.c.no{background:#c9b6da}#s{font-size:19px;min-height:3em;margin-top:8px}.k{display:flex;gap:10px;align-items:center}.k input{width:24px;height:24px;accent-color:#ff9e00}
+@media(prefers-reduced-motion:reduce){.c,.c i{transition:none}}@media(max-width:700px){main{padding:18px 14px}.g{grid-template-columns:minmax(0,1fr);gap:10px}.c{height:96px}.j{height:520px}.c b,.c .m{display:block;padding-right:56px}.c b{font-size:15px}#s{min-height:4.4em}}
+</style></head><body><main><h2>Which job fits your life?</h2><div class="g"><div><label>Money<input type="range" min="0" max="10" value="5" data-k="0"></label><label>Short way to work<input type="range" min="0" max="10" value="5" data-k="1"></label><label>Something new to learn<input type="range" min="0" max="10" value="5" data-k="2"></label><label>Quiet<input type="range" min="0" max="10" value="5" data-k="3"></label><label class="k"><input type="checkbox" id="w"> Never on weekends</label></div><div class="j" id="j"></div></div><p id="s" aria-live="polite"></p></main>
+<script>
+const $ = (i) => document.getElementById(i);
+// name, line, scores for money, way, learning, quiet, weekend work
+const J = [["Night guard, museum", "Dinosaurs, a torch, nobody talks", [5, 6, 3, 10], true], ["Ice cream inventor", "Paid to taste, but far away", [6, 2, 9, 4], false], ["Bus driver, line 7", "It stops at your door", [6, 10, 2, 3], true], ["Lift engineer", "Good pay, phone rings a lot", [10, 5, 7, 2], false], ["Bee keeper’s helper", "Little money, much to learn", [2, 7, 8, 7], false]];
+$("j").innerHTML = J.map((j) => `<div class="c"><b>${j[0]}</b><div class="m">${j[1]}${j[3] ? ". Weekends." : ""}</div><span class="p"></span><i></i></div>`).join("");
+const R = [...document.querySelectorAll("[data-k]")]; let before = null;
+const show = () => { const w = R.map((r) => +r.value), sum = w.reduce((a, b) => a + b, 0), off = $("w").checked; const P = J.map((j, i) => ({ i, no: off && j[3], s: sum ? Math.round(j[2].reduce((a, v, k) => a + v * w[k], 0) / sum * 10) : 0 })).sort((a, b) => a.no - b.no || b.s - a.s || a.i - b.i), h = innerWidth <= 700 ? 104 : 92;
+  P.forEach((p, n) => { const c = $("j").children[p.i]; c.style.top = n * h + "px"; c.classList.toggle("no", p.no); c.querySelector(".p").textContent = p.no ? "no" : p.s; c.querySelector("i").style.width = p.no ? 0 : p.s + "%"; });
+  const a = P[0], b = P[1], names = ["money", "the short way", "learning", "quiet"], best = J[a.i][2].map((v, k) => v * w[k]), k = best.indexOf(Math.max(...best)); $("s").textContent = !sum ? "If nothing matters, every job is the same. Move one of them." : `${J[a.i][0]} is first, mostly because of ${names[k]}. ${b.no ? "" : a.s - b.s < 4 ? `But ${J[b.i][0].toLowerCase()} ${a.s === b.s ? "has just as many points" : `is only ${a.s - b.s} behind`}. Don’t trust the number, visit both.` : `It’s ${a.s - b.s} points ahead.`}`; };
+R.forEach((r) => { r.oninput = show; }); $("w").onchange = show; addEventListener("resize", show); show();
+</script></body></html>
