@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modern Web Guidance (Google&#x27;s current web rules for your coding agent) | Tools | Prompt Keepers</title>
+<script>(function(){var t;try{t=localStorage.getItem('pk-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
+<meta name="description" content="AI learned from millions of old web pages, so it often writes old code. This skill makes your agent look up the current way first. It has more than 200 short…">
+<link rel="canonical" href="https://promptkeepers.com/tools/modern-web-guidance/">
+<meta property="og:title" content="Modern Web Guidance (Google&#x27;s current web rules for your coding agent)">
+<meta property="og:description" content="AI learned from millions of old web pages, so it often writes old code. This skill makes your agent look up the current way first. It has more than 200 short…">
+<meta property="og:url" content="https://promptkeepers.com/tools/modern-web-guidance/">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../assets/examples.css">
+</head>
+<body class="docpage cardpage sec-tools">
+<!-- pk-topbar --><div class="topbar"><div class="container tb"><a class="brand" href="../../"><b>Prompt Keepers</b><span>Claude learning library</span></a><nav class="menu" aria-label="Site"><a href="../../" aria-current=page>Library</a><a href="../../guide/">Guide</a><a href="../../blog/">Blog</a><a href="../../notes/">Notes</a><a href="../../about/">About</a><button class="theme-btn tbtheme" type="button" aria-label="Switch to the dark theme"></button></nav></div></div><!-- /pk-topbar -->
+<header class="mast"><div class="container">
+ <a class="back" href="../../tools/">Back to Tools</a>
+ <p class="kicker">Official skill and plugin from the Google Chrome team, for Claude Code, Codex, Copilot and others</p>
+ <h1>Modern Web Guidance (Google&#x27;s current web rules for your coding agent)</h1>
+ <p class="nmeta postmeta"> <a class="btn" href="https://github.com/GoogleChrome/modern-web-guidance" target="_blank" rel="noopener">Open</a></p>
+<!-- pk-card-actions --><div class="card-actions"><button class="card-act card-share-btn" type="button" aria-haspopup="dialog" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 14.5V3M7.8 7.2L12 3l4.2 4.2M8.5 10.5H6v10h12v-10h-2.5"/></svg><span>Share pane</span></button><button class="card-act card-star-btn" type="button" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.4l2.65 5.37 5.93.86-4.29 4.18 1.01 5.9L12 16.92l-5.3 2.79 1.01-5.9-4.29-4.18 5.93-.86z"/></svg><span>Star</span></button></div><!-- /pk-card-actions -->
+</div></header>
+<section class="exs container" aria-labelledby="useTitle">
+<h2 id="useTitle">What to use it for</h2>
+<p>Use it when Claude builds or repairs a web page, and you can’t judge the code yourself.</p>
+<ul class="uses"><li><h3>New websites</h3><b>Yes, this is its main job</b><p>The agent looks up the current way before it writes.</p><a href="#the-page-that-jumps">The page that jumps</a></li><li><h3>Old websites</h3><b>Yes</b><p>It finds old code and replaces it. Ask for a report first.</p><a href="#one-hundred-checks">What 100 checks look like</a></li><li><h3>Forms and pop-ups</h3><b>Yes</b><p>Here you feel the difference immediately, most of all on a phone.</p><a href="#the-patient-form">The patient form</a><a href="#the-honest-pop-up">The pop-up that lets you out</a></li><li><h3>Phone apps</h3><b>Only the web parts</b><p>It knows what a browser can do. It has no guides for iPhone or Android code.</p></li><li><h3>A look of your own</h3><b>No</b><p>It knows how to build things, not what is beautiful. Use a design skill for that.</p></li><li><h3>First place in Google</h3><b>No</b><p>It makes better code. It doesn’t write something that people want to read.</p></li><li><h3>Videos and email</h3><b>No</b><p>It works on web pages only.</p></li></ul>
+</section>
+<section class="exs container" aria-labelledby="exsTitle">
+<h2 id="exsTitle">See what it can do</h2>
+<p>Three small pages, each built the old way and the way in Google’s guides, and the test results behind the 91%. Use them, don’t only look: the difference is in how they feel.</p>
+<section class="ex" id="the-page-that-jumps" data-frame="../../assets/demos/modern-web-guidance/the-page-that-jumps.html">
+<p class="exfor">Shops and restaurants</p>
+<h3>The page that jumps</h3>
+<p>You want to press a button, a picture arrives, and the button is gone. Load both pages and try.</p>
+<p class="ask"><b>What you could ask</b>Load this page slowly and tell me everything that moves. Then keep a place free for each picture and each advert.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made both pages, and the bakery is invented. The pictures wait on purpose. The pixels are really measured in your browser.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="the-patient-form" data-frame="../../assets/demos/modern-web-guidance/the-patient-form.html">
+<p class="exfor">Tickets and bookings</p>
+<h3>The patient form</h3>
+<p>One form complains after the first letter. The other waits until you finish, and then it helps.</p>
+<p class="ask"><b>What you could ask</b>Look at every form on this site. Show an error only after somebody leaves the field, and say how to repair it.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made both forms from the guide about checking a field. The error messages are really counted. Nothing that you type is sent.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="the-honest-pop-up" data-frame="../../assets/demos/modern-web-guidance/the-honest-pop-up.html">
+<p class="exfor">Any website</p>
+<h3>The pop-up that lets you out</h3>
+<p>Two pop-ups look the same. Open and close both, and see which one works for people who use a keyboard.</p>
+<p class="ask"><b>What you could ask</b>Find every pop-up on this site. Replace the home-made ones with the browser’s own dialog, and test them with Tab and Esc.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made both from the guide about dialogs. The four tests really run in your browser. The film club is invented.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="one-hundred-checks" data-frame="../../assets/demos/modern-web-guidance/one-hundred-checks.html">
+<p class="exfor">The test results</p>
+<h3>What 100 checks look like</h3>
+<p>The video says 91%. Here are the project’s own results for three agents, with the checks that still fail.</p>
+<p class="ask"><b>What you could ask</b>Test the page that you just made with the keyboard, on a phone size and in a second browser. List what still fails.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">The numbers come from the project’s own page on 2026-12-28. Google wrote both the guides and the tests. We didn’t repeat them.</p>
+<div class="exbar"></div>
+</section>
+</section>
+<section class="exs container" aria-labelledby="ideasTitle">
+<h2 id="ideasTitle">More ideas to try</h2>
+<p>Copy one, change the details, and see what you get.</p>
+<ul class="uses ideas"><li><h3>Dark mode without a flash</h3><p class="idea">Give this site a dark mode that follows the computer’s setting, without a white flash when a page opens.</p></li><li><h3>A menu for thumbs</h3><p class="idea">Rebuild the menu for phones. It must open and close with one thumb, with the back button and with a keyboard.</p></li><li><h3>A photo page that opens fast</h3><p class="idea">This gallery is slow. Find the picture that people see first, load it first, and let the others wait.</p></li><li><h3>A price table that fits a phone</h3><p class="idea">Make this price table easy to read on a small phone, without a tiny font and without cut words.</p></li><li><h3>A second opinion</h3><p class="idea">Look for old web code in this project. For each thing, tell me why it is old, and if it is really worth changing.</p></li></ul>
+</section>
+<div class="doc container">
+<main class="post cardbody">
+
+<h2>What it is</h2>
+<p>AI learned from millions of old web pages, so it often writes old code. This skill makes your agent look up the current way first. It has more than 200 short guides about layout, forms, pop-ups, dark mode, speed, accessibility and security.</p>
+<p>You don't read the guides. When you ask for a form, the agent searches for the form guide and follows it. It can also look through a website that you already have and list the old parts.</p>
+<p>In Claude Code, type these two lines: <code>/plugin marketplace add GoogleChrome/modern-web-guidance</code> and <code>/plugin install modern-web-guidance@googlechrome</code>. It is free and open source, and it needs Node.js 22 or later (checked 2026-12-28).</p>
+<h2>How we made the examples</h2>
+<p>We didn't install the skill. Claude read its guides on GitHub and built each example two times, the old way and the way in the guide. The test numbers come from the project's own page.</p>
+<h2>Why it matters</h2>
+<p>Old code often looks fine in a picture. You notice it when you use the page: a button moves away, a form complains too early, or a pop-up traps you. In Google's own test from 2026-12-09, Claude Code passed 55% of the checks alone, and 92% with the guides.</p>
+<h2>Watch out</h2>
+<p>It helps, but it doesn't promise a perfect page. In Google's own test, Claude Code still failed about 8 of 100 checks.</p>
+<ul><li>An accessibility expert, Adrian Roselli, <a href="https://adrianroselli.com/maybe-dont-rely-on-googles-modern-web-guidance">tried it in May 2026</a>. His result had accessibility mistakes, and its animation didn't work in Firefox. Test your own page with a keyboard and in a second browser.</li><li>Its full scan of an old site looks for only about 20% of its topics. "Nothing found" doesn't mean that all is good.</li><li>It sends anonymous usage data to Google, such as the agent's search words. To stop that, put <code>"telemetry": false</code> in a <code>.mwgrc</code> file.</li><li>It needs the internet, and it runs its newest version from npm each time.</li><li>Did you install it from Anthropic's own plugin list? That copy no longer gets updates. Remove it, and use the two lines above.</li></ul>
+<h2>Things to try</h2>
+<ul><li>☐ Use the prompt <a href="https://promptkeepers.com/prompts/modernize-old-website/">Modernize an old website</a> on a copy of one site.</li><li>☐ Open your own website and use it with the Tab, Enter and Esc keys only.</li><li>☐ Ask Claude for the same small form with and without the skill, and compare them.</li></ul>
+<h2>Where it comes from</h2><ul><li><a href="../../sources/2026-12-28_lloyd-aeo-tips_google-modern-web-guidance/">Google Just Fixed AI-Built Websites! Rank More in Minutes!</a></li></ul>
+</main>
+<aside class="related" aria-labelledby="relTitle"><h2 id="relTitle">More in Tools</h2><a class="relcard" href="../../tools/impeccable/"><b>Impeccable (make a website look less AI-made)</b><span>Community skill / Claude Code plugin</span></a><a class="relcard" href="../../tools/antialgorithm/"><b>Antialgorithm (skip the first, average idea)</b><span>Community skill / Claude Code plugin</span></a><a class="relcard" href="../../tools/ecc/"><b>ECC, or Everything Claude Code (a full setup in one install)</b><span>Community plugin bundle for Claude Code (skills, agents, hooks and memory)</span></a><a class="relcard" href="../../tools/matt-pocock-skills/"><b>Matt Pocock&#x27;s skills (small skills for careful coding)</b><span>Community skill pack / Claude Code plugin</span></a></aside>
+</div>
+<footer class="foot-page"><div class="container"><p>Updated 2026-12-28. <a href="../">All Tools</a> · <a href="../../">Library home</a>.</p></div></footer>
+<script>
+document.addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;const t=document.querySelector('.cardbody pre code')?.textContent||'';let ok=false;
+ try{await navigator.clipboard.writeText(t);ok=true}catch(_){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{ok=document.execCommand('copy')}catch(_){}a.remove()}
+ b.textContent=ok?'Copied':'Select the text to copy';setTimeout(()=>{b.textContent='Copy prompt'},1800)});
+{const bs=document.querySelectorAll('.theme-btn'),de=document.documentElement;
+const sync=()=>{const d=de.dataset.theme==='dark';bs.forEach(b=>{b.setAttribute('aria-label',d?'Switch to the light theme':'Switch to the dark theme');b.title=d?'Switch to the light theme':'Switch to the dark theme'})};
+bs.forEach(b=>b.addEventListener('click',()=>{const n=de.dataset.theme==='dark'?'light':'dark';de.dataset.theme=n;try{localStorage.setItem('pk-theme',n)}catch(_){}sync()}));
+new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:['data-theme']});sync()}
+</script>
+<script src="../../assets/examples.js"></script>
+<!-- pk-card-js -->
+<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/modern-web-guidance.md","kind":"tools","title":"Modern Web Guidance (Google's current web rules for your coding agent)","sections":{"what it is":{"items":[],"todos":[],"prose":"AI learned from millions of old web pages, so it often writes old code. This skill makes your agent look up the current way first. It has more than 200 short guides about layout, forms, pop-ups, dark mode, speed, accessibility and security. You don't read the guides. When you ask for a form, the agent searches for the form guide and follows it. It can also look through a website that you already have and list the old parts. In Claude Code, type these two lines: `/plugin marketplace add GoogleChrome/modern-web-guidance` and `/plugin install modern-web-guidance@googlechrome`. It is free and open source, and it needs Node.js 22 or later (checked 2026-12-28)."},"what to use it for":{"items":["See the live examples: [promptkeepers.com/tools/modern-web-guidance](https://promptkeepers.com/tools/modern-web-guidance/)","**New websites: yes, this is its main job.** The agent looks up the current way before it writes.","**Old websites: yes.** It finds old code and replaces it. Ask for a report first.","**Forms and pop-ups: yes.** Here you feel the difference immediately, most of all on a phone.","**Phone apps: only the web parts.** It knows what a browser can do. It has no guides for iPhone or Android code.","**A look of your own: no.** It knows how to build things, not what is beautiful. Use a design skill for that.","**First place in Google: no.** It makes better code. It doesn't write something that people want to read.","**Videos and email: no.** It works on web pages only."],"todos":[],"prose":"Use it when Claude builds or repairs a web page, and you can't judge the code yourself."},"how we made the examples":{"items":[],"todos":[],"prose":"We didn't install the skill. Claude read its guides on GitHub and built each example two times, the old way and the way in the guide. The test numbers come from the project's own page."},"why it matters":{"items":[],"todos":[],"prose":"Old code often looks fine in a picture. You notice it when you use the page: a button moves away, a form complains too early, or a pop-up traps you. In Google's own test from 2026-12-09, Claude Code passed 55% of the checks alone, and 92% with the guides."},"watch out":{"items":["An accessibility expert, Adrian Roselli, [tried it in May 2026](https://adrianroselli.com/maybe-dont-rely-on-googles-modern-web-guidance). His result had accessibility mistakes, and its animation didn't work in Firefox. Test your own page with a keyboard and in a second browser.","Its full scan of an old site looks for only about 20% of its topics. \"Nothing found\" doesn't mean that all is good.","It sends anonymous usage data to Google, such as the agent's search words. To stop that, put `\"telemetry\": false` in a `.mwgrc` file.","It needs the internet, and it runs its newest version from npm each time.","Did you install it from Anthropic's own plugin list? That copy no longer gets updates. Remove it, and use the two lines above."],"todos":[],"prose":"It helps, but it doesn't promise a perfect page. In Google's own test, Claude Code still failed about 8 of 100 checks."},"things to try":{"items":[],"todos":[{"done":false,"text":"Use the prompt [Modernize an old website](https://promptkeepers.com/prompts/modernize-old-website/) on a copy of one site."},{"done":false,"text":"Open your own website and use it with the Tab, Enter and Esc keys only."},{"done":false,"text":"Ask Claude for the same small form with and without the skill, and compare them."}],"prose":""}},"link":"https://github.com/GoogleChrome/modern-web-guidance","creator":"","creator_url":"","format":"","added":"2026-12-28","status":"untried","label":"Official skill and plugin from the Google Chrome team, for Claude Code, Codex, Copilot and others","level":"","cost":"","source":[{"title":"Google Just Fixed AI-Built Websites! Rank More in Minutes!","link":"https://www.youtube.com/watch?v=w6BoY1QwO6s"}],"tags":["claude-code","codex","coding","design","open-source","plugins","seo","skills","tools","websites"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/modern-web-guidance/"}</script>
+<script src="../../assets/share.js"></script>
+<!-- /pk-card-js -->
+</body>
+</html>
