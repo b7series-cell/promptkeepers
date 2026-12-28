@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../assets/examples.css">
 </head>
 <body class="docpage cardpage sec-tools">
 <!-- pk-topbar --><div class="topbar"><div class="container tb"><a class="brand" href="../../"><b>Prompt Keepers</b><span>Claude learning library</span></a><nav class="menu" aria-label="Site"><a href="../../" aria-current=page>Library</a><a href="../../guide/">Guide</a><a href="../../blog/">Blog</a><a href="../../notes/">Notes</a><a href="../../about/">About</a><button class="theme-btn tbtheme" type="button" aria-label="Switch to the dark theme"></button></nav></div></div><!-- /pk-topbar -->
@@ -25,18 +26,56 @@
  <p class="nmeta postmeta"><span class="tag">Paid web platform + Claude connector (MCP), not a Claude skill</span> <a class="btn" href="https://higgsfield.ai" target="_blank" rel="noopener">Open</a></p>
 <!-- pk-card-actions --><div class="card-actions"><button class="card-act card-share-btn" type="button" aria-haspopup="dialog" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 14.5V3M7.8 7.2L12 3l4.2 4.2M8.5 10.5H6v10h12v-10h-2.5"/></svg><span>Share pane</span></button><button class="card-act card-star-btn" type="button" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.4l2.65 5.37 5.93.86-4.29 4.18 1.01 5.9L12 16.92l-5.3 2.79 1.01-5.9-4.29-4.18 5.93-.86z"/></svg><span>Star</span></button></div><!-- /pk-card-actions -->
 </div></header>
-<div class="cardhero container"><svg class="ch" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Higgsfield (AI video and image models, connects to Claude)"><style>.ch .o{fill:none;stroke:#1b1a19;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}.ch .f{fill:#1b1a19}
-.ch *{transform-box:fill-box}.ch .spin{transform-origin:center;animation:sp 9s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
-.ch .pulse{transform-origin:center;animation:pu 2.4s ease-in-out infinite}@keyframes pu{50%{transform:scale(1.18)}}
-.ch .bar{transform-origin:left;animation:ba 6s linear infinite}@keyframes ba{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.ch .typ1{animation:t1 5s steps(12) infinite}.ch .typ2{animation:t2 5s steps(8) infinite}.ch .caret{animation:ca 5s infinite}
-@keyframes t1{0%{width:0}30%,100%{width:120px}}@keyframes t2{0%,30%{width:0}55%,100%{width:80px}}@keyframes ca{0%,30%{transform:translateX(0)}55%,100%{transform:translateX(82px)}}
-.ch .hop{animation:ho 4s ease-in-out infinite}@keyframes ho{0%,15%{transform:translate(0,0)}33%,48%{transform:translate(58px,-40px)}66%,85%{transform:translate(116px,-80px)}100%{transform:translate(0,0)}}
-.ch .tick{stroke-dasharray:90;stroke-dashoffset:90;animation:tk 4.5s infinite}.ch .t2{animation-delay:.6s}.ch .t3{animation-delay:1.2s}@keyframes tk{15%,80%{stroke-dashoffset:0}95%,100%{stroke-dashoffset:90}}
-.ch .link{stroke-dasharray:380;animation:li 5s ease-in-out infinite}@keyframes li{0%{stroke-dashoffset:380}40%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:380}}
-.ch .n1,.ch .n2,.ch .n3{transform-origin:center;animation:pu 2.5s ease-in-out infinite}.ch .n2{animation-delay:.4s}.ch .n3{animation-delay:.8s}
-.ch .drift{animation:dr 12s ease-in-out infinite alternate}@keyframes dr{to{transform:translate(-40px,14px) rotate(-4deg)}}
-@media (prefers-reduced-motion:reduce){.ch *{animation:none!important}.ch .typ1{width:120px}.ch .typ2{width:80px}.ch .tick{stroke-dashoffset:0}}</style><rect width="1200" height="300" fill="var(--series)"/><g class="drift" opacity=".18"><rect x="760" y="30" width="300" height="200" rx="8" fill="#fff" transform="rotate(8 900 130)"/><rect x="820" y="80" width="300" height="200" rx="8" fill="#fff" transform="rotate(-6 970 180)"/></g><g transform="translate(940 50)"><g class="ic"><g class="spin"><circle cx="100" cy="100" r="42" class="o"/><path d="M100 40v-20M100 180v-20M40 100h-20M180 100h-20M58 58l-14-14M156 156l-14-14M58 142l-14 14M156 44l-14 14" class="o"/></g><circle cx="100" cy="100" r="14" class="f"/></g></g><text x="60" y="110" font-family="Cabin,system-ui,sans-serif" font-weight="700" font-size="22" letter-spacing="3" fill="#1b1a19">TOOLS</text><text x="60" y="180" font-family="Cabin Condensed,Cabin,system-ui,sans-serif" font-weight="700" font-size="56" fill="#1b1a19"></text></svg></div>
+<section class="exs container" aria-labelledby="useTitle">
+<h2 id="useTitle">What to use it for</h2>
+<p>Use it when you want pictures or short films from a description, and you’re ready to pay for each try.</p>
+<ul class="uses"><li><h3>Short films</h3><b>Yes, this is its main job</b><p>Claude plans the shots, and the video model makes them.</p><a href="#moon-booth">The last phone booth on the moon</a></li><li><h3>Camera moves</h3><b>Yes</b><p>Know the name of the move, and you get the move.</p><a href="#camera-moves">One diner, six camera moves</a></li><li><h3>Pictures of a real house</h3><b>Only with a check</b><p>Beautiful, but it invents things. Compare it with the plan.</p><a href="#floor-plan">The house that wasn’t on the plan</a></li><li><h3>Many tries</h3><b>Only with a plan</b><p>Every try costs credits. Try small and finish big.</p><a href="#small-first">Try small, finish big</a></li><li><h3>Exact charts and text</h3><b>No</b><p>Make those with code, so that every number is right.</p></li><li><h3>Faces of real people</h3><b>Only with a yes</b><p>Ask the person before you put their face in a film.</p></li></ul>
+</section>
+<section class="exs container" aria-labelledby="exsTitle">
+<h2 id="exsTitle">See what it can do</h2>
+<p>A tiny film, a camera to play with, a house with mistakes, and a way to spend less.</p>
+<section class="ex" id="moon-booth" data-frame="../../assets/demos/higgsfield/moon-booth.html">
+<p class="exfor">Film</p>
+<h3>The last phone booth on the moon</h3>
+<p>Twenty seconds, five shots, one phone call. It shows how a plan becomes a film.</p>
+<p class="ask"><b>What you could ask</b>Plan a film of 20 seconds about the last phone booth on the moon. Five shots, one line of text each, and show me the list before you make anything.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page with code. Higgsfield wasn’t run for it, and no credits were used. It’s a drawn film without sound.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="camera-moves" data-frame="../../assets/demos/higgsfield/camera-moves.html">
+<p class="exfor">Camera</p>
+<h3>One diner, six camera moves</h3>
+<p>Choose a move and drag the time. The words under the picture are the words to use in your request.</p>
+<p class="ask"><b>What you could ask</b>Make this shot three times: a slow push in, a slide to the right and a crane up. Everything else stays the same.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page with code. Higgsfield wasn’t run for it, and no credits were used.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="floor-plan" data-frame="../../assets/demos/higgsfield/floor-plan.html">
+<p class="exfor">Homes</p>
+<h3>The house that wasn’t on the plan</h3>
+<p>A plan, a pretty picture and five mistakes. Can you find them all?</p>
+<p class="ask"><b>What you could ask</b>Turn this floor plan into a picture. Then compare the two, room by room, and list everything that doesn’t match.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page with code. Higgsfield wasn’t run for it, and no credits were used. The house and its mistakes are invented.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="small-first" data-frame="../../assets/demos/higgsfield/small-first.html">
+<p class="exfor">Money</p>
+<h3>Try small, finish big</h3>
+<p>Move three sliders and see what the tries cost.</p>
+<p class="ask"><b>What you could ask</b>Before you make a video, tell me what it costs. Make the tests in the smallest size, and ask me before the final one.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page with code. Higgsfield wasn’t run for it, and no credits were used. The points are made up. Look up the real price of each model before you start.</p>
+<div class="exbar"></div>
+</section>
+</section>
+<section class="exs container" aria-labelledby="ideasTitle">
+<h2 id="ideasTitle">More ideas to try</h2>
+<p>Copy one, change the details, and see what you get.</p>
+<ul class="uses ideas"><li><h3>Same hero, new place</h3><p class="idea">Here is my character. Make four pictures of her: on a ship, in a bakery, in the rain and on a stage. Her face and coat stay the same.</p></li><li><h3>A photo wakes up</h3><p class="idea">Move this old photo only a little: wind in the trees and light on the water. The people stay still.</p></li><li><h3>Three endings</h3><p class="idea">Write three endings for this short film: a funny one, a sad one and one that nobody expects. One sentence each.</p></li><li><h3>Product in a dream</h3><p class="idea">Show my teapot in a world where everything is made of paper. One slow turn, no text in the picture.</p></li><li><h3>What went wrong</h3><p class="idea">Look at this clip and list every mistake: hands, shadows, things that appear or vanish. Then write a better request.</p></li></ul>
+</section>
 <div class="doc container">
 <main class="post cardbody">
 
@@ -62,8 +101,9 @@ const sync=()=>{const d=de.dataset.theme==='dark';bs.forEach(b=>{b.setAttribute(
 bs.forEach(b=>b.addEventListener('click',()=>{const n=de.dataset.theme==='dark'?'light':'dark';de.dataset.theme=n;try{localStorage.setItem('pk-theme',n)}catch(_){}sync()}));
 new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:['data-theme']});sync()}
 </script>
+<script src="../../assets/examples.js"></script>
 <!-- pk-card-js -->
-<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/higgsfield.md","kind":"tools","title":"Higgsfield (AI video and image models, connects to Claude)","sections":{"what it is":{"items":[],"todos":[],"prose":"One subscription for many AI video and image models (HappyWan, Seedance, Nano Banana 3 and more). Add it to Claude as a custom connector, and Claude can make images and videos right in the chat. Setup steps: https://higgsfield.ai/creator-hub/help-center/mcp-cli/how-do-i-connect-higgsfield-to-claude"},"why it matters":{"items":[],"todos":[],"prose":"Claude can plan a whole film (storyboard, prompts, shots) and then send the work to the video model itself, so you only describe and approve."},"watch out":{"items":[],"todos":[],"prose":"You need a paid Higgsfield plan to connect it to Claude, and every picture or video uses credits (checked 2026-12-22). Video uses a lot of them. Pictures of a real place can be wrong: in the floor plan video, the render shows stairs that aren't in the plan. The \"HappyWan Director\" and \"credit-saving\" skills in the tutorial are the creator's own files from his description link, not Higgsfield or Anthropic. For a free, self-hosted alternative, see Open Generative AI (also in the library). To score a short video before you post it, see the Higgsfield Virality Predictor card."},"things to try":{"items":[],"todos":[{"done":false,"text":"Follow the microdrama tutorial on the Tutorials tab, starting with one cheap test clip."},{"done":false,"text":"Turn one photo into a talking video for a [hologram business card](https://promptkeepers.com/prompts/hologram-business-card/)."}],"prose":""}},"link":"https://higgsfield.ai","creator":"","creator_url":"","format":"","added":"2026-12-10","status":"untried","label":"Paid web platform + Claude connector (MCP), not a Claude skill","level":"","cost":"","source":[{"title":"Make a short AI film (microdrama) with Claude, Higgsfield and HappyWan","link":"https://www.youtube.com/watch?v=pVsfXKKm5xk"},{"title":"Claude turned my floor plan into a 3D house (SketchUp and Higgsfield connectors)","link":"https://www.youtube.com/shorts/8ZFhKDqAoc0"},{"title":"Turn your business card into a hologram of you with Claude Code","link":"https://www.youtube.com/watch?v=RG8zh7PFlyc"}],"tags":["connectors","mcp","tools","video"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/higgsfield/"}</script>
+<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/higgsfield.md","kind":"tools","title":"Higgsfield (AI video and image models, connects to Claude)","sections":{"what it is":{"items":[],"todos":[],"prose":"One subscription for many AI video and image models (HappyWan, Seedance, Nano Banana 3 and more). Add it to Claude as a custom connector, and Claude can make images and videos right in the chat. Setup steps: https://higgsfield.ai/creator-hub/help-center/mcp-cli/how-do-i-connect-higgsfield-to-claude"},"what to use it for":{"items":["**Short films: yes, this is its main job.** Claude plans the shots, and the video model makes them.","**Camera moves: yes.** Know the name of the move, and you get the move.","**Pictures of a real house: only with a check.** Beautiful, but it invents things. Compare it with the plan.","**Many tries: only with a plan.** Every try costs credits. Try small and finish big.","**Exact charts and text: no.** Make those with code, so that every number is right.","**Faces of real people: only with a yes.** Ask the person before you put their face in a film.","See the live examples: [promptkeepers.com/tools/higgsfield](https://promptkeepers.com/tools/higgsfield/)"],"todos":[],"prose":"Use it when you want pictures or short films from a description, and you’re ready to pay for each try."},"why it matters":{"items":[],"todos":[],"prose":"Claude can plan a whole film (storyboard, prompts, shots) and then send the work to the video model itself, so you only describe and approve."},"watch out":{"items":[],"todos":[],"prose":"You need a paid Higgsfield plan to connect it to Claude, and every picture or video uses credits (checked 2026-12-22). Video uses a lot of them. Pictures of a real place can be wrong: in the floor plan video, the render shows stairs that aren't in the plan. The \"HappyWan Director\" and \"credit-saving\" skills in the tutorial are the creator's own files from his description link, not Higgsfield or Anthropic. For a free, self-hosted alternative, see Open Generative AI (also in the library). To score a short video before you post it, see the Higgsfield Virality Predictor card."},"things to try":{"items":[],"todos":[{"done":false,"text":"Follow the microdrama tutorial on the Tutorials tab, starting with one cheap test clip."},{"done":false,"text":"Turn one photo into a talking video for a [hologram business card](https://promptkeepers.com/prompts/hologram-business-card/)."}],"prose":""}},"link":"https://higgsfield.ai","creator":"","creator_url":"","format":"","added":"2026-12-10","status":"untried","label":"Paid web platform + Claude connector (MCP), not a Claude skill","level":"","cost":"","source":[{"title":"Make a short AI film (microdrama) with Claude, Higgsfield and HappyWan","link":"https://www.youtube.com/watch?v=pVsfXKKm5xk"},{"title":"Claude turned my floor plan into a 3D house (SketchUp and Higgsfield connectors)","link":"https://www.youtube.com/shorts/8ZFhKDqAoc0"},{"title":"Turn your business card into a hologram of you with Claude Code","link":"https://www.youtube.com/watch?v=RG8zh7PFlyc"}],"tags":["connectors","mcp","tools","video"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/higgsfield/"}</script>
 <script src="../../assets/share.js"></script>
 <!-- /pk-card-js -->
 </body>

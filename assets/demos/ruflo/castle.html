@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Four builders, one castle</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Pirata+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:22px;background:#4361ee;color:#fff}h2{font:400 clamp(34px,6vw,58px)/1 "Pirata One",serif}svg{display:block;width:100%;height:auto;margin-top:14px;background:#a9def9}.bar{margin:14px 0 0}.bar button{border-color:#fff}.bar button:hover{background:#6780f5}.bar button[aria-pressed=true]{background:#fff;color:#1b2a7a}.g{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:14px}.nb{background:#fffbe6;color:#1b2a7a;padding:14px 16px;font-size:18px;min-height:9.6em}.nb ul{margin-top:6px}#s{font-size:20px}
+@media(max-width:700px){main{padding:18px 14px}.g{grid-template-columns:minmax(0,1fr);gap:14px}#s{min-height:6em}}
+</style></head><body><main><h2>Four builders, one castle</h2><p>Each builder makes one part and can’t see the others. Do they have a notebook that they share?</p><svg id="v" viewBox="0 0 900 470" role="img" aria-label="A castle, built by four builders"></svg><div class="bar"><button type="button" id="k" aria-pressed="false">Shared notebook</button><button type="button" id="n">Build another castle</button></div><div class="g"><p id="s" aria-live="polite"></p><div class="nb"><b id="t"></b><ul id="l"></ul></div></div></main>
+<script>
+const $ = (i) => document.getElementById(i);
+const STONE = [["grey", "#adb5bd"], ["pink", "#f7a1b8"], ["sand", "#e9c46a"], ["mint", "#95d5b2"], ["brick red", "#c1553b"]], ROOF = ["pointed", "round", "flat with teeth"], COL = [["dark blue", "#14213d"], ["orange", "#f77f00"], ["purple", "#7209b7"], ["green", "#2d6a4f"]], FLAG = [["a sun", "#ffd60a"], ["a fish", "#48cae4"], ["a cherry", "#d00000"]];
+let shared = false, seed = 3;
+const rng = (a) => () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+const style = (r) => ({ s: STONE[Math.floor(r() * 5)], r: Math.floor(r() * 3), c: COL[Math.floor(r() * 4)], f: FLAG[Math.floor(r() * 3)], h: Math.round(160 + r() * 118) });
+const bricks = (x, y, w, h) => { let o = ""; for (let j = 0; j * 26 < h - 8; j++) for (let i = 0; i * 46 < w - 20; i++) if ((i * 7 + j * 5) % 4 === 0) o += `<rect x="${x + 8 + i * 46 + (j % 2) * 12}" y="${y + 10 + j * 26}" width="26" height="11" fill="#000" opacity=".13"/>`; return o; };
+const teeth = (x, y, w, c) => { const n = Math.round(w / 34), q = w / (n * 2 - 1); return Array.from({ length: n }, (_, i) => `<rect x="${x + i * q * 2}" y="${y - 22}" width="${q + .5}" height="23" fill="${c}"/>`).join(""); };
+const sign = (f, x, y) => f[0] === "a sun" ? `<circle cx="${x}" cy="${y}" r="9" fill="${f[1]}"/>` : f[0] === "a fish" ? `<path d="M${x - 13} ${y}q11-12 20 0l7-7v14l-7-7q-9 12-20 0Z" fill="${f[1]}"/>` : `<circle cx="${x - 6}" cy="${y + 4}" r="6" fill="${f[1]}"/><circle cx="${x + 7}" cy="${y + 4}" r="6" fill="${f[1]}"/><path d="M${x - 6} ${y}Q${x} ${y - 10} ${x + 7} ${y}" stroke="${f[1]}" stroke-width="2.5" fill="none"/>`;
+const tower = (x, w, o) => { const y = 420 - o.h, c = x + w / 2, top = o.r === 0 ? y - 92 : o.r === 1 ? y - 62 : y - 22; return `<rect x="${x}" y="${y}" width="${w}" height="${o.h}" fill="${o.s[1]}"/>${bricks(x, y, w, o.h)}${o.r === 0 ? `<path d="M${x - 14} ${y}H${x + w + 14}L${c} ${y - 92}Z" fill="${o.c[1]}"/>` : o.r === 1 ? `<path d="M${x - 8} ${y}Q${x - 8} ${y - 62} ${c} ${y - 64}T${x + w + 8} ${y}Z" fill="${o.c[1]}"/>` : teeth(x, y, w, o.s[1])}<path d="M${c} ${top + 4}V${top - 44}" stroke="#1b2a7a" stroke-width="5"/><path d="M${c + 2} ${top - 44}H${c + 66}L${c + 54} ${top - 28} ${c + 66} ${top - 12}H${c + 2}Z" fill="#fff"/>${sign(o.f, c + 28, top - 28)}<path d="M${c - 13} ${y + 84}V${y + 54}a13 13 0 0 1 26 0v30Z" fill="#14213d"/>`; };
+const show = () => {
+  const r = rng(seed * 7919), one = style(r), B = [one, style(r), style(r), style(r)].map((b) => (shared ? one : b)), [a, w, g, z] = B;
+  $("k").setAttribute("aria-pressed", shared);
+  const wy = shared ? 290 : 420 - w.h * .6, gy = shared ? 250 : 420 - g.h * .72;
+  $("v").innerHTML = `<circle cx="790" cy="76" r="36" fill="#fff3b0"/><path d="M0 390Q230 330 450 392T900 372V470H0Z" fill="#70c1b3"/>` + `<rect x="180" y="${wy}" width="540" height="${420 - wy}" fill="${w.s[1]}"/>${bricks(180, wy, 540, 420 - wy)}${teeth(180, wy, 540, w.s[1])}` + tower(110, 116, a) + tower(676, 116, z) + `<rect x="360" y="${gy}" width="180" height="${420 - gy}" fill="${g.s[1]}"/>${bricks(360, gy, 180, 420 - gy)}${teeth(360, gy, 180, g.s[1])}<path d="M400 420V350a50 50 0 0 1 100 0v70Z" fill="${g.c[1]}"/><path d="M450 302V420M402 362H498M402 392H498" stroke="#0005" stroke-width="5"/>` + '<path d="M0 418H900V470H0Z" fill="#52a08f"/><path d="M400 420H500L540 470H360Z" fill="#e9d8a6"/>';
+  const kinds = new Set(B.map((b) => b.s[0])).size;
+  $("s").textContent = shared ? "The first builder wrote down five things, and the others read them before they began. That took a minute, and now it’s one castle." : `Everybody did a good job, and still: ${kinds} kind${kinds > 1 ? "s" : ""} of stone, and two towers that don’t know each other. Give them a notebook.`;
+  $("t").textContent = shared ? "In the notebook" : "What each builder thought"; $("l").innerHTML = (shared ? [`Stone: ${one.s[0]}`, `Roofs: ${ROOF[one.r]}`, `Gate and roofs: ${one.c[0]}`, `Flags: ${one.f[0]}`, `Towers: ${one.h / 10} metres`] : [`Left tower: ${a.s[0]} stone, ${ROOF[a.r]} roof`, `Wall: ${w.s[0]} stone`, `Gate: ${g.s[0]} stone, ${g.c[0]} door`, `Right tower: ${z.s[0]} stone, ${ROOF[z.r]} roof`]).map((x) => `<li>${x}</li>`).join("");
+};
+$("k").onclick = () => { shared = !shared; show(); }; $("n").onclick = () => { seed++; show(); }; show();
+</script></body></html>

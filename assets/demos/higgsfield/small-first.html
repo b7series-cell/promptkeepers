@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Try small, finish big</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Bagel+Fat+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:22px;background:#5f0f40;color:#fff}h2{font:400 clamp(28px,5vw,46px)/1.05 "Bagel Fat One",sans-serif}.r{margin-top:18px}.r h3 span+span{white-space:nowrap}.r h3{display:flex;justify-content:space-between;gap:12px;font-size:19px}.f{display:flex;flex-wrap:wrap;gap:5px;align-items:flex-end;min-height:62px;margin-top:8px}.f i{display:grid;place-items:center;background:#9a1f66;height:26px;width:42px;font:700 13px Cabin,sans-serif}.f i.b{height:56px;width:90px;background:#fb8b24}.f i.ok{background:#ffd166;color:#5f0f40;font-size:22px}.c{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 22px;margin-top:14px}label{font-weight:700}input{width:100%;height:38px;accent-color:#fb8b24}.u{height:20px;background:#3a0a28;margin-top:8px}.u i{display:block;height:100%;background:var(--c);max-width:100%}#s{font-size:20px;min-height:3.2em;margin-top:16px}
+@media(max-width:700px){main{padding:18px 14px}.c{grid-template-columns:minmax(0,1fr)}.f i.b{width:62px;height:40px}.f i{width:34px}}
+</style></head><body><main><h2>Try small, finish big</h2><p>Your film needs some shots, and each one needs a few tries. When do you pay for full quality?</p><div class="c"><label><span id="o1"></span><input type="range" id="n" min="1" max="8" value="5"></label><label><span id="o2"></span><input type="range" id="k" min="1" max="8" value="4"></label><label><span id="o3"></span><input type="range" id="d" min="5" max="90" step="5" value="20"></label></div><section class="r"><h3><span>Every try in full quality</span><span id="a1"></span></h3><div class="f" id="f1"></div><div class="u"><i id="u1" style="--c:#fb8b24"></i></div></section><section class="r"><h3><span>Tries small, only the winner in full</span><span id="a2"></span></h3><div class="f" id="f2"></div><div class="u"><i id="u2" style="--c:#ffd166"></i></div></section><p id="s" aria-live="polite"></p></main>
+<script>
+const $ = (i) => document.getElementById(i), FULL = 100;
+const show = () => {
+  const n = +$("n").value, k = +$("k").value, d = +$("d").value, a = n * k * FULL, b = n * (k * d + FULL), max = Math.max(a, b);
+  $("o1").textContent = `${n} shot${n > 1 ? "s" : ""} in the film`; $("o2").textContent = `${k} ${k > 1 ? "tries" : "try"} for each shot`; $("o3").textContent = `A small try costs ${d}% of a big one`;
+  $("a1").textContent = `${a.toLocaleString("en")} points`; $("a2").textContent = `${b.toLocaleString("en")} points`;
+  $("f1").innerHTML = Array.from({ length: k }, (_, i) => `<i class="b${i === k - 1 ? " ok" : ""}">${i === k - 1 ? "✓" : ""}</i>`).join("") + `<b>× ${n}</b>`;
+  $("f2").innerHTML = Array.from({ length: k }, (_, i) => `<i class="${i === k - 1 ? "ok" : ""}" style="font-size:15px">${i === k - 1 ? "✓" : ""}</i>`).join("") + '<i class="b ok">✓</i>' + `<b>× ${n}</b>`;
+  $("u1").style.width = `${a / max * 100}%`; $("u2").style.width = `${b / max * 100}%`;
+  $("s").textContent = k === 1 ? "If the first try is always right, small tries only cost extra. But who is always right the first time?" : b >= a ? "Small tries save nothing here. With so few tries, go straight to full quality." : `You keep ${(a - b).toLocaleString("en")} points, enough for ${Math.floor((a - b) / FULL)} more big shot${Math.floor((a - b) / FULL) === 1 ? "" : "s"}. A small try shows if the movement works, and that’s what fails most.`;
+};
+for (const i of ["n", "k", "d"]) $(i).oninput = show; show();
+</script></body></html>

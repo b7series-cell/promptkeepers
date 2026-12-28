@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>A queen, some bees and a village festival</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Lilita+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:22px;background:#ffb703;color:#2b1a00}h2{font:400 clamp(28px,5vw,46px)/1.05 "Lilita One",sans-serif}.c{display:grid;grid-template-columns:1fr 1fr;gap:6px 24px;margin-top:12px}label{font-weight:700}input{width:100%;height:38px;accent-color:#2b1a00}.n{font:400 clamp(30px,5vw,46px)/1 "Lilita One",sans-serif;margin-top:8px}svg{display:block;width:100%;height:auto;background:#fff6dc;margin-top:12px}#s{font-size:19px;min-height:3.2em;margin-top:12px}.k{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:8px;font-weight:700}.k i{display:inline-block;width:16px;height:16px;background:var(--c);margin-right:6px;vertical-align:-2px}
+@media(max-width:700px){main{padding:18px 14px}.c{grid-template-columns:minmax(0,1fr)}}
+</style></head><body><main><h2>A queen, some bees and a village festival</h2><p>Fourteen jobs. The queen explains each one, and the bees do them. How many bees do you need?</p><div class="c"><label><span id="o1"></span><input type="range" id="w" min="1" max="12" value="4"></label><label><span id="o2"></span><input type="range" id="q" min="1" max="12" value="4"></label></div><div class="n" id="n" aria-live="polite"></div><svg id="v" role="img" aria-label="Who does what, and when"></svg><div class="k"><span><i style="--c:#d00000"></i>The queen explains</span><span><i style="--c:#0077b6"></i>A bee works</span></div><p id="s" aria-live="polite"></p></main>
+<script>
+const $ = (i) => document.getElementById(i), small = matchMedia("(max-width:700px)");
+// name, minutes, jobs that must be done before
+const J = [["Date", 10, []], ["Meadow", 20, [0]], ["Bands", 45, [0]], ["Tents", 30, [1]], ["Cakes", 40, [0]], ["Poster", 35, [1, 2]], ["Permit", 50, [1]], ["Lights", 30, [3]], ["Stage", 40, [2, 3]], ["Helpers", 45, [0]], ["Toilets", 15, [1]], ["Rain plan", 25, [3]], ["Games", 30, [9]], ["Programme", 25, [2, 12, 8]]];
+const plan = (w, q) => { // the queen explains one job at a time; a bee starts when it's free and its job has been explained
+  const free = Array(w).fill(0), done = J.map(() => Infinity), left = new Set(J.keys()), out = []; let queen = 0;
+  while (left.size) {
+    let best; for (const j of left) { const ready = Math.max(0, ...J[j][2].map((d) => done[d])); if (ready === Infinity) continue; const b = free.indexOf(Math.min(...free)), at = Math.max(ready, free[b], queen); if (!best || at < best.at || (at === best.at && J[j][1] > J[best.j][1])) best = { j, b, at }; }
+    const { j, b, at } = best, go = at + q, end = go + J[j][1]; queen = go; free[b] = done[j] = end; left.delete(j); out.push({ j, b, at, go, end });
+  }
+  return [out, Math.max(...free)];
+};
+const T = (m) => { m = Math.round(m); return m < 60 ? `${m} minutes` : `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, "0")} min`; };
+const show = () => {
+  const w = +$("w").value, q = +$("q").value, each = q * (1 + (w - 1) * .15), [P, t] = plan(w, each), all = Array.from({ length: 12 }, (_, i) => plan(i + 1, q * (1 + i * .15))[1]), min = Math.min(...all), best = all.findIndex((x) => x < min + 1) + 1;
+  $("o1").textContent = `${w} bee${w > 1 ? "s" : ""}`; $("o2").textContent = `The queen needs ${q} minute${q > 1 ? "s" : ""} to explain a job`; $("n").textContent = T(t);
+  const f = small.matches, R = f ? 60 : 34, L = f ? 0 : 70, W = 900, X = (m) => L + m / t * (W - L - 8), f2 = f ? 26 : 14; $("v").setAttribute("viewBox", `0 0 ${W} ${w * R + 8}`);
+  $("v").innerHTML = Array.from({ length: w }, (_, i) => `${f ? "" : `<text x="10" y="${i * R + 26}" font-size="15" font-weight="700" fill="#2b1a00">Bee ${i + 1}</text>`}<path d="M${L} ${i * R + R + 2}H${W}" stroke="#ffe3a1"/>`).join("") + P.map((p) => { const y = p.b * R + 6, h = R - 6, a = X(p.at), g = X(p.go), e = X(p.end), n = J[p.j][0], fits = e - g > n.length * f2 * .66 + 6; return `<rect x="${a}" y="${y}" width="${g - a}" height="${h}" fill="#d00000"/><rect x="${g}" y="${y}" width="${Math.max(1, e - g - 2)}" height="${h}" fill="#0077b6"><title>${n}, ${J[p.j][1]} minutes</title></rect>${fits ? `<text x="${g + 5}" y="${y + h / 2 + f2 * .36}" font-size="${f2}" font-weight="700" fill="#fff">${n}</text>` : ""}`; }).join("");
+  $("s").textContent = w === best ? `This is a good number: ${w === 1 ? "one bee" : `${w} bees`}. More of them wouldn’t finish much earlier.` : w > best ? `${best === 1 ? "One bee is" : `${best} bees are`} enough. With ${w}, the queen talks longer, and some jobs still have to wait for others.` : `With ${best} bees you’d be done after ${T(all[best - 1])}. ${w === 1 ? "Alone, everything waits in one line." : "Some jobs still wait for a free bee."}`;
+};
+$("w").oninput = $("q").oninput = show; small.onchange = show; show();
+</script></body></html>

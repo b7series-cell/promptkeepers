@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The words behind the picture</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Alfa+Slab+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:22px;background:#caf0f8;color:#03254c}h2{font:400 clamp(26px,4.6vw,42px)/1.05 "Alfa Slab One",serif}#v{display:block;width:100%;height:auto;margin-top:14px}.g{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px}fieldset{border:0;padding:0;margin:0;min-width:0}legend{font-weight:700;padding:0;margin-bottom:6px}.g button{display:block;width:100%;margin-top:6px;border-color:#03254c;padding:0 8px}.g button:hover{background:#ade8f4}.g button[aria-pressed=true]{background:#03254c;color:#fff}.w{background:#fff;padding:14px 16px;font-size:20px;line-height:1.5;margin-top:14px;max-width:none;min-height:5.6em}.w mark{background:#ffd166;color:#03254c;padding:0 3px}
+@media(max-width:700px){main{padding:18px 14px}.g{grid-template-columns:1fr 1fr}.w{min-height:9em}}
+</style></head><body><main><h2>The words behind the picture</h2><svg id="v" viewBox="0 0 900 440" role="img" aria-label="An elephant on a bicycle"></svg><p class="w" id="w" aria-live="polite"></p><div class="g" id="g"></div></main>
+<script>
+const $ = (i) => document.getElementById(i);
+const G = [["Light", ["early morning", "noon", "night"]], ["Weather", ["clear", "rain", "snow"]], ["Distance", ["far away", "middle", "close"]], ["Mood", ["proud", "tired", "in a hurry"]]];
+const now = [0, 0, 1, 0]; let last = 0;
+const rnd = (i) => { const v = Math.sin(i * 91.7) * 43758.5; return v - Math.floor(v); };
+const elephant = (m, wet) => {
+  const head = m === 1 ? 14 : 0, tr = m === 0 ? "M250-190Q300-190 300-240T262-286" : m === 1 ? "M250-176Q292-150 282-80T262-34" : "M250-190Q320-200 380-184", spin = m === 2 ? "<path d='M-190-60H-120M-210-110H-130M-190-160H-140' stroke='#fff' stroke-width='8' stroke-linecap='round'/>" : "";
+  return `${spin}<g fill="none" stroke="#d00000" stroke-width="12"><path d="M-70-50L10-110H130L170-50M10-110L60-50H-70M130-110L60-50M130-110L120-140"/></g><g fill="none" stroke="#1b263b" stroke-width="10"><circle cx="-70" cy="-50" r="48"/><circle cx="170" cy="-50" r="48"/></g><g stroke="#1b263b" stroke-width="2.5"><path d="M-118-50H-22M-70-98V-2M122-50H218M170-98V-2"/></g><path d="M20-140Q40-60 66-46" stroke="#7d8597" stroke-width="40" stroke-linecap="round" fill="none"/><path d="M-60-180Q-60-290 60-290T180-200T80-120T-60-180Z" fill="#979dac"/><path d="M150-210Q150-150 122-138" stroke="#7d8597" stroke-width="28" stroke-linecap="round" fill="none"/><path d="M-58-200Q-96-180-90-140" stroke="#7d8597" stroke-width="8" fill="none"/><g transform="translate(0 ${head})"><circle cx="200" cy="-250" r="68" fill="#979dac"/><path d="${tr}" stroke="#979dac" stroke-width="32" stroke-linecap="round" fill="none"/><ellipse cx="156" cy="-250" rx="44" ry="58" fill="#7d8597"/><ellipse cx="156" cy="-250" rx="28" ry="40" fill="#f4acb7"/>${m === 1 ? '<path d="M212-262H238" stroke="#1b263b" stroke-width="6"/>' : '<circle cx="226" cy="-264" r="8" fill="#1b263b"/>'}<path d="M150-306Q200-350 250-306Z" fill="${wet ? "#ffd60a" : "#d00000"}"/></g>`;
+};
+const show = () => {
+  const [l, w, d, m] = now, sky = [["#ff9e80", "#ffe5b4"], ["#48bfe3", "#d6f6ff"], ["#0b132b", "#3a506b"]][l], z = [.42, .82, 1.45][d], y = [385, 400, 520][d], night = l === 2;
+  let s = `<defs><linearGradient id="k" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient></defs><rect width="900" height="440" fill="url(#k)"/>`;
+  if (night) s += Array.from({ length: 50 }, (_, i) => `<circle cx="${rnd(i) * 900}" cy="${rnd(i + 60) * 240}" r="${1 + rnd(i + 9) * 2}" fill="#fff"/>`).join("");
+  s += night ? '<path d="M760 50A50 50 0 1 0 806 122A44 44 0 1 1 760 50Z" fill="#fff8d6"/>' : `<circle cx="${l ? 700 : 150}" cy="${l ? 70 : 280}" r="${l ? 40 : 62}" fill="${l ? "#fff3b0" : "#fff0c2"}"/>`;
+  if (w) s += `<g fill="${night ? "#5c677d" : "#e9ecef"}" opacity=".95">${[[180, 80], [420, 60], [650, 96], [830, 60]].map(([a, b]) => `<ellipse cx="${a}" cy="${b}" rx="110" ry="34"/><ellipse cx="${a - 30}" cy="${b - 26}" rx="54" ry="34"/>`).join("")}</g>`;
+  const land = w === 2 ? "#f8f9fa" : night ? "#1b4332" : "#74c69d", back = w === 2 ? "#dee2e6" : night ? "#143326" : "#52b788";
+  s += `<path d="M0 300Q200 220 420 300T900 270V440H0Z" fill="${back}"/><path d="M0 350Q450 320 900 350V440H0Z" fill="${land}"/><path d="M0 ${y - 14}H900V${y + 12}H0Z" fill="${night ? "#343a55" : "#adb5bd"}"/>`;
+  s += `<g transform="translate(${450 - 60 * z} ${y}) scale(${z})">${elephant(m, w)}</g>`;
+  if (night) s += '<rect width="900" height="440" fill="#0b132b" opacity=".32"/>'; if (l === 0) s += '<rect width="900" height="440" fill="#ff7b54" opacity=".13"/>';
+  if (w === 1) s += `<g stroke="#e0fbfc" stroke-width="3" opacity=".8">${Array.from({ length: 90 }, (_, i) => { const a = rnd(i) * 940, b = rnd(i + 200) * 420; return `<path d="M${a} ${b}l-10 28"/>`; }).join("")}</g>`;
+  if (w === 2) s += `<g fill="#fff" stroke="#adb5bd" stroke-width=".7">${Array.from({ length: 90 }, (_, i) => `<circle cx="${rnd(i) * 900}" cy="${rnd(i + 300) * 430}" r="${3 + rnd(i + 7) * 5}"/>`).join("")}</g>`;
+  $("v").innerHTML = s;
+  const T = [["in the early morning, low warm sun", "at noon, bright flat light", "at night, blue moonlight"][l], ["under a clear sky", "in heavy rain, with a yellow rain hat", "in thick snow"][w], ["Seen from far away, small in a wide landscape", "Seen from the side, the whole bicycle in the picture", "Seen from very close, the head fills the picture"][d], ["proud, trunk up", "tired, head down, eyes almost closed", "in a hurry, trunk stretched forward"][m]].map((t, i) => i === last ? `<mark>${t}</mark>` : t);
+  $("w").innerHTML = `“An elephant on a red bicycle, ${T[3]}, ${T[0]}, ${T[1]}. ${T[2]}.”`;
+  $("g").innerHTML = G.map(([n, o], i) => `<fieldset><legend>${n}</legend>${o.map((x, j) => `<button type="button" data-i="${i}" data-j="${j}" aria-pressed="${now[i] === j}">${x[0].toUpperCase() + x.slice(1)}</button>`).join("")}</fieldset>`).join("");
+};
+$("g").onclick = (e) => { const x = e.target.dataset; if (x.i === undefined) return; last = +x.i; now[last] = +x.j; show(); $("g").querySelector(`[data-i="${x.i}"][data-j="${x.j}"]`).focus(); };
+show();
+</script></body></html>

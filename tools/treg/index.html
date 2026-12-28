@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../assets/examples.css">
 </head>
 <body class="docpage cardpage sec-tools">
 <!-- pk-topbar --><div class="topbar"><div class="container tb"><a class="brand" href="../../"><b>Prompt Keepers</b><span>Claude learning library</span></a><nav class="menu" aria-label="Site"><a href="../../" aria-current=page>Library</a><a href="../../guide/">Guide</a><a href="../../blog/">Blog</a><a href="../../notes/">Notes</a><a href="../../about/">About</a><button class="theme-btn tbtheme" type="button" aria-label="Switch to the dark theme"></button></nav></div></div><!-- /pk-topbar -->
@@ -25,18 +26,56 @@
  <p class="nmeta postmeta"> <a class="btn" href="https://github.com/superdesigndev/treg" target="_blank" rel="noopener">Open</a></p>
 <!-- pk-card-actions --><div class="card-actions"><button class="card-act card-share-btn" type="button" aria-haspopup="dialog" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 14.5V3M7.8 7.2L12 3l4.2 4.2M8.5 10.5H6v10h12v-10h-2.5"/></svg><span>Share pane</span></button><button class="card-act card-star-btn" type="button" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.4l2.65 5.37 5.93.86-4.29 4.18 1.01 5.9L12 16.92l-5.3 2.79 1.01-5.9-4.29-4.18 5.93-.86z"/></svg><span>Star</span></button></div><!-- /pk-card-actions -->
 </div></header>
-<div class="cardhero container"><svg class="ch" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Treg (&quot;OpenRouter for agent tools&quot;)"><style>.ch .o{fill:none;stroke:#1b1a19;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}.ch .f{fill:#1b1a19}
-.ch *{transform-box:fill-box}.ch .spin{transform-origin:center;animation:sp 9s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
-.ch .pulse{transform-origin:center;animation:pu 2.4s ease-in-out infinite}@keyframes pu{50%{transform:scale(1.18)}}
-.ch .bar{transform-origin:left;animation:ba 6s linear infinite}@keyframes ba{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.ch .typ1{animation:t1 5s steps(12) infinite}.ch .typ2{animation:t2 5s steps(8) infinite}.ch .caret{animation:ca 5s infinite}
-@keyframes t1{0%{width:0}30%,100%{width:120px}}@keyframes t2{0%,30%{width:0}55%,100%{width:80px}}@keyframes ca{0%,30%{transform:translateX(0)}55%,100%{transform:translateX(82px)}}
-.ch .hop{animation:ho 4s ease-in-out infinite}@keyframes ho{0%,15%{transform:translate(0,0)}33%,48%{transform:translate(58px,-40px)}66%,85%{transform:translate(116px,-80px)}100%{transform:translate(0,0)}}
-.ch .tick{stroke-dasharray:90;stroke-dashoffset:90;animation:tk 4.5s infinite}.ch .t2{animation-delay:.6s}.ch .t3{animation-delay:1.2s}@keyframes tk{15%,80%{stroke-dashoffset:0}95%,100%{stroke-dashoffset:90}}
-.ch .link{stroke-dasharray:380;animation:li 5s ease-in-out infinite}@keyframes li{0%{stroke-dashoffset:380}40%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:380}}
-.ch .n1,.ch .n2,.ch .n3{transform-origin:center;animation:pu 2.5s ease-in-out infinite}.ch .n2{animation-delay:.4s}.ch .n3{animation-delay:.8s}
-.ch .drift{animation:dr 12s ease-in-out infinite alternate}@keyframes dr{to{transform:translate(-40px,14px) rotate(-4deg)}}
-@media (prefers-reduced-motion:reduce){.ch *{animation:none!important}.ch .typ1{width:120px}.ch .typ2{width:80px}.ch .tick{stroke-dashoffset:0}}</style><rect width="1200" height="300" fill="var(--series)"/><g class="drift" opacity=".18"><rect x="760" y="30" width="300" height="200" rx="8" fill="#fff" transform="rotate(8 900 130)"/><rect x="820" y="80" width="300" height="200" rx="8" fill="#fff" transform="rotate(-6 970 180)"/></g><g transform="translate(940 50)"><g class="ic"><g class="spin"><circle cx="100" cy="100" r="42" class="o"/><path d="M100 40v-20M100 180v-20M40 100h-20M180 100h-20M58 58l-14-14M156 156l-14-14M58 142l-14 14M156 44l-14 14" class="o"/></g><circle cx="100" cy="100" r="14" class="f"/></g></g><text x="60" y="110" font-family="Cabin,system-ui,sans-serif" font-weight="700" font-size="22" letter-spacing="3" fill="#1b1a19">TOOLS</text><text x="60" y="180" font-family="Cabin Condensed,Cabin,system-ui,sans-serif" font-weight="700" font-size="56" fill="#1b1a19"></text></svg></div>
+<section class="exs container" aria-labelledby="useTitle">
+<h2 id="useTitle">What to use it for</h2>
+<p>Use it when your agent needs facts or services from many places, and you don’t want an account at each of them.</p>
+<ul class="uses"><li><h3>One key for many services</h3><b>Yes, this is its main job</b><p>You describe the task, and it shows services and prices.</p><a href="#task-not-tool">Ask for the task, not the tool</a></li><li><h3>Facts for a decision</h3><b>Yes</b><p>Buy the cheap fact first. Often it’s enough.</p><a href="#ice-cream-van">One dollar and an ice cream van</a></li><li><h3>An agent that works alone</h3><b>Only with a limit</b><p>Every call costs money, also the ones that fail.</p><a href="#night-agent">The agent that worked all night</a></li><li><h3>A team with one balance</h3><b>Yes</b><p>Everybody uses the same key, and you see who spent what.</p><a href="#who-spent-what">Who spent what?</a></li><li><h3>Lists of people</h3><b>Only with care</b><p>Emails and phone numbers are private. Look at the law first.</p></li><li><h3>Secret things</h3><b>No</b><p>Your requests go through their servers.</p></li></ul>
+</section>
+<section class="exs container" aria-labelledby="exsTitle">
+<h2 id="exsTitle">See what it can do</h2>
+<p>Paying a few cents per question is handy, until nobody looks. Four games about that.</p>
+<section class="ex" id="task-not-tool" data-frame="../../assets/demos/treg/task-not-tool.html">
+<p class="exfor">Finding a service</p>
+<h3>Ask for the task, not the tool</h3>
+<p>Type a question. You see what could answer it, and what it would cost each month.</p>
+<p class="ask"><b>What you could ask</b>I want to know where the wild geese are this week. Find a service for it, show me the price for one call, and wait for my yes.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page. Treg wasn’t run for it, and no money was spent. The ten services and their prices are invented. The real list is much longer.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="ice-cream-van" data-frame="../../assets/demos/treg/ice-cream-van.html">
+<p class="exfor">Deciding</p>
+<h3>One dollar and an ice cream van</h3>
+<p>Buy facts, then park. Each new day is different.</p>
+<p class="ask"><b>What you could ask</b>I have one dollar for facts. Tell me which ones would change my decision, and buy the cheapest first. Stop when the answer is clear.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page. Treg wasn’t run for it, and no money was spent. The town and its numbers are made up, new each day.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="night-agent" data-frame="../../assets/demos/treg/night-agent.html">
+<p class="exfor">Limits</p>
+<h3>The agent that worked all night</h3>
+<p>See what an endless loop costs, then switch on two simple rules.</p>
+<p class="ask"><b>What you could ask</b>You may spend at most five dollars on this. If something fails three times, stop and write to me. Show me the total at the end.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page. Treg wasn’t run for it, and no money was spent. The prices are examples.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="who-spent-what" data-frame="../../assets/demos/treg/who-spent-what.html">
+<p class="exfor">Teams</p>
+<h3>Who spent what?</h3>
+<p>The bill of a school newspaper. Find the big picture and the thing that was paid twice.</p>
+<p class="ask"><b>What you could ask</b>Show me this week’s calls by person, by project and by service. Mark everything that was paid twice.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page. Treg wasn’t run for it, and no money was spent. The newspaper and its reporters are invented.</p>
+<div class="exbar"></div>
+</section>
+</section>
+<section class="exs container" aria-labelledby="ideasTitle">
+<h2 id="ideasTitle">More ideas to try</h2>
+<p>Copy one, change the details, and see what you get.</p>
+<ul class="uses ideas"><li><h3>Free first</h3><p class="idea">Before you pay for a service, check if there is a free and official source for the same fact.</p></li><li><h3>A morning note</h3><p class="idea">Each morning: the weather, the tide and one bird that was seen near me. At most two cents a day.</p></li><li><h3>What would it cost?</h3><p class="idea">Work out what this plan costs in a month if it runs every hour, every day or once a week.</p></li><li><h3>Two sources</h3><p class="idea">Ask two different services for the same number. If they don’t agree, tell me by how much.</p></li><li><h3>Read it first</h3><p class="idea">Read what this plugin installs and list what it may see: my files, my keys and my requests. No installing yet.</p></li></ul>
+</section>
 <div class="doc container">
 <main class="post cardbody">
 
@@ -62,8 +101,9 @@ const sync=()=>{const d=de.dataset.theme==='dark';bs.forEach(b=>{b.setAttribute(
 bs.forEach(b=>b.addEventListener('click',()=>{const n=de.dataset.theme==='dark'?'light':'dark';de.dataset.theme=n;try{localStorage.setItem('pk-theme',n)}catch(_){}sync()}));
 new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:['data-theme']});sync()}
 </script>
+<script src="../../assets/examples.js"></script>
 <!-- pk-card-js -->
-<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/treg.md","kind":"tools","title":"Treg (\"OpenRouter for agent tools\")","sections":{"what it is":{"items":[],"todos":[],"prose":"One base URL and one token that give your agent a catalog of thousands of paid API endpoints (SEO and backlinks, social and trends, people and company data, ads, scraping, image/video/voice generation). Treg holds the provider accounts and charges per call from a prepaid balance, so you don't sign up for Semrush, Apollo and so on. Teams can also register their own API keys, CLIs and SKILL.md skills for every teammate's agent. Made by the Superdesign team ([superdesigndev/treg](https://github.com/superdesigndev/treg), ~10K stars, Python, hosted at https://treg.to or self-host)."},"why it matters":{"items":[],"todos":[],"prose":"\"Ask for the task, not the tool\": `treg catalog search \"backlinks for a domain\"`, read the price, call it. Install in Claude Code with `/plugin marketplace add superdesigndev/treg` then `/plugin install treg@treg`, run `/mcp` and sign in. Extra workflow skills: web-access, lead-signals, recruit, doomscroll, make-ugc, jev-memory."},"watch out":{"items":["Costs real money: calls bill a prepaid balance (new accounts get $1 once). If your own key fails, treg retries on its own key and bills you unless the team turns that off.","Your requests (and any keys you register) go through treg's servers.","The CLI installs with `curl ... | sh`. Read install.sh first, or use the plugin route.","License is not a standard open-source one (GitHub shows \"other\"). Check before self-hosting.","Some skills (lead-signals, recruit) gather personal data like emails and phone numbers. Mind privacy laws."],"todos":[],"prose":""},"things to try":{"items":[],"todos":[{"done":false,"text":"Ask Claude to read the plugin and install.sh and say what they can access."},{"done":false,"text":"Try a free/anonymous catalog call before adding money."}],"prose":""}},"link":"https://github.com/superdesigndev/treg","creator":"","creator_url":"","format":"","added":"2026-12-07","status":"untried","label":"Third-party tool / Claude Code plugin","level":"","cost":"","source":[{"title":"Added directly by Bryant (2026-12-07)","link":""},{"title":"I investigated 43 open-source GitHub repos that print $$$ (43 free repos, each with a service to sell)","link":"https://www.youtube.com/watch?v=Vp_4em-d7SE"}],"tags":["agents","claude-code","connectors","mcp","plugins"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/treg/"}</script>
+<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/treg.md","kind":"tools","title":"Treg (\"OpenRouter for agent tools\")","sections":{"what it is":{"items":[],"todos":[],"prose":"One base URL and one token that give your agent a catalog of thousands of paid API endpoints (SEO and backlinks, social and trends, people and company data, ads, scraping, image/video/voice generation). Treg holds the provider accounts and charges per call from a prepaid balance, so you don't sign up for Semrush, Apollo and so on. Teams can also register their own API keys, CLIs and SKILL.md skills for every teammate's agent. Made by the Superdesign team ([superdesigndev/treg](https://github.com/superdesigndev/treg), ~10K stars, Python, hosted at https://treg.to or self-host)."},"what to use it for":{"items":["**One key for many services: yes, this is its main job.** You describe the task, and it shows services and prices.","**Facts for a decision: yes.** Buy the cheap fact first. Often it’s enough.","**An agent that works alone: only with a limit.** Every call costs money, also the ones that fail.","**A team with one balance: yes.** Everybody uses the same key, and you see who spent what.","**Lists of people: only with care.** Emails and phone numbers are private. Look at the law first.","**Secret things: no.** Your requests go through their servers.","See the live examples: [promptkeepers.com/tools/treg](https://promptkeepers.com/tools/treg/)"],"todos":[],"prose":"Use it when your agent needs facts or services from many places, and you don’t want an account at each of them."},"why it matters":{"items":[],"todos":[],"prose":"\"Ask for the task, not the tool\": `treg catalog search \"backlinks for a domain\"`, read the price, call it. Install in Claude Code with `/plugin marketplace add superdesigndev/treg` then `/plugin install treg@treg`, run `/mcp` and sign in. Extra workflow skills: web-access, lead-signals, recruit, doomscroll, make-ugc, jev-memory."},"watch out":{"items":["Costs real money: calls bill a prepaid balance (new accounts get $1 once). If your own key fails, treg retries on its own key and bills you unless the team turns that off.","Your requests (and any keys you register) go through treg's servers.","The CLI installs with `curl ... | sh`. Read install.sh first, or use the plugin route.","License is not a standard open-source one (GitHub shows \"other\"). Check before self-hosting.","Some skills (lead-signals, recruit) gather personal data like emails and phone numbers. Mind privacy laws."],"todos":[],"prose":""},"things to try":{"items":[],"todos":[{"done":false,"text":"Ask Claude to read the plugin and install.sh and say what they can access."},{"done":false,"text":"Try a free/anonymous catalog call before adding money."}],"prose":""}},"link":"https://github.com/superdesigndev/treg","creator":"","creator_url":"","format":"","added":"2026-12-07","status":"untried","label":"Third-party tool / Claude Code plugin","level":"","cost":"","source":[{"title":"Added directly by Bryant (2026-12-07)","link":""},{"title":"I investigated 43 open-source GitHub repos that print $$$ (43 free repos, each with a service to sell)","link":"https://www.youtube.com/watch?v=Vp_4em-d7SE"}],"tags":["agents","claude-code","connectors","mcp","plugins"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/treg/"}</script>
 <script src="../../assets/share.js"></script>
 <!-- /pk-card-js -->
 </body>

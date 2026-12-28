@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The reviewer walks the map</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Caveat+Brush&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:22px;background:#e07a5f;color:#1f1300}h2{font:400 clamp(32px,5.4vw,52px)/1 "Caveat Brush",cursive}.g{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;margin-top:14px;align-items:start}svg{display:block;width:100%;height:auto;background:#f4f1de}.st{list-style:none;padding:0}.st li{margin:0 0 6px;display:grid;grid-template-columns:minmax(0,1fr) 46px 46px;gap:6px;align-items:center;font-size:19px;font-weight:700}.st button{padding:0;border-color:#1f1300;font-size:22px}.bar{margin:12px 0 0}button{border-color:#1f1300}button:hover{background:#eda28e}#go{background:#1f1300;color:#fff}#go:hover{background:#5a3a10}.n{background:#fff;padding:14px 16px;font-size:18px;min-height:7em;margin-top:14px}
+@media(max-width:760px){main{padding:18px 14px}.g{grid-template-columns:minmax(0,1fr)}}
+</style></head><body><main><h2>The reviewer walks the map</h2><p>One agent wrote the way to the treasure. A second one doesn’t just read it but walks it. Change the steps yourself, or let the writer try again.</p><div class="g"><svg id="v" viewBox="0 0 900 600" role="img" aria-label="An island with a lake, a goose and a treasure"></svg><div><ol class="st" id="l"></ol><div class="bar"><button type="button" id="go">Walk it</button><button type="button" id="w">Writer tries again</button></div></div></div><div class="n" id="s" aria-live="polite"></div></main>
+<script>
+const $ = (i) => document.getElementById(i), DIR = [["East", 1, 0], ["North", 0, -1], ["East", 1, 0], ["South", 0, 1], ["East", 1, 0]], DRAFT = [[3, 3, 3, 2, 2], [2, 3, 3, 2, 3], [2, 4, 4, 1, 2], [2, 4, 3, 1, 3]];
+const LAKE = new Set(["3,3", "4,3", "5,3", "3,4", "4,4", "5,4", "3,5", "4,5", "5,5"]), GOOSE = "6,1", GOAL = "8,2";
+let n = [...DRAFT[0]], d = 0, walks = 0, trail = [[0, 5]], timer = 0, text = "Reviewer: “Good handwriting. Let’s see if it’s also right.”";
+const map = () => { const [x, y] = trail[trail.length - 1]; $("v").innerHTML = Array.from({ length: 54 }, (_, i) => `<rect x="${(i % 9) * 100 + 2}" y="${Math.floor(i / 9) * 100 + 2}" width="96" height="96" fill="${(i % 9 + Math.floor(i / 9)) % 2 ? "#cfe1b9" : "#dbe8c8"}"/>`).join("") + `<path d="M310 330Q340 290 440 305T590 340Q610 440 585 560Q480 600 330 580Q290 460 310 330Z" fill="#3d7ea6"/><path d="M370 400q25-16 50 0t50 0M400 480q25-16 50 0t50 0" stroke="#fff" stroke-width="7" fill="none"/><g transform="translate(650 160)"><ellipse rx="34" ry="24" fill="#fff"/><path d="M22-8Q34-26 24-52" stroke="#fff" stroke-width="15" fill="none" stroke-linecap="round"/><path d="M28-60L50-52 28-46Z" fill="#f77f00"/><circle cx="24" cy="-57" r="3.4"/></g><path d="M822 222L878 278M878 222L822 278" stroke="#c1121f" stroke-width="18" stroke-linecap="round"/><path d="M20 520H80V580H20Z" fill="#81b29a"/><path d="M12 524L50 490 88 524Z" fill="#1f1300"/>${[[110, 90], [250, 60], [760, 480], [860, 540], [130, 330]].map(([a, b]) => `<path d="M${a} ${b}l-26 44h52Z" fill="#588157"/>`).join("")}<path d="M${trail.map(([a, b]) => `${a * 100 + 50} ${b * 100 + 50}`).join("L")}" stroke="#1f1300" stroke-width="9" stroke-dasharray="4 18" stroke-linecap="round" fill="none"/><g transform="translate(${x * 100 + 50} ${y * 100 + 50})"><circle cy="-30" r="17" fill="#f2cc8f" stroke="#1f1300" stroke-width="4"/><path d="M0-12V18M0 18L-14 42M0 18L14 42M-18 2H18" stroke="#1f1300" stroke-width="8" stroke-linecap="round"/><path d="M-24-40H24M-13-42L-8-60H8L13-42Z" fill="#c1121f" stroke="#c1121f" stroke-width="5"/></g>`; };
+const show = () => { $("l").innerHTML = DIR.map((x, i) => `<li><span>${x[0]}, ${n[i]} step${n[i] > 1 ? "s" : ""}</span><button type="button" data-i="${i}" data-d="-1" aria-label="Fewer steps ${x[0]}">−</button><button type="button" data-i="${i}" data-d="1" aria-label="More steps ${x[0]}">+</button></li>`).join(""); $("s").textContent = text; map(); };
+const reset = (t) => { clearTimeout(timer); trail = [[0, 5]]; text = t; show(); };
+$("l").onclick = (e) => { const x = e.target.dataset; if (x.i === undefined) return; n[+x.i] = Math.min(8, Math.max(1, n[+x.i] + +x.d)); reset("Changed. The reviewer goes back to the hut."); $("l").querySelector(`[data-i="${x.i}"][data-d="${x.d}"]`).focus(); };
+$("w").onclick = () => { d = (d + 1) % 4; n = [...DRAFT[d]]; reset(d ? `Writer: “I fixed what you told me.” That’s draft ${d + 1}.` : "Writer: “Back to my first idea.”"); };
+$("go").onclick = () => {
+  reset("Reviewer: “One, two, three…”"); walks++; const way = DIR.flatMap((x, i) => Array.from({ length: n[i] }, () => [i, x[1], x[2]])); let k = 0;
+  const step = () => {
+    const [i, a, b] = way[k], [x, y] = trail[trail.length - 1], p = [x + a, y + b], at = p.join(","), say = (t) => { text = t; show(); };
+    if (p[0] > 8 || p[0] < 0 || p[1] < 0 || p[1] > 5) return say(`Reviewer: “Step ${i + 1} leaves the map. I stopped at the edge.”`);
+    trail.push(p); k++;
+    if (LAKE.has(at)) return say(`Reviewer: “In step ${i + 1} I’m in the lake. Up to my knees. Nobody wrote down the lake.”`);
+    if (at === GOOSE) return say(`Reviewer: “Step ${i + 1} leads through a goose. She wasn’t happy. Turn south earlier.”`);
+    if (k === way.length) return say(at === GOAL ? `Reviewer: “Here it is!” It took ${walks} walk${walks > 1 ? "s" : ""}. A text can look right and still lead into a lake.` : "Reviewer: “I did all the steps, and there’s no treasure here. Just grass.”");
+    map(); timer = setTimeout(step, 230);
+  };
+  timer = setTimeout(step, 300);
+};
+show();
+</script></body></html>

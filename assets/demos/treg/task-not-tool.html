@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ask for the task, not the tool</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Righteous&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:22px;background:#2d00f7;color:#fff}h2{font:400 clamp(27px,4.8vw,44px)/1.08 Righteous,sans-serif}label{display:block;font-weight:700;margin-top:14px}#q{display:block;width:100%;height:52px;border:0;padding:0 14px;background:#fff;color:#14005c;font-size:20px;margin-top:4px}.bar{margin:10px 0 0}.bar button{border-color:#fff;font-weight:400}.bar button:hover{background:#5533ff}.r{list-style:none;padding:0;margin-top:16px;min-height:15.5em}.r li{margin:0 0 10px;background:#fff;color:#14005c;display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:4px 18px;padding:13px 16px;align-items:center}.r li.first{background:#dcff50}.r b{font-size:20px}.r p{margin:0;font-size:16px}.r .m{grid-row:1/3;grid-column:2;text-align:right;font:400 26px/1 Righteous,sans-serif}.r .m small{display:block;color:inherit;font:15px/1.3 Cabin,sans-serif;margin-top:4px}#t{font-weight:700;margin-top:8px;min-height:3em}input[type=range]{width:100%;height:38px;accent-color:#dcff50}
+@media(max-width:600px){main{padding:18px 14px}.r li{grid-template-columns:minmax(0,1fr) 104px;padding:12px}.r .m{font-size:22px}.r{min-height:20em}}
+</style></head><body><main><h2>Ask for the task, not the tool</h2><label>What do you want to know?<input id="q" maxlength="80" value="Where are the wild geese this week?"></label><div class="bar" id="b"></div><label><span id="o"></span><input type="range" id="n" min="1" max="500" value="30"></label><p id="t" aria-live="polite"></p><ul class="r" id="r"></ul></main>
+<script>
+const $ = (i) => document.getElementById(i);
+// name, what comes back, price in cents for one call, words that point to it
+const T = [
+  ["Bird Watch", "Sightings of 400 kinds of birds: place, day, number", .4, "geese goose bird birds stork duck wild migration animal animals"],
+  ["Sky Now", "Weather for a place, hour by hour, ten days ahead", .1, "weather rain sun wind picnic snow storm week outside cold warm"],
+  ["Tide Table", "High and low water for 3,000 beaches", .2, "sea beach tide water swim boat sail coast waves"],
+  ["Old Papers", "Newspaper pages from 1850 to 1950, with their text", 3, "history old newspaper grandfather family 1920 village ship past great-grandmother"],
+  ["Name Finder", "Is this name free? Shops, websites and trademarks", 6, "name brand shop call company bakery website free taken"],
+  ["Search Words", "How often people search for a word, month by month", 1.5, "search google popular people word words trend cake visitors website bakery"],
+  ["Voice Desk", "Reads a text aloud, 30 voices", 2, "voice read aloud speak audio story bedtime podcast"],
+  ["Picture Booth", "Makes a picture from a sentence", 4, "picture image draw poster photo logo cover cake dragon"],
+  ["Star Map", "What stands in the sky tonight, for any place", .3, "stars star planet sky night tonight comet"],
+  ["Train Times", "Trains and delays in twelve countries", .5, "train trains travel station delay late trip journey"],
+];
+const Q = ["Where are the wild geese this week?", "Is the name Butter & Moon free for my bakery?", "Read my bedtime story aloud", "Which stars can we see tonight?", "What did the old papers say about my village?"];
+$("b").innerHTML = Q.map((q, i) => `<button type="button" data-i="${i}">${q}</button>`).join("");
+const money = (c) => c < 100 ? `${+c.toFixed(1)}¢` : `$${(c / 100).toFixed(2)}`;
+const show = () => {
+  const w = $("q").value.toLowerCase().match(/[a-z0-9-]+/g) || [], n = +$("n").value;
+  const hit = T.map((t) => [t, new Set(w.filter((x) => t[3].split(" ").includes(x))).size]).filter((x) => x[1]).sort((a, b) => b[1] - a[1] || a[0][2] - b[0][2]).slice(0, 3).map((x) => x[0]);
+  $("o").textContent = `How often? ${n} time${n > 1 ? "s" : ""} a month`;
+  $("r").innerHTML = hit.map((t, i) => `<li class="${i ? "" : "first"}"><b>${t[0]}</b><p>${t[1]}</p><span class="m">${money(t[2] * n)}<small>a month, ${money(t[2])} each</small></span></li>`).join("");
+  $("t").textContent = hit.length ? `${hit[0][0]} fits best. No account for it, no key, one bill. But do look at the price before the first call.` : "Nothing in this small list fits. Then say so and don’t buy the next best thing. Try geese, trains, stars or a name.";
+};
+$("b").onclick = (e) => { if (e.target.dataset.i) { $("q").value = Q[+e.target.dataset.i]; show(); } }; $("q").oninput = $("n").oninput = show; show();
+</script></body></html>

@@ -6969,6 +6969,19 @@
      "todos": [],
      "prose": "One subscription for many AI video and image models (HappyWan, Seedance, Nano Banana 3 and more). Add it to Claude as a custom connector, and Claude can make images and videos right in the chat. Setup steps: https://higgsfield.ai/creator-hub/help-center/mcp-cli/how-do-i-connect-higgsfield-to-claude"
     },
+    "what to use it for": {
+     "items": [
+      "**Short films: yes, this is its main job.** Claude plans the shots, and the video model makes them.",
+      "**Camera moves: yes.** Know the name of the move, and you get the move.",
+      "**Pictures of a real house: only with a check.** Beautiful, but it invents things. Compare it with the plan.",
+      "**Many tries: only with a plan.** Every try costs credits. Try small and finish big.",
+      "**Exact charts and text: no.** Make those with code, so that every number is right.",
+      "**Faces of real people: only with a yes.** Ask the person before you put their face in a film.",
+      "See the live examples: [promptkeepers.com/tools/higgsfield](https://promptkeepers.com/tools/higgsfield/)"
+     ],
+     "todos": [],
+     "prose": "Use it when you want pictures or short films from a description, and you’re ready to pay for each try."
+    },
     "why it matters": {
      "items": [],
      "todos": [],
@@ -8620,6 +8633,19 @@
      "todos": [],
      "prose": "A self-hosted studio for AI image and video generation with many models (Flux, Kling, Veo and others). Formerly called Open-Higgsfield-AI. MIT license."
     },
+    "what to use it for": {
+     "items": [
+      "**Pictures in many styles: yes, this is its main job.** One description, and you try it on different models.",
+      "**Learning to describe: yes.** Change one word, look at the picture, change the next.",
+      "**The same picture again: yes.** Keep the seed, and you can go back.",
+      "**Free pictures: only in part.** The app is free. The big models want a paid key.",
+      "**A family computer: no.** The makers say it has no content filters.",
+      "**Copying an artist: no.** Describe the paper, the line and the light. Leave out names of living artists.",
+      "See the live examples: [promptkeepers.com/tools/open-generative-ai](https://promptkeepers.com/tools/open-generative-ai/)"
+     ],
+     "todos": [],
+     "prose": "Use it when you want one free app for many picture and video models, and you don’t mind setting it up."
+    },
     "why it matters": {
      "items": [],
      "todos": [],
@@ -9698,6 +9724,19 @@
      "todos": [],
      "prose": "A reverse-engineering toolkit you plug into Claude Code (the video adds it as an MCP server). Point it at a program on your computer and Claude explains how it was built, from app behavior down to native binaries. MIT license, ~494K stars (2026-12-09). Site: rea.tools."
     },
+    "what to use it for": {
+     "items": [
+      "**How is it built?: yes, this is its main job.** Claude looks into the program and explains each part.",
+      "**Old files of yours: yes.** Find out what the bytes mean, and save what’s in them.",
+      "**Why is it slow?: yes.** See what a program does before it shows you something.",
+      "**Machines without a maker: yes.** Old devices can work again if you learn their language.",
+      "**Software of other people: only if allowed.** Read the licence first. Some makers forbid it.",
+      "**Breaking a lock: no.** Not to copy, cheat or get past a payment.",
+      "See the live examples: [promptkeepers.com/tools/rea](https://promptkeepers.com/tools/rea/)"
+     ],
+     "todos": [],
+     "prose": "Use it when you want to know how a program works inside, and you may look: your own, a free one, or with a yes from its maker."
+    },
     "why it matters": {
      "items": [],
      "todos": [],
@@ -10285,6 +10324,19 @@
      "items": [],
      "todos": [],
      "prose": "An open-source add-on that runs 60+ agents inside Claude Code: manager (\"queen\") agents coordinate worker agents for research, coding, testing and reviews."
+    },
+    "what to use it for": {
+     "items": [
+      "**Big jobs with many parts: yes, this is its main job.** A queen agent splits the work, and worker agents do it.",
+      "**Work that must fit together: yes.** The agents share notes, so the parts match.",
+      "**Saving money: yes.** Easy jobs go to small, cheap models.",
+      "**Checking: yes.** One agent makes it, and another one tries it out.",
+      "**Small jobs: no.** One agent is quicker. Claude Code also has its own helpers.",
+      "**Unclear wishes: no.** Sixty agents don’t understand a bad request better than one.",
+      "See the live examples: [promptkeepers.com/tools/ruflo](https://promptkeepers.com/tools/ruflo/)"
+     ],
+     "todos": [],
+     "prose": "Use it when a job is so big that many agents can work on it at the same time."
     },
     "why it matters": {
      "items": [],
@@ -11375,6 +11427,19 @@
      "todos": [],
      "prose": "One base URL and one token that give your agent a catalog of thousands of paid API endpoints (SEO and backlinks, social and trends, people and company data, ads, scraping, image/video/voice generation). Treg holds the provider accounts and charges per call from a prepaid balance, so you don't sign up for Semrush, Apollo and so on. Teams can also register their own API keys, CLIs and SKILL.md skills for every teammate's agent. Made by the Superdesign team ([superdesigndev/treg](https://github.com/superdesigndev/treg), ~10K stars, Python, hosted at https://treg.to or self-host)."
     },
+    "what to use it for": {
+     "items": [
+      "**One key for many services: yes, this is its main job.** You describe the task, and it shows services and prices.",
+      "**Facts for a decision: yes.** Buy the cheap fact first. Often it’s enough.",
+      "**An agent that works alone: only with a limit.** Every call costs money, also the ones that fail.",
+      "**A team with one balance: yes.** Everybody uses the same key, and you see who spent what.",
+      "**Lists of people: only with care.** Emails and phone numbers are private. Look at the law first.",
+      "**Secret things: no.** Your requests go through their servers.",
+      "See the live examples: [promptkeepers.com/tools/treg](https://promptkeepers.com/tools/treg/)"
+     ],
+     "todos": [],
+     "prose": "Use it when your agent needs facts or services from many places, and you don’t want an account at each of them."
+    },
     "why it matters": {
      "items": [],
      "todos": [],
@@ -11677,6 +11742,19 @@
      "items": [],
      "todos": [],
      "prose": "Its own standalone desktop app that you install and run on Windows. It is not a Claude skill or plugin, and Claude Code does not run it. Fully local voice app: text to speech, voice cloning, voice design, dubbing and transcription. AGPL-3.0 license, ~125K stars (2026-12-09). A VoiceStudio-Labs/VoiceStudio mirror exists, but development is back at debpalash/VoiceStudio."
+    },
+    "what to use it for": {
+     "items": [
+      "**Stories and radio plays: yes.** One voice for each person, and as many tries as you like.",
+      "**Voices for characters: yes.** You describe a voice, and it makes one that belongs to nobody.",
+      "**Announcements and lessons: yes.** Write the text for the ear first. That matters more than the voice.",
+      "**A copy of a real voice: only with a yes.** Yours is fine. For any other voice, ask the person.",
+      "**Speech to text: yes.** It can also write down what somebody says.",
+      "**An old laptop: no.** It needs Windows, much space on the disk and a strong graphics card.",
+      "See the live examples: [promptkeepers.com/tools/voicestudio](https://promptkeepers.com/tools/voicestudio/)"
+     ],
+     "todos": [],
+     "prose": "Use it when you need spoken words often, and the recordings should stay on your own computer."
     },
     "why it matters": {
      "items": [],

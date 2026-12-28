@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The agent that worked all night</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Creepster&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:22px;background:#10002b;color:#e0ffd8}h2{font:400 clamp(32px,5.6vw,54px)/1 Creepster,sans-serif;color:#9ef01a}svg{display:block;width:100%;height:auto;margin-top:12px}.c{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 22px;margin-top:12px}label{font-weight:700}input[type=range]{width:100%;height:38px;accent-color:#9ef01a}.b{font:400 clamp(44px,8vw,74px)/1 Creepster,sans-serif;margin-top:12px}.bar{margin:12px 0 0}.bar button{border-color:#9ef01a}.bar button:hover{background:#2c0a5c}.bar button[aria-pressed=true]{background:#9ef01a;color:#10002b}#s{font-size:19px;min-height:3.2em}
+@media(max-width:700px){main{padding:18px 14px}.c{grid-template-columns:minmax(0,1fr)}#s{min-height:6em}}
+</style></head><body><main><h2>The agent that worked all night</h2><p>At ten in the evening you ask for the prices of old teapots. A page doesn’t load, so the agent tries again. And again.</p><svg id="v" role="img" aria-label="The bill grows during the night"></svg><div class="c"><label><span id="o1"></span><input type="range" id="r" min="1" max="60" value="20"></label><label><span id="o2"></span><input type="range" id="p" min="1" max="30" value="6"></label><label><span id="o3"></span><input type="range" id="l" min="1" max="50" value="5"></label></div><div class="bar"><button type="button" id="k" aria-pressed="false">Stop at the limit</button><button type="button" id="t" aria-pressed="false">Give up after 3 failed tries</button></div><div class="b" id="n"></div><p id="s" aria-live="polite"></p></main>
+<script>
+const $ = (i) => document.getElementById(i), small = matchMedia("(max-width:700px)"), $$ = (x) => "$" + (x >= 100 ? Math.round(x).toLocaleString("en") : x.toFixed(2)); let cap = false, three = false;
+const show = () => {
+  const r = +$("r").value, p = +$("p").value / 100, l = +$("l").value, perHour = r * 60 * p, H = 9, full = perHour * H;
+  // 12 good calls first, then the page breaks
+  const maxCalls = Math.min(r * 60 * H, cap ? Math.floor(l / p + 1e-9) : Infinity, three ? 15 : Infinity), bill = maxCalls * p, stop = maxCalls / (r * 60), top = Math.max(full, l) * 1.08, f = small.matches ? 32 : 18, X = (h) => 20 + h / H * 860, Y = (v) => 300 - v / top * 270;
+  $("o1").textContent = `${r} tr${r > 1 ? "ies" : "y"} each minute`; $("o2").textContent = `${Math.round(p * 100)} cent${p > .011 ? "s" : ""} for each try`; $("o3").textContent = `Your limit: $${l}`;
+  $("v").setAttribute("viewBox", "0 0 900 345"); $("v").innerHTML = `<rect width="900" height="300" fill="#240046"/>${Array.from({ length: 40 }, (_, i) => `<circle cx="${(i * 137) % 900}" cy="${(i * 61) % 170}" r="${1 + i % 3}" fill="#e0aaff"/>`).join("")}<path d="M770 40A34 34 0 1 0 800 90A30 30 0 1 1 770 40Z" fill="#fff3b0"/><path d="M${X(0)} 300L${X(H)} ${Y(full)}V300Z" fill="#7b2cbf" opacity="${cap || three ? .45 : 1}"/><path d="M${X(0)} 300L${X(stop)} ${Y(bill)}H${X(H)}V300Z" fill="#9ef01a"/><path d="M20 ${Y(l)}H880" stroke="#ff5d8f" stroke-width="5" stroke-dasharray="14 10"/><text x="26" y="${Math.max(f, Y(l) - 9)}" font-size="${f}" font-weight="700" fill="#ffb3c9" stroke="#240046" stroke-width="7" paint-order="stroke">your limit</text>` + (small.matches ? [0, 3, 6, 9] : [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]).map((h) => `<text x="${X(h)}" y="336" text-anchor="${h === 0 ? "start" : h === 9 ? "end" : "middle"}" font-size="${f}" fill="#e0ffd8">${["10 pm", "11 pm", "12 am", "1 am", "2 am", "3 am", "4 am", "5 am", "6 am", "7 am"][h]}</text>`).join("");
+  $("k").setAttribute("aria-pressed", cap); $("t").setAttribute("aria-pressed", three); $("n").textContent = `${$$(bill)} by morning`;
+  const min = stop * 60, when = min < 1 ? "in less than a minute" : min < 90 ? `after ${Math.round(min)} minute${Math.round(min) === 1 ? "" : "s"}` : `after ${(min / 60).toFixed(1)} hours`;
+  $("s").textContent = stop >= H - 1e-6 ? `${(r * 60 * H).toLocaleString("en")} tries, and not one more teapot.${cap ? " The limit is so high that the night was too short for it." : bill > l ? ` That’s ${(bill / l).toFixed(bill / l < 10 ? 1 : 0)} times your limit, because nobody told the agent that you have one.` : " It stayed under your limit, by luck."}` : three && maxCalls <= 15 && maxCalls === 15 ? `It stopped ${when} and wrote: “The page doesn’t load. Shall I look somewhere else?” You find that note in the morning.` : `It stopped ${when}. The money is gone, but only as much as you chose. Better still: let it give up after three failed tries.`;
+};
+$("k").onclick = () => { cap = !cap; show(); }; $("t").onclick = () => { three = !three; show(); }; for (const i of ["r", "p", "l"]) $(i).oninput = show; small.onchange = show; show();
+</script></body></html>

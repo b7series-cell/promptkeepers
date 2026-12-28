@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Who gets which job?</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Titan+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:22px;background:#06d6a0;color:#073b4c}h2{font:400 clamp(27px,4.8vw,44px)/1.05 "Titan One",sans-serif}.l{list-style:none;padding:0;margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}.l li{margin:0;background:#fff;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;min-height:92px}.l div{display:flex;gap:4px}.l button{width:46px;padding:0;border-color:#073b4c}.l button:hover{background:#d5fff2}.l button[aria-pressed=true]{background:#073b4c;color:#fff}.l em{grid-column:1/-1;font-style:normal;font-size:15px;min-height:1.5em}.l .bad{color:#b00020;font-weight:700}.r{display:flex;flex-wrap:wrap;gap:6px 34px;margin-top:16px}.r b{display:block;font:400 34px/1 "Titan One",sans-serif}.bar{margin:14px 0 0}.bar button{border-color:#073b4c}.bar button:hover{background:#5ef0c6}#s{font-size:19px;min-height:3em;margin-top:12px}
+@media(max-width:760px){main{padding:18px 14px}.l{grid-template-columns:minmax(0,1fr)}}
+</style></head><body><main><h2>Who gets which job?</h2><p>S is the small, quick model, M the middle one and L the big one that thinks long. They cost 1, 4 and 20 points for a job.</p><ul class="l" id="l"></ul><div class="r"><span><b id="c"></b>points</span><span><b id="e"></b>jobs done twice</span></div><p id="s" aria-live="polite"></p><div class="bar"><button type="button" data-a="2">All big</button><button type="button" data-a="0">All small</button><button type="button" data-a="x">The best mix</button></div></main>
+<script>
+const $ = (i) => document.getElementById(i), C = [1, 4, 20], N = ["S", "M", "L"], FULL = ["small", "middle", "big"];
+const J = [["Sort 300 seed bags by colour", 0], ["Rename the photos by date", 0], ["Write the label for each seed bag", 1], ["Plan which plants may stand side by side", 2], ["Find the opening hours of the garden shop", 0], ["Answer a letter from an angry neighbour", 1], ["Find out why the greenhouse computer waters at night", 2], ["Check the spelling in the seed list", 0]];
+let p = J.map(() => 2), focus = null;
+const show = () => {
+  let cost = 0, again = 0;
+  $("l").innerHTML = J.map(([t, need], i) => { const bad = p[i] < need, c = C[p[i]] + (bad ? C[need] : 0); cost += c; again += bad; return `<li><span>${t}</span><div>${N.map((n, j) => `<button type="button" data-i="${i}" data-j="${j}" aria-pressed="${p[i] === j}" aria-label="${FULL[j]} model for: ${t}">${n}</button>`).join("")}</div><em class="${bad ? "bad" : ""}">${bad ? `Went wrong. The ${FULL[need]} one does it again: ${c} points.` : p[i] > need ? `Fine, but ${FULL[need]} was enough. ${c} points.` : `Just right. ${c} point${c > 1 ? "s" : ""}.`}</em></li>`; }).join("");
+  const best = J.reduce((a, x) => a + C[x[1]], 0);
+  $("c").textContent = cost; $("e").textContent = again;
+  $("s").textContent = cost === best ? `${best} points instead of 160, and nothing had to be done twice. Two of eight jobs really needed the big one.` : again ? `Too small costs twice: once for the mistake and once for the repair.${cost < 160 ? " It’s still cheaper than “all big” here, but you lose time, and somebody must notice the mistake." : ""}` : `Everything works. You pay ${cost - best} points more than you must.`;
+  if (focus) $("l").querySelector(focus)?.focus(); focus = null;
+};
+$("l").onclick = (e) => { const x = e.target.dataset; if (x.i === undefined) return; p[+x.i] = +x.j; focus = `[data-i="${x.i}"][data-j="${x.j}"]`; show(); };
+document.querySelector(".bar").onclick = (e) => { const a = e.target.dataset.a; if (a) { p = J.map((x) => a === "x" ? x[1] : +a); show(); } }; show();
+</script></body></html>

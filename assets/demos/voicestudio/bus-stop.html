@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The bus stop announcement</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Overpass+Mono:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:22px;background:#ffd400;color:#111}h2{font:700 clamp(27px,4.6vw,42px)/1.05 "Cabin Condensed",Cabin,sans-serif}.sg{background:#111;color:#ffb000;font:600 clamp(17px,2.5vw,23px)/1.5 "Overpass Mono",monospace;padding:16px 18px;margin-top:14px;min-height:5em}.g{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:16px}.g section{background:#fff;padding:16px}.g p{font-size:18px;min-height:7.4em;margin-top:8px}.g section>div{margin-top:12px}mark{background:#ffd400;color:#111;padding:0 2px}.bar{margin:14px 0 0}.bar button{border-color:#111}.bar button:hover{background:#ffe873}.bar button[aria-pressed=true]{background:#111;color:#fff}.g button{border-color:#111}.g button:hover{background:#ffe873}#s{font-size:18px;min-height:3em;margin-top:12px}
+@media(max-width:700px){main{padding:18px 14px}.g{grid-template-columns:minmax(0,1fr)}.g p{min-height:0}}
+</style></head><body><main><h2>What the sign says, and what people must hear</h2><div class="bar" id="b"></div><div class="sg" id="t"></div><div class="g"><section><h3>Read letter by letter</h3><p id="a"></p><div><button type="button" id="pa">Hear it</button></div></section><section><h3>Written for the ear</h3><p id="c"></p><div><button type="button" id="pc">Hear it</button></div></section></div><p id="s" aria-live="polite"></p></main><script src="cast.js"></script>
+<script>
+const $ = (i) => document.getElementById(i);
+// sign, a bad reading, a good reading ([...] marks what changed), the lesson
+const T = [
+  ["The stop", "Rt 12 → St Mary’s St\nDep. 7:05  via Mkt Sq", "R T twelve, arrow, S T Mary's S T. Dep, seven colon zero five, via M K T S Q.", "[Bus] twelve to [Saint] Mary's [Street] leaves at [five past seven]. It stops at [Market Square].", "“St” is a saint and a street in the same line. A machine can’t always know which one you mean."],
+  ["The recipe", "Bake 1/2 h @ 350°F\nAdd 2 tbsp sugar, 1 tsp salt", "Bake one slash two H at three hundred fifty degree sign F. Add two T B S P sugar, one T S P salt.", "Bake for [half an hour] at [three hundred and fifty degrees]. Add two [tablespoons] of sugar. [Then only one teaspoon] of salt.", "Spoon sizes are easy to mix up by ear. Say the small one slowly, with its own sentence."],
+  ["The match", "Owls 3–2 Foxes (a.e.t.)\nNext: Sun 1/2, 3 pm", "Owls three minus two Foxes, A E T. Next, sun, one slash two, three P M.", "The Owls [beat] the Foxes [three to two, after extra time]. The next match is on [Sunday, the second of January], at three.", "1/2 was half an hour in the recipe. Here it’s a date, and in many countries it’s the first of February."],
+];
+let k = 0, on = "";
+const plain = (t) => t.replace(/[[\]]/g, "");
+const show = () => { $("b").innerHTML = T.map((x, i) => `<button type="button" data-i="${i}" aria-pressed="${i === k}">${x[0]}</button>`).join(""); $("t").innerText = T[k][1]; $("a").textContent = T[k][2]; $("c").innerHTML = T[k][3].replace(/\[(.*?)\]/g, "<mark>$1</mark>"); $("s").textContent = T[k][4]; };
+const reset = () => { on = ""; $("pa").textContent = $("pc").textContent = "Hear it"; };
+const hear = (id, text) => { const same = on === id; Call.stop(); reset(); if (same) return; on = id; $(id).textContent = "Stop"; if (!Call.has()) $("s").textContent = Call.none; Call.play([{ wait: .05 }, ...plain(text).split(/(?<=\.)\s+/).flatMap((x) => [{ who: "bot", text: x, rate: .98 }, { wait: .3 }])], null, reset); };
+$("pa").onclick = () => hear("pa", T[k][2]); $("pc").onclick = () => hear("pc", T[k][3]);
+$("b").onclick = (e) => { if (!e.target.dataset.i) return; Call.stop(); reset(); k = +e.target.dataset.i; show(); $("b").children[k].focus(); };
+show();
+</script></body></html>

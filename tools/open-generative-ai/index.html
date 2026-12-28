@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../assets/examples.css">
 </head>
 <body class="docpage cardpage sec-tools">
 <!-- pk-topbar --><div class="topbar"><div class="container tb"><a class="brand" href="../../"><b>Prompt Keepers</b><span>Claude learning library</span></a><nav class="menu" aria-label="Site"><a href="../../" aria-current=page>Library</a><a href="../../guide/">Guide</a><a href="../../blog/">Blog</a><a href="../../notes/">Notes</a><a href="../../about/">About</a><button class="theme-btn tbtheme" type="button" aria-label="Switch to the dark theme"></button></nav></div></div><!-- /pk-topbar -->
@@ -25,18 +26,56 @@
  <p class="nmeta postmeta"> <a class="btn" href="https://github.com/Anil-matcha/Open-Generative-AI" target="_blank" rel="noopener">Open</a></p>
 <!-- pk-card-actions --><div class="card-actions"><button class="card-act card-share-btn" type="button" aria-haspopup="dialog" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 14.5V3M7.8 7.2L12 3l4.2 4.2M8.5 10.5H6v10h12v-10h-2.5"/></svg><span>Share pane</span></button><button class="card-act card-star-btn" type="button" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.4l2.65 5.37 5.93.86-4.29 4.18 1.01 5.9L12 16.92l-5.3 2.79 1.01-5.9-4.29-4.18 5.93-.86z"/></svg><span>Star</span></button></div><!-- /pk-card-actions -->
 </div></header>
-<div class="cardhero container"><svg class="ch" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Open Generative AI (replaces Higgsfield)"><style>.ch .o{fill:none;stroke:#1b1a19;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}.ch .f{fill:#1b1a19}
-.ch *{transform-box:fill-box}.ch .spin{transform-origin:center;animation:sp 9s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
-.ch .pulse{transform-origin:center;animation:pu 2.4s ease-in-out infinite}@keyframes pu{50%{transform:scale(1.18)}}
-.ch .bar{transform-origin:left;animation:ba 6s linear infinite}@keyframes ba{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.ch .typ1{animation:t1 5s steps(12) infinite}.ch .typ2{animation:t2 5s steps(8) infinite}.ch .caret{animation:ca 5s infinite}
-@keyframes t1{0%{width:0}30%,100%{width:120px}}@keyframes t2{0%,30%{width:0}55%,100%{width:80px}}@keyframes ca{0%,30%{transform:translateX(0)}55%,100%{transform:translateX(82px)}}
-.ch .hop{animation:ho 4s ease-in-out infinite}@keyframes ho{0%,15%{transform:translate(0,0)}33%,48%{transform:translate(58px,-40px)}66%,85%{transform:translate(116px,-80px)}100%{transform:translate(0,0)}}
-.ch .tick{stroke-dasharray:90;stroke-dashoffset:90;animation:tk 4.5s infinite}.ch .t2{animation-delay:.6s}.ch .t3{animation-delay:1.2s}@keyframes tk{15%,80%{stroke-dashoffset:0}95%,100%{stroke-dashoffset:90}}
-.ch .link{stroke-dasharray:380;animation:li 5s ease-in-out infinite}@keyframes li{0%{stroke-dashoffset:380}40%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:380}}
-.ch .n1,.ch .n2,.ch .n3{transform-origin:center;animation:pu 2.5s ease-in-out infinite}.ch .n2{animation-delay:.4s}.ch .n3{animation-delay:.8s}
-.ch .drift{animation:dr 12s ease-in-out infinite alternate}@keyframes dr{to{transform:translate(-40px,14px) rotate(-4deg)}}
-@media (prefers-reduced-motion:reduce){.ch *{animation:none!important}.ch .typ1{width:120px}.ch .typ2{width:80px}.ch .tick{stroke-dashoffset:0}}</style><rect width="1200" height="300" fill="var(--series)"/><g class="drift" opacity=".18"><rect x="760" y="30" width="300" height="200" rx="8" fill="#fff" transform="rotate(8 900 130)"/><rect x="820" y="80" width="300" height="200" rx="8" fill="#fff" transform="rotate(-6 970 180)"/></g><g transform="translate(940 50)"><g class="ic"><g class="spin"><circle cx="100" cy="100" r="42" class="o"/><path d="M100 40v-20M100 180v-20M40 100h-20M180 100h-20M58 58l-14-14M156 156l-14-14M58 142l-14 14M156 44l-14 14" class="o"/></g><circle cx="100" cy="100" r="14" class="f"/></g></g><text x="60" y="110" font-family="Cabin,system-ui,sans-serif" font-weight="700" font-size="22" letter-spacing="3" fill="#1b1a19">TOOLS</text><text x="60" y="180" font-family="Cabin Condensed,Cabin,system-ui,sans-serif" font-weight="700" font-size="56" fill="#1b1a19"></text></svg></div>
+<section class="exs container" aria-labelledby="useTitle">
+<h2 id="useTitle">What to use it for</h2>
+<p>Use it when you want one free app for many picture and video models, and you don’t mind setting it up.</p>
+<ul class="uses"><li><h3>Pictures in many styles</h3><b>Yes, this is its main job</b><p>One description, and you try it on different models.</p><a href="#four-styles">One fox, four art schools</a></li><li><h3>Learning to describe</h3><b>Yes</b><p>Change one word, look at the picture, change the next.</p><a href="#picture-words">The words behind the picture</a></li><li><h3>The same picture again</h3><b>Yes</b><p>Keep the seed, and you can go back.</p><a href="#seed-flowers">The same number, the same flower</a></li><li><h3>Free pictures</h3><b>Only in part</b><p>The app is free. The big models want a paid key.</p><a href="#what-it-costs">Three ways to pay for pictures</a></li><li><h3>A family computer</h3><b>No</b><p>The makers say it has no content filters.</p></li><li><h3>Copying an artist</h3><b>No</b><p>Describe the paper, the line and the light. Leave out names of living artists.</p></li></ul>
+</section>
+<section class="exs container" aria-labelledby="exsTitle">
+<h2 id="exsTitle">See what it can do</h2>
+<p>A fox, an elephant, a garden and a bill. All four change while you play.</p>
+<section class="ex" id="four-styles" data-frame="../../assets/demos/open-generative-ai/four-styles.html">
+<p class="exfor">Style</p>
+<h3>One fox, four art schools</h3>
+<p>The scene never changes. Only the last words of the request do.</p>
+<p class="ask"><b>What you could ask</b>A fox sails across a lake in a red teapot. Make it four times: cut paper, shaky ink, 16-bit pixels and neon tubes. Keep everything in the same place.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page with code. Open Generative AI wasn’t run for it. The four pictures are drawn by the page.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="picture-words" data-frame="../../assets/demos/open-generative-ai/picture-words.html">
+<p class="exfor">Describing</p>
+<h3>The words behind the picture</h3>
+<p>Choose light, weather, distance and mood. The yellow words are the ones that you just changed.</p>
+<p class="ask"><b>What you could ask</b>Help me describe a picture. Ask me one at a time about the light, the weather, the distance and the mood. Then write one sentence.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page with code. Open Generative AI wasn’t run for it. The elephant is a drawing with 81 versions.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="seed-flowers" data-frame="../../assets/demos/open-generative-ai/seed-flowers.html">
+<p class="exfor">Seeds</p>
+<h3>The same number, the same flower</h3>
+<p>Type your name. That flower is yours, and it will be the same tomorrow.</p>
+<p class="ask"><b>What you could ask</b>Make this picture again with the same seed, but at night. Change nothing else, and tell me the seed.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page with code. Open Generative AI wasn’t run for it. Real models work the same way, but a new version of a model can give another picture.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="what-it-costs" data-frame="../../assets/demos/open-generative-ai/what-it-costs.html">
+<p class="exfor">Money</p>
+<h3>Three ways to pay for pictures</h3>
+<p>A key, a plan or your own computer. Type your numbers and see which line stays low.</p>
+<p class="ask"><b>What you could ask</b>I make about 150 pictures a month. Compare a paid key, a monthly plan and my own computer over two years. Look up today’s prices.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page with code. Open Generative AI wasn’t run for it. The prices are examples, not real offers.</p>
+<div class="exbar"></div>
+</section>
+</section>
+<section class="exs container" aria-labelledby="ideasTitle">
+<h2 id="ideasTitle">More ideas to try</h2>
+<p>Copy one, change the details, and see what you get.</p>
+<ul class="uses ideas"><li><h3>A sign for the door</h3><p class="idea">Make a small sign for my workshop: a sleeping cat on a sewing machine. Leave room for the words, and I’ll add them later.</p></li><li><h3>Twelve months</h3><p class="idea">Draw the same tree twelve times, one for each month. Same place, same size, other light.</p></li><li><h3>Bad on purpose</h3><p class="idea">Make the ugliest birthday card that you can. Then tell me what makes it ugly.</p></li><li><h3>From sound to picture</h3><p class="idea">I’ll describe a piece of music. Give me three pictures that feel like it, without instruments or people.</p></li><li><h3>Which model?</h3><p class="idea">Give the same request to three models. Put the pictures side by side and say what each one does best.</p></li></ul>
+</section>
 <div class="doc container">
 <main class="post cardbody">
 
@@ -62,8 +101,9 @@ const sync=()=>{const d=de.dataset.theme==='dark';bs.forEach(b=>{b.setAttribute(
 bs.forEach(b=>b.addEventListener('click',()=>{const n=de.dataset.theme==='dark'?'light':'dark';de.dataset.theme=n;try{localStorage.setItem('pk-theme',n)}catch(_){}sync()}));
 new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:['data-theme']});sync()}
 </script>
+<script src="../../assets/examples.js"></script>
 <!-- pk-card-js -->
-<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/open-generative-ai.md","kind":"tools","title":"Open Generative AI (replaces Higgsfield)","sections":{"what it is":{"items":[],"todos":[],"prose":"A self-hosted studio for AI image and video generation with many models (Flux, Kling, Veo and others). Formerly called Open-Higgsfield-AI. MIT license."},"why it matters":{"items":[],"todos":[],"prose":"A free alternative to Higgsfield for images and cinematic videos."},"watch out":{"items":[],"todos":[],"prose":"The video says cloud models need a paid API key, so it is not fully free. The repo describes itself as having no content filters. It is the free stand-in for Higgsfield (also in the library), which the microdrama tutorial uses."},"things to try":{"items":[],"todos":[{"done":false,"text":"Ask Claude to read the README and list the setup steps and costs before installing."}],"prose":""}},"link":"https://github.com/Anil-matcha/Open-Generative-AI","creator":"","creator_url":"","format":"","added":"2026-12-06","status":"untried","label":"Open-source app","level":"","cost":"","source":[{"title":"9 GitHub Repos That Replace Expensive Paid Software","link":"https://www.facebook.com/reel/1848611732875032"}],"tags":["ai","images","open-source","video"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/open-generative-ai/"}</script>
+<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/open-generative-ai.md","kind":"tools","title":"Open Generative AI (replaces Higgsfield)","sections":{"what it is":{"items":[],"todos":[],"prose":"A self-hosted studio for AI image and video generation with many models (Flux, Kling, Veo and others). Formerly called Open-Higgsfield-AI. MIT license."},"what to use it for":{"items":["**Pictures in many styles: yes, this is its main job.** One description, and you try it on different models.","**Learning to describe: yes.** Change one word, look at the picture, change the next.","**The same picture again: yes.** Keep the seed, and you can go back.","**Free pictures: only in part.** The app is free. The big models want a paid key.","**A family computer: no.** The makers say it has no content filters.","**Copying an artist: no.** Describe the paper, the line and the light. Leave out names of living artists.","See the live examples: [promptkeepers.com/tools/open-generative-ai](https://promptkeepers.com/tools/open-generative-ai/)"],"todos":[],"prose":"Use it when you want one free app for many picture and video models, and you don’t mind setting it up."},"why it matters":{"items":[],"todos":[],"prose":"A free alternative to Higgsfield for images and cinematic videos."},"watch out":{"items":[],"todos":[],"prose":"The video says cloud models need a paid API key, so it is not fully free. The repo describes itself as having no content filters. It is the free stand-in for Higgsfield (also in the library), which the microdrama tutorial uses."},"things to try":{"items":[],"todos":[{"done":false,"text":"Ask Claude to read the README and list the setup steps and costs before installing."}],"prose":""}},"link":"https://github.com/Anil-matcha/Open-Generative-AI","creator":"","creator_url":"","format":"","added":"2026-12-06","status":"untried","label":"Open-source app","level":"","cost":"","source":[{"title":"9 GitHub Repos That Replace Expensive Paid Software","link":"https://www.facebook.com/reel/1848611732875032"}],"tags":["ai","images","open-source","video"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/open-generative-ai/"}</script>
 <script src="../../assets/share.js"></script>
 <!-- /pk-card-js -->
 </body>
