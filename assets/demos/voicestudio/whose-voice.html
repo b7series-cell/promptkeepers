@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Whose voice is it?</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Gloock&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:22px;background:#f7d9d0;color:#3a0f1b}h2{font:400 clamp(28px,5vw,46px)/1.05 Gloock,serif}.c{background:#fff;padding:20px;margin-top:16px;display:grid;grid-template-columns:130px minmax(0,1fr);gap:20px;align-items:center;min-height:210px}.c svg{width:100%;height:auto}.c p{font-size:21px;line-height:1.4}.bar{margin:14px 0 0}.bar button{border-color:#3a0f1b}.bar button:hover{background:#fbe9e4}.a{min-height:6.4em;font-size:18px;margin-top:14px}.a b{display:block;font-size:21px}.d{display:flex;gap:6px;margin-top:12px}.d i{height:10px;flex:1;background:#e7b4a6}.d i.y{background:#1f6b45}.d i.n{background:#b3261e}
+@media(max-width:600px){main{padding:18px 14px}.c{grid-template-columns:minmax(0,1fr);gap:8px;min-height:330px}.c svg{width:96px}}
+</style></head><body><main><h2>Whose voice is it?</h2><p>A copied voice needs a yes from its owner. Decide six times.</p><div class="c"><svg viewBox="0 0 100 100" id="f" aria-hidden="true"></svg><p id="q"></p></div><div class="d" id="d" aria-hidden="true"></div><div class="bar" id="b"></div><div class="a" id="a" aria-live="polite"></div></main>
+<script>
+const $ = (i) => document.getElementById(i), O = ["Copy it", "Ask first", "Don’t do it"];
+const Q = [
+  ["You read your own audiobook. For chapter nine you have a cold, so your copied voice reads it.", 0, "It’s your voice.", "Say in the book that chapter nine was read by a copy. Listeners like to know.", "#ffb35c"],
+  ["Your sister has the perfect voice for the museum guide. You have a voice message from her.", 1, "A voice message isn’t a yes.", "Ask her, tell her where it will play and for how long, and write it down.", "#8fd3c8"],
+  ["A famous actor would sound great in your advert for garden gnomes.", 2, "A star’s voice belongs to the star.", "Design a new deep, warm voice. The gnomes won’t mind.", "#d9b3ff"],
+  ["Grandpa is losing his voice. He wants to keep it, so he can go on reading to the children.", 0, "He asked for it himself.", "Record him soon, in a quiet room, and let him decide who may use it.", "#a7c957"],
+  ["Your boss is on holiday. Her voice could tell the team that the meeting has moved.", 2, "That would fool the team, even if it’s kind.", "Send a normal message, with your own name under it.", "#ff8a80"],
+  ["A singer from the choir says: use my voice for the concert trailer, but only for that.", 0, "She said yes, with a limit.", "Use it for the trailer, then delete the copy. The next film is a new question.", "#90caf9"],
+];
+let i = 0, done = [];
+const show = () => {
+  $("d").innerHTML = Q.map((_, j) => `<i class="${done[j] === undefined ? "" : done[j] ? "y" : "n"}"></i>`).join("");
+  if (i === Q.length) { const n = done.filter(Boolean).length; $("q").textContent = `${n} of 6. ${n === 6 ? "You can be trusted with a microphone." : "The rule behind all six: no yes, no copy."}`; $("b").innerHTML = '<button type="button" data-r="1">Again</button>'; $("a").textContent = ""; return; }
+  const [q, , , , c] = Q[i]; $("q").textContent = q; $("f").innerHTML = `<circle cx="50" cy="50" r="50" fill="${c}"/><circle cx="42" cy="46" r="24" fill="#fff"/><circle cx="35" cy="42" r="3.5" fill="#3a0f1b"/><circle cx="50" cy="42" r="3.5" fill="#3a0f1b"/><ellipse cx="43" cy="55" rx="6" ry="7" fill="#3a0f1b"/><path d="M72 36Q80 46 72 56M80 29Q92 46 80 63" fill="none" stroke="#3a0f1b" stroke-width="4" stroke-linecap="round"/>`;
+  $("a").textContent = ""; $("b").innerHTML = O.map((o, j) => `<button type="button" data-o="${j}">${o}</button>`).join("");
+};
+$("b").onclick = (e) => {
+  const x = e.target.dataset;
+  if (x.r) { i = 0; done = []; show(); } else if (x.n) { i++; show(); $("b").firstChild.focus(); }
+  else if (x.o) { const ok = +x.o === Q[i][1]; done[i] = ok; show(); $("a").innerHTML = `<b>${ok ? "Yes." : `Better: “${O[Q[i][1]]}”.`} ${Q[i][2]}</b>${Q[i][3]}`; $("b").innerHTML = `<button type="button" data-n="1">${i === 5 ? "See your score" : "Next voice"}</button>`; $("b").firstChild.focus({ preventScroll: true }); }
+};
+show();
+</script></body></html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>One fox, four art schools</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Shrikhand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:22px;background:#fff1c9;color:#22223b}h2{font:400 clamp(28px,5vw,46px)/1.05 Shrikhand,serif}.v{margin-top:14px;aspect-ratio:16/9;overflow:hidden;background:#000}.v>*{display:block;width:100%;height:100%}.v canvas{image-rendering:pixelated}.bar{margin:14px 0 0}.bar button{border-color:#22223b}.bar button:hover{background:#ffe08a}.bar button[aria-pressed=true]{background:#22223b;color:#fff}.w{font-size:20px;line-height:1.45;margin-top:14px;min-height:4.4em;max-width:none}.w mark{background:#ffb703;color:#22223b;padding:0 3px}#s{min-height:1.6em}
+@media(max-width:600px){main{padding:18px 14px}.w{min-height:7.4em}}
+</style></head><body><main><h2>One fox, four art schools</h2><div class="v" id="v" role="img" aria-label="A fox in a teapot boat"></div><div class="bar" id="b"></div><p class="w" id="w"></p><p id="s" aria-live="polite"></p></main>
+<script>
+const $ = (i) => document.getElementById(i);
+// The scene is the same list of shapes each time: [path, colour name, layer]. A style decides how they are drawn.
+const P = [
+  ["M0 0H900V506H0Z", "sky"], ["M720 70A62 62 0 1 0 721 70Z", "sun"], ["M0 250Q140 160 300 240T620 220T900 250V506H0Z", "hill"], ["M0 330Q75 306 150 330T300 330T450 330T600 330T750 330T900 330V506H0Z", "sea"],
+  ["M405 300Q395 200 450 190T520 300Z", "fox"], ["M418 210L402 142 446 178ZM488 178L528 142 514 212Z", "fox"], ["M404 214Q410 168 464 168T526 214Q510 252 466 268Q420 252 404 214Z", "fox"], ["M408 220Q440 214 466 264Q492 214 522 220Q504 256 466 268Q426 254 408 220Z", "white"], ["M438 208a7 7 0 1 0 .1 0ZM492 208a7 7 0 1 0 .1 0ZM466 256a9 7 0 1 0 .1 0Z", "dark"],
+  ["M580 300Q650 180 690 250Q700 300 600 330Z", "fox"], ["M668 214Q692 224 690 250Q676 236 656 232Z", "white"],
+  ["M300 300H620Q640 420 540 436H380Q280 420 300 300Z", "pot"], ["M614 322Q690 330 712 262L742 268Q722 384 612 376Z", "pot"], ["M302 322Q220 310 226 366T322 398L316 374Q256 380 256 356T306 346Z", "pot"], ["M286 292H634V314H286Z", "rim"], ["M380 352a20 20 0 1 0 .1 0ZM460 366a20 20 0 1 0 .1 0ZM540 352a20 20 0 1 0 .1 0Z", "rim"],
+  ["M556 292L596 120 606 124 570 296Z", "dark"], ["M596 120Q680 130 676 190Q630 170 588 180Z", "flag"], ["M0 412Q75 384 150 412T300 412T450 412T600 412T750 412T900 412V506H0Z", "wave"],
+];
+const C = (o) => Object.fromEntries("sky sun hill sea fox white dark pot rim flag wave".split(" ").map((k, i) => [k, o.split(" ")[i]]));
+const col = { cut: C("#8ecae6 #ffb703 #90be6d #219ebc #fb8500 #fffdf5 #22223b #ef476f #ffd166 #06d6a0 #126782"), pix: C("#5fcde4 #fbf236 #6abe30 #5b6ee1 #df7126 #ffffff #222034 #d95763 #fbf236 #99e550 #306082"), neon: C("#0a0014 #fff200 #39ff14 #00e5ff #ff7b00 #ffffff #ff4dff #ff2079 #fff200 #39ff14 #00e5ff") };
+const wrap = (x, defs = "") => `<svg viewBox="0 0 900 506" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">${defs}${x}</svg>`;
+const S = [
+  ["Cut paper", "cut from coloured paper, thick layers, soft shadows", "Every shape is a sheet. The shadows do the work.", () => wrap(P.map(([d, c], i) => `<path d="${d}" fill="${col.cut[c]}" ${i ? 'filter="url(#sh)"' : ""}/>`).join(""), '<defs><filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="7" stdDeviation="5" flood-opacity=".4"/></filter></defs>')],
+  ["Ink", "drawn with a shaky ink pen on cream paper, one red wash", "Only one colour. It goes where you should look.", () => wrap(`<rect width="900" height="506" fill="#fbf3df"/><g filter="url(#in)">${P.slice(1).map(([d, c]) => `<path d="${d}" fill="${c === "dark" ? "#1b1b1b" : ["sea", "wave", "hill"].includes(c) ? "#fbf3df" : "none"}" stroke="#1b1b1b" stroke-width="4.5" stroke-linejoin="round"/>`).join("")}<path d="${P[11][0]}" fill="#d62828" transform="translate(9 7)" style="mix-blend-mode:multiply"/><path d="${P[12][0]}" fill="#d62828" transform="translate(9 7)" style="mix-blend-mode:multiply"/>${Array.from({ length: 26 }, (_, i) => `<path d="M${20 + i * 34} ${452 + (i % 3) * 14}q14-9 26 0" stroke="#1b1b1b" stroke-width="3" fill="none"/>`).join("")}</g>`, '<defs><filter id="in"><feTurbulence baseFrequency=".022" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="11"/></filter></defs>')],
+  ["Pixels", "16-bit video game art, 11 colours, no outlines", "Small and blocky, so every pixel counts.", null],
+  ["Neon", "neon tubes on a black wall, glowing at night", "Lines, no surfaces. Good for signs and posters.", () => wrap(`<rect width="900" height="506" fill="#0a0014"/><g fill="none" stroke-linejoin="round">${["9", "3.5"].map((w, n) => `<g ${n ? "" : 'filter="url(#gl)" opacity=".9"'}>${P.slice(1).map(([d, c]) => `<path d="${d}" fill="${n ? "none" : "#0a0014"}" stroke="${col.neon[c]}" stroke-width="${w}"/>`).join("")}</g>`).join("")}</g>`, '<defs><filter id="gl" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="7"/></filter></defs>')],
+];
+let k = 0;
+const show = () => {
+  $("b").innerHTML = S.map((s, i) => `<button type="button" data-i="${i}" aria-pressed="${i === k}">${s[0]}</button>`).join("");
+  if (S[k][3]) $("v").innerHTML = S[k][3]();
+  else { // the same shapes, painted very small and shown big
+    const c = document.createElement("canvas"); c.width = 128; c.height = 72; const x = c.getContext("2d", { willReadFrequently: true }); x.scale(128 / 900, 72 / 506);
+    for (const [d, n] of P) { x.fillStyle = col.pix[n]; x.fill(new Path2D(d)); }
+    const im = x.getImageData(0, 0, 128, 72), D = im.data, pal = Object.values(col.pix).map((h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)));
+    for (let i = 0; i < D.length; i += 4) { let best = 1e9, q; for (const p of pal) { const e = (p[0] - D[i]) ** 2 + (p[1] - D[i + 1]) ** 2 + (p[2] - D[i + 2]) ** 2; if (e < best) { best = e; q = p; } } [D[i], D[i + 1], D[i + 2]] = q; }
+    x.putImageData(im, 0, 0); $("v").replaceChildren(c);
+  }
+  $("w").innerHTML = `“A fox sails across a lake in a red teapot with a green flag, <mark>${S[k][1]}</mark>.”`; $("s").textContent = S[k][2];
+};
+$("b").onclick = (e) => { if (!e.target.dataset.i) return; k = +e.target.dataset.i; show(); $("b").children[k].focus(); };
+show();
+</script></body></html>

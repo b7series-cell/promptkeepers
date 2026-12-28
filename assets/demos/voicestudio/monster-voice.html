@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Build a monster's voice</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Chango&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:22px;background:#c8f560;color:#1c1530}h2{font:400 clamp(26px,4.6vw,44px)/1.05 Chango,sans-serif}.g{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:26px;margin-top:14px;align-items:center}svg{display:block;width:100%;height:auto}label{display:block;font-weight:700;margin-top:10px}label span{float:right;font-weight:400}input[type=range]{width:100%;height:38px;accent-color:#7a2ff0}.bar{margin:14px 0 0}.bar button{border-color:#1c1530}.bar button:hover{background:#dcff94}.bar button[aria-pressed=true],#go{background:#1c1530;color:#fff}#go:hover{background:#7a2ff0}#s{font-size:19px;min-height:3em;margin-top:12px}#w{width:100%;padding:10px;border:2px solid #1c1530;background:#fff;color:#1c1530;font-size:18px;margin-top:4px}
+@media(max-width:700px){main{padding:18px 14px}.g{grid-template-columns:minmax(0,1fr);gap:8px}.g>svg{max-width:240px;margin:0 auto}}
+</style></head><body><main><h2>Build a monster’s voice</h2><div class="bar" id="b"></div><div class="g"><svg viewBox="0 0 340 340" id="m" role="img" aria-label="A monster that changes with its voice"></svg><div><label>What it says<input id="w" maxlength="90" value="Who has been sleeping under my bridge?"></label><label>Size of the body <span id="o1"></span><input type="range" id="p" min="0" max="20"></label><label>Speed <span id="o2"></span><input type="range" id="r" min="5" max="16"></label><label>Pauses <span id="o3"></span><input type="range" id="z" min="0" max="12"></label><div class="bar"><button type="button" id="go">Let it speak</button></div></div></div><p id="s" aria-live="polite"></p></main><script src="cast.js"></script>
+<script>
+const $ = (i) => document.getElementById(i), V = [["Bridge troll", 1, 6, 6, "man"], ["Attic mouse", 20, 14, 0, "woman"], ["Sleepy dragon", 3, 7, 12, "bot"], ["Nervous ghost", 15, 16, 3, "woman"]];
+let k = 0, on = false, mouth = 0, tm = 0;
+const draw = () => { const small = +$("p").value / 20, r = 145 - small * 85, y = 325 - r, h = 270 - small * 200, open = mouth ? r * .26 : r * .06, tired = +$("r").value < 9; $("m").innerHTML = `<ellipse cx="170" cy="326" rx="${r}" ry="10" fill="#8fb93a"/><path d="M${170 - r * .6} ${y - r * .6}L${170 - r * .75} ${y - r * 1.12}L${170 - r * .2} ${y - r * .85}ZM${170 + r * .6} ${y - r * .6}L${170 + r * .75} ${y - r * 1.12}L${170 + r * .2} ${y - r * .85}Z" fill="#1c1530"/><circle cx="170" cy="${y}" r="${r}" fill="hsl(${h} 65% 52%)"/>${[-1, 1].map((s) => `<circle cx="${170 + s * r * .36}" cy="${y - r * .22}" r="${r * .25}" fill="#fff"/><circle cx="${170 + s * r * .36}" cy="${y - r * .18}" r="${r * .11}" fill="#1c1530"/>${tired ? `<path d="M${170 + s * r * .36 - r * .27} ${y - r * .22}A${r * .27} ${r * .27} 0 0 1 ${170 + s * r * .36 + r * .27} ${y - r * .22}Z" fill="hsl(${h} 65% 40%)"/>` : ""}`).join("")}<ellipse cx="170" cy="${y + r * .4}" rx="${r * .42}" ry="${open}" fill="#1c1530"/><path d="M${170 - r * .2} ${y + r * .4 - open * .9}l${r * .07} ${r * .13}l${r * .07}-${r * .13}ZM${170 + r * .06} ${y + r * .4 - open * .9}l${r * .07} ${r * .13}l${r * .07}-${r * .13}Z" fill="#fff"/>`; };
+const show = () => { const p = +$("p").value, r = +$("r").value, z = +$("z").value; $("o1").textContent = p < 6 ? "huge, low" : p < 13 ? "middle" : "tiny, high"; $("o2").textContent = `${r * 10}%`; $("o3").textContent = z ? `${(z / 10).toFixed(1)} s after each part` : "none"; $("b").innerHTML = V.map((v, i) => `<button type="button" data-i="${i}" aria-pressed="${i === k}">${v[0]}</button>`).join(""); if (!on) $("s").textContent = p < 6 && r > 12 ? "A giant who talks fast sounds more like a salesman than a monster." : p > 14 && r < 8 ? "Tiny and slow. Now it’s really creepy." : z > 8 ? "Long pauses: everyone waits for what it says next." : "Low and slow sounds big. High and quick sounds small."; draw(); };
+const stop = () => { Call.stop(); clearInterval(tm); on = false; mouth = 0; $("go").textContent = "Let it speak"; show(); };
+$("b").onclick = (e) => { if (!e.target.dataset.i) return; k = +e.target.dataset.i; $("p").value = V[k][1]; $("r").value = V[k][2]; $("z").value = V[k][3]; stop(); $("b").children[k].focus(); };
+for (const i of ["p", "r", "z", "w"]) $(i).oninput = () => (on ? stop() : show());
+$("go").onclick = () => {
+  if (on) return stop();
+  const words = $("w").value.trim().split(/\s+/).filter(Boolean), z = +$("z").value / 10;
+  if (!words.length) { $("s").textContent = "Give it something to say first."; return; }
+  const n = z ? 3 : words.length, groups = []; for (let i = 0; i < words.length; i += n) groups.push(words.slice(i, i + n).join(" "));
+  const parts = groups.flatMap((t) => [{ who: V[k][4], text: t, rate: +$("r").value / 10, pitch: +$("p").value / 10 }, ...(z ? [{ wait: z }] : [])]);
+  on = true; $("go").textContent = "Stop"; $("s").textContent = Call.has() ? "It speaks with a voice from your browser." : Call.none;
+  let talk = false; tm = setInterval(() => { mouth = talk && !mouth ? 1 : 0; draw(); }, 130);
+  Call.play([{ wait: .05 }, ...parts], (i, p) => { talk = !!p.text; }, stop);
+};
+[$("p").value, $("r").value, $("z").value] = V[0].slice(1, 4); show();
+</script></body></html>

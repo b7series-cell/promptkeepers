@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Radio play: The light on Gull Rock</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Limelight&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:22px;background:#0d2b3e;color:#f6ead2}h2{font:400 clamp(28px,5vw,46px)/1.05 Limelight,serif}svg{display:block;width:100%;height:auto;margin-top:14px}
+.l{list-style:none;padding:0;margin-top:14px}.l li{margin:0;padding:9px 12px;border-left:6px solid var(--c);display:grid;grid-template-columns:110px 1fr;gap:12px;font-size:18px}.l li.on{background:#f6ead2;color:#0d2b3e}.l b{color:var(--c)}.l li.on b{color:inherit}.l li.fx{font-style:italic}
+.bar{margin:14px 0 0}.bar button{border-color:#f6ead2}.bar button:hover{background:#1d4a66}.bar button[aria-pressed=true]{background:#f6ead2;color:#0d2b3e}#s{min-height:1.6em;margin-top:10px}
+@media(max-width:600px){main{padding:18px 14px}.l li{grid-template-columns:minmax(0,1fr);gap:0}}
+</style></head><body><main><h2>The light on Gull Rock</h2><p>A radio play in one minute, with three voices, waves and a foghorn.</p>
+<svg viewBox="0 0 900 330" role="img" aria-label="A lighthouse on a rock at night, with a small boat"><rect width="900" height="330" fill="#071a28"/><path id="ray" d="M668 92L-40 20V190Z" fill="#ffe08a" opacity=".12"/><path d="M590 330Q600 240 680 236T800 330Z" fill="#31424c"/><path d="M650 240L660 110H690L700 240Z" fill="#f6ead2"/><path d="M656 160H694L696 190H654Z" fill="#c8442f"/><rect x="656" y="76" width="38" height="34" id="lamp" fill="#3b3b3b"/><path d="M650 76L675 52L700 76Z" fill="#c8442f"/><g id="boat"><path d="M190 262H310L290 292H212Z" fill="#c8442f"/><path d="M246 262V180L296 250H246" fill="#f6ead2"/></g><path d="M0 285Q60 268 120 285T240 285T360 285T480 285T600 285T720 285T840 285T960 285V330H0Z" fill="#14506d"/></svg>
+<div class="bar"><button type="button" id="go">Play the radio play</button><button type="button" id="fx" aria-pressed="true">Waves and foghorn</button></div><p id="s" aria-live="polite"></p><ol class="l" id="l"></ol></main><script src="cast.js"></script>
+<script>
+const $ = (i) => document.getElementById(i);
+const WHO = { nora: ["Nora", "#ffb35c", "bot", 1.15, 1.02], finn: ["Old Finn", "#8fd3c8", "man", 0.6, 0.85], sea: ["Someone", "#d9b3ff", "woman", 0.5, 0.75] };
+const PLAY = [
+  ["fx", "Waves against a rock.", "waves"],
+  ["nora", "Finn? The lamp has gone out."],
+  ["finn", "The lamp can't go out, girl. I filled it myself."],
+  ["nora", "Then why is it dark up there?"],
+  ["fx", "A foghorn, far away.", "horn"],
+  ["finn", "That horn. We don't have a horn."],
+  ["sea", "Gull Rock. Gull Rock. Please turn on your light."],
+  ["nora", "There's a boat! Finn, the spare matches!"],
+  ["fx", "A match. The lamp burns.", "match"],
+  ["sea", "Thank you, Gull Rock. Now I can see you. Is that soup I smell?"],
+  ["finn", "It's always the soup."],
+];
+let on = false, noise = null, fx = true;
+$("l").innerHTML = PLAY.map(([w, t]) => w === "fx" ? `<li class="fx" style="--c:#9fbccb"><b>Sound</b><span>${t}</span></li>` : `<li style="--c:${WHO[w][1]}"><b>${WHO[w][0]}</b><span>${t}</span></li>`).join("");
+const waves = () => { // filtered noise that swells every five seconds
+  const a = Call.sound(), n = a.sampleRate * 5, b = a.createBuffer(1, n, a.sampleRate), d = b.getChannelData(0);
+  for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+  const s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(), l = a.createOscillator(), lg = a.createGain();
+  s.buffer = b; s.loop = true; f.type = "lowpass"; f.frequency.value = 520; g.gain.value = .05; l.frequency.value = .2; lg.gain.value = .035;
+  l.connect(lg).connect(g.gain); s.connect(f).connect(g).connect(a.destination); s.start(); l.start();
+  noise = () => { s.stop(); l.stop(); };
+};
+const horn = () => { const a = Call.sound(), t = a.currentTime, g = a.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.16, t + .3); g.gain.setValueAtTime(.16, t + 1.5); g.gain.linearRampToValueAtTime(0, t + 2.1); g.connect(a.destination); for (const h of [98, 147, 196]) { const o = a.createOscillator(); o.type = "triangle"; o.frequency.value = h; o.connect(g); o.start(t); o.stop(t + 2.1); } };
+const match = () => { const a = Call.sound(), n = a.sampleRate * .7, b = a.createBuffer(1, n, a.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / n * 5); const s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(); s.buffer = b; f.type = "highpass"; f.frequency.value = 2500; g.gain.value = .25; s.connect(f).connect(g).connect(a.destination); s.start(); };
+const light = (x) => { $("lamp").setAttribute("fill", x ? "#ffe08a" : "#3b3b3b"); $("ray").setAttribute("opacity", x ? ".5" : "0"); $("boat").setAttribute("transform", x ? "translate(170 0)" : ""); };
+const end = () => { on = false; noise?.(); noise = null; $("go").textContent = "Play the radio play"; for (const x of $("l").children) x.className = x.className.replace("on", "").trim(); $("s").textContent = "Same words, other voices, other play. Try it with a cheerful sea."; light(false); };
+$("go").onclick = () => {
+  if (on) { Call.stop(); end(); return; }
+  on = true; light(false); $("go").textContent = "Stop"; $("s").textContent = Call.has() ? "Playing. The voices are the ones in your browser." : Call.none;
+  const parts = PLAY.flatMap(([w, t, k]) => w === "fx" ? [{ wait: k === "horn" ? 2.4 : 1.5 }] : [{ who: WHO[w][2], text: t, pitch: WHO[w][3], rate: WHO[w][4] }]);
+  if (fx) waves();
+  Call.play(parts, (i) => { [...$("l").children].forEach((x, j) => x.classList.toggle("on", i === j)); const k = PLAY[i][2]; if (fx && k === "horn") horn(); if (k === "match") { if (fx) match(); light(true); } }, end);
+};
+$("fx").onclick = () => { fx = !fx; $("fx").setAttribute("aria-pressed", fx); if (!fx) { noise?.(); noise = null; } else if (on) waves(); };
+addEventListener("pagehide", () => noise?.());
+light(false); $("s").textContent = "Eleven lines. Press play and follow along.";
+</script></body></html>
