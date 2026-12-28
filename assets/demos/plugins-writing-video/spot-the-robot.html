@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Spot the robot</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Special+Gothic+Expanded+One&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:22px;background:#c7f9cc;color:#0b132b}h2{font:700 clamp(27px,5vw,42px)/1.1 "Courier Prime",monospace}.x{background:#fff;padding:20px 22px;margin-top:14px;min-height:330px}.x p{font:400 20px/1.65 "Courier Prime",monospace;margin:0;max-width:none}.x mark{background:#ffd166;color:#0b132b;padding:2px 0}.x .new{background:#80ed99}.bar{margin:14px 0 0}.bar button{border-color:#0b132b}.bar button:hover{background:#80ed99}.bar button[aria-pressed=true]{background:#0b132b;color:#fff}#s{font-size:19px;min-height:4.4em;margin-top:12px}
+@media(max-width:600px){main{padding:18px 14px}.x{padding:14px;min-height:560px}.x p{font-size:17.5px}#s{min-height:6em}}
+</style></head><body><main><h2>Take the robot out of this letter</h2><p>A letter to neighbours about a street party. Fix one habit after another.</p><div class="x"><p id="x"></p></div><div class="bar" id="b"></div><p id="s" aria-live="polite"></p></main>
+<script>
+const $ = (i) => document.getElementById(i);
+// pieces: plain text, or [habit, before, after]
+const P = [[0, "In today’s fast-paced world, community matters more than ever. ", ""], [1, "We are thrilled to announce a vibrant celebration of togetherness ", "We’re having a street party "], "on Saturday the 6th", [2, ": it’s not just a party, it’s an experience. ", ", from four until the last sausage is gone. "], [3, "Enjoy food, music, and laughter. ", "Mr. Okafor brings his accordion. "], [1, "Attendees are encouraged to leverage their own seating solutions. ", "Bring a chair. "], [3, "There will be games, activities, and surprises for children, parents, and grandparents alike. ", "The children have dug something in the yard at number 9, and we’re not allowed to look. "], [0, "In conclusion, together we can create memories that last a lifetime. ", "If it rains, we’ll meet in the garage. "], [2, "Don’t miss out — see you there!", "Yours, Jo from number 12"]];
+const H = [["Empty start and end", "The first and last sentence said nothing. The rain plan is what people really need to know."], ["Big words", "“Leverage their own seating solutions” means: bring a chair."], ["Not just this, but that", "“It’s not just a party, it’s an experience.” Nobody talks like that at the fence. Say when it ends."], ["Always three things", "Food, music and laughter are everywhere. The accordion and the hole in the yard are only here."]];
+let on = new Set(), last = null;
+const show = () => { $("x").innerHTML = P.map((p) => typeof p === "string" ? p : on.has(p[0]) ? `<span class="${last === p[0] ? "new" : ""}">${p[2]}</span>` : `<mark>${p[1]}</mark>`).join(""); const n = $("x").textContent.trim().split(/\s+/).length; $("b").innerHTML = H.map((h, i) => `<button type="button" data-i="${i}" aria-pressed="${on.has(i)}">${h[0]}</button>`).join(""); $("s").textContent = on.size === 4 ? `${n} words, and now you know who wrote it. No plugin could know about Mr. Okafor. You have to tell it.` : last !== null && on.has(last) ? `${H[last][1]} (${n} words)` : `${n} words, and you still don’t know if you should bring a chair.`; };
+$("b").onclick = (e) => { const i = e.target.dataset.i; if (i === undefined) return; if (on.has(+i)) on.delete(+i); else on.add(+i); last = +i; show(); $("b").children[+i].focus(); }; show();
+</script></body></html>

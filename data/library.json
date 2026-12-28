@@ -9358,6 +9358,19 @@
      "todos": [],
      "prose": "Row 1 of AI Boost Lab's 30 plugins, for people who write code. They push Claude to work like a senior developer:"
     },
+    "what to use it for": {
+     "items": [
+      "**A real project: yes.** Planning, testing and review make the biggest difference when the code has to last.",
+      "**Unclear wishes: yes.** Several of them make Claude ask before it builds.",
+      "**A first try: only a small one.** The Karpathy file is one page. A whole method is too much for an evening.",
+      "**Two of them together: no.** Their rules fight. Pick one.",
+      "**If you can’t code: yes, to ask better.** You learn which questions to put to Claude.",
+      "**Writing and design: no.** There are other plugin rows for that.",
+      "See the live examples: [promptkeepers.com/tools/plugins-coding](https://promptkeepers.com/tools/plugins-coding/)"
+     ],
+     "todos": [],
+     "prose": "Use one of these when Claude writes code for you and you want better habits: ask first, test, review, keep it small."
+    },
     "why it matters": {
      "items": [],
      "todos": [],
@@ -9421,6 +9434,19 @@
      ],
      "todos": [],
      "prose": "Row 4 of AI Boost Lab's 30 plugins, for design and visuals:"
+    },
+    "what to use it for": {
+     "items": [
+      "**Websites: yes.** UI/UX Pro Max, Taste Skill and Impeccable push for a look of its own.",
+      "**Slides: yes.** PPT Master makes real PowerPoint slides you can edit.",
+      "**Diagrams: yes.** Archify and Diagram Design draw how things connect.",
+      "**Checking a design: yes.** Impeccable has commands that criticise before they change.",
+      "**Three of them at once: no.** Each has its own taste, and they’ll fight.",
+      "**Photos: no.** They work with layout, type and shapes.",
+      "See the live examples: [promptkeepers.com/tools/plugins-design](https://promptkeepers.com/tools/plugins-design/)"
+     ],
+     "todos": [],
+     "prose": "Use one of these when what Claude makes works but looks like everything else, or is hard to read."
     },
     "why it matters": {
      "items": [],
@@ -9486,6 +9512,19 @@
      "todos": [],
      "prose": "Row 2 of AI Boost Lab's 30 plugins, for researching or understanding something big:"
     },
+    "what to use it for": {
+     "items": [
+      "**A big code project: yes.** Graphify and Understand Anything draw a map you can ask questions.",
+      "**What people say: yes.** Agent Reach and Last 30 Days read posts and videos for you.",
+      "**Looking for a job: yes.** Career Ops compares jobs with your CV.",
+      "**Before a big change: yes.** See first what hangs together.",
+      "**Private accounts: only with care.** Agent Reach uses social sites. Check what it may open.",
+      "**One short text: no.** Just paste it into the chat.",
+      "See the live examples: [promptkeepers.com/tools/plugins-research](https://promptkeepers.com/tools/plugins-research/)"
+     ],
+     "todos": [],
+     "prose": "Use one of these when there’s too much to read: a big code project, a pile of documents, or a month of opinions."
+    },
     "why it matters": {
      "items": [],
      "todos": [],
@@ -9545,6 +9584,19 @@
      ],
      "todos": [],
      "prose": "Row 3 of AI Boost Lab's 30 plugins, for big projects where tokens keep running out:"
+    },
+    "what to use it for": {
+     "items": [
+      "**Long projects: yes.** Claude-Mem writes down what was done and brings it back.",
+      "**Huge logs and files: yes.** Headroom and rtk press them small before Claude reads them.",
+      "**Long answers: yes, with a limit.** Caveman makes them short. Too short is wrong.",
+      "**Safety: yes.** gstack has a guard for commands that destroy things.",
+      "**Secret data: only with care.** Some of them stand between Claude and your files. Read how they work.",
+      "**Short chats: no.** There’s nothing to save.",
+      "See the live examples: [promptkeepers.com/tools/plugins-token-savers](https://promptkeepers.com/tools/plugins-token-savers/)"
+     ],
+     "todos": [],
+     "prose": "Use one of these when your sessions get long, slow or expensive, or when Claude has forgotten yesterday."
     },
     "why it matters": {
      "items": [],
@@ -9606,6 +9658,19 @@
      ],
      "todos": [],
      "prose": "Row 5 of AI Boost Lab's 30 plugins, for writing, marketing and video:"
+    },
+    "what to use it for": {
+     "items": [
+      "**Texts that sound like you: yes.** Humanizer finds the habits of AI writing. You add what only you know.",
+      "**Long answers: yes.** The ADHD skill puts the answer at the top.",
+      "**Videos: yes.** OpenMontage plans and cuts. HyperFrames moves words and pictures.",
+      "**Learning to make skills: yes.** Anthropic’s own skills are good models to read.",
+      "**Hiding that AI helped: no.** If a school or a boss asks, tell them.",
+      "**Facts: no.** A nicer sentence isn’t a truer one. Check first.",
+      "See the live examples: [promptkeepers.com/tools/plugins-writing-video](https://promptkeepers.com/tools/plugins-writing-video/)"
+     ],
+     "todos": [],
+     "prose": "Use one of these when you write for people: letters, posts, scripts and short films."
     },
     "why it matters": {
      "items": [],
@@ -10078,6 +10143,19 @@
      ],
      "todos": [],
      "prose": "From Corey Ganim's \"43 repos\" video. Repos he pairs with office, money and staff offers: the repo, what he sells with it, and his price (setup + monthly)."
+    },
+    "what to use it for": {
+     "items": [
+      "**Numbers for the owner: yes.** Metabase makes the dashboard. Claude can write the Monday mail.",
+      "**Paper: yes.** Paperless-ngx keeps it, Docling reads it.",
+      "**Things on shelves: yes.** InvenTree counts them and knows when to order.",
+      "**Forms and contracts: yes.** Documenso lets people sign on their phone.",
+      "**Choosing people: only with care.** Frappe HR sorts applications. A person must decide, and the law has a say.",
+      "**A quick favour: no.** Somebody has to look after a server, updates and copies.",
+      "See the live examples: [promptkeepers.com/tools/repo-offers-back-office](https://promptkeepers.com/tools/repo-offers-back-office/)"
+     ],
+     "todos": [],
+     "prose": "Use these when a small business still runs on paper, one big spreadsheet and somebody’s memory."
     },
     "why it matters": {
      "items": [],

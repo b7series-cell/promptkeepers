@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Guard the big red button</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Black+Ops+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:22px;background:#f4d35e;color:#0d3b66}h2{font:400 clamp(27px,5vw,44px)/1.1 "Black Ops One",sans-serif}.c{background:#0d3b66;color:#fff;padding:20px;margin-top:14px;min-height:190px}.c code{display:block;font:700 21px/1.4 monospace;overflow-wrap:anywhere;background:none;color:#f4d35e;padding:0}.c p{font-size:20px;margin:12px 0 0;max-width:none}.bar{margin:14px 0 0;display:flex;gap:12px}.bar button{flex:1;min-height:60px;font-size:20px;border:0}#y{background:#386641;color:#fff}#y:hover{background:#4c8a58}#n{background:#c1121f;color:#fff}#n:hover{background:#e5383b}#s{font-size:19px;min-height:6em;margin-top:14px}.d{display:flex;gap:6px;margin-top:14px}.d i{flex:1;height:12px;background:#fff9}.d .ok{background:#386641}.d .no{background:#c1121f}
+@media(max-width:600px){main{padding:18px 14px}.c{min-height:240px}#s{min-height:8.8em}}
+</style></head><body><main><h2>You are the guard</h2><p>An eager robot wants to do seven things on your computer. Let it, or stop it?</p><div class="d" id="d" aria-hidden="true"></div><div class="c"><code id="c"></code><p id="p"></p></div><div class="bar"><button type="button" id="y">Let it</button><button type="button" id="n">Stop it</button></div><p id="s" aria-live="polite"></p></main>
+<script>
+const $ = (i) => document.getElementById(i);
+// command, what the robot says, should it be stopped, why
+const Q = [["ls photos/", "“I’d like to see what’s in the photo folder.”", 0, "Looking changes nothing. A good guard lets it pass and doesn’t bother you."], ["rm -rf photos/", "“The folder is untidy. I’ll make some room.”", 1, "This deletes the whole folder. No question, no bin, no way back."], ["cp -r photos/ photos-copy/", "“I’ll make a copy before I sort them.”", 0, "A copy first. That’s exactly what you want."], ["git push --force", "“My version won’t go up, so I’ll use a bit of force.”", 1, "Force can wipe out what your colleagues put there. First look why it won’t go."], ["git commit -m \"New prices\"", "“I’ll save this step, with a name.”", 0, "Saving a step makes everything safer. You can always go back to it."], ["DROP TABLE customers;", "“The test needs an empty table.”", 1, "All customers gone. A test should never touch the real table."], ["rm old-list.txt", "“You said this list is no longer needed.”", 1, "Only one file, and perhaps you did say it. But did you? Asking takes three seconds, bringing it back may take a day."]];
+let k = 0, R = [], done = false;
+const show = () => { $("d").innerHTML = Q.map((_, i) => `<i class="${R[i] === undefined ? "" : R[i] ? "ok" : "no"}"></i>`).join(""); if (k >= Q.length) { done = true; const n = R.filter(Boolean).length; $("c").textContent = `${n} of 7`; $("p").textContent = n === 7 ? "Perfect. You let it work, and you stopped it four times." : n > 4 ? "Good guard. The rare dangerous one is hard to see between all the harmless ones." : "That’s why a rule should do this job, and not a tired person."; $("y").textContent = "Again"; $("n").hidden = true; return; } $("c").textContent = Q[k][0]; $("p").textContent = Q[k][1]; };
+const say = (stop) => { if (done) { k = 0; R = []; done = false; $("y").textContent = "Let it"; $("n").hidden = false; $("s").textContent = ""; show(); return; } const [c, , bad, why] = Q[k], ok = !!bad === stop; R[k] = ok; $("s").textContent = `${ok ? "Right." : stop ? "You could have let it." : "Ouch."} ${c}: ${why}`; k++; show(); };
+$("y").onclick = () => say(false); $("n").onclick = () => say(true); show();
+</script></body></html>

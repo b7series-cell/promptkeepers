@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>What did you mean by a timer?</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Baloo+2:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:22px;background:#d8f3dc;color:#081c15}h2{font:800 clamp(29px,5.2vw,46px)/1.05 "Baloo 2",sans-serif}.g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:14px}.k{background:#fff;padding:16px;min-width:0}.k h3{font:800 23px/1.2 "Baloo 2",sans-serif;margin:0 0 8px}.q{margin:12px 0 4px;font-weight:700}.bar{margin:0}.bar button{border-color:#081c15}.bar button:hover{background:#b7e4c7}.bar button[aria-pressed=true]{background:#1b4332;color:#fff}.t{height:210px;display:grid;place-items:center;align-content:center;gap:10px;text-align:center;transition:background .4s}.t .n{font:800 58px/1 "Baloo 2",sans-serif;font-variant-numeric:tabular-nums}.t button{min-height:48px}#s{font-size:19px;min-height:3em;margin-top:14px}
+@media(max-width:680px){main{padding:18px 14px}.g{grid-template-columns:minmax(0,1fr)}#s{min-height:4.4em}}
+</style></head><body><main><h2>“Make me a timer.”</h2><p>One starts at once and guesses. The other asks three questions first. Answer them.</p><div class="g"><div class="k"><h3>It guessed</h3><div class="t" style="background:#dee2e6"><div class="n">25:00</div><div>Focus session 1 of 4</div></div><p style="margin:12px 0 0">A work timer with rounds, a login and statistics. Nice work. Nobody asked for it.</p></div><div class="k"><h3>It asked</h3><div class="t" id="t"></div><div id="q"></div></div></div><p id="s" aria-live="polite"></p></main>
+<script>
+const $ = (i) => document.getElementById(i);
+const Q = [["What is it for?", ["Tea", "Brushing teeth", "Board games"]], ["Who looks at it?", ["Me", "A small child", "People across the room"]], ["What happens at the end?", ["A colour", "A word", "It starts again"]]];
+const SEC = [180, 120, 60], WORD = ["Take the bag out!", "Rinse!", "Next player!"], COL = [["#e9c46a", "#7f4f24"], ["#ade8f4", "#0077b6"], ["#ffd6e0", "#c9184a"]];
+let a = [0, 1, 0], left = SEC[0], on = false, tm = 0, done = false, fast = false;
+const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.ceil(s) % 60).padStart(2, "0")}`;
+const face = () => { const [u, w, e] = a, p = 1 - left / SEC[u], [c1, c2] = COL[u]; const big = w === 2 ? "font-size:104px" : ""; let mid;
+  if (w === 1) mid = `<svg viewBox="0 0 200 120" width="190" role="img" aria-label="${Math.round(p * 100)} percent done">${u === 0 ? `<path d="M40 20H140L128 104H52Z" fill="#fff"/><path d="M${40 + 12 * (1 - p) * .9} ${104 - p * 78}H${140 - 12 * (1 - p) * .9}L128 104H52Z" fill="#a0522d"/><path d="M140 36q30 0 22 26t-28 18" fill="none" stroke="#fff" stroke-width="9"/>` : u === 1 ? Array.from({ length: 8 }, (_, i) => `<rect x="${12 + i * 22}" y="${i % 7 ? 34 : 42}" width="19" height="${i % 7 ? 50 : 38}" rx="7" fill="${p * 8 > i ? "#fff" : "#f4d58d"}"/>`).join("") : Array.from({ length: 6 }, (_, i) => `<circle cx="${20 + i * 32}" cy="60" r="13" fill="${p * 6 > i ? "#fff" : "#c9184a"}"/>`).join("")}</svg>`; else mid = `<div class="n" style="${big}">${fmt(left)}</div>`;
+  $("t").style.background = done && e === 0 ? c2 : c1; $("t").style.color = done && e === 0 ? "#fff" : "#081c15"; $("t").innerHTML = (done && e === 1 ? `<div class="n" style="font-size:38px">${WORD[u]}</div>` : mid) + `<div><button type="button" id="go">${on ? "Stop" : done ? "Again" : "Start"}</button> <button type="button" id="ff">60 times faster</button></div>`;
+  $("go").onclick = () => { if (on) { stop(); } else { fast = false; run(); } face(); $("go").focus(); }; $("ff").onclick = () => { fast = true; run(); face(); $("ff").focus(); }; };
+const stop = () => { on = false; clearInterval(tm); };
+const run = () => { clearInterval(tm); if (left <= 0) left = SEC[a[0]]; done = false; on = true; let last = performance.now(); tm = setInterval(() => { const n = performance.now(); left -= (n - last) / 1000 * (fast ? 60 : 1); last = n; if (left <= 0) { if (a[2] === 2) left = SEC[a[0]]; else { left = 0; done = true; stop(); } const f = document.activeElement?.id; face(); if (f) $(f)?.focus(); return; } const nEl = $("t").querySelector(".n"); if (a[1] !== 1) nEl.textContent = fmt(left); else { const f = document.activeElement?.id; face(); if (f) $(f)?.focus(); } }, 200); };
+const show = () => { $("q").innerHTML = Q.map(([q, o], i) => `<p class="q">${q}</p><div class="bar">${o.map((x, j) => `<button type="button" data-i="${i}" data-j="${j}" aria-pressed="${a[i] === j}">${x}</button>`).join("")}</div>`).join(""); $("s").textContent = `Three questions, ten seconds. Now it knows: ${["tea needs three minutes", "teeth need two minutes", "every player gets one minute"][a[0]]}, ${["and small numbers are enough for you", "and a child that can’t read a clock needs a picture", "and from across the room the numbers must be huge"][a[1]]}.`; face(); };
+$("q").onclick = (e) => { const d = e.target.dataset; if (!d.i) return; a[+d.i] = +d.j; stop(); done = false; left = SEC[a[0]]; show(); $("q").querySelector(`[data-i="${d.i}"][data-j="${d.j}"]`).focus(); }; show();
+</script></body></html>

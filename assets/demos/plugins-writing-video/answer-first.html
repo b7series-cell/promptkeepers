@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The answer first</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Rubik:wght@900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:22px;background:#3a86ff;color:#fff}h2{font:900 clamp(28px,5vw,44px)/1.08 Rubik,sans-serif}.p{max-width:430px;margin:14px auto 0;background:#fff;color:#111827;position:relative;overflow:hidden;height:470px;border:8px solid #111827}.p ol{list-style:none;margin:0;padding:14px 16px}.p li{margin:0 0 11px;font-size:18px;line-height:1.4}.p li.k{font-weight:800;background:#ffbe0b;padding:4px 6px;margin-left:-6px}.p .q{position:absolute;left:0;right:0;bottom:0;background:#111827;transition:top .25s linear}.bar{margin:14px 0 0;text-align:center}.bar button{border-color:#fff}.bar button:hover{background:#6aa5ff}.bar button[aria-pressed=true]{background:#ffbe0b;color:#111827;border-color:#ffbe0b}label{display:block;font-weight:700;margin-top:12px}input{width:100%;height:38px;accent-color:#ffbe0b}#s{font-size:20px;min-height:3em;margin-top:6px}
+@media(max-width:600px){main{padding:18px 14px}.p{height:560px}#s{min-height:4.4em}}
+</style></head><body><main><h2>How long do people read?</h2><p>The same message twice. Give the reader more or fewer seconds.</p><div class="bar" id="b"></div><div class="p" id="p"><ol id="l"></ol><div class="q" id="q"></div></div><label><span id="o"></span><input type="range" id="r" min="1" max="30" value="5"></label><p id="s" aria-live="polite"></p></main>
+<script>
+const $ = (i) => document.getElementById(i);
+const S = { hi: "Hi everybody, I hope you all had a nice weekend.", back: "As you know, we’ve talked about the school trip several times since March.", bus: "The bus company called this morning. They were friendly, but one of their buses is broken.", opt: "We looked at trains, at another company and at a new date.", key: "The trip starts at 7:00 tomorrow, not at 8:00. Please bring your child to the north gate.", food: "Lunch stays the same: a sandwich and something to drink.", call: "If 7:00 is too early for you, call me until six tonight.", bye: "Thank you, and see you tomorrow! Lena" };
+const O = [["Told like a story", ["hi", "back", "bus", "opt", "key", "food", "call", "bye"]], ["Answer first", ["key", "call", "food", "bus", "opt", "bye"]]];
+let k = 0;
+const show = () => { const t = +$("r").value, W = t * 4; let n = 0; $("l").innerHTML = O[k][1].map((x) => `<li class="${x === "key" ? "k" : ""}">${S[x]}</li>`).join(""); let y = 14, seen = false; const L = [...$("l").children]; O[k][1].forEach((x, i) => { const w = S[x].split(" ").length; if (n + w <= W) { y = L[i].offsetTop + L[i].offsetHeight + 5; if (x === "key") seen = true; } else if (n < W) { y = L[i].offsetTop + L[i].offsetHeight * (W - n) / w; } n += w; }); if (n <= W) y = $("p").clientHeight; $("q").style.top = y + "px";
+  $("b").innerHTML = O.map((o, i) => `<button type="button" data-i="${i}" aria-pressed="${i === k}">${o[0]}</button>`).join(""); $("o").textContent = `The reader gives you ${t} second${t > 1 ? "s" : ""}`; $("s").textContent = seen ? (k ? "They know it. Whatever comes after this is a present." : "They got there in the end. How many parents stopped before?") : k ? "Even you can’t read that fast. One more moment." : "They know you had a nice weekend. The bus leaves without the child."; };
+$("r").oninput = show; $("b").onclick = (e) => { if (e.target.dataset.i) { k = +e.target.dataset.i; show(); $("b").children[k].focus(); } }; addEventListener("resize", show); show(); document.fonts.ready.then(show);
+</script></body></html>

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Who said it first?</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Abril+Fatface&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:22px;background:#f7ede2;color:#2d1e2f}h2{font:400 clamp(27px,5vw,44px)/1.08 "Abril Fatface",serif}svg{display:block;width:100%;height:auto;margin-top:12px}.n{cursor:pointer}.n:focus-visible{outline:none}.n:focus-visible rect{stroke:#f28482;stroke-width:7}.x{background:#fff;padding:12px 16px;margin-top:12px;min-height:7em;font-size:19px}.x p{margin:0;max-width:none}.bar{margin:12px 0 0}.bar button{border-color:#2d1e2f}.bar button:hover{background:#eadbc9}
+@media(max-width:600px){main{padding:18px 12px}.x{min-height:10em}}
+</style></head><body><main><h2>“A goldfish forgets everything after three seconds.”</h2><p>Eight sources say so. Tap each one and ask: how do you know?</p><svg id="v" role="group" aria-label="Eight sources and where they got it from"></svg><div class="x"><p id="s" aria-live="polite"></p></div><div class="bar"><button type="button" id="a">Ask them all</button><button type="button" id="r">Start again</button></div></main>
+<script>
+const $ = (i) => document.getElementById(i);
+// name, wide place, narrow place, where it is from, what it answers
+const N = [["Quiz app", [110, 60], [95, 40], 1, "“It was in a news story.”"], ["News story", [330, 60], [95, 130], 4, "“A fact page had it, with a fish picture.”"], ["School poster", [110, 190], [285, 310], 4, "“We looked it up on a fact page.”"], ["Podcast", [560, 60], [285, 220], 1, "“I read it in the news, I think.”"], ["Fact page", [330, 190], [95, 220], 6, "“From a joke book. We left out the word joke.”"], ["Pet forum", [790, 190], [285, 40], 7, "“My uncle always says it.”"], ["Joke book", [330, 320], [95, 310], null, "“It’s a joke. Did you check it?”"], ["Somebody’s uncle", [790, 60], [285, 130], 3, "“I heard it on a podcast.”"]];
+let seen = new Set(), slim = null, last = null;
+const at = (i) => N[i][slim ? 2 : 1], from = (i) => N[i][3];
+const draw = () => { const w = slim ? 170 : 190, h = slim ? 52 : 62; $("v").setAttribute("viewBox", slim ? "0 0 380 350" : "0 0 900 370"); $("v").innerHTML = N.map((_, i) => { const f = from(i); if (!seen.has(i) || f === null) return ""; const [a, b] = at(i), [c, d] = at(f); return `<path d="M${a} ${b}L${c} ${d}" stroke="#f28482" stroke-width="6"/><circle r="8" fill="#f28482" cx="${a + (c - a) * .55}" cy="${b + (d - b) * .55}"/>`; }).join("") + N.map((n, i) => { const [x, y] = at(i), s = seen.has(i), j = i === 6 && s; return `<g class="n" tabindex="0" role="button" data-i="${i}" aria-label="${n[0]}${s ? ", asked" : ""}"><rect x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}" fill="${j ? "#f6bd60" : s ? "#84a59d" : "#2d1e2f"}" stroke="${i === last ? "#f28482" : "none"}" stroke-width="5"/><text x="${x}" y="${y + 7}" text-anchor="middle" font-size="${slim ? 18 : 21}" font-weight="700" fill="${s ? "#1d1220" : "#fff"}">${n[0]}</text></g>`; }).join(""); };
+const say = () => { const all = seen.size === N.length; $("s").textContent = last === null && !all ? "Eight sources. That sounds like a lot." : all ? "Eight sources, and none of them ever looked at a goldfish. Every line ends at the same joke book. In real experiments goldfish remembered for months where and when they get food." : `${N[last][0]}: ${N[last][4]} ${last === 6 ? "And there it ends." : ""} ${N.length - seen.size} left to ask.`; };
+const ask = (i) => { seen.add(i); last = i; draw(); say(); };
+$("v").onclick = (e) => { const g = e.target.closest(".n"); if (g) ask(+g.dataset.i); }; $("v").onkeydown = (e) => { const g = e.target.closest(".n"); if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); const i = g.dataset.i; ask(+i); $("v").querySelector(`[data-i="${i}"]`).focus(); } };
+$("a").onclick = () => { N.forEach((_, i) => seen.add(i)); last = null; draw(); say(); }; $("r").onclick = () => { seen = new Set(); last = null; draw(); say(); };
+new ResizeObserver(() => { const s = document.querySelector("main").clientWidth < 620; if (s !== slim) { slim = s; draw(); } }).observe(document.querySelector("main")); slim = document.querySelector("main").clientWidth < 620; draw(); say();
+</script></body></html>
