@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>What 100 checks look like</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>.g{display:grid;grid-template-columns:repeat(20,1fr);gap:4px;margin-top:12px}
+.g i{aspect-ratio:1;border-radius:2px;background:var(--stop-soft);border:1px solid var(--stop)}.g .y{background:var(--go);border-color:var(--go)}
+.big{font:700 40px/1 "Cabin Condensed",Cabin,sans-serif}
+#say{margin-top:18px;min-height:78px}
+@media(max-width:560px){#say{min-height:128px}}</style>
+</head>
+<body>
+<main>
+<div class="bar" id="who"></div>
+<div class="two" id="grids"></div>
+<p class="say" id="say" aria-live="polite"></p>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const el = (tag, text, cls) => Object.assign(document.createElement(tag), { textContent: text, className: cls || "" });
+
+// From the project's README, "Recent eval results snapshot", read on 2026-12-28.
+const T = { "Claude Code": [55, 92, "December 9", "Opus 5.5"], "Google Antigravity": [57, 97, "December 9", "Gemini 4 Argon"], "Codex": [49, 85, "November 20", "GPT-6.1 Sol"] };
+let who = "Claude Code";
+const grid = (t, n) => { const w = el("div", ""), g = el("div", "", "g"); g.setAttribute("role", "img"); g.setAttribute("aria-label", n + " of 100 passed"); for (let i = 0; i < 100; i++) g.append(el("i", "", i < n ? "y" : "")); w.append(el("b", t), el("p", n + " of 100", "big"), g); return w; };
+const draw = () => {
+  document.querySelectorAll("#who button").forEach((x) => x.setAttribute("aria-pressed", String(x.textContent === who)));
+  const [a, b, day, model] = T[who];
+  $("grids").replaceChildren(grid("Alone", a), grid("With the guides", b));
+  $("say").textContent = who + " with " + model + ", tested on " + day + ". With the guides, " + (b - a) + " more checks of every 100 passed. " + (100 - b) + " still failed, so look at the result yourself.";
+};
+for (const k in T) { const x = el("button", k); x.type = "button"; x.onclick = () => { who = k; draw(); }; $("who").append(x); }
+draw();
+</script>
+</body>
+</html>

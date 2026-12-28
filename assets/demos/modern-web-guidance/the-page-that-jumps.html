@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The page that jumps</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>.pg{position:relative;border:1.5px solid var(--line);border-radius:4px;padding:16px;min-height:430px}
+.pg h3{margin:0 0 12px;font:700 26px/1.1 "Cabin Condensed",Cabin,sans-serif}
+.pg button{width:100%;margin-top:14px;background:var(--ink);color:var(--bg)}
+.pic{width:100%;aspect-ratio:16/9;border-radius:4px;background:var(--soft);overflow:hidden}.pic svg{display:block;width:100%;height:100%}
+.ad{width:100%;height:60px;margin-top:12px;border-radius:4px;background:var(--soft);display:grid;place-items:center;font-weight:600}
+.ad.in{background:var(--warn-soft);color:var(--warn)}
+.lab{display:flex;justify-content:space-between;gap:8px;margin-bottom:8px}
+#say{margin-top:18px;min-height:78px}
+@media(max-width:560px){.pg{min-height:390px}#say{min-height:124px}}</style>
+</head>
+<body>
+<main>
+<div class="bar"><button type="button" id="go">Load both pages</button></div>
+<div class="two" id="two"></div>
+<p class="say" id="say" aria-live="polite"></p>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const el = (tag, text, cls) => Object.assign(document.createElement(tag), { textContent: text, className: cls || "" });
+
+// The new page follows the guide: every picture and every box gets its space before it arrives.
+const LOAF = '<svg viewBox="0 0 320 180" role="img" aria-label="A loaf of bread"><rect width="320" height="180" fill="#e9b872"/><circle cx="262" cy="42" r="22" fill="#fbe9c0"/><rect y="132" width="320" height="48" fill="#8a4b2a"/><path d="M70 134c-14-52 30-78 90-78s104 26 90 78z" fill="#c4783a"/><path d="M118 72l16 30M154 66l12 32M190 70l8 30" stroke="#f6d9a4" stroke-width="7" stroke-linecap="round"/></svg>';
+const make = (name, tagName, keep) => {
+  const wrap = el("div", ""), lab = el("div", "", "lab"), moved = el("span", "", "tag"), pg = el("div", "", "pg"), slot = el("div", ""), adSlot = el("div", ""), b = el("button", "Order bread");
+  b.type = "button"; lab.append(el("b", name), moved); pg.append(el("h3", "Corner Bakery"), slot, adSlot, el("p", "Fresh every morning from 7."), b); wrap.append(lab, pg); $("two").append(wrap);
+  b.onclick = () => { $("say").textContent = name + ": you pressed “Order bread”."; };
+  return { keep, slot, adSlot, b, moved, start: 0, reset() { slot.className = keep ? "pic" : ""; adSlot.className = keep ? "ad" : ""; slot.replaceChildren(); adSlot.replaceChildren(); this.start = b.offsetTop; this.show(); },
+    pic() { slot.className = "pic"; slot.innerHTML = LOAF; this.show(); },
+    ad() { adSlot.className = "ad in"; adSlot.textContent = "Advert: win a toaster"; this.show(); },
+    by() { return Math.round(b.offsetTop - this.start); },
+    show() { const n = this.by(); moved.textContent = "Button moved " + n + " px"; moved.className = "tag " + (n ? "stop" : "go"); } };
+};
+const pages = [make("The old way", "", false), make("The guide’s way", "", true)];
+let timers = [];
+const run = (wait) => {
+  timers.forEach(clearTimeout); pages.forEach((p) => p.reset());
+  $("say").textContent = "The words are here. The picture and the advert are still on their way. Try to press “Order bread” now.";
+  timers = [setTimeout(() => pages.forEach((p) => p.pic()), wait), setTimeout(() => {
+    pages.forEach((p) => p.ad());
+    $("say").textContent = "On the left page, the button moved " + pages[0].by() + " pixels while you wanted to press it. On the other page it moved " + pages[1].by() + ", because the empty places were ready.";
+    if (innerWidth <= 700) $("say").textContent = $("say").textContent.replace("On the left page", "On the first page");
+  }, wait * 2)];
+};
+$("go").onclick = () => run(1400);
+document.fonts.ready.then(() => run(1400));
+</script>
+</body>
+</html>
