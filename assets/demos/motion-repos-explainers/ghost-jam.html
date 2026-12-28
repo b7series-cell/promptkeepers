@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>A jam out of nothing</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Overpass:wght@900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:22px;background:#ffd60a;color:#1b1b1b}h2{font:900 clamp(29px,5.2vw,48px)/1 Overpass,sans-serif}.g{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:26px;margin-top:12px;align-items:center}canvas{display:block;width:100%;aspect-ratio:1}#h{aspect-ratio:3/1;background:#1b1b1b;margin-top:8px}.n{font:900 44px/1 Overpass,sans-serif;font-variant-numeric:tabular-nums}label{display:block;font-weight:700;margin-top:10px}input{width:100%;height:38px;accent-color:#1b1b1b}.bar{margin:12px 0 0}.bar button{border-color:#1b1b1b}.bar button:hover{background:#fff0a0}#b{background:#d00000;color:#fff;border-color:#d00000}#b:hover{background:#ff3b30}#s{font-size:19px;min-height:4.4em;margin-top:10px}
+@media(max-width:760px){main{padding:18px 14px}.g{grid-template-columns:minmax(0,1fr);gap:10px}}
+</style></head><body><main><h2>A jam out of nothing</h2><div class="g"><canvas id="c" role="img" aria-label="Cars on a round road, seen from above"></canvas><div><div class="n" id="n"></div>average speed<canvas id="h" role="img" aria-label="The place of each car over the last half minute"></canvas><label><span id="o"></span><input type="range" id="k" min="8" max="28" value="22"></label><div class="bar"><button type="button" id="b">One driver brakes</button><button type="button" id="r">Everybody again</button></div><p id="s" aria-live="polite"></p></div></div></main>
+<script>
+const $ = (i) => document.getElementById(i), c = $("c"), x = c.getContext("2d"), h = $("h"), y = h.getContext("2d"), L = 260; // metres round
+let C = [], raf = 0, last = 0, acc = 0, line = 0, hit = 0, S = 0; c.width = c.height = 860; h.width = 600; h.height = 200;
+const start = () => { const n = +$("k").value; C = Array.from({ length: n }, (_, i) => ({ s: i * L / n, v: 6, i })); hit = 0; line = 0; y.fillStyle = "#1b1b1b"; y.fillRect(0, 0, 600, 200); $("o").textContent = `${n} cars on the ring`; $("s").textContent = n > 17 ? "Everybody drives at the same speed. It looks fine. Let one driver brake for a moment." : "Much room. Try to make a jam here."; };
+// each car looks only at the one in front (intelligent driver model)
+const step = (d) => { const n = C.length; for (let i = 0; i < n; i++) { const a = C[i], f = C[(i + 1) % n], gap = Math.max(.4, ((f.s - a.s + L) % L || L) - 4.6), want = 2 + Math.max(0, a.v * 1.0 + a.v * (a.v - f.v) / (2 * Math.sqrt(1.1 * 1.6))); a.a = 1.1 * (1 - (a.v / 13) ** 4 - (want / gap) ** 2); if (hit > 0 && i === 0) a.a = -5; } hit -= d; for (const a of C) { a.v = Math.max(0, a.v + a.a * d); a.s = (a.s + a.v * d) % L; } };
+const hue = (v) => `hsl(${Math.min(130, v * 13)} 85% 45%)`;
+const draw = () => { x.clearRect(0, 0, 860, 860); x.lineWidth = 92; x.strokeStyle = "#3b3b3b"; x.beginPath(); x.arc(430, 430, 360, 0, 7); x.stroke(); x.lineWidth = 4; x.strokeStyle = "#fff"; x.setLineDash([24, 22]); x.beginPath(); x.arc(430, 430, 360, 0, 7); x.stroke(); x.setLineDash([]); for (const a of C) { const t = a.s / L * 6.2832; x.save(); x.translate(430 + Math.cos(t) * 360, 430 + Math.sin(t) * 360); x.rotate(t + Math.PI / 2); x.fillStyle = hue(a.v); x.beginPath(); x.roundRect(-30, -17, 60, 34, 9); x.fill(); x.fillStyle = "#fff"; x.fillRect(6, -12, 11, 24); if (a.a < -.8) { x.fillStyle = "#ff0000"; x.fillRect(-34, -17, 8, 11); x.fillRect(-34, 6, 8, 11); } if (a.i === 0) { x.lineWidth = 5; x.strokeStyle = "#1b1b1b"; x.strokeRect(-34, -21, 68, 42); } x.restore(); } x.fillStyle = "#1b1b1b"; x.textAlign = "center"; x.font = "900 50px Overpass, sans-serif"; const slow = C.filter((a) => a.v < 1.5).length; x.fillText(slow ? `${slow} stand still` : "all moving", 430, 446); };
+const loop = (now) => { let d = Math.min(.06, (now - last) / 1000); last = now; d *= 1.6; for (let i = 0; i < 4; i++) step(d / 4); acc += d; S += d; if (acc > .09) { acc = 0; if (++line >= 600) { y.drawImage(h, -1, 0); line = 599; y.fillStyle = "#1b1b1b"; y.fillRect(599, 0, 1, 200); } for (const a of C) { y.fillStyle = hue(a.v); y.fillRect(line, a.s / L * 200, 2, 3); } const v = C.reduce((m, a) => m + a.v, 0) / C.length * 3.6; $("n").textContent = `${v.toFixed(0)} km/h`; } draw(); raf = requestAnimationFrame(loop); };
+$("k").oninput = start; $("r").onclick = start; $("b").onclick = () => { hit = 1.4; const n = C.length; $("s").textContent = n > 17 ? "One car brakes, and the next one brakes a little harder. Watch the dark red stripe in the picture: the jam travels backwards, long after the first driver has gone." : "They brake, they drive on, and it’s forgotten. With enough room, a small mistake stays small."; };
+new IntersectionObserver(([e]) => { cancelAnimationFrame(raf); if (e.isIntersecting) { last = performance.now(); raf = requestAnimationFrame(loop); } }).observe(c); start(); document.fonts.load("900 50px Overpass");
+</script></body></html>

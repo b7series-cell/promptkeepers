@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Two hundred comments, five questions</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Coiny&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:20px;background:#3d5a80;color:#fff}h2{font:400 clamp(27px,4.8vw,42px)/1.1 Coiny,sans-serif}canvas{display:block;width:100%;height:420px;margin-top:10px;background:#e0fbfc}.bar{margin:12px 0 0}.bar button{border-color:#fff}.bar button:hover{background:#5476a1}.bar button[aria-pressed=true]{background:#fff;color:#1c2f45}.x{background:#fff;color:#1c2f45;padding:14px 16px;margin-top:12px;min-height:9em;font-size:18px}.x p{margin:0 0 6px;max-width:none}
+@media(max-width:600px){main{padding:16px 14px}canvas{height:380px}.x{min-height:13em}}
+</style></head><body><main><h2>Two hundred comments under a film about sourdough</h2><canvas id="c" role="img" aria-label="Two hundred dots, one for each comment"></canvas><div class="bar" id="b"></div><div class="x" id="x" aria-live="polite"></div></main>
+<script>
+const $ = (i) => document.getElementById(i), cv = $("c"), x = cv.getContext("2d");
+// theme, number, colour, two comments, what to do
+const G = [["Too sticky", 71, "#ee6c4d", ["My dough is glue. What did I do wrong?", "Mine sticks to everything, even the cat."], "One in three has this problem. It’s your next film: “Why your dough sticks”."], ["Thank you", 54, "#2a9d8f", ["First bread that my kids ate!", "Calm voice, good hands. Thanks."], "Read these on a bad day. Nothing to do."], ["Which flour?", 38, "#e9a800", ["Can I use rye?", "Is normal flour okay?"], "Put the answer into the text under the film. That takes a minute."], ["Music", 22, "#7b2cbf", ["The music is louder than you.", "I turned it off at minute two."], "Turn the music down next time. 22 people wrote it, and many more just left."], ["Adverts", 15, "#8a939c", ["Cheap watches, click here", "Earn money from home!!!"], "Delete them, and don’t click anything."]];
+let on = false, pick = -1, last = 0, W = 0, H = 0, raf = 0; const D = []; G.forEach((g, k) => { for (let i = 0; i < g[1]; i++) D.push({ k, i, a: Math.sin(D.length * 12.9898) * 43758.5453 % 1, b: Math.sin(D.length * 78.233) * 12543.123 % 1 }); });
+const goal = () => { const c = W < 500 ? [[.24, .24], [.73, .26], [.2, .74], [.59, .75], [.87, .72]] : [[.2, .32], [.52, .3], [.82, .34], [.35, .75], [.69, .76]], r = Math.sqrt(W * H / 200) * .36; D.forEach((d) => { if (on) { const s = Math.sqrt(d.i + .5) * r * .96, a = d.i * 2.39996; d.gx = c[d.k][0] * W + Math.cos(a) * s; d.gy = c[d.k][1] * H + Math.sin(a) * s; } else { d.gx = 16 + Math.abs(d.a) * (W - 32); d.gy = 16 + Math.abs(d.b) * (H - 32); } }); return r * .8; };
+const draw = () => { const r = goal(); let move = false; x.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0); x.clearRect(0, 0, W, H); for (const d of D) { if (d.x === undefined) { d.x = d.gx; d.y = d.gy; } d.x += (d.gx - d.x) * .09; d.y += (d.gy - d.y) * .09; if (Math.abs(d.gx - d.x) + Math.abs(d.gy - d.y) > .4) move = true; x.globalAlpha = pick < 0 || pick === d.k ? 1 : .2; x.fillStyle = on ? G[d.k][2] : "#3d5a80"; x.beginPath(); x.arc(d.x, d.y, r, 0, 7); x.fill(); x.fillRect(d.x - r * .7, d.y, r * .7, r); } x.globalAlpha = 1; raf = move ? requestAnimationFrame(draw) : 0; };
+const kick = () => { if (!raf) raf = requestAnimationFrame(draw); };
+const show = () => { $("b").innerHTML = `<button type="button" data-s="1" aria-pressed="${on}">${on ? "Mix them up" : "Sort them"}</button>` + (on ? G.map((g, i) => `<button type="button" data-i="${i}" aria-pressed="${i === pick}">${g[0]}, ${g[1]}</button>`).join("") : ""); $("x").innerHTML = !on ? "<p><b>200 comments, one after another.</b></p><p>You read the last ten and think that people talk about the music. Sort them first.</p>" : pick < 0 ? "<p><b>Five heaps.</b></p><p>Tap a heap or a name to read two of its comments.</p>" : `<p><b>${G[pick][0]}: ${G[pick][1]} of 200</b></p>${G[pick][3].map((t) => `<p>“${t}”</p>`).join("")}<p><b>What to do:</b> ${G[pick][4]}</p>`; kick(); };
+const size = () => { const r = cv.getBoundingClientRect(); W = r.width; H = r.height; cv.width = W * devicePixelRatio; cv.height = H * devicePixelRatio; kick(); };
+$("b").onclick = (e) => { const d = e.target.dataset; if (d.s) { on = !on; pick = -1; } else if (d.i) pick = +d.i; else return; show(); $("b").querySelector(d.s ? "[data-s]" : `[data-i="${d.i}"]`).focus(); };
+cv.onclick = (e) => { if (!on) return; const r = cv.getBoundingClientRect(), a = e.clientX - r.left, b = e.clientY - r.top; const n = D.reduce((m, d) => { const q = Math.hypot(d.x - a, d.y - b); return q < m[0] ? [q, d.k] : m; }, [1e9, 0]); if (n[0] < 40) { pick = n[1]; show(); } };
+new ResizeObserver(size).observe(cv); show();
+</script></body></html>

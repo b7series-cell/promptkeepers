@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tap it and say what's wrong</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Rammetto+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:22px;background:#80b918;color:#10200a}h2{font:400 clamp(25px,4.6vw,40px)/1.15 "Rammetto One",sans-serif}svg{display:block;width:100%;height:auto;margin-top:12px}.p{cursor:pointer}.p.on>.f{stroke:#d00000;stroke-width:6;stroke-dasharray:14 9;fill:none}.f{fill:transparent;stroke:none}.p:focus-visible{outline:none}.p:focus-visible>.f{stroke:#10200a;stroke-width:6}.bar{margin:12px 0 0;min-height:44px}.bar button{border-color:#10200a}.bar button:hover{background:#a5d64c}.n{background:#fff;padding:12px 16px;margin-top:12px;font-size:19px;min-height:5.4em}.n p{margin:0;max-width:none}#s{font-weight:700}
+@media(max-width:600px){main{padding:18px 14px}.n{min-height:8.4em}}
+</style></head><body><main><h2>Tap it and say what’s wrong</h2><p>One frame of a film about a lemonade stand. Tap the text, the glass, the sun or the background.</p><svg id="v" viewBox="0 0 900 506" role="group" aria-label="One frame of a film"></svg><div class="bar" id="b"></div><div class="n"><p id="q"></p><p id="s" aria-live="polite"></p></div></main>
+<script>
+const $ = (i) => document.getElementById(i);
+const O = { text: { size: 34, x: 620, y: 420, c: "#ffe066", w: "The best lemonade in the whole street, made this morning" }, glass: { size: .55, x: 170, y: 330 }, sun: { x: 450, y: 170, r: 90 }, back: { c: "#ffe9a8" } };
+let now = structuredClone(O), k = "text", past = [], said = "";
+const ACT = {
+  text: [["Bigger", (o) => { o.text.size = Math.min(110, o.text.size * 1.35); }], ["Fewer words", (o) => { const L = [O.text.w, "Fresh lemonade, made this morning", "Fresh lemonade", "Lemons!"]; o.text.w = L[Math.min(3, L.indexOf(o.text.w) + 1)]; }], ["Darker", (o) => { o.text.c = "#10200a"; }], ["More to the left", (o) => { o.text.x = Math.max(300, o.text.x - 90); }], ["Higher", (o) => { o.text.y = Math.max(110, o.text.y - 70); }]],
+  glass: [["Bigger", (o) => { o.glass.size = Math.min(1.5, o.glass.size + .25); }], ["More to the right", (o) => { o.glass.x = Math.min(740, o.glass.x + 90); }], ["More to the left", (o) => { o.glass.x = Math.max(120, o.glass.x - 90); }]],
+  sun: [["Smaller", (o) => { o.sun.r = Math.max(36, o.sun.r - 20); }], ["Into the corner", (o) => { o.sun.x = 820; o.sun.y = 80; }], ["Higher", (o) => { o.sun.y = Math.max(50, o.sun.y - 50); }]],
+  back: [["Sky blue", (o) => { o.back.c = "#8fd3ff"; }], ["Pink", (o) => { o.back.c = "#ffb3c6"; }], ["Night", (o) => { o.back.c = "#1b2a4a"; }], ["As before", (o) => { o.back.c = O.back.c; }]],
+};
+const NAME = { text: "the text", glass: "the glass", sun: "the sun", back: "the background" };
+const lum = (h) => { const c = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((v) => v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return c[0] * .2126 + c[1] * .7152 + c[2] * .0722; };
+const lines = (t, size) => { const max = Math.floor(430 / (size * .62)), out = [""]; for (const w of t.split(" ")) { if ((out[out.length - 1] + " " + w).trim().length > max && out[out.length - 1]) out.push(w); else out[out.length - 1] = (out[out.length - 1] + " " + w).trim(); } return out; };
+const look = () => { const a = lum(now.text.c), b = lum(now.back.c), r = (Math.max(a, b) + .05) / (Math.min(a, b) + .05), T = lines(now.text.w, now.text.size), wide = Math.max(...T.map((t) => t.length)) * now.text.size * .36, L = now.text.x - wide, R = now.text.x + wide, g = now.glass, out = []; if (r < 3) out.push("you can hardly read the text on this background"); if (now.text.size < 45) out.push("the text is too small for a phone"); if (now.text.w.length > 34) out.push("nobody reads eleven words in two seconds"); if (g.size < .75) out.push("the glass is the star, but it’s tiny"); if (Math.abs(now.sun.x - g.x) < 150 && now.sun.y > 110) out.push("the sun sits behind the glass"); if (L < 0 || R > 900) out.push("the text runs out of the picture"); if (g.x + 100 * g.size > L && g.x - 80 * g.size < R && now.text.y > 130 && now.text.y < g.y + 130) out.push("text and glass are on top of each other"); return out; };
+const show = () => {
+  const o = now, T = lines(o.text.w, o.text.size), w = Math.max(...T.map((t) => t.length)) * o.text.size * .72, h = T.length * o.text.size * 1.2, box = (x, y, a, b) => `<rect class="f" x="${x}" y="${y}" width="${a}" height="${b}"/>`, g = (id, s) => `<g class="p${id === k ? " on" : ""}" data-k="${id}" tabindex="0" role="button" aria-label="${NAME[id]}">${s}</g>`;
+  $("v").innerHTML = g("back", `<rect width="900" height="506" fill="${o.back.c}"/><path d="M0 420H900V506H0Z" fill="#b5835a"/>${box(8, 8, 884, 490)}`) + g("sun", `<circle cx="${o.sun.x}" cy="${o.sun.y}" r="${o.sun.r}" fill="#ffb703"/>${box(o.sun.x - o.sun.r - 8, o.sun.y - o.sun.r - 8, o.sun.r * 2 + 16, o.sun.r * 2 + 16)}`) + g("glass", `<g transform="translate(${o.glass.x} ${o.glass.y}) scale(${o.glass.size})"><path d="M-70-120H70L52 130H-52Z" fill="#fff" opacity=".6"/><path d="M-63-60H63L50 122H-50Z" fill="#ffe14d"/><circle cx="66" cy="-116" r="36" fill="#ffd60a" stroke="#fff" stroke-width="7"/><path d="M-20 40L20-190 44-196" stroke="#d00000" stroke-width="12" fill="none"/><rect x="-34" y="-30" width="34" height="34" fill="#fff" opacity=".75" transform="rotate(12)"/></g>${box(o.glass.x - 80 * o.glass.size, o.glass.y - 200 * o.glass.size, 190 * o.glass.size, 340 * o.glass.size)}`) + g("text", T.map((t, i) => `<text x="${o.text.x}" y="${o.text.y + (i - (T.length - 1) / 2) * o.text.size * 1.15}" text-anchor="middle" font-family="Rammetto One" font-size="${o.text.size}" fill="${o.text.c}">${t}</text>`).join("") + box(o.text.x - w / 2 - 10, o.text.y - h / 2 - o.text.size * .5, w + 20, h + 14));
+  $("b").innerHTML = ACT[k].map((x, i) => `<button type="button" data-i="${i}">${x[0]}</button>`).join("") + (past.length ? '<button type="button" data-u="1">Undo</button>' : "");
+  const bad = look(); $("q").textContent = said || `You tapped ${NAME[k]}. What should change?`; $("s").textContent = bad.length ? `Still wrong: ${bad[0]}.` : "Now it works. Big glass, few words, and the eye knows where to go.";
+};
+const tap = (e) => { const p = e.target.closest(".p"); if (p) { k = p.dataset.k; said = ""; show(); } }; $("v").onclick = tap; $("v").onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tap(e); $("v").querySelector(`[data-k="${k}"]`).focus(); } };
+$("b").onclick = (e) => { const d = e.target.dataset; if (d.u) { now = past.pop(); said = "One step back."; } else if (d.i) { past.push(structuredClone(now)); ACT[k][+d.i][1](now); said = `“Make ${NAME[k]} ${{ "Fewer words": "shorter" }[ACT[k][+d.i][0]] || ACT[k][+d.i][0].toLowerCase()}.”`.replace("make the background as before", "put the background back").replace("the sun into", "the sun go into"); } else return; show(); };
+show(); document.fonts.ready.then(show);
+</script></body></html>

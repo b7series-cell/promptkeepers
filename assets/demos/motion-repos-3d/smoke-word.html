@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Write in smoke</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Pacifico&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:20px;background:#120c1f;color:#fff}h2{font:400 clamp(30px,5.4vw,48px)/1.25 Pacifico,cursive}canvas{display:block;width:100%;height:400px;background:#120c1f;touch-action:none;cursor:crosshair;margin-top:8px}.f{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}#q{flex:1 1 180px;min-width:0;height:48px;border:2px solid #fff;background:#fff;color:#120c1f;padding:0 12px;font-size:19px}.f button,.bar button{border-color:#fff}.f button:hover,.bar button:hover{background:#3a2b5e}.bar{margin:10px 0 0}.bar button[aria-pressed=true]{background:#fff;color:#120c1f}#s{font-size:18px;margin-top:10px}
+@media(max-width:600px){main{padding:16px 14px}canvas{height:340px}}
+</style></head><body><main><h2>Write in smoke</h2><p>Type a word. Then stir it with your finger or the mouse.</p><canvas id="c" role="img" aria-label="A word made of coloured smoke"></canvas><div class="f"><input id="q" maxlength="12" value="hello" aria-label="Your word"><button type="button" id="w">Write it again</button><button type="button" id="z">Blow it away</button></div><div class="bar" id="b"></div><p id="s" aria-live="polite"></p></main>
+<script>
+const $ = (i) => document.getElementById(i), cv = $("c"), x = cv.getContext("2d");
+const PAL = [["Candy", [330, 280, 200]], ["Fire", [8, 28, 48]], ["Lagoon", [165, 190, 220]], ["Moss", [90, 130, 60]]];
+let k = 0, W = 0, H = 0, P = [], raf = 0, idle = 0, calm = matchMedia("(prefers-reduced-motion:reduce)").matches; const V = []; const G = 26; let gw = 0, gh = 0;
+const write = () => {
+  const o = document.createElement("canvas"), t = $("q").value.trim() || "hello"; o.width = W; o.height = H; const y = o.getContext("2d", { willReadFrequently: true }); let f = H * .6; y.font = `400 ${f}px Pacifico, cursive`; f = Math.min(f, f * (W * .84) / y.measureText(t).width); y.font = `400 ${f}px Pacifico, cursive`; y.textAlign = "center"; y.textBaseline = "middle"; y.fillText(t, W / 2, H / 2);
+  const d = y.getImageData(0, 0, W, H).data, all = []; for (let b = 0; b < H; b += 2) for (let a = 0; a < W; a += 2) if (d[(b * W + a) * 4 + 3] > 128) all.push([a, b]);
+  const n = Math.min(5200, all.length); P = Array.from({ length: n }, (_, i) => { const [a, b] = all[Math.floor(i * all.length / n)]; return { x: a, y: b, hx: a, hy: b, vx: 0, vy: 0, h: a / W, l: 48 + (i * 7) % 24 }; }); V.fill(0); x.fillStyle = "#120c1f"; x.fillRect(0, 0, W, H); wake();
+};
+// a coarse grid holds the wind; the smoke dots ride on it
+const push = (a, b, dx, dy, r = 70) => { for (let j = 0; j < gh; j++) for (let i = 0; i < gw; i++) { const q = Math.hypot(i * G - a, j * G - b); if (q < r * 1.6) { const e = Math.exp(-q * q / (r * r) * 1.6), n = (j * gw + i) * 2, side = ((i * G - a) * dy - (j * G - b) * dx) / (r * 2.2); V[n] += (dx - dy * side * .9) * e; V[n + 1] += (dy + dx * side * .9) * e; } } wake(); };
+const wind = (a, b) => { const i = Math.max(0, Math.min(gw - 2, Math.floor(a / G))), j = Math.max(0, Math.min(gh - 2, Math.floor(b / G))), u = Math.min(1, Math.max(0, a / G - i)), v = Math.min(1, Math.max(0, b / G - j)), g = (p, q, c) => V[((j + q) * gw + i + p) * 2 + c]; return [0, 1].map((c) => (g(0, 0, c) * (1 - u) + g(1, 0, c) * u) * (1 - v) + (g(0, 1, c) * (1 - u) + g(1, 1, c) * u) * v); };
+const step = (now) => {
+  raf = 0; const T = now / 1000; x.globalCompositeOperation = "source-over"; x.fillStyle = "rgba(18,12,31,.2)"; x.fillRect(0, 0, W, H); x.globalCompositeOperation = "lighter"; let e = 0;
+  for (const p of P) { const [a, b] = wind(p.x, p.y), s = Math.hypot(a, b); e = Math.max(e, s); const c = Math.min(1, s / 3 + Math.hypot(p.x - p.hx, p.y - p.hy) / 260); p.vx = p.vx * .9 + a * .12 + Math.sin(p.y * .021 + T * 1.3) * .12 * c; p.vy = p.vy * .9 + b * .12 + Math.cos(p.x * .024 - T) * .07 * c - .012 * c; p.x += p.vx; p.y += p.vy; const [h1, h2, h3] = PAL[k][1], q = p.h * 2; x.fillStyle = `hsla(${q < 1 ? h1 + (h2 - h1) * q : h2 + (h3 - h2) * (q - 1)} 85% ${p.l}% / .3)`; x.fillRect(p.x - 1.3, p.y - 1.3, 2.7, 2.7); }
+  for (let i = 0; i < V.length; i++) V[i] *= .972; idle = e < .02 ? idle + 1 : 0; if (idle < (calm ? 2 : 420)) raf = requestAnimationFrame(step);
+};
+const wake = () => { idle = 0; if (!raf) raf = requestAnimationFrame(step); };
+const size = () => { const r = cv.getBoundingClientRect(), w = Math.round(r.width), h = Math.round(r.height); if (w === W && h === H) return; W = cv.width = w; H = cv.height = h; gw = Math.ceil(W / G) + 2; gh = Math.ceil(H / G) + 2; V.length = gw * gh * 2; V.fill(0); write(); };
+let old = null; cv.onpointerdown = (e) => { old = [e.offsetX, e.offsetY]; cv.setPointerCapture(e.pointerId); }; cv.onpointermove = (e) => { const a = [e.offsetX, e.offsetY]; if (old) push(a[0], a[1], (a[0] - old[0]) * .06, (a[1] - old[1]) * .06); old = a; }; cv.onpointerleave = cv.onpointerup = () => { old = null; };
+$("w").onclick = write; $("q").oninput = write; $("z").onclick = () => { for (let i = 0; i < 7; i++) push(W * (.08 + i * .14), H * (.35 + (i % 3) * .15), 3.4, -2 + (i % 2) * 3, 110); $("s").textContent = "Gone. The word is still there, but only the smoke knows it."; };
+const show = () => { $("b").innerHTML = PAL.map((p, i) => `<button type="button" data-i="${i}" aria-pressed="${i === k}">${p[0]}</button>`).join(""); }; $("b").onclick = (e) => { if (e.target.dataset.i) { k = +e.target.dataset.i; show(); $("b").children[k].focus(); wake(); } };
+$("s").textContent = "Good for a title that comes out of nothing, or a change from one picture to the next."; show(); document.fonts.load("40px Pacifico").finally(() => { new ResizeObserver(size).observe(cv); });
+</script></body></html>

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>One way across, five feelings</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Righteous&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:22px;background:#00509d;color:#fff}h2{font:400 clamp(28px,5vw,46px)/1.08 Righteous,sans-serif}svg{display:block;width:100%;height:auto;margin-top:12px}.c{display:grid;grid-template-columns:240px minmax(0,1fr);gap:20px;align-items:center;margin-top:8px}.bar{margin:12px 0 0}.bar button{border-color:#fff}.bar button:hover{background:#2f78bf}.bar button[aria-pressed=true]{background:#fdc500;color:#00296b;border-color:#fdc500}label{display:block;font-weight:700}input{width:100%;height:38px;accent-color:#fdc500}#s{font-size:20px;min-height:3em;margin:0}
+@media(max-width:640px){main{padding:18px 14px}.c{grid-template-columns:minmax(0,1fr)}#g{max-width:220px}#s{min-height:4.4em}}
+</style></head><body><main><h2>One way across, five feelings</h2><svg id="v" viewBox="0 0 900 420" role="img" aria-label="Five snails race along five lanes"></svg><div class="bar"><button type="button" id="p">Go</button><span id="b"></span></div><label style="margin-top:12px"><span id="o"></span><input type="range" id="d" min="0.2" max="3" step="0.1" value="1.2"></label><div class="c"><svg id="g" viewBox="0 0 240 200" role="img" aria-label="The curve of the chosen movement"></svg><p id="s" aria-live="polite"></p></div></main>
+<script>
+const $ = (i) => document.getElementById(i);
+const bounce = (x) => { const n = 7.5625, d = 2.75; if (x < 1 / d) return n * x * x; if (x < 2 / d) return n * (x -= 1.5 / d) * x + .75; if (x < 2.5 / d) return n * (x -= 2.25 / d) * x + .9375; return n * (x -= 2.625 / d) * x + .984375; };
+const E = [["Robot", (x) => x, "#adb5bd", "The same speed all the way. Good for a clock hand or a loading bar. For nearly everything else it feels dead."], ["Polite", (x) => 1 - (1 - x) ** 3, "#80ed99", "Fast at first, then soft. Best for things that come in: menus, cards, answers. It reacts at once."], ["Leaving", (x) => x ** 3, "#ff9f1c", "Slow, then faster and faster. Good for things that go away. As an entrance it feels late."], ["Proud", (x) => 1 + 2.7 * (x - 1) ** 3 + 1.7 * (x - 1) ** 2, "#ff70a6", "A little too far, then back. Good for one happy thing, like a badge. Ten of them on a page are too many."], ["Rubber", bounce, "#70d6ff", "It falls and bounces. Fun for a ball or a game. On a bill it looks odd."]];
+let k = 1, raf = 0, u = 1;
+const draw = () => { $("v").innerHTML = E.map(([n, f, c], i) => { const y = 42 + i * 82, x = 200 + f(u) * 560; return `<path d="M200 ${y + 32}H846" stroke="${i === k ? "#fdc500" : "#3f7fc0"}" stroke-width="${i === k ? 6 : 3}"/><text x="0" y="${y + 24}" font-family="Righteous" font-size="33" fill="${i === k ? "#fdc500" : "#fff"}">${n}</text><g transform="translate(${x} ${y})"><path d="M-6 28Q-10 18 10 20H60Q66 4 78 4Q90 6 84 28Z" fill="#ffe5b4"/><circle cx="26" cy="2" r="26" fill="${c}"/><path d="M26 2m-14 0a14 14 0 1 1 14 14a8 8 0 1 1 0-16" fill="none" stroke="#00296b" stroke-width="4"/><path d="M76 6L72-12M82 6L88-10" stroke="#ffe5b4" stroke-width="4"/><circle cx="72" cy="-13" r="4" fill="#fff"/><circle cx="88" cy="-11" r="4" fill="#fff"/></g>`; }).join("");
+  const f = E[k][1]; let d = ""; for (let i = 0; i <= 60; i++) d += `${i ? "L" : "M"}${20 + i / 60 * 200} ${170 - f(i / 60) * 130}`; $("g").innerHTML = `<path d="M20 170H220M20 170V20M20 40H220" stroke="#7fb0e0" stroke-width="2" fill="none"/><path d="${d}" stroke="#fdc500" stroke-width="6" fill="none"/><circle cx="${20 + u * 200}" cy="${170 - f(u) * 130}" r="9" fill="#fff"/>`; };
+const show = () => { $("b").innerHTML = E.map((x, i) => `<button type="button" data-i="${i}" aria-pressed="${i === k}">${x[0]}</button>`).join(" "); const d = +$("d").value; $("o").textContent = `${d.toFixed(1)} seconds`; $("s").textContent = E[k][3] + (d < .35 ? " This fast, nobody sees the difference." : d > 2.2 ? " This slow, everybody waits." : ""); draw(); };
+const go = () => { cancelAnimationFrame(raf); const t0 = performance.now(), d = +$("d").value * 1000, f = (n) => { u = Math.min(1, Math.max(0, (n - t0) / d)); draw(); if (u < 1) raf = requestAnimationFrame(f); }; raf = requestAnimationFrame(f); };
+$("p").onclick = go; $("d").oninput = show; $("d").onchange = go; $("b").onclick = (e) => { if (e.target.dataset.i) { k = +e.target.dataset.i; show(); $("b").children[k].focus(); go(); } }; show();
+</script></body></html>

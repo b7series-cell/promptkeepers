@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>That one there</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Luckiest+Guy&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:22px;background:#7a306c;color:#fff}h2{font:400 clamp(28px,5vw,46px)/1.05 "Luckiest Guy",sans-serif}svg{display:block;width:100%;height:auto;background:#f6e8ea;margin-top:14px}.q{font-size:clamp(21px,3.4vw,29px);line-height:1.3;margin-top:14px;min-height:2.7em;max-width:none}.q mark{background:#ffd23f;color:#33112d;padding:0 5px}.bar{margin:10px 0 0}.bar button{border-color:#fff}.bar button:hover{background:#97508a}.bar button[aria-pressed=true]{background:#ffd23f;color:#33112d;border-color:#ffd23f}#s{font-size:19px;min-height:3em;margin-top:12px}
+@media(max-width:600px){main{padding:18px 14px}#s{min-height:4.6em}}
+</style></head><body><main><h2>“That one there”</h2><p>You see a shelf with 24 hats and want the red one with a feather, over there on the left. The helper doesn’t see your finger. Add words until only one is left.</p><svg id="v" viewBox="0 0 900 380" role="img" aria-label="24 hats on three shelves"></svg><p class="q" id="q"></p><div class="bar" id="b"></div><p id="s" aria-live="polite"></p></main>
+<script>
+const $ = (i) => document.getElementById(i), COL = { red: "#d7263d", blue: "#1b6ca8", green: "#2a9d5c" };
+const H = Array.from({ length: 24 }, (_, i) => ({ x: i % 8, y: Math.floor(i / 8), c: ["red", "blue", "green"][(i * 5 + Math.floor(i / 8)) % 3], big: (i * 7) % 5 < 2, f: [1, 3, 6, 9, 13, 17, 20, 22].includes(i) }));
+const WANT = H.findIndex((h) => h.x < 4 && h.f && h.c === "red");
+const WORDS = [["red", "red", (h) => h.c === H[WANT].c], ["with a feather", "feather", (h) => h.f], ["on the left half", "left", (h) => h.x < 4], [["on the top shelf", "on the middle shelf", "on the bottom shelf"][H[WANT].y], "shelf", (h) => h.y === H[WANT].y], [H[WANT].big ? "big" : "small", "size", (h) => h.big === H[WANT].big], ["nice", "nice", () => true]];
+WORDS[0][0] = H[WANT].c; let on = new Set();
+const show = () => {
+  const left = H.map((h, i) => i).filter((i) => [...on].every((k) => WORDS[k][2](H[i])));
+  $("v").innerHTML = [118, 238, 358].map((y) => `<path d="M10 ${y}H890" stroke="#7a306c" stroke-width="9"/>`).join("") + H.map((h, i) => { const s = h.big ? 1.12 : .78; return `<g transform="translate(${60 + h.x * 111} ${113 + h.y * 120}) scale(${s})" opacity="${left.includes(i) ? 1 : .13}">${h.f ? '<path d="M22-46Q50-84 40-92Q14-84 14-44Z" fill="#ffd23f" stroke="#33112d" stroke-width="3"/>' : ""}<ellipse cy="-8" rx="48" ry="9" fill="${COL[h.c]}"/><path d="M-28-10V-44Q0-62 28-44V-10Z" fill="${COL[h.c]}"/><path d="M-28-24H28V-12H-28Z" fill="#33112d"/></g>`; }).join("");
+  const w = (id) => { const k = WORDS.findIndex((x) => x[1] === id); return on.has(k) ? `<mark>${WORDS[k][0]}</mark> ` : ""; };
+  $("q").innerHTML = `“Take the ${w("nice")}${w("size")}${w("red")}hat ${w("feather")}${w("shelf")}${w("left")}`.trim() + ".”";
+  $("b").innerHTML = WORDS.map((x, k) => `<button type="button" data-k="${k}" aria-pressed="${on.has(k)}">${x[0]}</button>`).join("");
+  const n = left.length; $("s").textContent = n === 1 ? `One hat. ${on.size <= 2 ? "Two words were enough, because you chose the right ones." : on.has(5) ? "“Nice” didn’t help, by the way. It never does." : "You can take a word away and see if it was needed."}` : on.size === 0 ? "24 hats fit. It can only guess." : on.has(5) && on.size === 1 ? "Still 24. “Nice” is in your head and not on the shelf." : `${n} hats fit. ${n > 6 ? "Add something that you can see." : "Nearly there."}`;
+};
+$("b").onclick = (e) => { const k = e.target.dataset.k; if (k === undefined) return; if (!on.delete(+k)) on.add(+k); show(); $("b").children[k].focus(); }; show();
+</script></body></html>

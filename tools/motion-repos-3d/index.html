@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../assets/examples.css">
 </head>
 <body class="docpage cardpage sec-tools">
 <!-- pk-topbar --><div class="topbar"><div class="container tb"><a class="brand" href="../../"><b>Prompt Keepers</b><span>Claude learning library</span></a><nav class="menu" aria-label="Site"><a href="../../" aria-current=page>Library</a><a href="../../guide/">Guide</a><a href="../../blog/">Blog</a><a href="../../notes/">Notes</a><a href="../../about/">About</a><button class="theme-btn tbtheme" type="button" aria-label="Switch to the dark theme"></button></nav></div></div><!-- /pk-topbar -->
@@ -25,18 +26,56 @@
  <p class="nmeta postmeta"><span class="tag">Repo list (5 free repos for 3D scenes and effects)</span> <a class="btn" href="https://www.youtube.com/watch?v=VpCU79z9E6M&amp;t=27s" target="_blank" rel="noopener">Watch</a></p>
 <!-- pk-card-actions --><div class="card-actions"><button class="card-act card-share-btn" type="button" aria-haspopup="dialog" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 14.5V3M7.8 7.2L12 3l4.2 4.2M8.5 10.5H6v10h12v-10h-2.5"/></svg><span>Share pane</span></button><button class="card-act card-star-btn" type="button" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.4l2.65 5.37 5.93.86-4.29 4.18 1.01 5.9L12 16.92l-5.3 2.79 1.01-5.9-4.29-4.18 5.93-.86z"/></svg><span>Star</span></button></div><!-- /pk-card-actions -->
 </div></header>
-<div class="cardhero container"><svg class="ch" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Motion graphics repos: 3D and effects"><style>.ch .o{fill:none;stroke:#1b1a19;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}.ch .f{fill:#1b1a19}
-.ch *{transform-box:fill-box}.ch .spin{transform-origin:center;animation:sp 9s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
-.ch .pulse{transform-origin:center;animation:pu 2.4s ease-in-out infinite}@keyframes pu{50%{transform:scale(1.18)}}
-.ch .bar{transform-origin:left;animation:ba 6s linear infinite}@keyframes ba{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.ch .typ1{animation:t1 5s steps(12) infinite}.ch .typ2{animation:t2 5s steps(8) infinite}.ch .caret{animation:ca 5s infinite}
-@keyframes t1{0%{width:0}30%,100%{width:120px}}@keyframes t2{0%,30%{width:0}55%,100%{width:80px}}@keyframes ca{0%,30%{transform:translateX(0)}55%,100%{transform:translateX(82px)}}
-.ch .hop{animation:ho 4s ease-in-out infinite}@keyframes ho{0%,15%{transform:translate(0,0)}33%,48%{transform:translate(58px,-40px)}66%,85%{transform:translate(116px,-80px)}100%{transform:translate(0,0)}}
-.ch .tick{stroke-dasharray:90;stroke-dashoffset:90;animation:tk 4.5s infinite}.ch .t2{animation-delay:.6s}.ch .t3{animation-delay:1.2s}@keyframes tk{15%,80%{stroke-dashoffset:0}95%,100%{stroke-dashoffset:90}}
-.ch .link{stroke-dasharray:380;animation:li 5s ease-in-out infinite}@keyframes li{0%{stroke-dashoffset:380}40%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:380}}
-.ch .n1,.ch .n2,.ch .n3{transform-origin:center;animation:pu 2.5s ease-in-out infinite}.ch .n2{animation-delay:.4s}.ch .n3{animation-delay:.8s}
-.ch .drift{animation:dr 12s ease-in-out infinite alternate}@keyframes dr{to{transform:translate(-40px,14px) rotate(-4deg)}}
-@media (prefers-reduced-motion:reduce){.ch *{animation:none!important}.ch .typ1{width:120px}.ch .typ2{width:80px}.ch .tick{stroke-dashoffset:0}}</style><rect width="1200" height="300" fill="var(--series)"/><g class="drift" opacity=".18"><rect x="760" y="30" width="300" height="200" rx="8" fill="#fff" transform="rotate(8 900 130)"/><rect x="820" y="80" width="300" height="200" rx="8" fill="#fff" transform="rotate(-6 970 180)"/></g><g transform="translate(940 50)"><g class="ic"><g class="spin"><circle cx="100" cy="100" r="42" class="o"/><path d="M100 40v-20M100 180v-20M40 100h-20M180 100h-20M58 58l-14-14M156 156l-14-14M58 142l-14 14M156 44l-14 14" class="o"/></g><circle cx="100" cy="100" r="14" class="f"/></g></g><text x="60" y="110" font-family="Cabin,system-ui,sans-serif" font-weight="700" font-size="22" letter-spacing="3" fill="#1b1a19">TOOLS</text><text x="60" y="180" font-family="Cabin Condensed,Cabin,system-ui,sans-serif" font-weight="700" font-size="56" fill="#1b1a19"></text></svg></div>
+<section class="exs container" aria-labelledby="useTitle">
+<h2 id="useTitle">What to use it for</h2>
+<p>Use them when a flat picture isn’t enough, and you want to take something apart, fly through it or set it on fire.</p>
+<ul class="uses"><li><h3>What’s inside?</h3><b>Yes</b><p>Teardown and Anatomy Reveal pull a thing apart, piece by piece.</p><a href="#snow-globe">Take a snow globe apart</a></li><li><h3>Fire, snow and magic</h3><b>Yes</b><p>three.quarks makes thousands of small sparks.</p><a href="#spark-kitchen">The spark kitchen</a></li><li><h3>Smoke and ink</h3><b>Yes</b><p>WebGL Fluid makes colour flow. Good for titles.</p><a href="#smoke-word">Write in smoke</a></li><li><h3>Real places in 3D</h3><b>Only if you have the file</b><p>Spark shows such scenes. It doesn’t make them.</p><a href="#cloud-garden">A garden made of clouds</a></li><li><h3>Old phones</h3><b>Only small scenes</b><p>Thousands of moving dots make a phone warm.</p></li><li><h3>Charts and numbers</h3><b>No</b><p>A flat chart is easier to read than one in 3D.</p></li></ul>
+</section>
+<section class="exs container" aria-labelledby="exsTitle">
+<h2 id="exsTitle">See what it can do</h2>
+<p>A globe, a fire, a word and a garden. Drag, stir and tap them.</p>
+<section class="ex" id="snow-globe" data-frame="../../assets/demos/motion-repos-3d/snow-globe.html">
+<p class="exfor">Taking apart</p>
+<h3>Take a snow globe apart</h3>
+<p>Seven parts. Drag to turn it, and choose one to read what it does.</p>
+<p class="ask"><b>What you could ask</b>Build a snow globe in 3D that I can take apart. Seven parts, each with a name and one sentence on why it’s there.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page with its own code. None of the five repos was used or run for it.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="spark-kitchen" data-frame="../../assets/demos/motion-repos-3d/spark-kitchen.html">
+<p class="exfor">Sparks</p>
+<h3>The spark kitchen</h3>
+<p>Five effects with the same four sliders. Turn the fire upside down.</p>
+<p class="ask"><b>What you could ask</b>Make a small camp fire out of sparks. Give me sliders for the number, the speed and the time they live.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page with its own code. None of the five repos was used or run for it.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="smoke-word" data-frame="../../assets/demos/motion-repos-3d/smoke-word.html">
+<p class="exfor">Smoke</p>
+<h3>Write in smoke</h3>
+<p>Type your name and stir it until nobody can read it.</p>
+<p class="ask"><b>What you could ask</b>Show the title of my film as coloured smoke. It should stay readable for two seconds, then drift away to the right.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page with its own code. None of the five repos was used or run for it. It’s a simple version of flowing colour, light enough for a phone.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="cloud-garden" data-frame="../../assets/demos/motion-repos-3d/cloud-garden.html">
+<p class="exfor">Places</p>
+<h3>A garden made of clouds</h3>
+<p>From 60 clouds to 6,000. When do you see the shed?</p>
+<p class="ask"><b>What you could ask</b>Show my 3D scan on a web page. Let people turn it slowly, and load a small version first for phones.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page with its own code. None of the five repos was used or run for it. The garden is made up, not a scan of a real place.</p>
+<div class="exbar"></div>
+</section>
+</section>
+<section class="exs container" aria-labelledby="ideasTitle">
+<h2 id="ideasTitle">More ideas to try</h2>
+<p>Copy one, change the details, and see what you get.</p>
+<ul class="uses ideas"><li><h3>Grandma’s sewing machine</h3><p class="idea">Build a sewing machine that I can take apart. When I turn the wheel, the needle goes up and down.</p></li><li><h3>Autumn on the page</h3><p class="idea">Let ten leaves fall slowly behind my text. They must stop when somebody reads, and never cover a word.</p></li><li><h3>A drop of ink</h3><p class="idea">Start my film with one drop of ink that falls into water and becomes the title.</p></li><li><h3>Under the volcano</h3><p class="idea">Show a volcano that I can cut open, with names for the layers. For children of about ten.</p></li><li><h3>Only when it helps</h3><p class="idea">Look at my page and tell me where 3D would explain something, and where it would only be in the way.</p></li></ul>
+</section>
 <div class="doc container">
 <main class="post cardbody">
 
@@ -64,8 +103,9 @@ const sync=()=>{const d=de.dataset.theme==='dark';bs.forEach(b=>{b.setAttribute(
 bs.forEach(b=>b.addEventListener('click',()=>{const n=de.dataset.theme==='dark'?'light':'dark';de.dataset.theme=n;try{localStorage.setItem('pk-theme',n)}catch(_){}sync()}));
 new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:['data-theme']});sync()}
 </script>
+<script src="../../assets/examples.js"></script>
 <!-- pk-card-js -->
-<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/motion-repos-3d.md","kind":"tools","title":"Motion graphics repos: 3D and effects","sections":{"what it is":{"items":["[elvarofficial/teardown](https://github.com/elvarofficial/teardown): a Claude Code skill. Name a machine and Claude builds a working 3D model you can take apart, and can record a video of it. MIT, ~5,400 stars. Install: `npx skills add elvarofficial/teardown -g -a claude-code`","[annnguyentt/anatomy-reveal-skill](https://github.com/annnguyentt/anatomy-reveal-skill): a skill that takes any object, from a photo or just its name, and makes an exploded-view page plus a 3 to 60 second film (9:16, 4:5, 1:1 or 16:9). MIT, ~235 stars.","[sparkjsdev/spark](https://github.com/sparkjsdev/spark): shows photo-real 3D scenes (Gaussian splats) in a web page, so you can fly a camera through them. By World Labs. MIT, ~4,200 stars.","[Alchemist0823/three.quarks](https://github.com/Alchemist0823/three.quarks): particle effects such as fire, fireworks, portals and leaves for three.js scenes, with a [visual editor](https://quarks.art/create). MIT, ~1,500 stars.","[PavelDoGreat/WebGL-Fluid-Simulation](https://github.com/PavelDoGreat/WebGL-Fluid-Simulation): flowing, smoke-like color for text and transitions. [Try it in your browser](https://paveldogreat.github.io/WebGL-Fluid-Simulation/). MIT, ~17,000 stars."],"todos":[],"prose":"The 3D and effects picks from Matt Penny's \"20 repos\" video. Stars checked 2026-12-22. The video's sixth 3D pick, img2threejs (photo to 3D object), has its own card."},"why it matters":{"items":[],"todos":[],"prose":"Good for \"what is inside this?\" and product videos. The picture is drawn by code, so you don't pay an AI video model for each clip."},"watch out":{"items":["Teardown and Anatomy Reveal are skills. The other three are code libraries, so Claude has to write the scene around them.","Spark displays 3D scenes. The video suggests it makes one from a single image, but its README only covers showing files you already have.","Teardown needs Node.js 20+, plus ffmpeg for video. Anatomy Reveal also needs Chrome and ImageMagick 7.","WebGL Fluid was last updated in November 2024."],"todos":[],"prose":""},"things to try":{"items":[],"todos":[{"done":false,"text":"Play with the WebGL Fluid demo in the browser (nothing to install)."},{"done":false,"text":"Ask for a 10-second Anatomy Reveal film of a simple object, such as a pen."}],"prose":""}},"link":"https://www.youtube.com/watch?v=VpCU79z9E6M&t=27s","creator":"","creator_url":"","format":"","added":"2026-12-22","status":"untried","label":"Repo list (5 free repos for 3D scenes and effects)","level":"","cost":"","source":[{"title":"20 Repos To 20x Your AI Motion Graphics (free GitHub repos for 3D, explainers, launch films and polish)","link":"https://www.youtube.com/watch?v=VpCU79z9E6M"}],"tags":["3d","animation","claude-code","motion","open-source","skills","tools","video"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/motion-repos-3d/"}</script>
+<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/motion-repos-3d.md","kind":"tools","title":"Motion graphics repos: 3D and effects","sections":{"what it is":{"items":["[elvarofficial/teardown](https://github.com/elvarofficial/teardown): a Claude Code skill. Name a machine and Claude builds a working 3D model you can take apart, and can record a video of it. MIT, ~5,400 stars. Install: `npx skills add elvarofficial/teardown -g -a claude-code`","[annnguyentt/anatomy-reveal-skill](https://github.com/annnguyentt/anatomy-reveal-skill): a skill that takes any object, from a photo or just its name, and makes an exploded-view page plus a 3 to 60 second film (9:16, 4:5, 1:1 or 16:9). MIT, ~235 stars.","[sparkjsdev/spark](https://github.com/sparkjsdev/spark): shows photo-real 3D scenes (Gaussian splats) in a web page, so you can fly a camera through them. By World Labs. MIT, ~4,200 stars.","[Alchemist0823/three.quarks](https://github.com/Alchemist0823/three.quarks): particle effects such as fire, fireworks, portals and leaves for three.js scenes, with a [visual editor](https://quarks.art/create). MIT, ~1,500 stars.","[PavelDoGreat/WebGL-Fluid-Simulation](https://github.com/PavelDoGreat/WebGL-Fluid-Simulation): flowing, smoke-like color for text and transitions. [Try it in your browser](https://paveldogreat.github.io/WebGL-Fluid-Simulation/). MIT, ~17,000 stars."],"todos":[],"prose":"The 3D and effects picks from Matt Penny's \"20 repos\" video. Stars checked 2026-12-22. The video's sixth 3D pick, img2threejs (photo to 3D object), has its own card."},"what to use it for":{"items":["**What’s inside?: yes.** Teardown and Anatomy Reveal pull a thing apart, piece by piece.","**Fire, snow and magic: yes.** three.quarks makes thousands of small sparks.","**Smoke and ink: yes.** WebGL Fluid makes colour flow. Good for titles.","**Real places in 3D: only if you have the file.** Spark shows such scenes. It doesn’t make them.","**Old phones: only small scenes.** Thousands of moving dots make a phone warm.","**Charts and numbers: no.** A flat chart is easier to read than one in 3D.","See the live examples: [promptkeepers.com/tools/motion-repos-3d](https://promptkeepers.com/tools/motion-repos-3d/)"],"todos":[],"prose":"Use them when a flat picture isn’t enough, and you want to take something apart, fly through it or set it on fire."},"why it matters":{"items":[],"todos":[],"prose":"Good for \"what is inside this?\" and product videos. The picture is drawn by code, so you don't pay an AI video model for each clip."},"watch out":{"items":["Teardown and Anatomy Reveal are skills. The other three are code libraries, so Claude has to write the scene around them.","Spark displays 3D scenes. The video suggests it makes one from a single image, but its README only covers showing files you already have.","Teardown needs Node.js 20+, plus ffmpeg for video. Anatomy Reveal also needs Chrome and ImageMagick 7.","WebGL Fluid was last updated in November 2024."],"todos":[],"prose":""},"things to try":{"items":[],"todos":[{"done":false,"text":"Play with the WebGL Fluid demo in the browser (nothing to install)."},{"done":false,"text":"Ask for a 10-second Anatomy Reveal film of a simple object, such as a pen."}],"prose":""}},"link":"https://www.youtube.com/watch?v=VpCU79z9E6M&t=27s","creator":"","creator_url":"","format":"","added":"2026-12-22","status":"untried","label":"Repo list (5 free repos for 3D scenes and effects)","level":"","cost":"","source":[{"title":"20 Repos To 20x Your AI Motion Graphics (free GitHub repos for 3D, explainers, launch films and polish)","link":"https://www.youtube.com/watch?v=VpCU79z9E6M"}],"tags":["3d","animation","claude-code","motion","open-source","skills","tools","video"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/motion-repos-3d/"}</script>
 <script src="../../assets/share.js"></script>
 <!-- /pk-card-js -->
 </body>

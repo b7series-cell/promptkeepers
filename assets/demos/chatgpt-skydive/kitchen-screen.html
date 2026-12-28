@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Cooking with a screen that listens</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Yeseva+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:20px;background:#e4572e;color:#fff}h2{font:400 clamp(27px,4.8vw,42px)/1.05 "Yeseva One",serif}.d{position:relative;height:440px;background:#17bebb;margin-top:14px;overflow:hidden;color:#1d1d1d}.w{position:absolute;background:#fff;border:2px solid #1d1d1d;transition:left .5s,top .5s,width .5s,height .5s,opacity .4s}.w.no{opacity:0;pointer-events:none}.w h3{background:#1d1d1d;color:#fff;font-size:15px;padding:4px 10px}.w div{padding:10px 12px;font-size:16px;line-height:1.35}.w ul{margin:4px 0 0;padding-left:18px}.w li+li{margin-top:2px}.big{font:400 38px/1 "Yeseva One",serif}#cur{position:absolute;width:26px;height:34px;transition:left .5s,top .5s;z-index:5;pointer-events:none}.f{display:flex;gap:8px;margin-top:12px}.f input{flex:1;min-width:0;height:48px;border:0;background:#fff;color:#1d1d1d;padding:0 14px;font-size:18px}.f button,.bar button{border-color:#fff}.f button:hover,.bar button:hover{background:#f07a58}.bar{margin:10px 0 0}#s{font-size:19px;min-height:3em;margin-top:10px}
+@media(max-width:700px){main{padding:16px 14px}.d{height:430px}.w div{font-size:15px}}
+</style></head><body><main><h2>Cooking with a screen that listens</h2><p>Your hands are full of dough. Tap a sentence, or type your own.</p><div class="d" id="d"><section class="w" id="recipe"><h3>Recipe</h3><div id="rt"></div></section><section class="w no" id="timer"><h3>Timer</h3><div><span class="big" id="tt">0:00</span></div></section><section class="w no" id="music"><h3>Music</h3><div id="mt"></div></section><section class="w no" id="note"><h3>Shopping list</h3><div><ul id="nl"></ul></div></section><svg id="cur" viewBox="0 0 26 34" aria-hidden="true"><path d="M2 2V28L9 22L14 33L19 31L14 20H24Z" fill="#fff" stroke="#1d1d1d" stroke-width="2"/></svg></div><form class="f" id="f"><input id="q" maxlength="80" aria-label="What you say" placeholder="Say something"><button type="submit">Say it</button></form><div class="bar" id="b"></div><p id="s" aria-live="polite"></p></main>
+<script>
+const $ = (i) => document.getElementById(i), small = matchMedia("(max-width:700px)");
+const S = ["Make the recipe for six people", "Set a timer for eight minutes", "Put eggs on the shopping list", "Play something Italian, but quiet", "Make the recipe bigger", "Close everything but the timer"];
+$("b").innerHTML = S.map((x, i) => `<button type="button" data-i="${i}">${x}</button>`).join("");
+const NUM = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, twelve: 12, fifteen: 15, twenty: 20, thirty: 30 };
+let people = 2, big = false, open = { recipe: 1 }, end = 0, list = [], tune = "", soft = false, tick = 0;
+const R = [[100, "g flour"], [1, "egg", "eggs"], [.5, "spoon of oil", "spoons of oil"], [0, "a little salt"]];
+const place = () => {
+  const m = small.matches, W = $("d").clientWidth, at = { recipe: big ? [m ? 8 : 20, 14, m ? W - 16 : W * .6, m ? 250 : 400] : [m ? 8 : 24, 16, m ? W * .58 : 270, 215], timer: [m ? (big ? 8 : W * .62) : W - 220, m ? (big ? 276 : 16) : 20, m ? W * .36 : 190, 92], music: [m ? W * .5 : W - 330, m ? (big ? 350 : 322) : 130, m ? W * .48 : 300, m ? (big ? 72 : 100) : 100], note: [m ? 8 : big ? W - 260 : 40, m ? (big ? 372 : 245) : big ? 260 : 250, m ? W * .46 : 230, m ? (big ? 54 : 130) : 160] };
+  for (const [k, [x, y, w, h]] of Object.entries(at)) { const e = $(k); Object.assign(e.style, { left: x + "px", top: y + "px", width: w + "px", height: h + "px", overflow: "hidden" }); e.classList.toggle("no", !open[k]); }
+  return at;
+};
+const draw = () => {
+  $("rt").style.fontSize = big ? (small.matches ? "20px" : "27px") : ""; $("rt").innerHTML = `<b>Fresh pasta for ${people}</b><ul>${R.map(([n, a, b]) => { const v = n * people; return `<li>${n ? `${v % 1 ? (v > 1 ? Math.floor(v) : "") + "½" : v} ${v > 1 && b ? b : a}` : a}</li>`; }).join("")}</ul>`;
+  $("nl").replaceChildren(...list.map((x) => { const l = document.createElement("li"); l.textContent = x; return l; })); $("mt").textContent = tune ? `${tune}, ${soft ? "very quiet" : "normal"}` : "";
+  const left = Math.max(0, Math.ceil((end - Date.now()) / 1000)); $("tt").textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}`; return place();
+};
+const say = (t) => {
+  const q = " " + t.toLowerCase().replace(/[^a-z0-9 ]/g, "") + " ", n = +(q.match(/\d+/) || [])[0] || NUM[q.split(" ").find((w) => NUM[w])] || 0; let go = "recipe", r;
+  if (/close|only/.test(q)) { const keep = ["timer", "recipe", "music", "note"].filter((k) => new RegExp(k === "note" ? "list|shopping" : k).test(q)); if (/but|only|except/.test(q) && keep.length) { open = Object.fromEntries(keep.filter((k) => open[k]).map((k) => [k, 1])); r = "Four clicks, one sentence."; } else if (/every|all/.test(q)) { open = {}; r = "The screen is empty. The dough isn’t."; } else if (keep.length) { keep.forEach((k) => delete open[k]); r = "Closed."; } else r = "Close what? Say the name of the window."; if (!open.recipe) big = false; }
+  else if (/timer|minute/.test(q)) { if (!n) r = "How many minutes? It’s better that it asks than that it guesses."; else { end = Date.now() + Math.min(n, 99) * 60000; open.timer = 1; go = "timer"; r = `${n} minutes, and it’s running. Your hands stayed in the dough.`; clearInterval(tick); tick = setInterval(draw, 500); } }
+  else if (/list|buy/.test(q)) { const x = (q.match(/(?:put|add|buy|write)\s+(.+?)(?:\s+(?:on|to|onto)\s|\s*$)/) || [])[1]; if (x) { list = [...list, x.trim()].slice(-4); open.note = 1; go = "note"; r = `“${x.trim()}” is on the list.`; } else r = "What should go on the list?"; }
+  else if (/play|music|song/.test(q)) { tune = /ital/.test(q) ? "Mandolins at the harbour" : /jazz/.test(q) ? "Slow Tuesday jazz" : "Kitchen radio"; soft = /quiet|soft|low/.test(q); open.music = 1; go = "music"; r = "One wish with two parts: which music, and how loud."; }
+  else if (/bigger|larger|zoom/.test(q)) { open.recipe = 1; big = true; r = "Now you can read it from the stove."; }
+  else if (/smaller/.test(q)) { big = false; r = "Small again."; }
+  else if (/people|persons|for/.test(q) && n) { people = Math.min(n, 30); open.recipe = 1; r = `All the amounts are new: ${people * 100} g of flour. It changed the numbers, not only the title.`; }
+  else r = "It didn’t understand that. Try something with the recipe, a timer, music or the list.";
+  const p = draw()[go]; $("cur").style.left = p[0] + p[2] * .7 + "px"; $("cur").style.top = p[1] + p[3] * .55 + "px"; $("s").textContent = r;
+};
+$("b").onclick = (e) => { const i = e.target.dataset.i; if (i) { $("q").value = S[i]; say(S[i]); } }; $("f").onsubmit = (e) => { e.preventDefault(); if ($("q").value.trim()) say($("q").value); }; small.onchange = draw; addEventListener("resize", place); draw(); $("cur").style.left = "60%"; $("cur").style.top = "60%"; $("s").textContent = "This is a pretend screen. It understands about twenty words.";
+</script></body></html>

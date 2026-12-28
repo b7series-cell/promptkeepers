@@ -4581,6 +4581,19 @@
      "todos": [],
      "prose": "A mode in the ChatGPT Mac app, launched 2026-12-14, that sees your screen and clicks and types for you in real time while you talk to it. It works across any app: TradingView, Discord, a browser, even the Claude app."
     },
+    "what to use it for": {
+     "items": [
+      "**Busy hands: yes.** Cook, draw or watch a chart, and talk to the computer.",
+      "**Many small clicks: yes.** One sentence moves, opens and closes several windows.",
+      "**A tidy screen: yes.** It sees what you see. Close the rest first.",
+      "**Pointing at things: only with clear words.** It can’t see your finger. Say what’s different about the thing.",
+      "**Sending and buying: only if it asks first.** Speaking is fast, and so are mistakes.",
+      "**A broker or a bank: no.** Keep it away from money and order buttons.",
+      "See the live examples: [promptkeepers.com/tools/chatgpt-skydive](https://promptkeepers.com/tools/chatgpt-skydive/)"
+     ],
+     "todos": [],
+     "prose": "Use it when your hands are busy, or when a click takes longer than the sentence for it. It needs a Mac."
+    },
     "why it matters": {
      "items": [],
      "todos": [],
@@ -8104,6 +8117,19 @@
      "todos": [],
      "prose": "The 3D and effects picks from Matt Penny's \"20 repos\" video. Stars checked 2026-12-22. The video's sixth 3D pick, img2threejs (photo to 3D object), has its own card."
     },
+    "what to use it for": {
+     "items": [
+      "**What’s inside?: yes.** Teardown and Anatomy Reveal pull a thing apart, piece by piece.",
+      "**Fire, snow and magic: yes.** three.quarks makes thousands of small sparks.",
+      "**Smoke and ink: yes.** WebGL Fluid makes colour flow. Good for titles.",
+      "**Real places in 3D: only if you have the file.** Spark shows such scenes. It doesn’t make them.",
+      "**Old phones: only small scenes.** Thousands of moving dots make a phone warm.",
+      "**Charts and numbers: no.** A flat chart is easier to read than one in 3D.",
+      "See the live examples: [promptkeepers.com/tools/motion-repos-3d](https://promptkeepers.com/tools/motion-repos-3d/)"
+     ],
+     "todos": [],
+     "prose": "Use them when a flat picture isn’t enough, and you want to take something apart, fly through it or set it on fire."
+    },
     "why it matters": {
      "items": [],
      "todos": [],
@@ -8174,6 +8200,19 @@
      ],
      "todos": [],
      "prose": "The explainer and style picks from Matt Penny's \"20 repos\" video. Stars checked 2026-12-22. The video's other style pick, Huashu Art Motion, has its own card."
+    },
+    "what to use it for": {
+     "items": [
+      "**Maths and science: yes.** Manim draws and moves shapes exactly as the numbers say.",
+      "**Films with a voice: yes.** In Motion Canvas you time each picture to a word.",
+      "**How a system behaves: yes.** Let it run and change one thing. That teaches more than a picture.",
+      "**Drawn by hand: yes.** Anidoodle has chalk, crayon, paper and 29 other looks.",
+      "**One quick picture: no.** These are for movement. A drawing is quicker.",
+      "**People talking: no.** They draw shapes and words, not real faces.",
+      "See the live examples: [promptkeepers.com/tools/motion-repos-explainers](https://promptkeepers.com/tools/motion-repos-explainers/)"
+     ],
+     "todos": [],
+     "prose": "Use them when you want to show how something works, step by step, or in a style that isn’t the usual AI look."
     },
     "why it matters": {
      "items": [],
@@ -8246,6 +8285,19 @@
      "todos": [],
      "prose": "The picks from Matt Penny's \"20 repos\" video that take a brief and make a complete short film. Stars checked 2026-12-22."
     },
+    "what to use it for": {
+     "items": [
+      "**A film for a launch: yes, this is their main job.** Ten to forty seconds about one thing.",
+      "**Music that fits: yes.** Cinetic cuts to the music. Huashu Motion writes the music first.",
+      "**A plan first: yes.** Look at the storyboard before anybody draws.",
+      "**Small changes: yes.** In Huashu Motion you click on a thing and say what to change.",
+      "**Real people and places: only with OpenFilm.** The others draw everything. OpenFilm can look for footage.",
+      "**All four at once: no.** They do the same job. Try one.",
+      "See the live examples: [promptkeepers.com/tools/motion-repos-launch-films](https://promptkeepers.com/tools/motion-repos-launch-films/)"
+     ],
+     "todos": [],
+     "prose": "Use one of them when you want a whole short film from one description: plan, pictures, music and checks."
+    },
     "why it matters": {
      "items": [],
      "todos": [],
@@ -8313,6 +8365,19 @@
      ],
      "todos": [],
      "prose": "The helpers from Matt Penny's \"20 repos\" video: they make a video better instead of making it for you. Stars checked 2026-12-22."
+    },
+    "what to use it for": {
+     "items": [
+      "**Movement that feels right: yes.** The LottieFiles skill and GSAP know how things should start and stop.",
+      "**A figure that speaks: yes.** Rhubarb Lip Sync turns a recording into mouth shapes.",
+      "**Small or old pictures: yes, with care.** Real-ESRGAN makes them bigger. New details are guesses.",
+      "**Checking a finished film: yes.** The ReaVideo skill tells Claude how to watch its own film.",
+      "**Proof and evidence: no.** Never read a face or a number plate out of a sharpened picture.",
+      "**Making a film from nothing: no.** Start with a launch film or explainer repo.",
+      "See the live examples: [promptkeepers.com/tools/motion-repos-polish](https://promptkeepers.com/tools/motion-repos-polish/)"
+     ],
+     "todos": [],
+     "prose": "Use these when you already have an animation or a clip, and it should feel better, speak in time or look sharper."
     },
     "why it matters": {
      "items": [],
@@ -11908,6 +11973,19 @@
      "items": [],
      "todos": [],
      "prose": "Making the videos themselves, if you already have a video setup you like. Its own videos are mostly narrated slideshows of images or stock clips, so they won't match a custom style or show detailed charts and screens as precisely."
+    },
+    "what to use it for": {
+     "items": [
+      "**What to do better: yes.** It shows where viewers leave, next to the words you said.",
+      "**Titles and descriptions: yes.** It writes drafts. You choose and correct them.",
+      "**Many comments: yes.** It puts them in heaps, so you see what people ask for.",
+      "**Publishing on time: yes.** You approve a film, and it goes out at the hour you chose.",
+      "**Making the films: only for simple ones.** Mostly slide shows with a voice. Not for your own style.",
+      "**A channel without you: no.** Look at every film before it goes out, and say when it’s made with AI.",
+      "See the live examples: [promptkeepers.com/tools/youtube-automation-agent](https://promptkeepers.com/tools/youtube-automation-agent/)"
+     ],
+     "todos": [],
+     "prose": "Use it when your films are finished, and you want help with titles, times, comments and the next plan."
     },
     "why it matters": {
      "items": [],

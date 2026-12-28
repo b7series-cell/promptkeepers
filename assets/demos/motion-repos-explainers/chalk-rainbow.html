@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The chalk lesson</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Cabin+Sketch:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:20px;background:#5b3a1e;color:#fff}h2{font:700 clamp(28px,5vw,46px)/1.05 "Cabin Sketch",cursive}.b{margin-top:12px;border:10px solid #8a5a2f;background:#22443a}.b svg{display:block;width:100%;height:auto}.x{font:700 clamp(22px,3.6vw,31px)/1.25 "Cabin Sketch",cursive;color:#fffbe8;padding:4px 18px 16px;min-height:3.6em;margin:0;max-width:none}.bar{margin:12px 0 0}.bar button{border-color:#fff}.bar button:hover{background:#7d5430}.bar button[aria-pressed=true]{background:#fff;color:#3a2410}
+@media(max-width:600px){main{padding:16px 12px}.x{min-height:6.4em;padding:4px 12px 12px}}
+</style></head><body><main><h2>How a rainbow gets into the sky</h2><div class="b"><svg id="v" viewBox="0 0 900 430" role="img" aria-label="A chalk drawing that draws itself"><defs><filter id="ch" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4" result="d"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 -2.2 2" result="m"/><feComposite in="d" in2="m" operator="in"/></filter></defs><g id="g" filter="url(#ch)" fill="none" stroke-linecap="round" stroke-linejoin="round"></g></svg><p class="x" id="x" aria-live="polite"></p></div><div class="bar" id="b"></div></main>
+<script>
+const $ = (i) => document.getElementById(i), W = "#fffbe8", Y = "#ffe66d", COL = ["#ff6b6b", "#ff9f45", "#ffe66d", "#7bd389", "#62b6ff", "#b78bff"];
+const ray = (a, b, c, d) => `M${a} ${b}L${c} ${d}`;
+// every step: [text, strokes]; a stroke is [path, colour, width]
+const S = [
+  ["The sun is behind you, and the rain is in front of you.", [["M120 90a40 40 0 1 0 .1 0Z", Y, 6], ...[0, 1, 2, 3, 4, 5, 6, 7].map((i) => { const t = i * .785; return [ray(120 + Math.cos(t) * 56, 130 + Math.sin(t) * 56, 120 + Math.cos(t) * 80, 130 + Math.sin(t) * 80), Y, 6]; }), ["M330 262a17 17 0 1 0 .1 0M330 298V352M330 352L312 398M330 352L350 398M304 320L356 318", W, 6], ["M560 90Q540 50 590 50Q620 16 660 44Q720 26 730 66Q780 72 760 104H570Z", W, 6], ...Array.from({ length: 12 }, (_, i) => [ray(580 + (i % 6) * 34, 130 + Math.floor(i / 6) * 100 + (i % 2) * 34, 572 + (i % 6) * 34, 164 + Math.floor(i / 6) * 100 + (i % 2) * 34), "#a9d6ff", 5]), ["M20 402H880", W, 6]]],
+  ["Look at one drop, very big. A white ray goes in and bends.", [["M520 60a155 155 0 1 0 .1 0Z", "#a9d6ff", 7], [ray(90, 130, 400, 116), W, 8], [ray(400, 116, 650, 170), W, 8], ["M340 100L372 117L342 136", W, 6]]],
+  ["White was never white. Each colour bends a little differently.", [["M520 60a155 155 0 1 0 .1 0Z", "#a9d6ff", 7], [ray(90, 130, 400, 116), W, 8], ...COL.map((c, i) => [ray(400, 116, 666 - i * 1.5, 164 + i * 17), c, 5])]],
+  ["At the back of the drop they turn around, and they come out below.", [["M520 60a155 155 0 1 0 .1 0Z", "#a9d6ff", 7], [ray(90, 130, 400, 116), W, 8], ...COL.map((c, i) => [`M400 116L${666 - i * 1.5} ${164 + i * 17}L${478 - i * 13} ${364 - i * 5}L${200 - i * 22} ${424 - i * 30}`, c, 5])]],
+  ["Red comes to you from high drops, violet from lower ones. Millions of drops make the bow.", [["M20 402H880", W, 6], ["M180 262a17 17 0 1 0 .1 0M180 298V352M180 352L162 398M180 352L200 398M154 320L206 318", W, 6], ...COL.map((c, i) => [`M${300 + i * 20} 398A${270 - i * 20} ${290 - i * 20} 0 0 1 ${840 - i * 20} 398`, c, 13])]],
+];
+let k = 0, tm = 0; const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
+const draw = () => { $("x").textContent = S[k][0]; $("g").innerHTML = S[k][1].map(([d, c, w]) => `<path d="${d}" stroke="${c}" stroke-width="${w}"/>`).join(""); if (!calm) { let t = 0; const P = [...$("g").children], len = P.map((p) => p.getTotalLength()), all = len.reduce((a, b) => a + b, 0), dur = 3400; P.forEach((p, i) => { const d = Math.max(60, len[i] / all * dur); p.style.strokeDasharray = len[i] + 1; p.animate([{ strokeDashoffset: len[i] + 1, opacity: 0 }, { opacity: 1, offset: .02 }, { strokeDashoffset: 0, opacity: 1 }], { duration: d, delay: t, fill: "both", easing: "ease-in-out" }); t += d; }); } $("b").innerHTML = S.map((_, i) => `<button type="button" data-i="${i}" aria-pressed="${i === k}" aria-label="Step ${i + 1}">${i + 1}</button>`).join("") + `<button type="button" data-a="1">${tm ? "Stop" : "Play all five"}</button>`; };
+const next = () => { if (k < S.length - 1) { k++; draw(); tm = setTimeout(next, 6200); if (k === S.length - 1) { clearTimeout(tm); tm = 0; draw(); } } };
+$("b").onclick = (e) => { const d = e.target.dataset; if (d.i) { clearTimeout(tm); tm = 0; k = +d.i; draw(); $("b").children[k].focus(); } else if (d.a) { if (tm) { clearTimeout(tm); tm = 0; } else { k = 0; tm = setTimeout(next, 6200); } draw(); $("b").lastChild.focus(); } }; draw();
+</script></body></html>

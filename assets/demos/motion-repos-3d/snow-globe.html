@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Take a snow globe apart</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:20px;background:#a8dadc;color:#1d3557}h2{font:700 clamp(32px,5.8vw,54px)/1 "Mountains of Christmas",cursive}.g{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:center;margin-top:8px}canvas{display:block;width:100%;height:520px;touch-action:pan-y;cursor:grab}label{display:block;font-weight:700}input{width:100%;height:38px;accent-color:#e63946}.l{list-style:none;padding:0;margin-top:10px}.l li{margin:0}.l button{width:100%;text-align:left;border:0;border-top:2px solid #1d3557;border-radius:0;font-weight:400}.l button:hover{background:#cdeced}.l button[aria-pressed=true]{background:#1d3557;color:#fff}#s{font-size:19px;min-height:4.4em;margin-top:12px}
+@media(max-width:760px){main{padding:16px 14px}.g{grid-template-columns:minmax(0,1fr)}canvas{height:420px}}
+</style></head><body><main><h2>Take a snow globe apart</h2><div class="g"><canvas id="c" role="img" aria-label="A snow globe in seven parts. Drag to turn it."></canvas><div><label>Pull it apart<input type="range" id="e" min="0" max="100" value="100"></label><ul class="l" id="l"></ul><p id="s" aria-live="polite"></p></div></div></main>
+<script>
+const $ = (i) => document.getElementById(i), cv = $("c"), x = cv.getContext("2d");
+const ball = (r, a, b, n = 12) => Array.from({ length: n + 1 }, (_, i) => { const t = a + (b - a) * i / n; return [r * Math.cos(t), r * Math.sin(t)]; });
+// name, colour, profile [radius, height] turned around the middle, height when closed, height when open, text, see-through
+const P = [
+  ["Glass dome", [190, 230, 255], ball(100, -.62, Math.PI / 2).reverse(), 62, 178, "Blown glass with an opening at the bottom. It works like a magnifying glass, so the house looks bigger than it is.", .3],
+  ["Snow", [255, 255, 255], null, 62, 178, "Small white flakes of plastic. They’re a little heavier than the water, so they fall, but slowly."],
+  ["House", [230, 57, 70], [[0, 62], [40, 24], [30, 24], [28, 24], [28, 0], [0, 0]], 2, 34, "Painted by hand, glued onto the island. Its roof is the highest point, just under the middle of the dome."],
+  ["Island", [241, 250, 238], [[0, 13], [30, 12], [62, 3], [68, 0], [0, 0]], -10, -12, "It hides the glue and the rubber stopper."],
+  ["Stopper", [70, 80, 95], [[0, 12], [79, 12], [72, -8], [0, -8]], -14, -58, "Rubber. It keeps the water in for forty years, if nobody drops the globe."],
+  ["Music box", [233, 196, 106], [[0, 14], [34, 14], [34, -10], [8, -10], [8, -20], [0, -20]], -44, -112, "A little drum with pins and a comb with eighteen teeth. It plays one tune, a bit too fast at first."],
+  ["Wooden foot", [150, 92, 52], [[82, 24], [94, 22], [98, 6], [112, -18], [112, -30], [0, -30], [0, -24], [84, -24], [82, 24]], -40, -178, "Turned from beech. It’s hollow, so the music box fits in and the sound gets louder."],
+];
+let k = 0, turn = .5, tip = .32, W = 0, H = 0, drag = null, raf = 0, spin = !matchMedia("(prefers-reduced-motion:reduce)").matches, last = 0; const FL = Array.from({ length: 90 }, (_, i) => { const a = i * 2.4, r = 88 * Math.sqrt((i + .5) / 90); return [Math.cos(a) * r, ((i * 37) % 90) / 90, Math.sin(a) * r]; });
+const draw = (now = 0) => {
+  const q = +$("e").value / 100, S = Math.min(W / 270, H / 560) * (1.3 - .3 * q), ct = Math.cos(tip), st = Math.sin(tip), cx = W / 2, cy = H / 2 + 40 * S * ct, F = [];
+  x.clearRect(0, 0, W, H);
+  P.forEach((p, i) => {
+    const y0 = p[3] + (p[4] - p[3]) * q, n = 30, C = Math.cos, s = Math.sin; if (!p[2]) { for (const [a, b, c] of FL) { const yy = ((b - now / 9000) % 1 + 1) % 1 * 2 - 1, m = Math.sqrt(Math.max(0, 1 - yy * yy)), X = a * m * C(turn) - c * m * s(turn), Z = a * m * s(turn) + c * m * C(turn), Y = y0 + yy * 90; if (yy * 90 > -52) F.push([Z * ct + Y * st, i, null, [cx + X * S, cy - (Y * ct - Z * st) * S]]); } return; }
+    for (let j = 0; j + 1 < p[2].length; j++) { const [r1, h1] = p[2][j], [r2, h2] = p[2][j + 1]; for (let m = 0; m < n; m++) { const a = turn + m / n * 6.2832, b = turn + (m + 1) / n * 6.2832, V = [[r1, h1, a], [r1, h1, b], [r2, h2, b], [r2, h2, a]].map(([r, h, t]) => { const X = r * C(t), Z = r * s(t), Y = h + y0; return [cx + X * S, cy - (Y * ct - Z * st) * S, Z * ct + Y * st, Z]; }), am = (a + b) / 2, dr = r2 - r1, dh = h2 - h1, len = Math.hypot(dr, dh) || 1, nr = -dh / len, ny = dr / len, front = nr * s(am) * ct + (ny) * st; const lit = Math.max(0, nr * C(am) * -.45 + ny * .62 + nr * s(am) * .6); if (p[6] || front > -.02) F.push([V.reduce((o, w) => o + w[2], 0) / 4, i, V, null, lit, m % 6 < 3, j]); } }
+  });
+  const paint = (f) => { const [, i, V, dot, lit, stripe, j] = f, p = P[i], on = i === k; if (dot) { x.fillStyle = on ? "#e63946" : "#fff"; x.beginPath(); x.arc(dot[0], dot[1], 2.3 * S + .4, 0, 7); x.fill(); return; } let c = p[1]; if (i === 2) c = j < 1 ? [230, 57, 70] : [255, 236, 200]; if (i === 5 && stripe) c = [200, 160, 70]; const g = p[6] ? 1 : .5 + lit * .62; x.beginPath(); V.forEach((v, n) => (n ? x.lineTo(v[0], v[1]) : x.moveTo(v[0], v[1]))); x.closePath(); x.fillStyle = p[6] ? `rgba(${c.join()},${on ? .3 : .17})` : `rgb(${c.map((n) => Math.min(255, Math.round(n * g + (on ? 26 : 0)))).join()})`; x.fill(); if (!p[6]) { x.strokeStyle = x.fillStyle; x.lineWidth = .7; x.stroke(); } };
+  // the lowest part first, then upwards; inside a part from far to near
+  for (const i of [6, 5, 4, 3, 2, 1, 0]) F.filter((f) => f[1] === i).sort((a, b) => a[0] - b[0]).forEach(paint);
+  const gy = cy - (P[0][3] + (P[0][4] - P[0][3]) * q) * ct * S; x.lineCap = "round"; x.strokeStyle = "#fff"; x.lineWidth = 7 * S; x.globalAlpha = .8; x.beginPath(); x.arc(cx, gy, 84 * S, 3.5, 4.35); x.stroke(); x.beginPath(); x.arc(cx, gy, 84 * S, 4.6, 4.68); x.stroke(); x.globalAlpha = 1;
+  if (q < .5) { F.filter((f) => f[1] === 6 && f[4] !== undefined && f[6] < 4 && f[2].reduce((o, w) => o + w[3], 0) > 0).sort((a, b) => a[0] - b[0]).forEach(paint); }
+};
+const loop = (now) => { if (spin && !drag) turn += Math.min(50, now - last) / 3800; last = now; draw(now); raf = requestAnimationFrame(loop); };
+const show = () => { $("l").innerHTML = P.map((p, i) => `<li><button type="button" data-i="${i}" aria-pressed="${i === k}">${p[0]}</button></li>`).join(""); $("s").textContent = P[k][5]; };
+$("l").onclick = (e) => { if (!e.target.dataset.i) return; k = +e.target.dataset.i; show(); $("l").children[k].firstChild.focus(); draw(); }; $("e").oninput = () => draw(); cv.onpointerdown = (e) => { drag = [e.clientX, e.clientY]; cv.setPointerCapture(e.pointerId); }; cv.onpointermove = (e) => { if (!drag) return; turn -= (e.clientX - drag[0]) / 110; tip = Math.max(.05, Math.min(.9, tip + (e.clientY - drag[1]) / 260)); drag = [e.clientX, e.clientY]; draw(); }; cv.onpointerup = cv.onpointercancel = () => { drag = null; };
+new ResizeObserver(() => { const r = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio); W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; x.setTransform(d, 0, 0, d, 0, 0); draw(); }).observe(cv); new IntersectionObserver(([e]) => { cancelAnimationFrame(raf); if (e.isIntersecting && spin) raf = requestAnimationFrame(loop); }).observe(cv); show();
+</script></body></html>

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Why is a circle's area pi r squared?</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=STIX+Two+Text:ital,wght@0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:22px;background:#0f1c2e;color:#e8f1f2}h2{font:700 clamp(27px,4.8vw,42px)/1.1 "STIX Two Text",serif}svg{display:block;width:100%;height:auto;margin-top:12px}.c{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px}label{font-weight:700}input{width:100%;height:38px;accent-color:#ffb703}.bar{margin:10px 0 0}.bar button{border-color:#e8f1f2}.bar button:hover{background:#25405f}#s{font-size:20px;min-height:4.4em;margin-top:12px}
+@media(max-width:600px){main{padding:18px 14px}.c{grid-template-columns:minmax(0,1fr)}#s{min-height:6em}}
+</style></head><body><main><h2>Cut a circle like a cake, and it becomes a box</h2><svg id="v" viewBox="0 0 900 394" role="img" aria-label="Slices of a circle that move into a row"></svg><div class="c"><label><span id="o1"></span><input type="range" id="n" min="2" max="32" value="4"></label><label>Lay the slices out<input type="range" id="t" min="0" max="100" value="0"></label></div><div class="bar"><button type="button" id="p">Play it</button></div><p id="s" aria-live="polite"></p></main>
+<script>
+const $ = (i) => document.getElementById(i), R = 130; let raf = 0;
+const show = () => {
+  const n = +$("n").value * 2, u = +$("t").value / 100, e = u * u * (3 - 2 * u), a = 2 * Math.PI / n, r = R, half = 2 * r * Math.sin(a / 2) / 2, w = 2 * r * Math.sin(a / 2), h = r * Math.cos(a / 2), long = n / 2 * w;
+  let s = "";
+  for (let i = 0; i < n; i++) { // from the cake to a row where every second slice points up
+    const top = i < n / 2, j = top ? i : n - 1 - i, x1 = 450 - long / 2 + j * w + (top ? w / 2 : w), y1 = top ? 190 + h / 2 : 190 - h / 2, d0 = (i + .5) * a - Math.PI, d1 = top ? -Math.PI / 2 : Math.PI / 2, near = d0 + ((d1 - d0 + 3 * Math.PI) % (2 * Math.PI)) - Math.PI, g = d0 + (near - d0) * e, x = 450 + (x1 - 450) * e, y = 190 + (y1 - 190) * e, A = g - a / 2, B = g + a / 2;
+    s += `<path d="M${x} ${y}L${x + r * Math.cos(A)} ${y + r * Math.sin(A)}A${r} ${r} 0 0 1 ${x + r * Math.cos(B)} ${y + r * Math.sin(B)}Z" fill="${top ? "#ffb703" : "#219ebc"}" stroke="#0f1c2e" stroke-width="${n > 40 ? 1 : 2}"/>`;
+  }
+  if (u > .97) { const L = 450 - long / 2 + w / 4, W = long; s += `<path d="M${L} 344H${L + W}M${L} 336V352M${L + W} 336V352M${L - 26 - w / 2} ${190 - r / 2}V${190 + r / 2}m-8 0h16m-16 ${-r}h16" stroke="#e8f1f2" stroke-width="3"/><text x="${L + W / 2}" y="374" text-anchor="middle" font-size="31" font-style="italic" font-family="STIX Two Text" fill="#e8f1f2">π × r</text><text x="${L - 46 - w / 2}" y="200" text-anchor="end" font-size="31" font-style="italic" font-family="STIX Two Text" fill="#e8f1f2">r</text>`; }
+  $("v").innerHTML = s; $("o1").textContent = `${n} slices`;
+  $("s").textContent = u < .1 ? "Half of the edge is yellow and half is blue. Now lay the slices in a row." : u < .97 ? "Yellow ones point down, blue ones point up. Nothing is added and nothing is lost." : n < 16 ? "A bumpy box. More slices, and the bumps get smaller." : n < 50 ? "Nearly a rectangle. One side is r, the other is half the edge: π × r." : "A rectangle, as good as you can see. Its sides are r and π × r, so the circle has π × r × r.";
+};
+$("n").oninput = show; $("t").oninput = () => { cancelAnimationFrame(raf); show(); };
+$("p").onclick = () => { cancelAnimationFrame(raf); const t0 = performance.now(); $("n").value = 4; const f = (now) => { const t = (now - t0) / 1000; $("t").value = t < 3 ? t / 3 * 100 : 100; $("n").value = t < 3.8 ? 4 : Math.min(32, 4 + (t - 3.8) * 7); show(); if (t < 8) raf = requestAnimationFrame(f); }; raf = requestAnimationFrame(f); }; show();
+</script></body></html>

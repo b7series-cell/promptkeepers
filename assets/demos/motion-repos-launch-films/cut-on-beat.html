@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Cut on the beat</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Monoton&family=Cabin:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:22px;background:#f72585;color:#fff}h2{font:400 clamp(30px,5.4vw,50px)/1.15 Monoton,sans-serif}.f{height:250px;margin-top:12px;display:grid;place-items:center;overflow:hidden}.f svg{height:100%;width:100%}.tr{position:relative;height:84px;background:#3a0ca3;margin-top:12px}.tr i{position:absolute;top:0;bottom:0;width:2px;background:#fff6}.tr i.k{width:4px;background:#4cc9f0}.tr #h{position:absolute;top:0;bottom:0;width:4px;background:#fff;z-index:3}.tr button{position:absolute;top:20px;width:44px;min-height:44px;margin-left:-22px;padding:0;border:3px solid #fff;border-radius:50%;background:#f72585;touch-action:none;z-index:2;cursor:ew-resize}.tr button.ok{background:#4cc9f0;color:#10002b}.bar{margin:14px 0 0}.bar button{border-color:#fff}.bar button:hover{background:#ff5ca8}#s{font-size:19px;min-height:3em;margin-top:12px}
+@media(max-width:600px){main{padding:18px 14px}.f{height:190px}#s{min-height:4.6em}}
+</style></head><body><main><h2>Cut on the beat</h2><p>Five cuts in four seconds. Press play, listen, and move the round handles until they sit on the blue lines.</p><div class="f" id="f"></div><div class="tr" id="tr"><div id="h"></div></div><div class="bar"><button type="button" id="p">Play</button><button type="button" id="q">Put them on the beat</button><button type="button" id="m">Mix them up</button></div><p id="s" aria-live="polite"></p></main><script src="band.js"></script>
+<script>
+const $ = (i) => document.getElementById(i), LEN = 4, COL = ["#4cc9f0", "#ffd60a", "#80ed99", "#ff9f1c", "#e0aaff", "#ffffff"];
+const PIC = ['<path d="M-20 60V-40L40-55V45" stroke="#10002b" stroke-width="12" fill="none"/><circle cx="-36" cy="62" r="22"/><circle cx="24" cy="48" r="22"/>', '<path d="M-90 40H90L60 80H-60ZM-10 30V-80L70 20H-10ZM-24 30V-50L-80 20H-24Z"/>', '<path d="M0-90L26-28 92-24 42 18 58 82 0 46-58 82-42 18-92-24-26-28Z"/>', '<circle r="70"/><circle r="22" fill="#ff9f1c"/><path d="M-50-14A52 52 0 0 1-14-50M50 14A52 52 0 0 1 14 50" stroke="#ff9f1c" stroke-width="6" fill="none"/>', '<path d="M0 74C-130-20-70-100 0-40 70-100 130-20 0 74Z"/>', '<path d="M-80 60L-40-60 0 20 40-80 80 60Z"/>'];
+let C = [.31, 1.22, 1.68, 2.79, 3.36], on = false, t0 = 0, raf = 0, plan = 0;
+const near = (t) => Math.abs(t * 2 - Math.round(t * 2)) / 2 < .045, scene = (t) => C.filter((c) => c <= t).length;
+const pic = (k, z = 1) => { $("f").style.background = COL[k]; $("f").innerHTML = `<svg viewBox="-160 -100 320 200" aria-hidden="true"><g transform="scale(${z})" fill="#10002b">${PIC[k]}</g></svg>`; };
+$("tr").insertAdjacentHTML("beforeend", Array.from({ length: 17 }, (_, i) => `<i class="${i % 2 ? "" : "k"}" style="left:${i / 16 * 100}%"></i>`).join("") + C.map((_, i) => `<button type="button" data-i="${i}">${i + 1}</button>`).join(""));
+const show = () => { $("tr").querySelectorAll("button").forEach((b, i) => { b.style.left = C[i] / LEN * 100 + "%"; b.classList.toggle("ok", near(C[i])); b.setAttribute("aria-label", `Cut ${i + 1} at ${C[i].toFixed(2)} seconds, ${near(C[i]) ? "on the beat" : "off the beat"}. Arrow keys move it.`); }); const n = C.filter(near).length; $("s").textContent = n === 5 ? "All five on the beat. Now nobody thinks about cuts, they only nod." : n > 2 ? `${n} of 5 sit. The others feel like a stumble.` : `${n} of 5 on the beat. It looks like a mistake, though every picture is fine.`; };
+const stop = () => { on = false; cancelAnimationFrame(raf); Band.stop(); $("p").textContent = "Play"; $("h").style.left = 0; };
+const loop = () => { const t = Band.now() - t0; while (plan * LEN < t + .4) { const a = t0 + plan * LEN; for (let i = 0; i < 8; i++) { Band.hit("kick", a + i * .5); if (i % 2) Band.hit("clap", a + i * .5); Band.hit("hat", a + i * .5 + .25); Band.hit("bass", a + i * .5, [55, 55, 82, 73][i >> 1]); } plan++; } const u = ((t % LEN) + LEN) % LEN, k = scene(u), from = k ? C[k - 1] : 0; $("h").style.left = u / LEN * 100 + "%"; pic(k, 1 + Math.max(0, .35 - (u - from) * 1.6)); raf = requestAnimationFrame(loop); };
+$("p").onclick = () => { if (on) return stop(); Band.on(); on = true; $("p").textContent = "Stop"; t0 = Band.now() + .1; plan = 0; loop(); };
+const put = (i, t) => { C[i] = Math.max(i ? C[i - 1] + .12 : .1, Math.min(i < 4 ? C[i + 1] - .12 : 3.9, t)); show(); if (!on) pic(i + 1); };
+let drag = null; $("tr").onpointerdown = (e) => { const i = e.target.dataset.i; if (i === undefined) return; drag = +i; e.target.setPointerCapture(e.pointerId); }; $("tr").onpointermove = (e) => { if (drag === null) return; const r = $("tr").getBoundingClientRect(); let t = (e.clientX - r.left) / r.width * LEN; const b = Math.round(t * 2) / 2; if (Math.abs(t - b) < .05) t = b; put(drag, t); }; $("tr").onpointerup = $("tr").onpointercancel = () => { drag = null; };
+$("tr").onkeydown = (e) => { const i = e.target.dataset.i, d = { ArrowLeft: -.05, ArrowRight: .05 }[e.key]; if (i !== undefined && d) { e.preventDefault(); put(+i, C[+i] + d); } };
+$("q").onclick = () => { C = [.5, 1, 2, 3, 3.5]; show(); }; $("m").onclick = () => { C = [.31, 1.22, 1.68, 2.79, 3.36].map((c) => c + Math.random() * .12 - .06); show(); }; show(); pic(0);
+</script></body></html>
