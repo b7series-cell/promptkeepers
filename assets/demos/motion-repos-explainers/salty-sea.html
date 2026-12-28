@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pictures that wait for the voice</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Fredoka:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:22px;background:#00afb9;color:#06262b}h2{font:700 clamp(27px,4.8vw,44px)/1.08 Fredoka,sans-serif}svg{display:block;width:100%;height:auto;background:#caf0f8;margin-top:14px}.x{background:#fff;padding:12px 16px;font-size:20px;line-height:1.4;min-height:4.2em;margin:0;max-width:none}.x b{background:#ffd166}.bar{margin:14px 0 0}.bar button{border-color:#06262b}.bar button:hover{background:#4fd3da}.bar button[aria-pressed=true],#go{background:#06262b;color:#fff}#go:hover{background:#14505a}#s{font-size:19px;min-height:4.4em;margin-top:12px}
+@media(max-width:600px){main{padding:18px 14px}.x{min-height:7em}#s{min-height:6em}}
+</style></head><body><main><h2>Why is the sea salty?</h2><svg id="v" viewBox="0 0 900 380" role="img" aria-label="Rain, a mountain, a river and the sea"></svg><p class="x" id="x"></p><div class="bar"><button type="button" id="go">Tell me</button></div><div class="bar" id="b"></div><p id="s" aria-live="polite"></p></main><script src="cast.js"></script>
+<script>
+const $ = (i) => document.getElementById(i);
+const T = [["Rain falls on the mountains.", "rain"], ["It washes a tiny bit of salt out of the rock.", "salt"], ["The rivers carry it to the sea.", "river"], ["Then the sun lifts the water back into the sky.", "sun"], ["But the salt stays behind.", "stay"], ["And that has been going on for four billion years.", "all"]];
+const M = [["With the voice", 0, "Each picture comes with its sentence. Your ear and your eye tell the same story."], ["Too early", 1, "The picture is one sentence ahead. You look at it and don’t hear the words any more."], ["Too late", -1, "The picture comes when the voice has already moved on. You feel that something is wrong, even if you can’t say what."], ["All at once", 9, "Everything is there from the start. Pretty, but where should you look?"]];
+let m = 0, at = -1, on = false;
+const pic = () => { const p = at < 0 && m !== 3 ? -1 : m === 3 ? 5 : Math.max(-1, Math.min(5, at + M[m][1])), has = (i) => p >= i || p === 5, now = (i) => p === i; let s = `<path d="M0 380V150L120 60L220 150L290 100L430 300L500 380Z" fill="#8d6e63"/><path d="M84 86L120 60L148 85L128 98L112 84Z" fill="#fff"/><path d="M430 300Q520 284 610 300T780 300T900 296V380H470Z" fill="#0077b6"/>`;
+  if (has(0)) s += `<g opacity="${now(0) || p === 5 ? 1 : .45}"><path d="M60 56Q50 20 90 22Q110-6 146 14Q190 4 196 38Q226 46 206 64H70Z" fill="#6c7a89"/>${Array.from({ length: 9 }, (_, i) => `<path d="M${78 + i * 15} ${78 + (i % 3) * 12}l-7 24" stroke="#0077b6" stroke-width="5" stroke-linecap="round"/>`).join("")}</g>`;
+  if (has(1)) s += Array.from({ length: 9 }, (_, i) => `<rect x="${110 + i * 26}" y="${146 + i * 13 + (i % 2) * 14}" width="13" height="13" fill="#fff" stroke="#06262b" stroke-width="2"/>`).join("");
+  if (has(2)) s += `<path d="M190 130Q240 190 300 206T450 312" stroke="#48cae4" stroke-width="22" fill="none" stroke-linecap="round"/>${[0, 1, 2, 3].map((i) => `<rect x="${226 + i * 56}" y="${166 + i * 34}" width="13" height="13" fill="#fff" stroke="#06262b" stroke-width="2"/>`).join("")}`;
+  if (has(3)) s += `<circle cx="770" cy="76" r="44" fill="#ffd166"/>${[0, 1, 2].map((i) => `<path d="M${600 + i * 90} 282q-20-26 0-52t0-52l-13 14m13-14l13 14" stroke="#0077b6" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`).join("")}`;
+  if (has(4)) s += Array.from({ length: 26 }, (_, i) => `<rect x="${512 + (i % 13) * 29 + (i > 12 ? 13 : 0)}" y="${322 + (i > 12 ? 28 : 0) + (i * 7) % 12}" width="13" height="13" fill="#fff" stroke="#06262b" stroke-width="2"/>`).join("");
+  if (p === 5) s += `<text x="450" y="60" text-anchor="middle" font-family="Fredoka" font-size="42" fill="#06262b">4,000,000,000 years</text>`; $("v").innerHTML = s;
+  $("x").innerHTML = T.map(([t], i) => i === at ? `<b>${t}</b>` : t).join(" "); };
+const stop = () => { Call.stop(); on = false; $("go").textContent = "Tell me"; at = -1; pic(); };
+const show = () => { $("b").innerHTML = M.map((x, i) => `<button type="button" data-i="${i}" aria-pressed="${i === m}">${x[0]}</button>`).join(""); $("s").textContent = M[m][2]; pic(); };
+$("b").onclick = (e) => { if (!e.target.dataset.i) return; m = +e.target.dataset.i; show(); $("b").children[m].focus(); };
+$("go").onclick = () => { if (on) return stop(); on = true; $("go").textContent = "Stop"; if (!Call.has()) $("s").textContent = Call.none; Call.play([{ wait: .05 }, ...T.flatMap(([t]) => [{ who: "bot", text: t, rate: .96 }, { wait: .35 }])], (i, p) => { if (p.text) { at = (i - 1) / 2; pic(); } }, () => { on = false; $("go").textContent = "Tell me again"; pic(); }); }; show();
+</script></body></html>
