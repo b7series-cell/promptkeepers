@@ -1,6 +1,78 @@
 {
  "sources": [
   {
+   "file": "videos/2026-12-28_lloyd-aeo-tips_google-modern-web-guidance.md",
+   "kind": "videos",
+   "title": "Google Just Fixed AI-Built Websites! Rank More in Minutes!",
+   "sections": {
+    "key takeaways": {
+     "items": [
+      "**The test result [0:00]:** on Google's checks, AI agents passed 51% alone and 91% with the guidance.",
+      "**Where AI slips up [0:56]:** pages that jump while they load, forms with weak error messages, pop-ups and dark mode built the old way, and weak security settings.",
+      "**Step 1, install it [1:24]:** in Claude Code it is two lines. For other agents it is `npx modern-web-guidance@latest install`.",
+      "**Step 2, repair a site that you already have [2:04]:** ask \"Modernize the code in this directory\". Then ask \"Help me improve my app's LCP\". LCP is the time until the main content shows. We made a [safer version of this prompt](https://promptkeepers.com/prompts/modernize-old-website/).",
+      "**Step 3, give people a reason to read [2:54]:** give the AI what only your business knows, such as real customer questions, case studies and training papers. A fast page with general text still has a problem."
+     ],
+     "todos": [],
+     "prose": "AI often builds websites the way people built them 5 to 10 years ago. Google's free [Modern Web Guidance](https://promptkeepers.com/tools/modern-web-guidance/) gives your coding agent the current way. The video has three steps."
+    },
+    "context worth knowing": {
+     "items": [
+      "**The 51% and 91% are Google's own numbers.** They come from tests that Google wrote for its own tool. They are about code, not about your place in Google.",
+      "**\"Rank more in minutes\" is the title, not a promise from Google.** We found nothing about a better rank on the tool's pages. A faster, cleaner page can help, but useful content matters more.",
+      "**The traffic chart shows both parts.** That site also got new articles and links, so the chart can't show what the install did alone.",
+      "**Step 3 is mostly about a paid product.** He shows Arvow, and the video's description has his own discount code for it. The idea works without it: give Claude your customer questions in a file.",
+      "**Not everybody agrees.** Accessibility expert Adrian Roselli tried it in May 2026 and [found mistakes in the result](https://adrianroselli.com/maybe-dont-rely-on-googles-modern-web-guidance)."
+     ],
+     "todos": [],
+     "prose": "Checked 2026-12-28 on Google's pages and in the project's files: [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance). We didn't install it."
+    },
+    "things to try": {
+     "items": [],
+     "todos": [
+      {
+       "done": false,
+       "text": "Try the four examples on the [Modern Web Guidance page](https://promptkeepers.com/tools/modern-web-guidance/)."
+      },
+      {
+       "done": false,
+       "text": "Ask Claude for a report of old code on one website, with no changes yet."
+      },
+      {
+       "done": false,
+       "text": "Write down ten questions that customers really ask, and use them for the next page."
+      }
+     ],
+     "prose": ""
+    },
+    "my notes / verdict": {
+     "items": [],
+     "todos": [],
+     "prose": ""
+    }
+   },
+   "link": "https://www.youtube.com/watch?v=w6BoY1QwO6s",
+   "creator": "Lloyd AEO Tips",
+   "creator_url": "https://www.youtube.com/@TimSEOGuru",
+   "format": "YouTube video (6m57s), posted 2026-12-27",
+   "added": "2026-12-28",
+   "status": "reviewed",
+   "label": "",
+   "level": "",
+   "cost": "",
+   "source": [],
+   "tags": [
+    "claude-code",
+    "codex",
+    "coding",
+    "plugins",
+    "seo",
+    "skills",
+    "tools",
+    "websites"
+   ]
+  },
+  {
    "file": "videos/2026-12-27_hamza-shabbir_flying-game-six-prompts.md",
    "kind": "videos",
    "title": "Claude coded this flying game, six prompts apart",
@@ -3016,6 +3088,26 @@
    "source_title": "Loop Engineering: Getting Started with Loops",
    "source_link": "https://claude.com/resources/articles/getting-started-with-loops",
    "added": "2026-12-05"
+  },
+  {
+   "file": "prompts/modernize-old-website.md",
+   "title": "Modernize an old website: a report first, then one safe repair at a time",
+   "text": "/modern-web-guidance Modernize the code in this directory.\n\nFIRST, ONLY A REPORT\n1. Look for old web code: pages that jump while they load, forms with bad error messages, home-made pop-ups, dark mode problems, slow images and weak security settings.\n2. Give me a table: what you found, where it is, what a visitor notices, and how risky the repair is. Tell me what you didn't check.\n3. Wait for my OK. Don't change anything yet.\n\nTHEN, ONE REPAIR AT A TIME\n4. Start with the repair that helps visitors most and risks least.\n5. Keep the look, the words, the page addresses and the tracking codes the same. If one of these must change, ask me first.\n6. After each repair, open the page and test it at computer size and phone size, and with the keyboard only. Show me before and after.\n7. If a repair breaks something, undo it and tell me.\n\nLAST, SPEED\n8. Help me improve my app's LCP. Measure it before and after, in the same way, and give me both numbers.\n9. End with a short list: what is better, what you left alone, and what I should check myself.",
+   "category": "claude-code",
+   "rating": "untested",
+   "source": "videos/2026-12-28_lloyd-aeo-tips_google-modern-web-guidance.md",
+   "added": "2026-12-28",
+   "tags": [
+    "claude-code",
+    "coding",
+    "seo",
+    "websites",
+    "workflow"
+   ],
+   "use": "You have a website that AI or somebody else built some time ago. Install [Modern Web Guidance](https://promptkeepers.com/tools/modern-web-guidance/) first, open Claude Code in a copy of the website's folder, and paste this.",
+   "notes": "The first line and \"Help me improve my app's LCP\" are the two prompts in the video, which says that they come from Google's Chrome pages. We added the report, the OK before any change, the tests and the rule to keep your page addresses. LCP is the time until the main content shows. Without the skill, remove `/modern-web-guidance` from the first line: the prompt still works, but Claude uses only what it already knows.",
+   "source_title": "Google Just Fixed AI-Built Websites! Rank More in Minutes!",
+   "source_link": "https://www.youtube.com/watch?v=w6BoY1QwO6s"
   },
   {
    "file": "prompts/motion-graphic-from-repo.md",
@@ -7902,6 +7994,98 @@
     "skills",
     "tools",
     "writing"
+   ]
+  },
+  {
+   "file": "tools/modern-web-guidance.md",
+   "kind": "tools",
+   "title": "Modern Web Guidance (Google's current web rules for your coding agent)",
+   "sections": {
+    "what it is": {
+     "items": [],
+     "todos": [],
+     "prose": "AI learned from millions of old web pages, so it often writes old code. This skill makes your agent look up the current way first. It has more than 200 short guides about layout, forms, pop-ups, dark mode, speed, accessibility and security. You don't read the guides. When you ask for a form, the agent searches for the form guide and follows it. It can also look through a website that you already have and list the old parts. In Claude Code, type these two lines: `/plugin marketplace add GoogleChrome/modern-web-guidance` and `/plugin install modern-web-guidance@googlechrome`. It is free and open source, and it needs Node.js 22 or later (checked 2026-12-28)."
+    },
+    "what to use it for": {
+     "items": [
+      "See the live examples: [promptkeepers.com/tools/modern-web-guidance](https://promptkeepers.com/tools/modern-web-guidance/)",
+      "**New websites: yes, this is its main job.** The agent looks up the current way before it writes.",
+      "**Old websites: yes.** It finds old code and replaces it. Ask for a report first.",
+      "**Forms and pop-ups: yes.** Here you feel the difference immediately, most of all on a phone.",
+      "**Phone apps: only the web parts.** It knows what a browser can do. It has no guides for iPhone or Android code.",
+      "**A look of your own: no.** It knows how to build things, not what is beautiful. Use a design skill for that.",
+      "**First place in Google: no.** It makes better code. It doesn't write something that people want to read.",
+      "**Videos and email: no.** It works on web pages only."
+     ],
+     "todos": [],
+     "prose": "Use it when Claude builds or repairs a web page, and you can't judge the code yourself."
+    },
+    "how we made the examples": {
+     "items": [],
+     "todos": [],
+     "prose": "We didn't install the skill. Claude read its guides on GitHub and built each example two times, the old way and the way in the guide. The test numbers come from the project's own page."
+    },
+    "why it matters": {
+     "items": [],
+     "todos": [],
+     "prose": "Old code often looks fine in a picture. You notice it when you use the page: a button moves away, a form complains too early, or a pop-up traps you. In Google's own test from 2026-12-09, Claude Code passed 55% of the checks alone, and 92% with the guides."
+    },
+    "watch out": {
+     "items": [
+      "An accessibility expert, Adrian Roselli, [tried it in May 2026](https://adrianroselli.com/maybe-dont-rely-on-googles-modern-web-guidance). His result had accessibility mistakes, and its animation didn't work in Firefox. Test your own page with a keyboard and in a second browser.",
+      "Its full scan of an old site looks for only about 20% of its topics. \"Nothing found\" doesn't mean that all is good.",
+      "It sends anonymous usage data to Google, such as the agent's search words. To stop that, put `\"telemetry\": false` in a `.mwgrc` file.",
+      "It needs the internet, and it runs its newest version from npm each time.",
+      "Did you install it from Anthropic's own plugin list? That copy no longer gets updates. Remove it, and use the two lines above."
+     ],
+     "todos": [],
+     "prose": "It helps, but it doesn't promise a perfect page. In Google's own test, Claude Code still failed about 8 of 100 checks."
+    },
+    "things to try": {
+     "items": [],
+     "todos": [
+      {
+       "done": false,
+       "text": "Use the prompt [Modernize an old website](https://promptkeepers.com/prompts/modernize-old-website/) on a copy of one site."
+      },
+      {
+       "done": false,
+       "text": "Open your own website and use it with the Tab, Enter and Esc keys only."
+      },
+      {
+       "done": false,
+       "text": "Ask Claude for the same small form with and without the skill, and compare them."
+      }
+     ],
+     "prose": ""
+    }
+   },
+   "link": "https://github.com/GoogleChrome/modern-web-guidance",
+   "creator": "",
+   "creator_url": "",
+   "format": "",
+   "added": "2026-12-28",
+   "status": "untried",
+   "label": "Official skill and plugin from the Google Chrome team, for Claude Code, Codex, Copilot and others",
+   "level": "",
+   "cost": "",
+   "source": [
+    {
+     "title": "Google Just Fixed AI-Built Websites! Rank More in Minutes!",
+     "link": "https://www.youtube.com/watch?v=w6BoY1QwO6s"
+    }
+   ],
+   "tags": [
+    "claude-code",
+    "codex",
+    "coding",
+    "design",
+    "open-source",
+    "plugins",
+    "seo",
+    "skills",
+    "tools",
+    "websites"
    ]
   },
   {

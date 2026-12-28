@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The pop-up that lets you out</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>#res td:not(:first-child),th:not(:first-child){width:112px}
+#say{margin-top:18px;min-height:78px}
+.over{position:fixed;inset:0;display:grid;place-items:center;background:rgb(0 0 0/.55);padding:16px}
+.box{width:min(100%,380px);padding:22px;border:0;border-radius:4px;background:var(--bg);color:var(--ink)}
+.box .bar{margin:18px 0 0}dialog::backdrop{background:rgb(0 0 0/.55)}dialog.box{width:min(calc(100% - 32px),380px)}
+@media(max-width:560px){#res td:not(:first-child),th:not(:first-child){width:78px}#say{min-height:104px}}</style>
+</head>
+<body>
+<main>
+<p><b>A film club asks before it cancels your seat.</b> Open both, and close them with the Esc key if you have one.</p>
+<div class="bar" style="margin-top:14px"><button type="button" id="o1">Open the old one</button><button type="button" id="o2">Open the new one</button></div>
+<div class="wrap"><table><thead><tr><th>What a good pop-up does</th><th>Old</th><th>New</th></tr></thead><tbody id="res"></tbody></table></div>
+<p class="say" id="say" aria-live="polite">The page tests each pop-up when you open it and when you close it.</p>
+<div id="old" class="over" hidden><div class="box"><h2>Cancel your seat?</h2><p>Friday, 8 pm, row C.</p><div class="bar"><button type="button" class="x">Keep my seat</button><button type="button" class="x">Cancel it</button></div></div></div>
+<dialog id="new" class="box" aria-labelledby="nt"><h2 id="nt">Cancel your seat?</h2><p>Friday, 8 pm, row C.</p><form method="dialog" class="bar"><button autofocus>Keep my seat</button><button>Cancel it</button></form></dialog>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const el = (tag, text, cls) => Object.assign(document.createElement(tag), { textContent: text, className: cls || "" });
+
+// These tests really run on the two pop-ups below. Nothing here is written in advance.
+const R = ["The keyboard moves into it", "You can’t use the page behind it", "The Esc key closes it", "The keyboard goes back to the button"];
+const S = { old: [null, null, null, null], new: [null, null, null, null] };
+const cell = (v) => { const d = el("td", ""); d.append(el("span", v === null ? "not yet" : v ? "yes" : "no", "tag " + (v === null ? "" : v ? "go" : "stop"))); return d; };
+const draw = () => $("res").replaceChildren(...R.map((t, i) => { const r = el("tr", ""); r.append(el("td", t), cell(S.old[i]), cell(S.new[i])); return r; }));
+const opened = (k, box) => {
+  S[k][0] = box.contains(document.activeElement);
+  const before = document.activeElement, behind = k === "old" ? $("o2") : $("o1");
+  behind.focus({ preventScroll: true }); S[k][1] = document.activeElement !== behind;
+  if (document.activeElement !== before) before === document.body ? document.activeElement.blur() : before.focus({ preventScroll: true });
+  draw();
+};
+const closed = (k, opener) => {
+  S[k][3] = document.activeElement === opener; draw();
+  const no = S[k].filter((v) => v === false).length;
+  $("say").textContent = k === "old" ? "The old pop-up looks the same, but it failed " + no + (no === 1 ? " test." : " tests.") + " A picture of the page would never show that."
+    : "The new one uses the pop-up that every modern browser already has. It failed " + (no || "no") + (no === 1 ? " test." : " tests.") + (S.new[2] === null ? " Open it again and press Esc to finish." : "");
+};
+const o = $("old"), d = $("new");
+$("o1").onclick = () => { $("o1").focus(); o.hidden = false; setTimeout(() => opened("old", o), 60); };
+o.querySelectorAll(".x").forEach((x) => { x.onclick = () => { o.hidden = true; setTimeout(() => closed("old", $("o1")), 60); }; });
+addEventListener("keydown", (e) => { if (e.key === "Escape" && !o.hidden) setTimeout(() => { S.old[2] = o.hidden; draw(); $("say").textContent = "You pressed Esc, and the old pop-up is still there. Use one of its buttons."; }, 60); });
+$("o2").onclick = () => { $("o2").focus(); d.showModal(); setTimeout(() => opened("new", d), 60); };
+d.oncancel = () => { S.new[2] = true; };
+d.onclose = () => setTimeout(() => closed("new", $("o2")), 60);
+draw();
+</script>
+</body>
+</html>
