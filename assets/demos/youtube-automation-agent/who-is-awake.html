@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Who is awake?</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Secular+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:22px;background:#241e4e;color:#fff}h2{font:400 clamp(28px,5vw,46px)/1.05 "Secular One",sans-serif}input{width:100%;height:38px;accent-color:#ffc857}label{display:block;font-weight:700;margin-top:12px;font-size:19px}.g{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}.g article{background:var(--s);color:var(--i);padding:12px;transition:background .3s}.g svg{display:block;width:100%;height:auto}.g h3{font-size:18px}.g b{font:400 25px/1 "Secular One",sans-serif}.g p{margin:4px 0 0;font-size:15px}svg#h{display:block;width:100%;height:auto;margin-top:16px}.m{font-size:20px;margin-top:12px;min-height:3em}.bar{margin:12px 0 0}.bar button{border-color:#fff}.bar button:hover{background:#463d85}
+@media(max-width:760px){main{padding:18px 14px}.g{grid-template-columns:minmax(0,1fr)}.g article{display:grid;grid-template-columns:74px 1fr auto;gap:2px 12px;align-items:center;padding:8px 12px}.g svg{grid-row:1/3}.g b{grid-row:1/3;grid-column:3}.g p{margin:0}.m{min-height:4.6em}}
+</style></head><body><main><h2>Who is awake?</h2><p>You make films about old trains. Your viewers live in five places. When do you press publish?</p><label><span id="o"></span><input type="range" id="t" min="0" max="23" value="9"></label><div class="g" id="g"></div><svg id="h" viewBox="0 0 900 190" role="img" aria-label="Viewers who are free, for each hour of your day"></svg><p class="m" id="m" aria-live="polite"></p><div class="bar"><button type="button" id="b">Take me to the best hour</button></div></main>
+<script>
+const $ = (i) => document.getElementById(i), small = matchMedia("(max-width:760px)");
+// place, hours from the maker's clock (winter), viewers
+const P = [["Toronto (you)", 0, 900], ["London", 5, 2400], ["Berlin", 6, 1300], ["Delhi", 10.5, 1900], ["Sydney", 16, 500]];
+const free = (h) => h < 6 ? .02 : h < 7 ? .15 : h < 9 ? .35 : h < 12 ? .12 : h < 14 ? .3 : h < 17 ? .15 : h < 19 ? .5 : h < 22 ? 1 : h < 23 ? .6 : .2;
+const word = (h) => h < 6 ? "asleep" : h < 9 ? "having breakfast" : h < 12 ? "at work" : h < 14 ? "at lunch" : h < 17 ? "at work" : h < 19 ? "on the way home" : h < 22 ? "on the sofa" : h < 23 ? "nearly asleep" : "in bed";
+const sum = (t) => P.reduce((a, p) => a + p[2] * free((t + p[1]) % 24), 0), F = (h) => { const m = h % 1 ? ":30" : "", a = Math.floor(h); return `${a % 12 || 12}${m} ${a < 12 ? "am" : "pm"}`; };
+const all = Array.from({ length: 24 }, (_, t) => sum(t)), best = all.indexOf(Math.max(...all));
+const show = () => {
+  const t = +$("t").value, f = small.matches ? 32 : 17; $("o").textContent = `You publish at ${F(t)}`; $("t").setAttribute("aria-valuetext", F(t));
+  $("g").innerHTML = P.map(([n, d, v]) => { const h = (t + d) % 24, day = h >= 7 && h < 18, dusk = h >= 5 && h < 21, y = 62 - Math.sin((h - 6) / 12 * Math.PI) * 46; return `<article style="--s:${day ? "#8ecae6" : dusk ? "#f4845f" : "#100c2e"};--i:${dusk ? "#14102f" : "#fff"}"><svg viewBox="0 0 140 70" aria-hidden="true">${y < 62 ? `<circle cx="${10 + (h - 6) / 12 * 120}" cy="${y}" r="10" fill="#ffc857"/>` : '<circle cx="104" cy="22" r="11" fill="#fff"/><circle cx="109" cy="18" r="10" fill="' + (dusk ? "#f4845f" : "#100c2e") + '"/>'}<path d="M0 62H20V44H36V62H50V34H66V62H84V48H104V62H140V70H0Z" fill="#000" opacity=".55"/>${day ? "" : '<path d="M24 50h4v5h-4zM55 40h5v6h-5zM90 53h4v5h-4z" fill="#ffc857"/>'}</svg><h3>${n}</h3><b>${F(h)}</b><p>${v.toLocaleString("en")} viewers, ${word(h)}</p></article>`; }).join("");
+  const m = Math.max(...all); $("h").innerHTML = all.map((v, i) => `<rect x="${i * 37.5 + 2}" y="${150 - v / m * 145}" width="33" height="${v / m * 145}" fill="${i === t ? "#ffc857" : "#7a6fc4"}"/>`).join("") + [0, 6, 12, 18].map((i) => `<text x="${i * 37.5 + 2}" y="184" font-size="${f}" fill="#fff">${F(i)}</text>`).join("");
+  $("m").textContent = `About ${Math.round(all[t]).toLocaleString("en")} of 7,000 viewers are free in this hour. ${t === best ? "That’s the best hour. For you it’s the middle of the day, so let the computer publish it." : all[t] < m * .4 ? "Most of them sleep or work." : "Not bad. Look at the bars for a better one."}`;
+};
+$("t").oninput = show; $("b").onclick = () => { $("t").value = best; show(); }; small.onchange = show; show();
+</script></body></html>

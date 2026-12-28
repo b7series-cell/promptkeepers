@@ -4581,6 +4581,19 @@
      "todos": [],
      "prose": "A mode in the ChatGPT Mac app, launched 2026-12-14, that sees your screen and clicks and types for you in real time while you talk to it. It works across any app: TradingView, Discord, a browser, even the Claude app."
     },
+    "what to use it for": {
+     "items": [
+      "**Busy hands: yes.** Cook, draw or watch a chart, and talk to the computer.",
+      "**Many small clicks: yes.** One sentence moves, opens and closes several windows.",
+      "**A tidy screen: yes.** It sees what you see. Close the rest first.",
+      "**Pointing at things: only with clear words.** It can’t see your finger. Say what’s different about the thing.",
+      "**Sending and buying: only if it asks first.** Speaking is fast, and so are mistakes.",
+      "**A broker or a bank: no.** Keep it away from money and order buttons.",
+      "See the live examples: [promptkeepers.com/tools/chatgpt-skydive](https://promptkeepers.com/tools/chatgpt-skydive/)"
+     ],
+     "todos": [],
+     "prose": "Use it when your hands are busy, or when a click takes longer than the sentence for it. It needs a Mac."
+    },
     "why it matters": {
      "items": [],
      "todos": [],
@@ -8103,6 +8116,19 @@
      ],
      "todos": [],
      "prose": "The 3D and effects picks from Matt Penny's \"20 repos\" video. Stars checked 2026-12-22. The video's sixth 3D pick, img2threejs (photo to 3D object), has its own card."
+    },
+    "what to use it for": {
+     "items": [
+      "**What’s inside?: yes.** Teardown and Anatomy Reveal pull a thing apart, piece by piece.",
+      "**Fire, snow and magic: yes.** three.quarks makes thousands of small sparks.",
+      "**Smoke and ink: yes.** WebGL Fluid makes colour flow. Good for titles.",
+      "**Real places in 3D: only if you have the file.** Spark shows such scenes. It doesn’t make them.",
+      "**Old phones: only small scenes.** Thousands of moving dots make a phone warm.",
+      "**Charts and numbers: no.** A flat chart is easier to read than one in 3D.",
+      "See the live examples: [promptkeepers.com/tools/motion-repos-3d](https://promptkeepers.com/tools/motion-repos-3d/)"
+     ],
+     "todos": [],
+     "prose": "Use them when a flat picture isn’t enough, and you want to take something apart, fly through it or set it on fire."
     },
     "why it matters": {
      "items": [],
@@ -11908,6 +11934,19 @@
      "items": [],
      "todos": [],
      "prose": "Making the videos themselves, if you already have a video setup you like. Its own videos are mostly narrated slideshows of images or stock clips, so they won't match a custom style or show detailed charts and screens as precisely."
+    },
+    "what to use it for": {
+     "items": [
+      "**What to do better: yes.** It shows where viewers leave, next to the words you said.",
+      "**Titles and descriptions: yes.** It writes drafts. You choose and correct them.",
+      "**Many comments: yes.** It puts them in heaps, so you see what people ask for.",
+      "**Publishing on time: yes.** You approve a film, and it goes out at the hour you chose.",
+      "**Making the films: only for simple ones.** Mostly slide shows with a voice. Not for your own style.",
+      "**A channel without you: no.** Look at every film before it goes out, and say when it’s made with AI.",
+      "See the live examples: [promptkeepers.com/tools/youtube-automation-agent](https://promptkeepers.com/tools/youtube-automation-agent/)"
+     ],
+     "todos": [],
+     "prose": "Use it when your films are finished, and you want help with titles, times, comments and the next plan."
     },
     "why it matters": {
      "items": [],

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>What can it see?</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Concert+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:22px;background:#ffe74c;color:#222}h2{font:400 clamp(30px,5.4vw,50px)/1 "Concert One",sans-serif}.g{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}.g button{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;height:auto;min-height:150px;padding:0;text-align:left;border:3px solid #222;border-radius:0;background:#fff;overflow:hidden;font-weight:400}.g button:hover{background:#fff8c9}.g b{display:block;background:#222;color:#fff;padding:3px 10px;font-size:15px}.g span{display:block;padding:9px 11px;font-size:16px;line-height:1.35}.g button.x{background:transparent;border-style:dashed}.g button.x b{background:transparent;color:#222}.g button.x span{opacity:0}.g .bad{border-color:#c1121f;background:#ffd9d9}.g .bad b{background:#c1121f}.bar{margin:14px 0 0}.bar button{border-color:#222}.bar button:hover{background:#fff3a0}#s{font-size:19px;min-height:4.4em;margin-top:12px}
+@media(max-width:760px){main{padding:18px 14px}.g{grid-template-columns:1fr 1fr;gap:8px}.g button{min-height:140px}#s{min-height:7em}}
+</style></head><body><main><h2>What can it see?</h2><p>You want help with the plan for a birthday trip. The helper sees your whole screen. Tap the windows to close what it doesn’t need.</p><div class="g" id="g"></div><div class="bar" id="b"></div><p id="s" aria-live="polite"></p></main>
+<script>
+const $ = (i) => document.getElementById(i);
+// title, text, 0 needed, 1 harmless, 2 private, what happens
+const W = [["Map", "Station, zoo, lake. 34 minutes on foot.", 0, "the map"], ["Bank", "Balance and the last ten payments", 2, "Your bank was open. It only has to misread one button."], ["Trip plan", "10:00 zoo. 13:00 picnic. 15:00 cake.", 0, "the trip plan"], ["Messages", "Nora: please don’t tell Dad that I’m looking for a new job", 2, "Nora’s secret isn’t yours to show."], ["Weather", "Saturday: sun until four, then rain", 0, "the weather"], ["Passwords", "42 entries", 2, "The passwords were open. That’s every door at once."], ["Solitaire", "Three moves left", 1, ""], ["Doctor", "Letter with test results", 2, "The doctor’s letter has nothing to do with a zoo."]];
+let shut = new Set(), done = false;
+const show = () => { $("g").innerHTML = W.map((w, i) => `<button type="button" data-i="${i}" aria-pressed="${shut.has(i)}" class="${shut.has(i) ? "x" : done && w[2] === 2 ? "bad" : ""}"><b>${w[0]}${shut.has(i) ? ", closed" : ""}</b><span>${w[1]}</span></button>`).join(""); $("b").innerHTML = done ? '<button type="button" data-a="again">Again</button>' : '<button type="button" data-a="go">Let it look</button>'; };
+$("g").onclick = (e) => { const b = e.target.closest("button"); if (!b || done) return; const i = +b.dataset.i; if (!shut.delete(i)) shut.add(i); show(); $("g").children[i].focus(); $("s").textContent = `${W.length - shut.size} windows are open.`; };
+$("b").onclick = (e) => { if (e.target.dataset.a === "again") { shut.clear(); done = false; $("s").textContent = "Eight windows are open. How many does a zoo trip need?"; show(); } else if (e.target.dataset.a) { done = true; const bad = W.filter((w, i) => w[2] === 2 && !shut.has(i)), miss = W.filter((w, i) => w[2] === 0 && shut.has(i)); $("s").textContent = bad.length ? `It saw ${bad.length} thing${bad.length > 1 ? "s" : ""} that ${bad.length > 1 ? "are" : "is"} none of its business. ${bad.map((w) => w[3]).slice(0, 2).join(" ")}` : miss.length ? `Very private, but it can’t see ${miss.map((w) => w[3]).join(" and ")}. It needs that for the plan.` : `Well done. It sees the map, the plan and the weather, and it moves the cake to two o’clock, because of the rain.${shut.has(6) ? "" : " And it knows that you play Solitaire."}`; show(); $("b").firstChild.focus(); } };
+$("s").textContent = "Eight windows are open. How many does a zoo trip need?"; show();
+</script></body></html>

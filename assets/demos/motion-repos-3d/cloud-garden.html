@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>A garden made of clouds</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Gluten:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:20px;background:#fefae0;color:#283618}h2{font:700 clamp(27px,4.8vw,44px)/1.1 Gluten,cursive}canvas{display:block;width:100%;height:430px;margin-top:10px;touch-action:pan-y;cursor:grab;background:#cfe8f3}label{display:block;font-weight:700;margin-top:10px}input{width:100%;height:38px;accent-color:#bc6c25}.bar{margin:10px 0 0}.bar button{border-color:#283618}.bar button:hover{background:#eae4b8}.bar button[aria-pressed=true]{background:#283618;color:#fff}#s{font-size:19px;min-height:3em;margin-top:10px}
+@media(max-width:600px){main{padding:16px 14px}canvas{height:330px}#s{min-height:4.6em}}
+</style></head><body><main><h2>A garden made of clouds</h2><p>New 3D photos aren’t built from surfaces. They’re heaps of small soft clouds. Turn the garden, and add more of them.</p><canvas id="c" role="img" aria-label="A garden with a tree, a shed and a pond, made of soft dots"></canvas><label><span id="o"></span><input type="range" id="n" min="0" max="100" value="62"></label><div class="bar"><button type="button" id="h" aria-pressed="false">Show each cloud</button><button type="button" id="p" aria-pressed="true">Turn slowly</button></div><p id="s" aria-live="polite"></p></main>
+<script>
+const $ = (i) => document.getElementById(i), cv = $("c"), x = cv.getContext("2d"); let W = 0, H = 0, a = .6, tip = .42, drag = null, raf = 0, last = 0, hard = false, go = !matchMedia("(prefers-reduced-motion:reduce)").matches, slow = 0;
+let sd = 7; const R = () => { sd = (sd * 16807) % 2147483647; return sd / 2147483647; }, gauss = () => Math.sqrt(-2 * Math.log(R() + 1e-9)) * Math.cos(6.283 * R());
+const MAX = 6000, S = []; // x, y (up), z, size, r, g, b
+const put = (X, Y, Z, s, c, v = 26) => { const d = (R() - .5) * v; S.push([X, Y, Z, s, c[0] + d, c[1] + d, c[2] + d]); };
+const make = [
+  [.3, () => { const r = Math.sqrt(R()) * 150, t = R() * 6.283, X = Math.cos(t) * r, Z = Math.sin(t) * r, w = Math.hypot(X - 62, (Z - 62) * 1.3); w < 44 ? put(X, -2, Z, 8, w < 36 ? [84, 160, 196] : [214, 196, 150], 18) : put(X, R() * 4, Z, 9, [112, 158, 66], 40); }],
+  [.24, () => { const t = R() * 6.283, q = Math.acos(2 * R() - 1), r = 46 * (.8 + R() * .3); put(-52 + Math.sin(q) * Math.cos(t) * r, 104 + Math.cos(q) * r * .85, 18 + Math.sin(q) * Math.sin(t) * r, 9, Math.sin(q) * Math.cos(t) > .1 ? [246, 170, 186] : [226, 128, 156], 44); }],
+  [.05, () => { const h = R() * 74, t = R() * 6.283, r = 8 - h * .05; put(-52 + Math.cos(t) * r, h, 18 + Math.sin(t) * r, 5, [104, 74, 50], 24); }],
+  [.22, () => { const w = Math.floor(R() * 4), u = R() - .5, h = R() * 50, X = 38 + (w < 2 ? u * 64 : (w === 2 ? 32 : -32)), Z = -58 + (w < 2 ? (w ? 24 : -24) : u * 48), door = w === 1 && Math.abs(u) < .17 && h < 36; put(X, h, Z, 5, door ? [60, 90, 120] : [206, 92, 62], door ? 10 : 24); }],
+  [.12, () => { const u = R() - .5, v = R(), side = R() < .5 ? 1 : -1; put(38 + u * 76, 50 + (1 - v) * 28, -58 + side * v * 32, 6, [74, 72, 80], 26); }],
+  [.07, () => { const i = Math.floor(R() * 16), t = i * 2.4, r = 60 + (i * 31) % 78, X = Math.cos(t) * r, Z = Math.sin(t) * r; if (Math.hypot(X - 62, Z - 62) < 50) return; const h = R(); h < .5 ? put(X + gauss(), h * 26, Z + gauss(), 3, [70, 120, 50]) : put(X + gauss() * 3, 15 + gauss() * 2, Z + gauss() * 3, 4, [[250, 210, 60], [255, 255, 255], [220, 60, 70]][i % 3], 20); }],
+];
+while (S.length < MAX) { let q = R(); for (const [w, f] of make) { if ((q -= w) < 0) { f(); break; } } }
+const many = () => Math.round(60 * Math.pow(MAX / 60, +$("n").value / 100));
+// soft round stamps, one for each of 512 colours, made when first needed
+const ST = new Map(), stamp = (r, g, b) => { const c = [r, g, b].map((v) => Math.max(0, Math.min(7, Math.round(v / 36.4)))), key = c[0] * 64 + c[1] * 8 + c[2]; let s = ST.get(key); if (!s) { s = document.createElement("canvas"); s.width = s.height = 32; const y = s.getContext("2d"), q = y.createRadialGradient(16, 16, 0, 16, 16, 16), m = c.map((v) => Math.round(v * 36.4)).join(); q.addColorStop(0, `rgba(${m},.95)`); q.addColorStop(.45, `rgba(${m},.7)`); q.addColorStop(1, `rgba(${m},0)`); y.fillStyle = q; y.fillRect(0, 0, 32, 32); ST.set(key, s); } return s; };
+const draw = () => {
+  const n = many(), grow = Math.pow(MAX / n, .42), z = Math.min(W / 330, H / 250), ca = Math.cos(a), sa = Math.sin(a), ct = Math.cos(tip), st = Math.sin(tip), Q = new Array(n); x.fillStyle = "#cfe8f3"; x.fillRect(0, 0, W, H);
+  for (let i = 0; i < n; i++) { const p = S[i], X = p[0] * ca - p[2] * sa, Z = p[0] * sa + p[2] * ca, Y = p[1] - 42; Q[i] = [Z * ct - Y * -st, X, Y * ct - Z * st, p]; } Q.sort((u, v) => u[0] - v[0]);
+  for (const [d, X, Y, p] of Q) { const f = 520 / (520 - d), r = p[3] * (hard ? .55 : 1.35) * grow * f * z, sx = W / 2 + X * f * z, sy = H * .52 - Y * f * z; if (hard) { x.fillStyle = `rgb(${p[4] | 0},${p[5] | 0},${p[6] | 0})`; x.beginPath(); x.arc(sx, sy, r * .8, 0, 7); x.fill(); } else x.drawImage(stamp(p[4], p[5], p[6]), sx - r, sy - r, r * 2, r * 2); }
+};
+const text = () => { const n = many(); $("o").textContent = `${n.toLocaleString("en")} clouds`; $("s").textContent = n < 200 ? "Could be a garden. Could be soup." : n < 900 ? "Now you see a tree and something red. Your head fills in the rest." : n < 4000 ? "A tree, a shed and a pond. Each cloud got smaller when more came." : "Thousands of clouds, and it looks solid. Real scenes have millions, made from many photos of one place."; };
+const loop = (now) => { if (go && !drag) a += Math.min(60, now - last) / 6500; last = now; draw(); raf = go ? requestAnimationFrame(loop) : 0; }, kick = () => { if (!raf && go) { last = performance.now(); raf = requestAnimationFrame(loop); } else if (!go) draw(); };
+$("n").oninput = () => { text(); if (!go) draw(); }; $("h").onclick = () => { hard = !hard; $("h").setAttribute("aria-pressed", hard); if (!go) draw(); }; $("p").onclick = () => { go = !go; $("p").setAttribute("aria-pressed", go); kick(); }; cv.onpointerdown = (e) => { drag = [e.clientX, e.clientY]; cv.setPointerCapture(e.pointerId); }; cv.onpointermove = (e) => { if (!drag) return; a -= (e.clientX - drag[0]) / 140; tip = Math.max(.1, Math.min(1.1, tip + (e.clientY - drag[1]) / 260)); drag = [e.clientX, e.clientY]; if (!go) draw(); }; cv.onpointerup = cv.onpointercancel = () => { drag = null; };
+$("p").setAttribute("aria-pressed", go); new ResizeObserver(() => { const r = cv.getBoundingClientRect(); W = cv.width = Math.round(r.width); H = cv.height = Math.round(r.height); draw(); }).observe(cv); new IntersectionObserver(([e]) => { cancelAnimationFrame(raf); raf = 0; if (e.isIntersecting) kick(); }).observe(cv); text();
+</script></body></html>

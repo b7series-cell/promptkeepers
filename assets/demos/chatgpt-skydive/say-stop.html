@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Say stop in time</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Black+Ops+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:22px;background:#003049;color:#fdf0d5}h2{font:400 clamp(30px,5.4vw,50px)/1 "Black Ops One",sans-serif}ol{list-style:none;padding:0;margin-top:14px}li{margin:0!important;padding:10px 12px;font-size:19px;display:flex;justify-content:space-between;gap:14px;border-top:2px solid #34607a}li.now{background:#fdf0d5;color:#003049}li.ok span:last-child{color:#9be564}li.bad{background:#c1121f;color:#fff}.p{height:14px;background:#0f4a69}.p i{display:block;height:100%;background:#fcbf49;width:0}.r{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:16px}.r button{border-color:#fdf0d5}.r button:hover{background:#0f4a69}#x{background:#c1121f;color:#fff;border-color:#c1121f;font:400 28px/1 "Black Ops One",sans-serif;min-height:76px;padding:0 34px}#x:hover{background:#e5383b}#x:disabled{opacity:.35;cursor:default}label{display:flex;gap:10px;align-items:center;font-weight:700;min-height:44px}input{width:24px;height:24px;accent-color:#fcbf49}#s{font-size:20px;min-height:4.4em;margin-top:14px}
+@media(max-width:600px){main{padding:18px 14px}li{font-size:17px}#s{min-height:7em}}
+</style></head><body><main><h2>Say stop in time</h2><p>You said: “Write to the football parents that Saturday’s match is at ten.” It’s fast. Watch what it does.</p><ol id="l"></ol><div class="p" aria-hidden="true"><i id="i"></i></div><div class="r"><button type="button" id="g">Begin</button><button type="button" id="x" disabled>STOP</button><label><input type="checkbox" id="c">Ask me before it sends</label></div><p id="s" aria-live="polite"></p></main>
+<script>
+const $ = (i) => document.getElementById(i);
+const J = [["Open the mail", 1100, 0], ["Look for “football parents”", 1300, 0], ["Choose the group “Football, all clubs” (412 people)", 1500, 1], ["Write: “Match on Saturday at ten.”", 1500, 0], ["Send", 1700, 2]];
+let at = -1, t0 = 0, raf = 0, state = "";
+const show = () => { $("l").innerHTML = J.map((j, i) => `<li class="${i === at && state === "run" ? "now" : i < at || state === "sent" ? (state === "sent" && j[1] && j[2] ? "bad" : "ok") : ""}"><span>${j[0]}</span><span>${i < at || state === "sent" ? "done" : i === at && state === "run" ? "now" : i === at && state === "ask" ? "waits for you" : ""}</span></li>`).join(""); $("x").disabled = state !== "run"; $("g").textContent = state === "run" ? "Running" : state ? "Again" : "Begin"; $("g").disabled = state === "run"; };
+const end = (s, t) => { cancelAnimationFrame(raf); state = s; $("s").textContent = t; show(); };
+const step = (now) => { const p = (now - t0) / J[at][1]; $("i").style.width = Math.max(0, Math.min(1, p)) * 100 + "%"; if (p >= 1) { if (at === J.length - 1) return end("sent", "Sent to 412 people instead of 22. In step three it took the wrong group, and you had seven seconds. Nobody watches for seven seconds. So let it ask before it sends."); at++; t0 = now; $("i").style.width = 0; if (at === 4 && $("c").checked) return end("ask", "“Shall I send this to 412 people?” 412? Now you see it, without any hurry. You choose the right group, and 22 parents know when the match is."); show(); } raf = requestAnimationFrame(step); };
+$("g").onclick = () => { at = 0; state = "run"; t0 = performance.now(); $("s").textContent = ""; show(); $("x").focus({ preventScroll: true }); raf = requestAnimationFrame(step); };
+$("x").onclick = () => { if (state === "run") end("stop", at < 2 ? "Stopped, but it hadn’t done anything wrong yet. A quick finger isn’t a plan." : at === 2 ? "Stopped at exactly the right moment! It was about to choose 412 people." : at === 3 ? "Good, you saw the wrong group. The message is written and hasn’t been sent." : "Just in time. Your heart may beat slower now."); };
+$("c").onchange = () => { if (state !== "run") { at = -1; state = ""; $("i").style.width = 0; $("s").textContent = $("c").checked ? "Now it stops by itself before the step that you can’t take back." : "Now everything depends on your finger."; show(); } }; $("s").textContent = "Five steps. One of them goes wrong."; show();
+</script></body></html>

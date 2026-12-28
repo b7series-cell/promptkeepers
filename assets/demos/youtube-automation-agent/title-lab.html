@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The title on a small screen</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Anton&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:22px;background:#0ead69;color:#04210f}h2{font:400 clamp(30px,5.4vw,50px)/1.05 Anton,sans-serif}label{display:block;font-weight:700;margin-top:12px}#q{display:block;width:100%;height:52px;border:0;background:#fff;color:#04210f;padding:0 14px;font-size:20px;margin-top:4px}.bar{margin:10px 0 0}.bar button{border-color:#04210f}.bar button:hover{background:#4fd39a}.g{display:grid;grid-template-columns:300px minmax(0,1fr);gap:26px;margin-top:18px;align-items:start}.ph{background:#fff;border:9px solid #04210f;border-radius:26px;overflow:hidden}.ph svg{display:block;width:100%}.ph div{padding:10px 12px 14px;min-height:104px}.ph p{font-weight:700;font-size:17px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:0}.ph small{color:#4d5a52}.c{list-style:none;padding:0}.c li{margin:0;border-top:2px solid #04210f;padding:10px 0;display:grid;grid-template-columns:34px 1fr;gap:6px;font-size:18px}.c b{font:400 24px/1.1 Anton,sans-serif}
+@media(max-width:700px){main{padding:18px 14px}.g{grid-template-columns:minmax(0,1fr)}.ph{max-width:290px;margin:0 auto}}
+</style></head><body><main><h2>The title on a small screen</h2><label>Your title<input id="q" maxlength="120"></label><div class="bar" id="b"></div><div class="g"><div class="ph"><svg viewBox="0 0 300 168" aria-hidden="true"><rect width="300" height="168" fill="#ffd23f"/><circle cx="235" cy="50" r="26" fill="#fff"/><path d="M0 130Q90 80 180 122T300 110V168H0Z" fill="#3bceac"/><g transform="translate(120 104)"><path d="M-46 24V-4L0-36L46-4V24Z" fill="#ee4266"/><path d="M-12 24V2H12V24Z" fill="#04210f"/></g><path d="M170 118q10-22 26-6q18-8 18 12h-46Z" fill="#fff"/><rect x="254" y="144" width="40" height="18" fill="#04210f"/><text x="274" y="158" text-anchor="middle" font-family="Cabin" font-size="13" fill="#fff">8:12</text></svg><div><p id="p"></p><small>The Tiny Farm, 3 days ago</small></div></div><ul class="c" id="c" aria-live="polite"></ul></div></main>
+<script>
+const $ = (i) => document.getElementById(i);
+const T = [["Too much", "WATCH THIS!!! My AMAZING vlog #47 where I finally try to build something for the chickens in the garden"], ["Too little", "Chickens"], ["Clear", "I built a chicken house in one day for $60"], ["Curious", "Why my chickens moved out after one night"]];
+const VAGUE = ["amazing", "awesome", "insane", "incredible", "unbelievable", "shocking", "best", "vlog", "watch", "epic", "crazy"], FILL = new Set("a an the my i in on for of and to with this that how why at is it you your we finally".split(" "));
+const show = () => {
+  const t = $("q").value.trim(), w = t.split(/\s+/).filter(Boolean), low = w.map((x) => x.toLowerCase().replace(/[^a-z0-9$#]/g, "")), loud = w.filter((x) => x.length > 3 && x === x.toUpperCase() && /[A-Z]/.test(x)), vague = low.filter((x) => VAGUE.includes(x)), first = low.slice(0, 5).filter((x) => x && !FILL.has(x) && !VAGUE.includes(x));
+  $("p").textContent = t || "(no title)"; const cut = $("p").scrollHeight > $("p").clientHeight + 2;
+  const C = !t ? [[false, "Type a title first."]] : [[t && !cut, cut ? "The end is cut off on a phone. Put the important words first." : `${t.length} characters. All of it fits on a phone.`], [first.length >= 2, first.length >= 2 ? `The first five words say what it’s about: ${first.join(", ")}.` : "The first five words don’t say much. What will I see?"], [t && !vague.length, vague.length ? `“${vague[0]}” could stand on any film. Take it out.` : "No empty words."], [t && !loud.length && !/!{2,}/.test(t), loud.length || /!{2,}/.test(t) ? "It shouts. One capital letter at the start is enough." : "It doesn’t shout."], [/\d|\bwhy\b|\bafter\b|\bwithout\b|\buntil\b|\bbut\b/i.test(t), /\d/.test(t) ? "There’s a number. That makes it real." : /\bwhy\b|\bafter\b|\bwithout\b|\buntil\b|\bbut\b/i.test(t) ? "There’s a little story in it." : "Add a number or a small surprise, but only a true one."]];
+  $("c").replaceChildren(...C.map(([ok, x]) => { const l = document.createElement("li"), b = document.createElement("b"), s = document.createElement("span"); b.textContent = ok ? "✓" : "✕"; s.textContent = x; l.append(b, s); return l; }));
+};
+$("b").innerHTML = T.map((x, i) => `<button type="button" data-i="${i}">${x[0]}</button>`).join(""); $("b").onclick = (e) => { const i = e.target.dataset.i; if (i) { $("q").value = T[i][1]; show(); } }; $("q").oninput = show; $("q").value = T[0][1]; show(); document.fonts.ready.then(show);
+</script></body></html>
