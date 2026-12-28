@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Rescue the old save file</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:22px;background:#0b1d0f;color:#a8ff9e}h2{font:400 clamp(36px,6vw,58px)/.95 VT323,monospace}.g{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;margin-top:14px;align-items:start}.h{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}.h button{padding:0;min-height:46px;border:0;border-radius:0;background:#16351c;color:#a8ff9e;font:26px/1 VT323,monospace}.h button:hover{background:#28592f}.h button.c{background:var(--c);color:#0b1d0f}.h button.w{outline:3px solid #fff;outline-offset:-1px}.s{background:#0f2a15;padding:14px 16px}.s dl{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin:0;font:27px/1.15 VT323,monospace}.s dt{color:#6fcf72}.s dd{margin:0}.s label{display:block;font-weight:700;margin-top:10px}.s input{width:100%;height:38px;accent-color:#a8ff9e}#t{width:100%;height:44px;background:#0b1d0f;color:#a8ff9e;border:2px solid #a8ff9e;padding:0 10px;font:27px VT323,monospace;text-transform:uppercase}#s{font-size:19px;min-height:4.4em;margin-top:14px}
+@media(max-width:760px){main{padding:18px 14px}.g{grid-template-columns:minmax(0,1fr)}.h button{font-size:24px;min-height:44px}#s{min-height:7.4em}}
+</style></head><body><main><h2>Rescue the old save file</h2><p>A game from your childhood saved 32 bytes. Tap them to find out what they mean.</p><div class="g"><div><div class="h" id="h"></div><p id="s" aria-live="polite"></p></div><div class="s"><dl id="d"></dl><label>Name of the hero<input id="t" maxlength="8" value="PIPPIN"></label><label>Coins <span id="o1"></span><input type="range" id="c" min="0" max="65535" value="1290"></label><label>Hearts <span id="o2"></span><input type="range" id="l" min="1" max="12" value="3"></label></div></div></main>
+<script>
+const $ = (i) => document.getElementById(i), X = (n) => n.toString(16).toUpperCase().padStart(2, "0");
+// from byte, to byte, colour, name, how it was found
+const F = [
+  [0, 3, "#ffd166", "The sign", "44 52 47 31 is DRG1 in letters. Many files begin with a short name, so a program knows what it opens."],
+  [4, 11, "#8ecae6", "The hero’s name", "Eight places for letters. A short name is filled up with zeros. Type another name and watch."],
+  [12, 13, "#fb8500", "The coins", "Two bytes together, the small one first. The second counts in steps of 256. So more than 65,535 coins don’t fit."],
+  [14, 14, "#ff5d8f", "The hearts", "One byte, one number. You lost a heart, saved again, and only this byte changed (and the last one)."],
+  [15, 15, "#c77dff", "The keys", "05 is 00000101 in ones and zeros: the first key and the third key, but not the second. Eight keys fit in one byte."],
+  [16, 23, "#90be6d", "The map", "Eight rows of eight places. A one is a room where you have been. Draw it, and it’s a small castle."],
+  [24, 30, "#5b8266", "Nobody knows", "Always zero, in all three files we have. Maybe the maker wanted to use it later. Write “unknown” and don’t guess."],
+  [31, 31, "#fff", "The check number", "All other bytes added up. If it’s wrong, the game says the file is broken. Change the coins and it must change too."],
+];
+const MAP = [0x24, 0x3c, 0x18, 0x7e, 0x5a, 0x18, 0x24, 0x66];
+let k = 2;
+const bytes = () => { const n = $("t").value.toUpperCase().replace(/[^A-Z0-9 ]/g, "").slice(0, 8), c = +$("c").value, b = [0x44, 0x52, 0x47, 0x31, ...Array.from({ length: 8 }, (_, i) => n.charCodeAt(i) || 0), c & 255, c >> 8, +$("l").value, 5, ...MAP, 0, 0, 0, 0, 0, 0, 0]; return [b.concat(b.reduce((a, x) => a + x, 0) & 255), n]; };
+const show = () => {
+  const [b, n] = bytes(), f = F[k]; if (!$("h").children.length) { $("h").innerHTML = b.map((_, i) => `<button type="button" data-i="${i}"></button>`).join(""); }
+  [...$("h").children].forEach((e, i) => { const g = F.findIndex((x) => i >= x[0] && i <= x[1]); e.textContent = X(b[i]); e.className = "c" + (g === k ? " w" : ""); e.style.setProperty("--c", F[g][2]); e.setAttribute("aria-label", `Byte ${i + 1}, ${X(b[i])}, ${F[g][3]}`); });
+  $("s").innerHTML = `<b>${f[3]}.</b> ${f[4]}`; const c = +$("c").value; $("o1").textContent = c.toLocaleString("en"); $("o2").textContent = $("l").value;
+  $("d").innerHTML = [["HERO", n || "?"], ["COINS", `${b[13]} × 256 + ${b[12]} = ${c}`], ["HEARTS", "♥".repeat(+$("l").value)], ["KEYS", "1 and 3"], ["CHECK", X(b[31])]].map(([a, v]) => `<dt>${a}</dt><dd>${v}</dd>`).join("");
+};
+$("h").onclick = (e) => { if (e.target.dataset.i === undefined) return; const i = +e.target.dataset.i; k = F.findIndex((x) => i >= x[0] && i <= x[1]); show(); };
+$("t").oninput = () => { k = 1; show(); }; $("c").oninput = () => { k = 2; show(); }; $("l").oninput = () => { k = 3; show(); }; show();
+</script></body></html>

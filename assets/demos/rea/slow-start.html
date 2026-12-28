@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Why does it take so long to start?</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Bungee&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:22px;background:#e9ff70;color:#1a1423}h2{font:400 clamp(23px,4.2vw,38px)/1.1 Bungee,sans-serif}.b{font:400 clamp(44px,8vw,76px)/1 Bungee,sans-serif;margin-top:14px;font-variant-numeric:tabular-nums}.r{list-style:none;margin-top:12px;padding:0}.r li{margin:0;border-top:2px solid #1a1423;padding:8px 0;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr) 120px;gap:14px;align-items:center}.r b{display:block}.r span{font-size:15px;line-height:1.3;display:block}.t{position:relative;height:26px;background:#d3ea4e}.t i{position:absolute;top:0;height:100%;background:var(--c)}.r button{padding:0 8px;border-color:#1a1423}.r button:hover{background:#d3ea4e}.r button[aria-pressed=true]{background:#1a1423;color:#fff}.r li.no .t i{opacity:.25}.bar{margin:14px 0 0}.bar button{border-color:#1a1423}.bar button:hover{background:#d3ea4e}#s{font-size:19px;min-height:3em;margin-top:12px}
+@media(max-width:760px){main{padding:18px 14px}.r li{grid-template-columns:minmax(0,1fr) 112px;gap:6px 12px}.r .t{grid-column:1/-1;grid-row:2;height:18px}}
+</style></head><body><main><h2>Why does the birdsong app take so long to start?</h2><div class="b" id="n" aria-live="polite"></div><ol class="r" id="r"></ol><p id="s" aria-live="polite"></p><div class="bar"><button type="button" id="a">Start again</button></div></main>
+<script>
+const $ = (i) => document.getElementById(i);
+// name, seconds, what the inside shows, button, seconds after the fix, colour, answer
+const A = [
+  ["Open the window", .4, "Needed. You want to see something.", "", .4, "#7b2cbf", ""],
+  ["Read all 2,140 birdsongs", 3.1, "It reads every song, though you play only one.", "Read later", .1, "#d00000", "Now it reads a song when you tap a bird."],
+  ["Ask a server for news", 2.6, "It waits for the answer. The news page closed in 2019.", "Leave out", 0, "#f3722c", "Nobody will miss news from 2019."],
+  ["Check the licence", .5, "Leave it. It’s the maker’s lock, and it’s fast.", "", .5, "#577590", ""],
+  ["Draw 2,140 small pictures", 2.2, "Twelve fit on the screen.", "Draw 12", .2, "#d00000", "The other birds are drawn when you scroll."],
+  ["Wait two seconds", 2, "A line says: wait, so people see the logo.", "Leave out", 0, "#f9c74f", "Yes, this happens. The logo was really the slowest bird."],
+];
+let on = new Set(), msg = "Six steps run one after another. Three of them do more than they must, and one does nothing at all.";
+const show = () => { let t = 0; const all = 10.8, rows = A.map((a, i) => { const d = on.has(i) ? a[4] : a[1], s = t; t += d; return `<li class="${on.has(i) && !d ? "no" : ""}"><div><b>${a[0]}</b><span>${a[2]}</span></div><div class="t"><i style="--c:${a[5]};left:${s / all * 100}%;width:${d / all * 100}%"></i></div>${a[3] ? `<button type="button" data-i="${i}" aria-pressed="${on.has(i)}">${a[3]}</button>` : `<span>${d.toFixed(1)} s</span>`}</li>`; }); $("n").textContent = `${t.toFixed(1)} seconds`; $("r").innerHTML = rows.join(""); $("s").textContent = on.size === 4 ? `${msg} From 10.8 seconds to ${t.toFixed(1)}. Send the list to the maker, it’s a good letter.` : msg; };
+$("r").onclick = (e) => { if (e.target.dataset.i === undefined) return; const i = +e.target.dataset.i; if (on.delete(i)) msg = "Back to how it was."; else { on.add(i); msg = A[i][6]; } show(); $("r").querySelector(`[data-i="${i}"]`).focus(); };
+$("a").onclick = () => { on.clear(); msg = "Six steps run one after another. Three of them do more than they must, and one does nothing at all."; show(); }; show();
+</script></body></html>

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Talk to a knitting machine from 1984</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Sniglet:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:22px;background:#bde0fe;color:#38184c}h2{font:800 clamp(27px,4.8vw,44px)/1.05 Sniglet,sans-serif}.g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin-top:14px;align-items:start}.d{display:grid;grid-template-columns:repeat(16,1fr);gap:2px;background:#38184c;padding:2px;touch-action:none}.d button{min-height:0;aspect-ratio:1;padding:0;border:0;border-radius:0;background:#fff}.d button:hover{background:#ffc8dd}.d button[aria-pressed=true]{background:#e5383b}svg{display:block;width:100%;height:auto}.bar{margin:12px 0 0}.bar button{border-color:#38184c}.bar button:hover{background:#dceffe}pre{background:#38184c;color:#ffe5ec;margin-top:16px;border-radius:0;font-size:15px}h3{margin-bottom:6px}#s{font-size:19px;margin-top:12px}
+@media(max-width:760px){main{padding:18px 14px}.g{grid-template-columns:minmax(0,1fr)}pre{font-size:14px;padding:12px}}
+</style></head><body><main><h2>Talk to a knitting machine from 1984</h2><p>The cable was lost and the maker is gone. After listening to the machine, we know what it wants: two numbers for each row.</p><div class="g"><section><h3>Draw a pattern</h3><div class="d" id="d"></div><div class="bar" id="b"></div></section><section><h3>The machine knits it</h3><svg id="v" viewBox="0 0 480 360" role="img" aria-label="The pattern, knitted"></svg></section></div><pre id="p" aria-label="The bytes for the machine"></pre><p id="s" aria-live="polite"></p></main>
+<script>
+const $ = (i) => document.getElementById(i), W = 16, H = 12;
+const P = { Heart: ["", "..###....###....", ".#####..#####...", ".############...", ".############...", "..##########....", "...########.....", "....######......", ".....####.......", "......##........", "", ""], Cat: ["", "..#.......#.....", "..##.....##.....", "..#########.....", ".##.#####.##....", ".###########..#.", ".####.#.####...#", "..#########....#", "...#######....#.", "..##########.#..", "..###########...", "..##.##.##.##..."], Waves: Array.from({ length: 12 }, (_, y) => Array.from({ length: 16 }, (_, x) => (y + [0, 1, 2, 3, 3, 2, 1, 0][x % 8]) % 4 < 2 ? "#" : ".").join("")), Empty: [] };
+let g = [], paint = null, cur = 0;
+const load = (n) => { g = Array.from({ length: H }, (_, y) => Array.from({ length: W }, (_, x) => +((P[n][y] || "")[x] === "#"))); };
+$("d").innerHTML = Array.from({ length: W * H }, (_, i) => `<button type="button" data-i="${i}" tabindex="${i ? -1 : 0}" aria-label="Row ${Math.floor(i / W) + 1}, stitch ${i % W + 1}"></button>`).join("");
+$("b").innerHTML = Object.keys(P).map((n) => `<button type="button" data-n="${n}">${n}</button>`).join("");
+const bin = (r) => [0, 8].map((s) => parseInt(r.slice(s, s + 8).join(""), 2));
+const show = () => {
+  [...$("d").children].forEach((e, i) => e.setAttribute("aria-pressed", !!g[Math.floor(i / W)][i % W]));
+  let s = '<rect width="480" height="360" fill="#fdf0d5"/>'; for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const c = g[y][x] ? "#e5383b" : "#f3dcb1"; s += `<path d="M${x * 30 + 2} ${y * 30 + 1}q3 18 13 26q10-8 13-26q-8 3-13 14q-5-11-13-14z" fill="${c}" stroke="#0003"/>`; } $("v").innerHTML = s;
+  $("p").textContent = g.map((r, y) => { const [a, b] = bin(r), h = (n) => n.toString(16).toUpperCase().padStart(2, "0"); return `row ${String(y + 1).padStart(2, "0")}  ${r.slice(0, 8).join("")} ${r.slice(8).join("")}  ${h(a)} ${h(b)}`; }).join("\n");
+  const n = g.flat().filter(Boolean).length, r = g.findIndex((r) => r.includes(1)), long = Math.max(...g.map((r) => Math.max(...r.join("").split("1").slice(1, -1).map((x) => x.length), 0)));
+  $("s").textContent = n === 0 ? "24 zeros. The machine would knit a plain scarf, which is fine too." : n === W * H ? "24 times FF. All red, very warm." : `Row ${r + 1} is the first with red wool. In all it’s ${n} red stitch${n === 1 ? "" : "es"} in 24 numbers.${long > 5 ? ` Behind one row the red wool hangs loose for ${long} stitches. A finger will get caught in it, so add a red stitch in between.` : ""}`;
+};
+const set = (i, v) => { g[Math.floor(i / W)][i % W] = v; show(); };
+$("d").onpointerdown = (e) => { const i = e.target.dataset.i; if (i === undefined) return; paint = +!g[Math.floor(i / W)][i % W]; set(+i, paint); e.preventDefault(); e.target.focus(); };
+$("d").onpointermove = (e) => { if (paint === null) return; const el = document.elementFromPoint(e.clientX, e.clientY), i = el?.dataset?.i; if (i !== undefined && g[Math.floor(i / W)][i % W] !== paint) set(+i, paint); };
+addEventListener("pointerup", () => { paint = null; }); addEventListener("pointercancel", () => { paint = null; });
+$("d").onkeydown = (e) => { const i = +e.target.dataset.i, m = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: W, ArrowUp: -W }[e.key]; if (m && i + m >= 0 && i + m < W * H) { e.preventDefault(); e.target.tabIndex = -1; const n = $("d").children[i + m]; n.tabIndex = 0; n.focus(); } else if (e.key === " " || e.key === "Enter") { e.preventDefault(); set(i, +!g[Math.floor(i / W)][i % W]); } };
+$("b").onclick = (e) => { if (e.target.dataset.n) { load(e.target.dataset.n); show(); } };
+load("Heart"); show();
+</script></body></html>

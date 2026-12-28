@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>What's inside the music box?</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Rye&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:22px;background:#3b1c32;color:#ffe9c7}h2{font:400 clamp(26px,4.8vw,42px)/1.1 Rye,serif}svg{display:block;width:100%;height:auto;margin-top:8px}.p{cursor:pointer}.p>.b{transition:transform .5s}.p:focus-visible{outline:3px solid #ffd166}.p.on>.b .s{stroke:#fff;stroke-width:5}label{display:block;font-weight:700}input{width:100%;height:38px;accent-color:#ff9f1c}.x{background:#ffe9c7;color:#3b1c32;padding:16px 18px;min-height:8.4em;margin-top:8px}.x h3{font-size:21px}.x p{font-size:18px}.bar{margin:12px 0 0}.bar button{border-color:#ffe9c7}.bar button:hover{background:#5d3150}
+@media(max-width:600px){main{padding:18px 14px}.x{min-height:12em}}
+</style></head><body><main><h2>What’s inside the music box?</h2><p>A small program that plays tunes. Pull it apart and tap a layer.</p><svg id="v" viewBox="0 0 900 560" role="group" aria-label="The six layers of a music program"></svg><label>Pull apart<input type="range" id="r" min="0" max="100" value="100"></label><div class="x" id="x" aria-live="polite"></div><div class="bar"><button type="button" id="n">Next layer</button></div></main>
+<script>
+const $ = (i) => document.getElementById(i);
+// name, colour, what it does, how you can tell
+const L = [
+  ["The window", "#ff9f1c", "Buttons, a list of tunes and a picture of a dancer.", "The words on the buttons are stored in plain text. That’s where every search starts."],
+  ["The tune book", "#ffd166", "Twelve tunes, each a list of notes with a length.", "The numbers go up and down like a melody, and none is higher than 88. That’s the number of piano keys."],
+  ["The clock", "#06d6a0", "It says “now” sixty times a second.", "Every other part asks it something. A part that everybody calls is often a clock."],
+  ["The sound maker", "#26c6da", "It turns a note into a wave, with a soft end like a bell.", "440 is in it. That’s the note A, and there’s hardly another reason for this number."],
+  ["The drawer", "#b392f0", "It saves your favourite tune in a small file.", "Change your favourite, and exactly one file on the disk changes."],
+  ["The letter box", "#ef476f", "Once a day it sends the name of your favourite tune to its maker.", "Turn the internet off, and this part writes an error. The settings don’t mention it, so now you can ask why."],
+];
+let k = 0;
+const SX = 420, SY = 118, H = 40; // a flat box seen from above and the side
+const box = (c) => `<path class="s" d="M450 0L${450 + SX / 2} ${SY / 2}L450 ${SY}L${450 - SX / 2} ${SY / 2}Z" fill="${c}"/><path class="s" d="M${450 - SX / 2} ${SY / 2}L450 ${SY}V${SY + H}L${450 - SX / 2} ${SY / 2 + H}Z" fill="${c}"/><path d="M${450 - SX / 2} ${SY / 2}L450 ${SY}V${SY + H}L${450 - SX / 2} ${SY / 2 + H}Z" fill="#000" opacity=".22"/><path class="s" d="M${450 + SX / 2} ${SY / 2}L450 ${SY}V${SY + H}L${450 + SX / 2} ${SY / 2 + H}Z" fill="${c}"/><path d="M${450 + SX / 2} ${SY / 2}L450 ${SY}V${SY + H}L${450 + SX / 2} ${SY / 2 + H}Z" fill="#000" opacity=".42"/>`;
+const ICON = ['<path d="M-40-14L0-28L40-14L0 0Z" fill="#3b1c32"/>', '<ellipse cx="-14" rx="12" ry="7" fill="#3b1c32"/><ellipse cx="22" cy="-8" rx="12" ry="7" fill="#3b1c32"/><path d="M-3 0V-40L33-48V-8" stroke="#3b1c32" stroke-width="5" fill="none"/>', '<ellipse cy="-14" rx="36" ry="17" fill="#3b1c32"/><path d="M0-14V-26M0-14L16-10" stroke="#fff" stroke-width="4"/>', '<path d="M-44-12Q-33-44-22-12T0-12T22-12T44-12" stroke="#3b1c32" stroke-width="6" fill="none"/>', '<path d="M-34-20L4-8L34-20L-4-32Z" fill="#3b1c32"/><path d="M-34-14L4-2L34-14" stroke="#3b1c32" stroke-width="4" fill="none"/>', '<path d="M-36-18L0-34L36-18L0-2Z" fill="#3b1c32"/><path d="M-36-18L6-15L0-34" stroke="#ef476f" stroke-width="3" fill="none"/>'];
+$("v").innerHTML = L.map((l, i) => [i, l]).reverse().map(([i, l]) => `<g class="p" data-i="${i}" tabindex="0" role="button" aria-label="${l[0]}"><g class="b">${box(l[1])}<g transform="translate(450 ${SY / 2 + 14})">${ICON[i]}</g></g></g>`).join("");
+const show = () => { const g = +$("r").value / 100; $("v").querySelectorAll(".p").forEach((p) => { const i = +p.dataset.i, b = p.firstChild; p.classList.toggle("on", i === k); b.style.transform = `translate(${i === k ? 150 * g : 0}px,${(22 + 3 * H * (1 - g) * .4) + i * (H - 6 + g * 40)}px)`; }); $("x").innerHTML = `<h3>${k + 1}. ${L[k][0]}</h3><p>${L[k][1] && L[k][2]}</p><p><b>How you can tell:</b> ${L[k][3]}</p>`; };
+const go = (e) => { const p = e.target.closest(".p"); if (p) { k = +p.dataset.i; show(); } };
+$("v").onclick = go; $("v").onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(e); } }; $("n").onclick = () => { k = (k + 1) % L.length; show(); }; $("r").oninput = show; show();
+</script></body></html>

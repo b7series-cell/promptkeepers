@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>One dollar and an ice cream van</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Chewy&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:22px;background:#ffafcc;color:#3c1642}h2{font:400 clamp(32px,5.6vw,52px)/1 Chewy,sans-serif}.g{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:22px;margin-top:14px;align-items:start}svg{display:block;width:100%;height:auto}.c{cursor:pointer}.c:hover .q,.c:focus-visible .q{stroke:#3c1642;stroke-width:8}.b button{display:flex;justify-content:space-between;gap:8px;align-items:center;width:100%;margin-top:6px;border-color:#3c1642;text-align:left;padding:4px 12px}.b button:hover{background:#ffd3e2}.b button:disabled{background:#3c1642;color:#fff;cursor:default}.b button.x:disabled{background:transparent;color:inherit;opacity:.55}.m{font:400 34px/1 Chewy,sans-serif}.bar{margin:12px 0 0}.bar button{border-color:#3c1642}.bar button:hover{background:#ffd3e2}#s{background:#fff;padding:14px 16px;font-size:18px;min-height:6.6em;margin-top:14px;max-width:none}
+@media(max-width:760px){main{padding:18px 14px}.g{grid-template-columns:minmax(0,1fr)}#s{min-height:8em}}
+</style></head><body><main><h2>One dollar and an ice cream van</h2><p>Where do you park today? Buy facts for up to one dollar, then tap a place on the map.</p><div class="g"><svg id="v" viewBox="0 0 900 600" role="group" aria-label="A town with six places"></svg><div class="b"><div class="m" id="m"></div><div id="l"></div></div></div><p id="s" aria-live="polite"></p><div class="bar"><button type="button" id="a">A new day</button></div></main>
+<script>
+const $ = (i) => document.getElementById(i);
+const P = [["Lake", 150, 130, "#48cae4"], ["School", 450, 130, "#ffd166"], ["Station", 750, 130, "#adb5bd"], ["Park", 150, 430, "#80ed99"], ["Market", 450, 430, "#f4845f"], ["Stadium", 750, 430, "#b79ced"]];
+// what a fact costs, and which part of the day it shows
+const F = [["Weather at each place", 10, "sun"], ["Is a class trip coming?", 5, "trip"], ["Other ice cream vans", 35, "van"], ["Events today", 25, "event"], ["People yesterday", 40, "past"], ["A report on ice cream in general", 60, "report"]];
+let day, spent, have, end, no = 0;
+const rnd = (n) => Math.floor(Math.random() * n);
+const make = () => { const base = [40, 30, 55, 45, 60, 20], rain = rnd(6), trip = rnd(6), van = rnd(6), event = rnd(6); let sum; day = { rain, trip, van, event, n: base.map((b, i) => { sum = b; if (i === trip) sum += 35; if (i === event) sum += 60; if (i === rain) sum *= .3; if (i === van) sum *= .4; return Math.round(sum); }), past: base.map((b) => b + rnd(21) - 10) }; const s = [...day.n].sort((a, b) => b - a); if (s[0] === s[1]) make(); };
+const start = () => { make(); spent = 0; have = new Set(); end = -1; no++; $("s").textContent = "Six places, one van. You may also buy nothing and trust your nose."; show(); };
+const note = (i) => { const o = []; if (have.has("sun")) o.push(i === day.rain ? "rain" : "sunny"); if (have.has("trip") && i === day.trip) o.push("class trip"); if (have.has("van") && i === day.van) o.push("other van"); if (have.has("event") && i === day.event) o.push("event"); if (have.has("past")) o.push(`${day.past[i]} yesterday`); return o; };
+const show = () => {
+  $("m").textContent = `${100 - spent}¢ left`; const best = day.n.indexOf(Math.max(...day.n));
+  $("l").innerHTML = F.map(([n, c, k]) => `<button type="button" data-k="${k}" class="${have.has(k) ? "" : "x"}" ${have.has(k) || end >= 0 || c > 100 - spent ? "disabled" : ""}><span>${n}</span><b>${c}¢</b></button>`).join("");
+  $("v").innerHTML = '<rect width="900" height="600" fill="#fff"/><path d="M0 280H900M300 0V600M600 0V600" stroke="#d8cfe0" stroke-width="30"/>' + P.map(([n, x, y, c], i) => { const o = note(i), won = end >= 0 && i === best; return `<g class="c" data-i="${i}" tabindex="0" role="button" aria-label="${n}${o.length ? ", " + o.join(", ") : ""}"><rect class="q" x="${x - 126}" y="${y - 108}" width="252" height="216" fill="${c}" ${won ? 'stroke="#3c1642" stroke-width="10"' : ""}/><text x="${x}" y="${y - 58}" text-anchor="middle" font-family="Chewy" font-size="48" fill="#3c1642">${n}</text>${end >= 0 ? `<text x="${x}" y="${y + 92}" text-anchor="middle" font-family="Chewy" font-size="48" fill="#3c1642">${day.n[i]} sold</text>` : ""}${o.map((t, j) => `<text x="${x}" y="${y - 18 + j * 34}" text-anchor="middle" font-family="Cabin" font-weight="700" font-size="${end >= 0 && o.length > 2 ? 26 : 31}" fill="#3c1642">${t}</text>`).slice(0, end >= 0 ? 3 : 4).join("")}${end === i ? `<g transform="translate(${x + 78} ${y + 6})"><path d="M-30-14H22V26H-30Z" fill="#fff" stroke="#3c1642" stroke-width="5"/><circle cx="-16" cy="28" r="8" fill="#3c1642"/><circle cx="10" cy="28" r="8" fill="#3c1642"/><path d="M-14-18L-4 4 6-18Z" fill="#c98b4b"/><circle cx="-4" cy="-24" r="12" fill="#ff5d8f"/></g>` : ""}</g>`; }).join("");
+};
+$("l").onclick = (e) => { const b = e.target.closest("button"); if (!b || b.disabled) return; const f = F.find((x) => x[2] === b.dataset.k); spent += f[1]; have.add(f[2]); $("s").textContent = { sun: "Rain at one place. Nobody eats ice cream in the rain, or hardly anybody.", trip: "Thirty-five children with pocket money. For five cents, that’s the best fact in the shop.", van: "Where another van stands, people share.", event: "An event brings a crowd. Unless it rains.", past: "Useful, but yesterday isn’t today: no trip, no event and no rain in these numbers.", report: "Forty pages. People like ice cream, more in summer. This doesn’t help you today." }[f[2]]; show(); };
+const park = (g) => { if (!g || end >= 0) return; end = +g.dataset.i; const top = Math.max(...day.n), best = day.n.indexOf(top), n = day.n[end]; $("s").textContent = `You sold ${n} at the ${P[end][0]} and paid ${spent}¢ for facts. ${end === best ? "The best place in town! " : `The ${P[best][0]} would have been better, with ${top}. `}${have.has("report") ? "The expensive report was no help. A high price doesn’t mean that a fact fits." : spent === 0 ? "And all that by nose." : "Four small facts for 75¢ tell you nearly everything."}`; show(); };
+$("v").onclick = (e) => park(e.target.closest(".c")); $("v").onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); park(e.target.closest(".c")); } }; $("a").onclick = start; start();
+</script></body></html>
