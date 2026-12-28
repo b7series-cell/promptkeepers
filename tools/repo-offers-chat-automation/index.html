@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../assets/examples.css">
 </head>
 <body class="docpage cardpage sec-tools">
 <!-- pk-topbar --><div class="topbar"><div class="container tb"><a class="brand" href="../../"><b>Prompt Keepers</b><span>Claude learning library</span></a><nav class="menu" aria-label="Site"><a href="../../" aria-current=page>Library</a><a href="../../guide/">Guide</a><a href="../../blog/">Blog</a><a href="../../notes/">Notes</a><a href="../../about/">About</a><button class="theme-btn tbtheme" type="button" aria-label="Switch to the dark theme"></button></nav></div></div><!-- /pk-topbar -->
@@ -25,18 +26,56 @@
  <p class="nmeta postmeta"><span class="tag">Repo list (9 free repos, each with a service to sell)</span> <a class="btn" href="https://www.youtube.com/watch?v=Vp_4em-d7SE" target="_blank" rel="noopener">Watch</a></p>
 <!-- pk-card-actions --><div class="card-actions"><button class="card-act card-share-btn" type="button" aria-haspopup="dialog" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 14.5V3M7.8 7.2L12 3l4.2 4.2M8.5 10.5H6v10h12v-10h-2.5"/></svg><span>Share pane</span></button><button class="card-act card-star-btn" type="button" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.4l2.65 5.37 5.93.86-4.29 4.18 1.01 5.9L12 16.92l-5.3 2.79 1.01-5.9-4.29-4.18 5.93-.86z"/></svg><span>Star</span></button></div><!-- /pk-card-actions -->
 </div></header>
-<div class="cardhero container"><svg class="ch" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Repo offers: chatbots, voice and automation"><style>.ch .o{fill:none;stroke:#1b1a19;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}.ch .f{fill:#1b1a19}
-.ch *{transform-box:fill-box}.ch .spin{transform-origin:center;animation:sp 9s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
-.ch .pulse{transform-origin:center;animation:pu 2.4s ease-in-out infinite}@keyframes pu{50%{transform:scale(1.18)}}
-.ch .bar{transform-origin:left;animation:ba 6s linear infinite}@keyframes ba{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.ch .typ1{animation:t1 5s steps(12) infinite}.ch .typ2{animation:t2 5s steps(8) infinite}.ch .caret{animation:ca 5s infinite}
-@keyframes t1{0%{width:0}30%,100%{width:120px}}@keyframes t2{0%,30%{width:0}55%,100%{width:80px}}@keyframes ca{0%,30%{transform:translateX(0)}55%,100%{transform:translateX(82px)}}
-.ch .hop{animation:ho 4s ease-in-out infinite}@keyframes ho{0%,15%{transform:translate(0,0)}33%,48%{transform:translate(58px,-40px)}66%,85%{transform:translate(116px,-80px)}100%{transform:translate(0,0)}}
-.ch .tick{stroke-dasharray:90;stroke-dashoffset:90;animation:tk 4.5s infinite}.ch .t2{animation-delay:.6s}.ch .t3{animation-delay:1.2s}@keyframes tk{15%,80%{stroke-dashoffset:0}95%,100%{stroke-dashoffset:90}}
-.ch .link{stroke-dasharray:380;animation:li 5s ease-in-out infinite}@keyframes li{0%{stroke-dashoffset:380}40%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:380}}
-.ch .n1,.ch .n2,.ch .n3{transform-origin:center;animation:pu 2.5s ease-in-out infinite}.ch .n2{animation-delay:.4s}.ch .n3{animation-delay:.8s}
-.ch .drift{animation:dr 12s ease-in-out infinite alternate}@keyframes dr{to{transform:translate(-40px,14px) rotate(-4deg)}}
-@media (prefers-reduced-motion:reduce){.ch *{animation:none!important}.ch .typ1{width:120px}.ch .typ2{width:80px}.ch .tick{stroke-dashoffset:0}}</style><rect width="1200" height="300" fill="var(--series)"/><g class="drift" opacity=".18"><rect x="760" y="30" width="300" height="200" rx="8" fill="#fff" transform="rotate(8 900 130)"/><rect x="820" y="80" width="300" height="200" rx="8" fill="#fff" transform="rotate(-6 970 180)"/></g><g transform="translate(940 50)"><g class="ic"><g class="spin"><circle cx="100" cy="100" r="42" class="o"/><path d="M100 40v-20M100 180v-20M40 100h-20M180 100h-20M58 58l-14-14M156 156l-14-14M58 142l-14 14M156 44l-14 14" class="o"/></g><circle cx="100" cy="100" r="14" class="f"/></g></g><text x="60" y="110" font-family="Cabin,system-ui,sans-serif" font-weight="700" font-size="22" letter-spacing="3" fill="#1b1a19">TOOLS</text><text x="60" y="180" font-family="Cabin Condensed,Cabin,system-ui,sans-serif" font-weight="700" font-size="56" fill="#1b1a19"></text></svg></div>
+<section class="exs container" aria-labelledby="useTitle">
+<h2 id="useTitle">What to use it for</h2>
+<p>Use these when a business loses customers or time because nobody answers, writes it down or passes it on.</p>
+<ul class="uses"><li><h3>A bot for the staff or the guests</h3><b>Yes</b><p>Dify answers from your own papers, and says so when it doesn’t know.</p><a href="#pool-bot">The pool bot only says what it knows</a></li><li><h3>New customers</h3><b>Yes</b><p>Activepieces can answer in a minute, also at night.</p><a href="#first-answer">Who answers first?</a><a href="#when-then">When this, then that</a></li><li><h3>Phone calls</h3><b>Yes</b><p>whisperX writes down who said what. Pipecat can pick up.</p><a href="#two-calls">Two calls about a leaking roof</a></li><li><h3>One place for all messages</h3><b>Yes</b><p>Chatwoot collects mail, chat and the rest.</p></li><li><h3>Recording people</h3><b>Only with their yes</b><p>In many places you must ask before you record a call.</p></li><li><h3>Emergencies</h3><b>No</b><p>A person has to pick up.</p></li></ul>
+</section>
+<section class="exs container" aria-labelledby="exsTitle">
+<h2 id="exsTitle">See what it can do</h2>
+<p>A swimming pool, a piano shop, a leaking roof and a village library. Each one shows a service you could offer.</p>
+<section class="ex" id="pool-bot" data-frame="../../assets/demos/repo-offers-chat-automation/pool-bot.html">
+<p class="exfor">Bot</p>
+<h3>The pool bot only says what it knows</h3>
+<p>Eight rules. Ask it something, also something it can’t know.</p>
+<p class="ask"><b>What you could ask</b>Answer only from this handbook and name the rule. If it isn’t in there, say so and tell me who to ask.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page with its own code. None of the nine repos was used or run for it. It looks for words in your question; a real bot understands more. The pool is invented.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="first-answer" data-frame="../../assets/demos/repo-offers-chat-automation/first-answer.html">
+<p class="exfor">New customers</p>
+<h3>Who answers first?</h3>
+<p>Move the question to Saturday night and look at both shops.</p>
+<p class="ask"><b>What you could ask</b>Answer every new request within one minute: say hello, offer two times, ask one question. Then hand it to me.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page with its own code. None of the nine repos was used or run for it. Both shops are invented. The 40 seconds are an example.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="two-calls" data-frame="../../assets/demos/repo-offers-chat-automation/two-calls.html">
+<p class="exfor">Phone calls</p>
+<h3>Two calls about a leaking roof</h3>
+<p>Listen to both and see who talked. Turn your sound on.</p>
+<p class="ask"><b>What you could ask</b>Here are the notes of our calls. For each one: who talked how much, what we asked and what we promised.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page with its own code. None of the nine repos was used or run for it. The calls were written for this page. You hear the voices of your own browser.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="when-then" data-frame="../../assets/demos/repo-offers-chat-automation/when-then.html">
+<p class="exfor">Automation</p>
+<h3>When this, then that</h3>
+<p>Put three boxes together and send a week through them.</p>
+<p class="ask"><b>What you could ask</b>Build me an automation in one sentence: when, only if, then. Show me what it would have done last week before you turn it on.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page with its own code. None of the nine repos was used or run for it. The library and its readers are invented.</p>
+<div class="exbar"></div>
+</section>
+</section>
+<section class="exs container" aria-labelledby="ideasTitle">
+<h2 id="ideasTitle">More ideas to try</h2>
+<p>Copy one, change the details, and see what you get.</p>
+<ul class="uses ideas"><li><h3>The question after the question</h3><p class="idea">Read our last 50 chats. What do people ask right after our first answer? Put that into the first answer.</p></li><li><h3>Call yourself</h3><p class="idea">Pretend to be a difficult customer and test our own form, our chat and our phone. Write down where you gave up.</p></li><li><h3>Quiet hours</h3><p class="idea">Make a rule for what may ring at night. Everything else goes into one message at eight.</p></li><li><h3>Teach the new one</h3><p class="idea">Turn our handbook into 20 small quiz questions for somebody’s first week.</p></li><li><h3>How to say goodbye</h3><p class="idea">Write what the bot says when it hands over to a person, so that nobody has to explain it all again.</p></li></ul>
+</section>
 <div class="doc container">
 <main class="post cardbody">
 
@@ -63,8 +102,9 @@ const sync=()=>{const d=de.dataset.theme==='dark';bs.forEach(b=>{b.setAttribute(
 bs.forEach(b=>b.addEventListener('click',()=>{const n=de.dataset.theme==='dark'?'light':'dark';de.dataset.theme=n;try{localStorage.setItem('pk-theme',n)}catch(_){}sync()}));
 new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:['data-theme']});sync()}
 </script>
+<script src="../../assets/examples.js"></script>
 <!-- pk-card-js -->
-<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/repo-offers-chat-automation.md","kind":"tools","title":"Repo offers: chatbots, voice and automation","sections":{"what it is":{"items":["[langgenius/dify](https://github.com/langgenius/dify): no-code chatbot builder. Private staff handbook bot, $1,500 + $250/mo.","[anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins): Claude Cowork plugins by department. Sales team setup, $2,500 per department + $500/mo.","[m-bain/whisperX](https://github.com/m-bain/whisperX): speech to text with speaker labels. Sales call scorecards, $500 + $500/mo.","[pipecat-ai/pipecat](https://github.com/pipecat-ai/pipecat): voice agents. After-hours AI receptionist, $1,500 + $400/mo + call minutes (own card: Pipecat).","[browser-use/browser-use](https://github.com/browser-use/browser-use): AI browser agent. City permit tracker, $1,500 + $250/mo; also a $999 \"secret shop\" of a client's own forms and chat.","[chatwoot/chatwoot](https://github.com/chatwoot/chatwoot): shared inbox for every message channel, $1,000 + $150/mo (own card: Chatwoot).","[activepieces/activepieces](https://github.com/activepieces/activepieces): Zapier alternative. Replies to new leads within 60 seconds, $1,000 + $150/mo.","[milind-soni/OpenMausBot](https://github.com/milind-soni/OpenMausBot): team of AI bots in a chat app. Inbox, numbers and follow-up bots, $2,000 + $500/mo.","[HKUDS/DeepTutor](https://github.com/HKUDS/DeepTutor): AI tutor built from your own material. Licensing exam tutor, $2,000 + $500/mo."],"todos":[],"prose":"From Corey Ganim's \"43 repos\" video. Repos he pairs with chatbot, voice and automation offers: the repo, what he sells with it, and his price (setup + monthly)."},"why it matters":{"items":[],"todos":[],"prose":"Each repo is free. Claude Code can set it up for a business, so the thing you sell is the finished result and the upkeep."},"watch out":{"items":[],"todos":[],"prose":"Prices are his claims, not checked. Some repos are \"source-available\", not open source (Invoice Ninja, Typebot): read each license before you resell it. Hosting, AI calls and phone minutes still cost money."},"things to try":{"items":[],"todos":[{"done":false,"text":"Pick one repo here and ask Claude to set it up on a test machine and write a one-page offer for one local business."}],"prose":""}},"link":"https://www.youtube.com/watch?v=Vp_4em-d7SE","creator":"","creator_url":"","format":"","added":"2026-12-16","status":"untried","label":"Repo list (9 free repos, each with a service to sell)","level":"","cost":"","source":[{"title":"I investigated 43 open-source GitHub repos that print $$$ (43 free repos, each with a service to sell)","link":"https://www.youtube.com/watch?v=Vp_4em-d7SE"}],"tags":["agents","business","open-source","plugins","tools","voice"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/repo-offers-chat-automation/"}</script>
+<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/repo-offers-chat-automation.md","kind":"tools","title":"Repo offers: chatbots, voice and automation","sections":{"what it is":{"items":["[langgenius/dify](https://github.com/langgenius/dify): no-code chatbot builder. Private staff handbook bot, $1,500 + $250/mo.","[anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins): Claude Cowork plugins by department. Sales team setup, $2,500 per department + $500/mo.","[m-bain/whisperX](https://github.com/m-bain/whisperX): speech to text with speaker labels. Sales call scorecards, $500 + $500/mo.","[pipecat-ai/pipecat](https://github.com/pipecat-ai/pipecat): voice agents. After-hours AI receptionist, $1,500 + $400/mo + call minutes (own card: Pipecat).","[browser-use/browser-use](https://github.com/browser-use/browser-use): AI browser agent. City permit tracker, $1,500 + $250/mo; also a $999 \"secret shop\" of a client's own forms and chat.","[chatwoot/chatwoot](https://github.com/chatwoot/chatwoot): shared inbox for every message channel, $1,000 + $150/mo (own card: Chatwoot).","[activepieces/activepieces](https://github.com/activepieces/activepieces): Zapier alternative. Replies to new leads within 60 seconds, $1,000 + $150/mo.","[milind-soni/OpenMausBot](https://github.com/milind-soni/OpenMausBot): team of AI bots in a chat app. Inbox, numbers and follow-up bots, $2,000 + $500/mo.","[HKUDS/DeepTutor](https://github.com/HKUDS/DeepTutor): AI tutor built from your own material. Licensing exam tutor, $2,000 + $500/mo."],"todos":[],"prose":"From Corey Ganim's \"43 repos\" video. Repos he pairs with chatbot, voice and automation offers: the repo, what he sells with it, and his price (setup + monthly)."},"what to use it for":{"items":["**A bot for the staff or the guests: yes.** Dify answers from your own papers, and says so when it doesn’t know.","**New customers: yes.** Activepieces can answer in a minute, also at night.","**Phone calls: yes.** whisperX writes down who said what. Pipecat can pick up.","**One place for all messages: yes.** Chatwoot collects mail, chat and the rest.","**Recording people: only with their yes.** In many places you must ask before you record a call.","**Emergencies: no.** A person has to pick up.","See the live examples: [promptkeepers.com/tools/repo-offers-chat-automation](https://promptkeepers.com/tools/repo-offers-chat-automation/)"],"todos":[],"prose":"Use these when a business loses customers or time because nobody answers, writes it down or passes it on."},"why it matters":{"items":[],"todos":[],"prose":"Each repo is free. Claude Code can set it up for a business, so the thing you sell is the finished result and the upkeep."},"watch out":{"items":[],"todos":[],"prose":"Prices are his claims, not checked. Some repos are \"source-available\", not open source (Invoice Ninja, Typebot): read each license before you resell it. Hosting, AI calls and phone minutes still cost money."},"things to try":{"items":[],"todos":[{"done":false,"text":"Pick one repo here and ask Claude to set it up on a test machine and write a one-page offer for one local business."}],"prose":""}},"link":"https://www.youtube.com/watch?v=Vp_4em-d7SE","creator":"","creator_url":"","format":"","added":"2026-12-16","status":"untried","label":"Repo list (9 free repos, each with a service to sell)","level":"","cost":"","source":[{"title":"I investigated 43 open-source GitHub repos that print $$$ (43 free repos, each with a service to sell)","link":"https://www.youtube.com/watch?v=Vp_4em-d7SE"}],"tags":["agents","business","open-source","plugins","tools","voice"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/repo-offers-chat-automation/"}</script>
 <script src="../../assets/share.js"></script>
 <!-- /pk-card-js -->
 </body>
