@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../assets/examples.css">
 </head>
 <body class="docpage cardpage sec-tools">
 <!-- pk-topbar --><div class="topbar"><div class="container tb"><a class="brand" href="../../"><b>Prompt Keepers</b><span>Claude learning library</span></a><nav class="menu" aria-label="Site"><a href="../../" aria-current=page>Library</a><a href="../../guide/">Guide</a><a href="../../blog/">Blog</a><a href="../../notes/">Notes</a><a href="../../about/">About</a><button class="theme-btn tbtheme" type="button" aria-label="Switch to the dark theme"></button></nav></div></div><!-- /pk-topbar -->
@@ -25,18 +26,56 @@
  <p class="nmeta postmeta"> <a class="btn" href="https://github.com/TauricResearch/TradingAgents" target="_blank" rel="noopener">Open</a></p>
 <!-- pk-card-actions --><div class="card-actions"><button class="card-act card-share-btn" type="button" aria-haspopup="dialog" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 14.5V3M7.8 7.2L12 3l4.2 4.2M8.5 10.5H6v10h12v-10h-2.5"/></svg><span>Share pane</span></button><button class="card-act card-star-btn" type="button" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.4l2.65 5.37 5.93.86-4.29 4.18 1.01 5.9L12 16.92l-5.3 2.79 1.01-5.9-4.29-4.18 5.93-.86z"/></svg><span>Star</span></button></div><!-- /pk-card-actions -->
 </div></header>
-<div class="cardhero container"><svg class="ch" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Trading repos (TradingAgents, quantstats,…"><style>.ch .o{fill:none;stroke:#1b1a19;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}.ch .f{fill:#1b1a19}
-.ch *{transform-box:fill-box}.ch .spin{transform-origin:center;animation:sp 9s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
-.ch .pulse{transform-origin:center;animation:pu 2.4s ease-in-out infinite}@keyframes pu{50%{transform:scale(1.18)}}
-.ch .bar{transform-origin:left;animation:ba 6s linear infinite}@keyframes ba{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.ch .typ1{animation:t1 5s steps(12) infinite}.ch .typ2{animation:t2 5s steps(8) infinite}.ch .caret{animation:ca 5s infinite}
-@keyframes t1{0%{width:0}30%,100%{width:120px}}@keyframes t2{0%,30%{width:0}55%,100%{width:80px}}@keyframes ca{0%,30%{transform:translateX(0)}55%,100%{transform:translateX(82px)}}
-.ch .hop{animation:ho 4s ease-in-out infinite}@keyframes ho{0%,15%{transform:translate(0,0)}33%,48%{transform:translate(58px,-40px)}66%,85%{transform:translate(116px,-80px)}100%{transform:translate(0,0)}}
-.ch .tick{stroke-dasharray:90;stroke-dashoffset:90;animation:tk 4.5s infinite}.ch .t2{animation-delay:.6s}.ch .t3{animation-delay:1.2s}@keyframes tk{15%,80%{stroke-dashoffset:0}95%,100%{stroke-dashoffset:90}}
-.ch .link{stroke-dasharray:380;animation:li 5s ease-in-out infinite}@keyframes li{0%{stroke-dashoffset:380}40%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:380}}
-.ch .n1,.ch .n2,.ch .n3{transform-origin:center;animation:pu 2.5s ease-in-out infinite}.ch .n2{animation-delay:.4s}.ch .n3{animation-delay:.8s}
-.ch .drift{animation:dr 12s ease-in-out infinite alternate}@keyframes dr{to{transform:translate(-40px,14px) rotate(-4deg)}}
-@media (prefers-reduced-motion:reduce){.ch *{animation:none!important}.ch .typ1{width:120px}.ch .typ2{width:80px}.ch .tick{stroke-dashoffset:0}}</style><rect width="1200" height="300" fill="var(--series)"/><g class="drift" opacity=".18"><rect x="760" y="30" width="300" height="200" rx="8" fill="#fff" transform="rotate(8 900 130)"/><rect x="820" y="80" width="300" height="200" rx="8" fill="#fff" transform="rotate(-6 970 180)"/></g><g transform="translate(940 50)"><g class="ic"><g class="spin"><circle cx="100" cy="100" r="42" class="o"/><path d="M100 40v-20M100 180v-20M40 100h-20M180 100h-20M58 58l-14-14M156 156l-14-14M58 142l-14 14M156 44l-14 14" class="o"/></g><circle cx="100" cy="100" r="14" class="f"/></g></g><text x="60" y="110" font-family="Cabin,system-ui,sans-serif" font-weight="700" font-size="22" letter-spacing="3" fill="#1b1a19">TOOLS</text><text x="60" y="180" font-family="Cabin Condensed,Cabin,system-ui,sans-serif" font-weight="700" font-size="56" fill="#1b1a19"></text></svg></div>
+<section class="exs container" aria-labelledby="useTitle">
+<h2 id="useTitle">What to use it for</h2>
+<p>Use these to test a trading idea and to doubt it. They are for research and don’t tell you what to buy.</p>
+<ul class="uses"><li><h3>Testing an idea</h3><b>Yes</b><p>quantstats shows how rough the ride was, not only where it ended.</p><a href="#same-finish">Same finish, different ride</a></li><li><h3>Planning a day</h3><b>Yes</b><p>The Time Machine in day-trader-skill replays the rest of a day many times.</p><a href="#ten-thousand-afternoons">Ten thousand afternoons</a></li><li><h3>Hearing both sides</h3><b>Yes</b><p>TradingAgents lets several analysts argue before it answers.</p><a href="#four-analysts">Four analysts and a submarine</a></li><li><h3>Forecasts</h3><b>Only as a guess</b><p>Kronos draws the next candles. Always compare it with a coin.</p><a href="#next-candle">Can you guess the next candle?</a></li><li><h3>Real money</h3><b>No</b><p>Practise on paper. These tools can be wrong, and they can’t know you.</p></li><li><h3>Tips for friends</h3><b>No</b><p>A call from a computer isn’t advice. In many places you need a licence for that.</p></li></ul>
+</section>
+<section class="exs container" aria-labelledby="exsTitle">
+<h2 id="exsTitle">See what it can do</h2>
+<p>Ten thousand afternoons, four analysts, two rides and a coin. Everything is invented, and nothing here is advice.</p>
+<section class="ex" id="ten-thousand-afternoons" data-frame="../../assets/demos/trading-repos/ten-thousand-afternoons.html">
+<p class="exfor">Planning</p>
+<h3>Ten thousand afternoons</h3>
+<p>Move the stop and the target and see what’s left on average.</p>
+<p class="ask"><b>What you could ask</b>Replay the rest of this day 10,000 times with my stop and my target. Take off the costs, and show me the average, not the best case.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page with its own code. None of the four repos was used or run for it. All prices are invented. This isn’t trading advice. The afternoons are random steps without a direction.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="four-analysts" data-frame="../../assets/demos/trading-repos/four-analysts.html">
+<p class="exfor">Both sides</p>
+<h3>Four analysts and a submarine</h3>
+<p>Give them news or keep it from them, and watch the answer.</p>
+<p class="ask"><b>What you could ask</b>Let four analysts look at this company: news, mood, numbers and chart. If they don’t agree, say “wait”, and tell me what’s missing.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page with its own code. None of the four repos was used or run for it. All prices are invented. This isn’t trading advice. The company doesn’t exist, and the analysts follow a simple counting rule, not AI.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="same-finish" data-frame="../../assets/demos/trading-repos/same-finish.html">
+<p class="exfor">Results</p>
+<h3>Same finish, different ride</h3>
+<p>Two results with the same end. Say when you’d get off.</p>
+<p class="ask"><b>What you could ask</b>Compare these two test results. Don’t start with the profit: start with the deepest fall and the longest wait.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page with its own code. None of the four repos was used or run for it. All prices are invented. This isn’t trading advice. The Sharpe number is worked out without interest.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="next-candle" data-frame="../../assets/demos/trading-repos/next-candle.html">
+<p class="exfor">Forecasts</p>
+<h3>Can you guess the next candle?</h3>
+<p>You, a clever rule and a coin. Play ten, then 200.</p>
+<p class="ask"><b>What you could ask</b>Test this forecast against a coin on days it has never seen. Tell me honestly if it’s better, and how sure you are.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this page with its own code. None of the four repos was used or run for it. All prices are invented. This isn’t trading advice. The candles are rolled with dice.</p>
+<div class="exbar"></div>
+</section>
+</section>
+<section class="exs container" aria-labelledby="ideasTitle">
+<h2 id="ideasTitle">More ideas to try</h2>
+<p>Copy one, change the details, and see what you get.</p>
+<ul class="uses ideas"><li><h3>What was I thinking?</h3><p class="idea">Make me a diary for paper trades: why I went in, what would prove me wrong, how I felt. No profit column in the first month.</p></li><li><h3>Kill my idea</h3><p class="idea">Here’s my trading idea. Find five reasons why the test looks better than real life would.</p></li><li><h3>The price of trading</h3><p class="idea">Work out what 200 small trades a year cost me in fees and spread, before I’ve been right once.</p></li><li><h3>The quiet neighbour</h3><p class="idea">Compare my strategy with simply buying the whole market and doing nothing. Use the same days for both.</p></li><li><h3>Stop button</h3><p class="idea">Write three rules for when I have to stop for the day, short enough for a sticky note.</p></li></ul>
+</section>
 <div class="doc container">
 <main class="post cardbody">
 
@@ -63,8 +102,9 @@ const sync=()=>{const d=de.dataset.theme==='dark';bs.forEach(b=>{b.setAttribute(
 bs.forEach(b=>b.addEventListener('click',()=>{const n=de.dataset.theme==='dark'?'light':'dark';de.dataset.theme=n;try{localStorage.setItem('pk-theme',n)}catch(_){}sync()}));
 new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:['data-theme']});sync()}
 </script>
+<script src="../../assets/examples.js"></script>
 <!-- pk-card-js -->
-<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/trading-repos.md","kind":"tools","title":"Trading repos (TradingAgents, quantstats, day-trader-skill, Kronos)","sections":{"what it is":{"items":["[TauricResearch/TradingAgents](https://github.com/TauricResearch/TradingAgents): a team of AI agents (news, sentiment, fundamentals, technicals) that debate and give a Buy/Hold/Sell call. Apache-2.0, ~127k stars.","[ranaroussi/quantstats](https://github.com/ranaroussi/quantstats): Python portfolio and performance analytics (Sharpe, drawdowns, tear-sheet reports). Apache-2.0, ~8k stars.","[Jakeschincariol/day-trader-skill](https://github.com/Jakeschincariol/day-trader-skill): 11 Claude skills for day trading; its \"Time Machine\" plans an opening-range breakout and replays the rest of the day 10,000 times. MIT, ~12k stars.","[shiyu-coder/Kronos](https://github.com/shiyu-coder/Kronos): a foundation model trained on candlesticks that forecasts the next candles. MIT, ~50k stars."],"todos":[],"prose":"The four free repos Miles Deutscher wires into his own trading terminal, each with a different job:"},"why it matters":{"items":[],"todos":[],"prose":"Each answers a different question before a trade (what the news says, how a strategy performed, how today's breakout tends to play out, where price may go), and Claude Code can install and run all of them."},"watch out":{"items":[],"todos":[],"prose":"These are research tools, not signals: on screen his terminal said \"Wait\" because the tools disagreed, and it ran paper trading only. Kronos and Time Machine outputs are model guesses. Use check-before-installing first."},"things to try":{"items":[],"todos":[{"done":false,"text":"Ask Claude Code to install day-trader-skill and run the Time Machine on one ticker."},{"done":false,"text":"Run quantstats on a TheTradeMethod backtest's returns for a tear sheet."}],"prose":""}},"link":"https://github.com/TauricResearch/TradingAgents","creator":"","creator_url":"","format":"","added":"2026-12-18","status":"untried","label":"Repo list","level":"","cost":"","source":[{"title":"ChatGPT Skydive Changes AI Trading Forever (7 levels of voice-controlled AI trading)","link":"https://www.youtube.com/watch?v=KXhQpuQssKQ"}],"tags":["agents","claude-code","open-source","research","skills","trading"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/trading-repos/"}</script>
+<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/trading-repos.md","kind":"tools","title":"Trading repos (TradingAgents, quantstats, day-trader-skill, Kronos)","sections":{"what it is":{"items":["[TauricResearch/TradingAgents](https://github.com/TauricResearch/TradingAgents): a team of AI agents (news, sentiment, fundamentals, technicals) that debate and give a Buy/Hold/Sell call. Apache-2.0, ~127k stars.","[ranaroussi/quantstats](https://github.com/ranaroussi/quantstats): Python portfolio and performance analytics (Sharpe, drawdowns, tear-sheet reports). Apache-2.0, ~8k stars.","[Jakeschincariol/day-trader-skill](https://github.com/Jakeschincariol/day-trader-skill): 11 Claude skills for day trading; its \"Time Machine\" plans an opening-range breakout and replays the rest of the day 10,000 times. MIT, ~12k stars.","[shiyu-coder/Kronos](https://github.com/shiyu-coder/Kronos): a foundation model trained on candlesticks that forecasts the next candles. MIT, ~50k stars."],"todos":[],"prose":"The four free repos Miles Deutscher wires into his own trading terminal, each with a different job:"},"what to use it for":{"items":["**Testing an idea: yes.** quantstats shows how rough the ride was, not only where it ended.","**Planning a day: yes.** The Time Machine in day-trader-skill replays the rest of a day many times.","**Hearing both sides: yes.** TradingAgents lets several analysts argue before it answers.","**Forecasts: only as a guess.** Kronos draws the next candles. Always compare it with a coin.","**Real money: no.** Practise on paper. These tools can be wrong, and they can’t know you.","**Tips for friends: no.** A call from a computer isn’t advice. In many places you need a licence for that.","See the live examples: [promptkeepers.com/tools/trading-repos](https://promptkeepers.com/tools/trading-repos/)"],"todos":[],"prose":"Use these to test a trading idea and to doubt it. They are for research and don’t tell you what to buy."},"why it matters":{"items":[],"todos":[],"prose":"Each answers a different question before a trade (what the news says, how a strategy performed, how today's breakout tends to play out, where price may go), and Claude Code can install and run all of them."},"watch out":{"items":[],"todos":[],"prose":"These are research tools, not signals: on screen his terminal said \"Wait\" because the tools disagreed, and it ran paper trading only. Kronos and Time Machine outputs are model guesses. Use check-before-installing first."},"things to try":{"items":[],"todos":[{"done":false,"text":"Ask Claude Code to install day-trader-skill and run the Time Machine on one ticker."},{"done":false,"text":"Run quantstats on a TheTradeMethod backtest's returns for a tear sheet."}],"prose":""}},"link":"https://github.com/TauricResearch/TradingAgents","creator":"","creator_url":"","format":"","added":"2026-12-18","status":"untried","label":"Repo list","level":"","cost":"","source":[{"title":"ChatGPT Skydive Changes AI Trading Forever (7 levels of voice-controlled AI trading)","link":"https://www.youtube.com/watch?v=KXhQpuQssKQ"}],"tags":["agents","claude-code","open-source","research","skills","trading"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/trading-repos/"}</script>
 <script src="../../assets/share.js"></script>
 <!-- /pk-card-js -->
 </body>

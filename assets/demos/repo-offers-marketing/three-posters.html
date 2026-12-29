@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Three posters, one circus</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Ewert&family=Zilla+Slab:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:22px;background:#780116;color:#fff}h2{font:700 clamp(28px,5vw,44px)/1.1 "Zilla Slab",serif}svg{display:block;width:100%;height:auto;margin-top:12px}.p{cursor:pointer}.p:focus-visible{outline:none}.p:focus-visible circle{stroke:#fff;stroke-width:7}.bar{margin:12px 0 0}.bar button{border-color:#fff}.bar button:hover{background:#a01f35}#go{background:#f7b538;color:#3d000b;border-color:#f7b538}#go:hover{background:#ffd27a}#s{font-size:19px;min-height:4.4em;margin-top:12px}
+@media(max-width:600px){main{padding:18px 12px}#s{min-height:6em}}
+</style></head><body><main><h2>Three posters for the circus</h2><p>You have three posters, each with its own QR code. Tap three places, then wait a week.</p><svg id="v" viewBox="0 0 900 520" role="group" aria-label="A town map with seven places"></svg><div class="bar"><button type="button" id="go">Wait a week</button><button type="button" id="r">Take them down</button></div><p id="s" aria-live="polite"></p></main>
+<script>
+const $ = (i) => document.getElementById(i);
+// name, x, y, people passing, how many scan, why
+const P = [["Station", 150, 120, 9000, .002, "thousands pass, and all of them are late"], ["Bakery queue", 390, 110, 1100, .06, "people stand still there and have nothing to do"], ["Motorway bridge", 745, 100, 20000, 0, "nobody scans at 100 km an hour"], ["Dentist", 160, 390, 220, .13, "few people, but they’d rather look at a circus"], ["Playground", 430, 300, 600, .1, "the children do the selling"], ["Post office", 690, 290, 1500, .03, "there’s a queue, but a hurried one"], ["Swimming pool", 640, 440, 1300, .012, "wet hands, and the phone is in the locker"]];
+let on = [], n = null, week = 0;
+const show = () => { $("v").innerHTML = `<rect width="900" height="520" fill="#f7e7ce"/><path d="M0 200H900M280 0V520M560 0V520M0 480L900 340" stroke="#fff" stroke-width="30"/><path d="M590 0L900 170" stroke="#adb5bd" stroke-width="40"/><path d="M0 150H280" stroke="#6c757d" stroke-width="7" stroke-dasharray="14 8"/><path d="M590 520Q600 380 900 400V520Z" fill="#90e0ef"/><circle cx="430" cy="350" r="86" fill="#a7c957"/>` + P.map(([t, x, y], i) => { const o = on.includes(i), r = n && o ? n[i] : null; return `<g class="p" data-i="${i}" tabindex="0" role="button" aria-pressed="${o}" aria-label="${t}${r !== null ? `, ${r} scans` : ""}"><circle cx="${x}" cy="${y}" r="${r === null ? 30 : 26 + Math.sqrt(r) * 4}" fill="${o ? "#d00000" : "#3d000b"}" ${o ? "" : 'opacity=".55"'} stroke="#fff" stroke-width="3"/><text x="${x}" y="${y + 10}" text-anchor="middle" font-family="Zilla Slab" font-size="30" font-weight="700" fill="#fff">${r === null ? (o ? "★" : "+") : r}</text><text x="${x}" y="${y + (r === null ? 62 : 58 + Math.sqrt(r) * 4)}" text-anchor="middle" font-family="Zilla Slab" font-size="31" font-weight="700" fill="#3d000b" stroke="#f7e7ce" stroke-width="7" paint-order="stroke">${t}</text></g>`; }).join(""); };
+const say = () => { if (!n) { $("s").textContent = on.length < 3 ? `${3 - on.length} poster${on.length === 2 ? "" : "s"} left. Where would you hang ${on.length === 2 ? "it" : "them"}?` : "All three are up. Now wait a week."; return; } const S = on.map((i) => [n[i], i]).sort((a, b) => b[0] - a[0]), sum = S.reduce((a, b) => a + b[0], 0), [b, w] = [S[0], S[2]]; $("s").textContent = `${sum} people scanned. ${P[b[1]][0]}: ${b[0]}, because ${P[b[1]][5]}. ${P[w[1]][0]}: ${w[0]}, because ${P[w[1]][5]}. ${[1, 4, 5].every((i) => on.includes(i)) ? "That’s about as good as it gets with three." : `Move the one that got ${w[0]} and try again.`}`; };
+const tap = (i) => { n = null; if (on.includes(i)) on = on.filter((x) => x !== i); else { if (on.length === 3) on.shift(); on.push(i); } show(); say(); };
+$("v").onclick = (e) => { const g = e.target.closest(".p"); if (g) tap(+g.dataset.i); }; $("v").onkeydown = (e) => { const g = e.target.closest(".p"); if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); const i = g.dataset.i; tap(+i); $("v").querySelector(`[data-i="${i}"]`).focus(); } };
+$("go").onclick = () => { if (on.length < 3) { $("s").textContent = `First hang up all three. ${3 - on.length} left.`; return; } week++; n = P.map((p, i) => Math.round(p[3] * p[4] * (.94 + ((week * 7 + i * 5) % 11) / 90))); show(); say(); }; $("r").onclick = () => { on = []; n = null; show(); say(); }; show(); say(); document.fonts.ready.then(show);
+</script></body></html>

@@ -10221,6 +10221,19 @@
      "todos": [],
      "prose": "From Corey Ganim's \"43 repos\" video. Repos he pairs with chatbot, voice and automation offers: the repo, what he sells with it, and his price (setup + monthly)."
     },
+    "what to use it for": {
+     "items": [
+      "**A bot for the staff or the guests: yes.** Dify answers from your own papers, and says so when it doesn’t know.",
+      "**New customers: yes.** Activepieces can answer in a minute, also at night.",
+      "**Phone calls: yes.** whisperX writes down who said what. Pipecat can pick up.",
+      "**One place for all messages: yes.** Chatwoot collects mail, chat and the rest.",
+      "**Recording people: only with their yes.** In many places you must ask before you record a call.",
+      "**Emergencies: no.** A person has to pick up.",
+      "See the live examples: [promptkeepers.com/tools/repo-offers-chat-automation](https://promptkeepers.com/tools/repo-offers-chat-automation/)"
+     ],
+     "todos": [],
+     "prose": "Use these when a business loses customers or time because nobody answers, writes it down or passes it on."
+    },
     "why it matters": {
      "items": [],
      "todos": [],
@@ -10284,6 +10297,19 @@
      ],
      "todos": [],
      "prose": "From Corey Ganim's \"43 repos\" video. Repos he pairs with content and media offers: the repo, what he sells with it, and his price (setup + monthly)."
+    },
+    "what to use it for": {
+     "items": [
+      "**Pictures for a shop: yes.** ComfyUI can make a whole set in one style.",
+      "**Short films: yes.** HyperFrames fills a template. OpenShorts cuts clips from long talks.",
+      "**Sound: yes.** Open Notebook turns papers into a talk. VoiceStudio speaks other languages.",
+      "**Spare parts: yes.** text-to-cad draws a part you can print.",
+      "**Nicer than the truth: no.** A picture that promises too much brings the thing back.",
+      "**Somebody’s face or voice: only with their yes.** Ask first, in writing.",
+      "See the live examples: [promptkeepers.com/tools/repo-offers-content](https://promptkeepers.com/tools/repo-offers-content/)"
+     ],
+     "todos": [],
+     "prose": "Use these when a business has something good to show, but no time to make pictures, films or sound out of it."
     },
     "why it matters": {
      "items": [],
@@ -10352,6 +10378,19 @@
      "todos": [],
      "prose": "From Corey Ganim's \"43 repos\" video. Repos he pairs with marketing and lead offers: the repo, what he sells with it, and his price (setup + monthly)."
     },
+    "what to use it for": {
+     "items": [
+      "**Watching other shops: yes.** Scrapling and changedetection.io look every day, so you don’t have to.",
+      "**Posters and leaflets: yes.** Dub gives each one its own link and counts.",
+      "**Asking customers: yes.** Formbricks asks short questions and rings when somebody is unhappy.",
+      "**Mails and posts: yes.** listmonk sends letters, Postiz plans posts.",
+      "**Only happy reviews: no.** Google doesn’t allow asking only the happy ones. Ask everybody.",
+      "**Reading any website: only if it’s allowed.** Check the site’s rules first, and don’t collect people’s data.",
+      "See the live examples: [promptkeepers.com/tools/repo-offers-marketing](https://promptkeepers.com/tools/repo-offers-marketing/)"
+     ],
+     "todos": [],
+     "prose": "Use these when a business wants to know what works, what the others do, or who might come back."
+    },
     "why it matters": {
      "items": [],
      "todos": [],
@@ -10412,6 +10451,19 @@
      ],
      "todos": [],
      "prose": "From Corey Ganim's \"43 repos\" video. Repos he pairs with watch-and-alert offers: the repo, what he sells with it, and his price (setup + monthly)."
+    },
+    "what to use it for": {
+     "items": [
+      "**Cameras: yes.** Frigate tells a person from a branch.",
+      "**Vans and visits: yes.** Traccar shows where they are, and customers know when to be home.",
+      "**Apps built with AI: yes.** The Security Audit skill looks for the usual holes.",
+      "**Your own time: yes.** ActivityWatch notes what you did, on your own computer.",
+      "**Watching staff: only if they know.** Tell people what’s recorded, why and for how long. The law often says so, too.",
+      "**Somebody else’s website: only with their yes.** Test only what is yours, or what you were asked to test in writing.",
+      "See the live examples: [promptkeepers.com/tools/repo-offers-monitoring](https://promptkeepers.com/tools/repo-offers-monitoring/)"
+     ],
+     "todos": [],
+     "prose": "Use these when somebody should keep an eye on things: a garden, a van, a website or your own day."
     },
     "why it matters": {
      "items": [],
@@ -11510,6 +11562,19 @@
      ],
      "todos": [],
      "prose": "The four free repos Miles Deutscher wires into his own trading terminal, each with a different job:"
+    },
+    "what to use it for": {
+     "items": [
+      "**Testing an idea: yes.** quantstats shows how rough the ride was, not only where it ended.",
+      "**Planning a day: yes.** The Time Machine in day-trader-skill replays the rest of a day many times.",
+      "**Hearing both sides: yes.** TradingAgents lets several analysts argue before it answers.",
+      "**Forecasts: only as a guess.** Kronos draws the next candles. Always compare it with a coin.",
+      "**Real money: no.** Practise on paper. These tools can be wrong, and they can’t know you.",
+      "**Tips for friends: no.** A call from a computer isn’t advice. In many places you need a licence for that.",
+      "See the live examples: [promptkeepers.com/tools/trading-repos](https://promptkeepers.com/tools/trading-repos/)"
+     ],
+     "todos": [],
+     "prose": "Use these to test a trading idea and to doubt it. They are for research and don’t tell you what to buy."
     },
     "why it matters": {
      "items": [],
