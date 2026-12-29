@@ -1,6 +1,74 @@
 {
  "sources": [
   {
+   "file": "videos/2026-12-29_aisuperhub_bike-game-six-prompts.md",
+   "kind": "videos",
+   "title": "Six named techniques turn a box bike into a film scene",
+   "sections": {
+    "key takeaways": {
+     "items": [
+      "**Subdivision surfaces [0:06]:** a stack of boxes bends into a real motorbike.",
+      "**Ray tracing [0:10]:** the whole sky shows in the paint.",
+      "**Procedural terrain [0:12]:** a volcano rises out of flat ground.",
+      "**Inverse kinematics [0:14]:** the rider leans into every corner.",
+      "**Particle systems [0:17]:** the rider's knee throws sparks off the road.",
+      "**HDR lighting [0:20]:** the lava starts to glow."
+     ],
+     "todos": [],
+     "prose": "A blue box on square wheels becomes a racing motorbike in front of a volcano. \"Make it look cool\" is called a bad prompt. The video asks for six things by name instead. Try the steps yourself: [a bike ride in the rain, with a button for each step](https://promptkeepers.com/prompts/boxes-to-film-3d/)."
+    },
+    "context worth knowing": {
+     "items": [
+      "**It gives names, not prompts.** The title says \"6 Claude Prompts\", but the video and its description show only the six technique names. We wrote a full prompt for them.",
+      "**It's the same idea as the flying game.** [That video](https://promptkeepers.com/sources/2026-12-27_hamza-shabbir_flying-game-six-prompts/) also uses six names, but for land, sea and sky. This one is about an object and a person: shape, shine and movement.",
+      "**It doesn't show the work.** You see the results, but no code, no tool and no time spent. The description says that the whole race was made with Claude.",
+      "**Real ray tracing is slow.** In a web page that must run live, Claude will often use a lighter kind of reflection. For a video that is drawn frame by frame, you can ask for the real thing.",
+      "**The skill it offers isn't checked.** You must write a comment to get \"Viral Reeler\". We didn't do that, and one web search didn't find a public page for it."
+     ],
+     "todos": [],
+     "prose": "Checked 2026-12-29 in the clip and its description."
+    },
+    "things to try": {
+     "items": [],
+     "todos": [
+      {
+       "done": false,
+       "text": "Click through the six steps in our example and turn on the joints in step 4."
+      },
+      {
+       "done": false,
+       "text": "Swap in your own product. The description says that the same six work for more than bikes."
+      }
+     ],
+     "prose": ""
+    },
+    "my notes / verdict": {
+     "items": [],
+     "todos": [],
+     "prose": ""
+    }
+   },
+   "link": "https://www.youtube.com/shorts/DVoYm2IlYEs",
+   "creator": "AISuperHub",
+   "creator_url": "https://www.youtube.com/@aisuperhub",
+   "format": "YouTube Short (27s), posted 2026-12-28",
+   "added": "2026-12-29",
+   "status": "reviewed",
+   "label": "",
+   "level": "",
+   "cost": "",
+   "source": [],
+   "tags": [
+    "3d",
+    "animation",
+    "claude",
+    "design",
+    "games",
+    "graphics",
+    "prompting"
+   ]
+  },
+  {
    "file": "videos/2026-12-29_morensaraev_five-repos-ai-social-media-team.md",
    "kind": "videos",
    "title": "Five GitHub repos for an AI social media team",
@@ -3009,6 +3077,28 @@
    "source_title": "This NEW Prompting Technique Will Make You Better Than 99% of Claude Users (ambitious prompting: ask for 100x)",
    "source_link": "https://www.youtube.com/watch?v=bs5dZr_g2NU",
    "added": "2026-12-18"
+  },
+  {
+   "file": "prompts/boxes-to-film-3d.md",
+   "title": "3D product or vehicle: six steps from boxes to film",
+   "text": "Build a 3D scene of [A DELIVERY BIKE AND ITS RIDER] in three.js, on one web page. Go from plain boxes to a film look in six steps.\n\nTHE SCENE\nPlace: [A WET ROAD IN THE HILLS, AT DUSK]. Mood: [CALM, WARM LAMPS, LIGHT RAIN].\nWhat moves: [THE RIDER PEDALS AND LEANS INTO TURNS].\n\nRULES\n- Start with a version made of boxes, with the right sizes and one light. Show it to me before step 1.\n- Do one step, then stop. Take a screenshot, look at it, and fix what looks wrong. Show me the picture and wait for my OK.\n- Skip a step if my scene has nothing to use it on, and tell me.\n- Keep a switch for each step, so I can turn it off and compare.\n\nTHE STEPS\n1. Shape: use subdivision surfaces. Round the boxes into real forms, and keep hard edges where the real object has them.\n2. Reflections: show the sky in the paint and the metal, and mirror the object in wet or shiny ground. Use ray tracing if this will be a video. If it must run live, use the closest thing that stays smooth, and tell me what you used.\n3. Ground: make procedural terrain from ridged noise. Keep it low near the object and high far away.\n4. Movement: use inverse kinematics. Feet stay on the pedals, hands stay on the bars, and knees and elbows follow. Draw the joints once, so I can check them.\n5. Small things: add particle systems, such as rain, dust, sparks or spray. Each one must start where it really starts, for example at the tire.\n6. Light: use HDR lighting. Put bloom only on things that give light, and finish with a filmic tone curve.\n\nAT THE END\nTest it on a phone-size screen. If it runs below 30 frames per second, make the slowest step cheaper and tell me what changed.",
+   "category": "creative",
+   "rating": "untested",
+   "source": "videos/2026-12-29_aisuperhub_bike-game-six-prompts.md",
+   "added": "2026-12-29",
+   "tags": [
+    "3d",
+    "animation",
+    "claude",
+    "claude-code",
+    "design",
+    "graphics",
+    "websites"
+   ],
+   "use": "You want to show an object in 3D: a product, a vehicle, a machine or a person who uses it. Use it in Claude Code. In the Claude app, ask for an artifact and send one step at a time.",
+   "notes": "We wrote this prompt from the six names in the video. The video doesn't show its own prompts. For land, sea and sky, use the [real-looking 3D game prompt](https://promptkeepers.com/prompts/real-looking-3d-game/) instead. Its six steps are about scenery. These are about an object and how it moves. If nobody sits on or holds your object, step 4 has nothing to do. Ask for simple movement instead, such as a slow turn. See it work: [a bike ride with a button for each step](https://promptkeepers.com/prompts/boxes-to-film-3d/).",
+   "source_title": "Six named techniques turn a box bike into a film scene",
+   "source_link": "https://www.youtube.com/shorts/DVoYm2IlYEs"
   },
   {
    "file": "prompts/build-prompt-from-a-website.md",
@@ -13280,7 +13370,7 @@
     "why it matters": {
      "items": [],
      "todos": [],
-     "prose": "A name points to a known way of working, with known steps. You also get one clear change that you can look at and accept or undo. In the video, the same game goes from plain cones to a film look with six named steps."
+     "prose": "A name points to a known way of working, with known steps. You also get one clear change that you can look at and accept or undo. In the video, the same game goes from plain cones to a film look with six named steps. A [second video](https://www.youtube.com/shorts/DVoYm2IlYEs) does the same for a motorbike, with six other names."
     },
     "watch out": {
      "items": [],
@@ -13319,6 +13409,10 @@
     {
      "title": "Claude coded this flying game, six prompts apart",
      "link": "https://www.youtube.com/shorts/yX46otdY6KE"
+    },
+    {
+     "title": "Six named techniques turn a box bike into a film scene",
+     "link": "https://www.youtube.com/shorts/DVoYm2IlYEs"
     }
    ],
    "tags": [

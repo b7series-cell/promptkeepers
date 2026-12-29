@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D product or vehicle: six steps from boxes to film | Prompts | Prompt Keepers</title>
+<script>(function(){var t;try{t=localStorage.getItem('pk-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
+<meta name="description" content="You want to show an object in 3D: a product, a vehicle, a machine or a person who uses it. Use it in Claude Code. In the Claude app, ask for an artifact and…">
+<link rel="canonical" href="https://promptkeepers.com/prompts/boxes-to-film-3d/">
+<meta property="og:title" content="3D product or vehicle: six steps from boxes to film">
+<meta property="og:description" content="You want to show an object in 3D: a product, a vehicle, a machine or a person who uses it. Use it in Claude Code. In the Claude app, ask for an artifact and…">
+<meta property="og:url" content="https://promptkeepers.com/prompts/boxes-to-film-3d/">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../assets/examples.css">
+</head>
+<body class="docpage cardpage sec-prompts">
+<!-- pk-topbar --><div class="topbar"><div class="container tb"><a class="brand" href="../../"><b>Prompt Keepers</b><span>Claude learning library</span></a><nav class="menu" aria-label="Site"><a href="../../" aria-current=page>Library</a><a href="../../guide/">Guide</a><a href="../../blog/">Blog</a><a href="../../notes/">Notes</a><a href="../../about/">About</a><button class="theme-btn tbtheme" type="button" aria-label="Switch to the dark theme"></button></nav></div></div><!-- /pk-topbar -->
+<header class="mast"><div class="container">
+ <a class="back" href="../../prompts/">Back to Prompts</a>
+ <p class="kicker">Prompts</p>
+ <h1>3D product or vehicle: six steps from boxes to film</h1>
+ <p class="nmeta postmeta"><span class="tag">creative</span></p>
+<!-- pk-card-actions --><div class="card-actions"><button class="card-act card-share-btn" type="button" aria-haspopup="dialog" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 14.5V3M7.8 7.2L12 3l4.2 4.2M8.5 10.5H6v10h12v-10h-2.5"/></svg><span>Share pane</span></button><button class="card-act card-star-btn" type="button" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.4l2.65 5.37 5.93.86-4.29 4.18 1.01 5.9L12 16.92l-5.3 2.79 1.01-5.9-4.29-4.18 5.93-.86z"/></svg><span>Star</span></button></div><!-- /pk-card-actions -->
+</div></header>
+<section class="exs container" aria-labelledby="exsTitle">
+<h2 id="exsTitle">See each step</h2>
+<p>One bike ride, seven looks. Pick a step, then move the Compare slider to see it next to the first version.</p>
+<section class="ex" id="ride" data-frame="../../assets/demos/ride-prompts/ride.html">
+<p class="exfor">Products, vehicles and people in 3D</p>
+<h3>A ride home in the rain</h3>
+<p>The bike rides by itself. Drag on the picture to look around, and steer with the buttons or the arrow keys.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">This is not the motorbike from the video. Claude made this one for this page and followed the same six steps. It runs live in your browser, so step 2 uses a mirror picture of the scene and not real ray tracing. If your computer is slow, the picture gets less sharp so that it keeps moving.</p>
+<div class="exbar"></div>
+</section>
+</section>
+<section class="exs container" aria-labelledby="ideasTitle">
+<h2 id="ideasTitle">More ideas to try</h2>
+<p>Copy one, change the details, and see what you get.</p>
+<ul class="uses ideas"><li><h3>A coffee machine</h3><p class="idea">Build my espresso machine in 3D for a product page. Use subdivision surfaces for the body, reflections in the chrome, and a particle system for the steam above the cup.</p></li><li><h3>A climber on a wall</h3><p class="idea">Show a climber who moves from hold to hold. Use inverse kinematics so that the hands and feet stay on the holds while the body swings.</p></li><li><h3>A tractor at work</h3><p class="idea">Build a small 3D tractor that drives over a plowed field. Use procedural terrain for the rows, and dust that starts at the back wheels.</p></li><li><h3>A robot arm</h3><p class="idea">Make a robot arm for a science lesson. I drag a target, and inverse kinematics moves the three joints to reach it. Show the angle of each joint.</p></li><li><h3>A lantern festival</h3><p class="idea">Build a night river with paper lanterns that float away. Use HDR lighting with bloom only on the lanterns, and show each one in the water.</p></li></ul>
+</section>
+<div class="doc container">
+<main class="post cardbody">
+
+<h2>Prompt</h2>
+<pre><code>Build a 3D scene of [A DELIVERY BIKE AND ITS RIDER] in three.js, on one web page. Go from plain boxes to a film look in six steps.
+
+THE SCENE
+Place: [A WET ROAD IN THE HILLS, AT DUSK]. Mood: [CALM, WARM LAMPS, LIGHT RAIN].
+What moves: [THE RIDER PEDALS AND LEANS INTO TURNS].
+
+RULES
+- Start with a version made of boxes, with the right sizes and one light. Show it to me before step 1.
+- Do one step, then stop. Take a screenshot, look at it, and fix what looks wrong. Show me the picture and wait for my OK.
+- Skip a step if my scene has nothing to use it on, and tell me.
+- Keep a switch for each step, so I can turn it off and compare.
+
+THE STEPS
+1. Shape: use subdivision surfaces. Round the boxes into real forms, and keep hard edges where the real object has them.
+2. Reflections: show the sky in the paint and the metal, and mirror the object in wet or shiny ground. Use ray tracing if this will be a video. If it must run live, use the closest thing that stays smooth, and tell me what you used.
+3. Ground: make procedural terrain from ridged noise. Keep it low near the object and high far away.
+4. Movement: use inverse kinematics. Feet stay on the pedals, hands stay on the bars, and knees and elbows follow. Draw the joints once, so I can check them.
+5. Small things: add particle systems, such as rain, dust, sparks or spray. Each one must start where it really starts, for example at the tire.
+6. Light: use HDR lighting. Put bloom only on things that give light, and finish with a filmic tone curve.
+
+AT THE END
+Test it on a phone-size screen. If it runs below 30 frames per second, make the slowest step cheaper and tell me what changed.</code></pre>
+<p><button class="copy" type="button">Copy prompt</button></p>
+<h2>Use it when</h2>
+<p>You want to show an object in 3D: a product, a vehicle, a machine or a person who uses it. Use it in Claude Code. In the Claude app, ask for an artifact and send one step at a time.</p>
+<h2>Notes</h2>
+<p>We wrote this prompt from the six names in the video. The video doesn't show its own prompts.</p>
+<p>For land, sea and sky, use the <a href="https://promptkeepers.com/prompts/real-looking-3d-game/">real-looking 3D game prompt</a> instead. Its six steps are about scenery. These are about an object and how it moves.</p>
+<p>If nobody sits on or holds your object, step 4 has nothing to do. Ask for simple movement instead, such as a slow turn.</p>
+
+<h2>Where it comes from</h2><ul><li><a href="../../sources/2026-12-29_aisuperhub_bike-game-six-prompts/">Six named techniques turn a box bike into a film scene</a></li></ul>
+</main>
+<aside class="related" aria-labelledby="relTitle"><h2 id="relTitle">More in Prompts</h2><a class="relcard" href="../../prompts/real-looking-3d-game/"><b>Real-looking 3D game: six steps from toy to film</b><span>creative</span></a><a class="relcard" href="../../prompts/hologram-business-card/"><b>Hologram business card: a web page where a glowing you says hello</b><span>creative</span></a><a class="relcard" href="../../prompts/build-your-own-analytics/"><b>Build your own analytics: a private dashboard for your website</b><span>claude-code</span></a><a class="relcard" href="../../prompts/floor-plan-to-3d-house/"><b>Floor plan to 3D house: walk through a plan from a photo</b><span>design</span></a></aside>
+</div>
+<footer class="foot-page"><div class="container"><p>Updated 2026-12-29. <a href="../">All Prompts</a> · <a href="../../">Library home</a>.</p></div></footer>
+<script>
+document.addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;const t=document.querySelector('.cardbody pre code')?.textContent||'';let ok=false;
+ try{await navigator.clipboard.writeText(t);ok=true}catch(_){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{ok=document.execCommand('copy')}catch(_){}a.remove()}
+ b.textContent=ok?'Copied':'Select the text to copy';setTimeout(()=>{b.textContent='Copy prompt'},1800)});
+{const bs=document.querySelectorAll('.theme-btn'),de=document.documentElement;
+const sync=()=>{const d=de.dataset.theme==='dark';bs.forEach(b=>{b.setAttribute('aria-label',d?'Switch to the light theme':'Switch to the dark theme');b.title=d?'Switch to the light theme':'Switch to the dark theme'})};
+bs.forEach(b=>b.addEventListener('click',()=>{const n=de.dataset.theme==='dark'?'light':'dark';de.dataset.theme=n;try{localStorage.setItem('pk-theme',n)}catch(_){}sync()}));
+new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:['data-theme']});sync()}
+</script>
+<script src="../../assets/examples.js"></script>
+<!-- pk-card-js -->
+<script id="pk-card-data" type="application/json">{"v":"prompts","x":{"file":"prompts/boxes-to-film-3d.md","title":"3D product or vehicle: six steps from boxes to film","text":"Build a 3D scene of [A DELIVERY BIKE AND ITS RIDER] in three.js, on one web page. Go from plain boxes to a film look in six steps.\n\nTHE SCENE\nPlace: [A WET ROAD IN THE HILLS, AT DUSK]. Mood: [CALM, WARM LAMPS, LIGHT RAIN].\nWhat moves: [THE RIDER PEDALS AND LEANS INTO TURNS].\n\nRULES\n- Start with a version made of boxes, with the right sizes and one light. Show it to me before step 1.\n- Do one step, then stop. Take a screenshot, look at it, and fix what looks wrong. Show me the picture and wait for my OK.\n- Skip a step if my scene has nothing to use it on, and tell me.\n- Keep a switch for each step, so I can turn it off and compare.\n\nTHE STEPS\n1. Shape: use subdivision surfaces. Round the boxes into real forms, and keep hard edges where the real object has them.\n2. Reflections: show the sky in the paint and the metal, and mirror the object in wet or shiny ground. Use ray tracing if this will be a video. If it must run live, use the closest thing that stays smooth, and tell me what you used.\n3. Ground: make procedural terrain from ridged noise. Keep it low near the object and high far away.\n4. Movement: use inverse kinematics. Feet stay on the pedals, hands stay on the bars, and knees and elbows follow. Draw the joints once, so I can check them.\n5. Small things: add particle systems, such as rain, dust, sparks or spray. Each one must start where it really starts, for example at the tire.\n6. Light: use HDR lighting. Put bloom only on things that give light, and finish with a filmic tone curve.\n\nAT THE END\nTest it on a phone-size screen. If it runs below 30 frames per second, make the slowest step cheaper and tell me what changed.","category":"creative","rating":"untested","source":"videos/2026-12-29_aisuperhub_bike-game-six-prompts.md","added":"2026-12-29","tags":["3d","animation","claude","claude-code","design","graphics","websites"],"use":"You want to show an object in 3D: a product, a vehicle, a machine or a person who uses it. Use it in Claude Code. In the Claude app, ask for an artifact and send one step at a time.","notes":"We wrote this prompt from the six names in the video. The video doesn't show its own prompts. For land, sea and sky, use the [real-looking 3D game prompt](https://promptkeepers.com/prompts/real-looking-3d-game/) instead. Its six steps are about scenery. These are about an object and how it moves. If nobody sits on or holds your object, step 4 has nothing to do. Ask for simple movement instead, such as a slow turn. See it work: [a bike ride with a button for each step](https://promptkeepers.com/prompts/boxes-to-film-3d/).","source_title":"Six named techniques turn a box bike into a film scene","source_link":"https://www.youtube.com/shorts/DVoYm2IlYEs"},"section":"prompts","sectionName":"Prompts","url":"https://promptkeepers.com/prompts/boxes-to-film-3d/"}</script>
+<script src="../../assets/share.js"></script>
+<!-- /pk-card-js -->
+</body>
+</html>
