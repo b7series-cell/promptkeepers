@@ -1,10 +1,11 @@
 {
   "name": "skills-demo",
   "private": true,
-  "description": "The 3D examples on tools/visualize/, tools/shorts-studio-skills/, tools/3d-model-anything/ and tools/img2threejs/. Drawn with three.js by Claude, not made with those skills' own scripts.",
+  "description": "The 3D examples on tools/visualize/, tools/shorts-studio-skills/, tools/3d-model-anything/ tools/img2threejs/ and prompts/boxes-to-film-3d/. Drawn with three.js by Claude, not made with those skills' own scripts.",
   "scripts": {
     "build": "esbuild src/moka.js src/short.js src/studio.js --bundle --splitting --minify --format=esm --outdir=../../assets/demos/skills-3d",
-    "build:img2threejs": "esbuild src/objects.js --bundle --minify --format=esm --outfile=../../assets/demos/img2threejs/objects.js"
+    "build:img2threejs": "esbuild src/objects.js --bundle --minify --format=esm --outfile=../../assets/demos/img2threejs/objects.js",
+    "build:ride": "esbuild src/ride.js --bundle --minify --format=esm --outfile=../../assets/demos/ride-prompts/ride.js"
   },
   "dependencies": {
     "three": "^0.180.0"
