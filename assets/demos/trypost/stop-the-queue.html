@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The day that changes the plan</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>.q{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:8px;align-content:start;min-height:452px}.q li{margin:0;display:grid;grid-template-columns:62px 1fr 104px;gap:14px;align-items:center;padding:11px 16px;border-radius:4px;background:var(--soft)}
+.q li.hold{background:var(--warn-soft)}.q li small{grid-column:2/-1}.q .tag{text-align:center}.q .tag.go{background:none}
+#say{min-height:80px}@media(max-width:560px){.q{min-height:760px}.q li{grid-template-columns:1fr auto}.q li b{grid-row:1}.q li>span:nth-child(2){grid-column:1/-1;grid-row:2}.q li small{grid-column:1/-1}#say{min-height:128px}}</style>
+</head>
+<body>
+<main>
+<p class="muted">An ice cream shop has five posts in the calendar for today.</p>
+<p style="margin-top:12px"><b>What happened this morning?</b></p>
+<div class="bar" id="pick" style="margin-top:8px"></div>
+<ul class="q" id="q" aria-live="polite"></ul>
+<p class="say" id="say"></p>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const el = (tag, text, cls) => Object.assign(document.createElement(tag), { textContent: text, className: cls || "" });
+const picks = (box, names, go) => { names.forEach((n, i) => { const b = el("button", n); b.type = "button"; b.onclick = () => { [...$(box).children].forEach((x) => x.setAttribute("aria-pressed", String(x === b))); go(i); }; $(box).append(b); }); $(box).children[0].click(); };
+
+const Q = [["9:00", "Good morning! What was your first ice cream?"], ["11:00", "30 degrees today. We open an hour earlier."], ["13:00", "New: lemon and basil, only this week."], ["16:00", "Our freezer never sleeps. Meet Berta, 22 years old."], ["19:00", "Last ice cream of the day: half price."]];
+const E = [
+  ["Nothing", {}, "All five posts can go out as planned."],
+  ["The freezer broke", { 1: "You can’t open early.", 2: "The new ice cream has melted.", 3: "Today the freezer does sleep.", 4: "There is nothing to sell." }, "Four posts are wrong now. The best new post is the true one: “Berta gave up today. We’re back tomorrow.”"],
+  ["A storm is coming", { 1: "The weather is different now.", 4: "Don’t call people out in a storm." }, "The scheduler doesn’t look out of the window. Somebody must do that, or ask the agent to check the weather each morning."],
+  ["An accident in town", { 0: "Too cheerful for today.", 1: "Can wait.", 2: "Can wait.", 3: "A joke at the wrong time.", 4: "Can wait." }, "Stop everything for a day. Nobody misses an ice cream post, but people remember a joke at the wrong time."],
+];
+picks("pick", E.map((e) => e[0]), (i) => {
+  $("q").replaceChildren(...Q.map(([t, x], k) => { const why = E[i][1][k], r = el("li", "", why ? "hold" : ""); r.append(el("b", t), el("span", x), el("span", why ? "Hold" : "Goes out", "tag " + (why ? "warn" : "go"))); if (why) r.append(el("small", why)); return r; }));
+  $("say").textContent = E[i][2];
+});
+</script>
+</body>
+</html>

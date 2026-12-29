@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Seen, saved or followed?</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>#list{list-style:none;padding:0;display:grid;gap:8px}#list li{margin:0;display:grid;grid-template-columns:28px 1fr auto;gap:12px;align-items:center;padding:11px 16px;background:var(--soft);border-radius:4px}#list li:first-child{background:var(--go-soft)}#list li:first-child b{color:var(--go)}
+#say{min-height:80px}@media(max-width:560px){#say{min-height:128px}#list li{min-height:72px}}</style>
+</head>
+<body>
+<main>
+<p class="muted">Six posts by a museum of clocks</p>
+<p style="margin-top:12px"><b>Which post was the best one?</b></p>
+<div class="bar" id="pick" style="margin-top:8px"></div>
+<ol id="list"></ol>
+<p class="say" id="say" aria-live="polite" style="margin-top:18px"></p>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const el = (tag, text, cls) => Object.assign(document.createElement(tag), { textContent: text, className: cls || "" });
+const picks = (box, names, go) => { names.forEach((n, i) => { const b = el("button", n); b.type = "button"; b.onclick = () => { [...$(box).children].forEach((x) => x.setAttribute("aria-pressed", String(x === b))); go(i); }; $(box).append(b); }); $(box).children[0].click(); };
+
+const P = [["A cat asleep on a 200-year-old clock", 48000, 96, 12], ["How to wind an old clock, in four steps", 6100, 549, 41], ["Why clocks go clockwise", 15200, 684, 98], ["We’re closed on Monday", 2300, 2, 0], ["The sound of 40 clocks at noon", 21500, 430, 129], ["A list of free museums in winter", 9800, 1078, 20]];
+const pc = (x) => x.toFixed(x < 1 ? 2 : 1) + "%";
+const W = [
+  ["Most seen", (p) => p[1], (p) => p[1].toLocaleString("en-US") + " views", "The cat wins. Many people saw it, smiled and moved on."],
+  ["Most saved", (p) => p[2] / p[1], (p) => pc(p[2] / p[1] * 100) + " saved it", "People save what they want to use later. The list and the four steps were useful, although fewer people saw them."],
+  ["New followers", (p) => p[3] / p[1], (p) => pc(p[3] / p[1] * 100) + " followed", "People follow when they want more of the same. Clocks do that better than the cat. So what do you want from your posts?"],
+];
+picks("pick", W.map((w) => w[0]), (i) => { const [, f, s, t] = W[i]; $("list").replaceChildren(...[...P].sort((a, b) => f(b) - f(a)).map((p, k) => { const l = el("li", ""); l.append(el("b", String(k + 1)), el("span", p[0]), el("b", s(p), "num")); return l; })); $("say").textContent = t; });
+</script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TryPost (a post scheduler that your agent can use) | Tools | Prompt Keepers</title>
+<script>(function(){var t;try{t=localStorage.getItem('pk-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
+<meta name="description" content="A calendar for social media posts. You or your agent write a post once, change it for each network and choose a time. TryPost then publishes it. It works with…">
+<link rel="canonical" href="https://promptkeepers.com/tools/trypost/">
+<meta property="og:title" content="TryPost (a post scheduler that your agent can use)">
+<meta property="og:description" content="A calendar for social media posts. You or your agent write a post once, change it for each network and choose a time. TryPost then publishes it. It works with…">
+<meta property="og:url" content="https://promptkeepers.com/tools/trypost/">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../assets/examples.css">
+</head>
+<body class="docpage cardpage sec-tools">
+<!-- pk-topbar --><div class="topbar"><div class="container tb"><a class="brand" href="../../"><b>Prompt Keepers</b><span>Claude learning library</span></a><nav class="menu" aria-label="Site"><a href="../../" aria-current=page>Library</a><a href="../../guide/">Guide</a><a href="../../blog/">Blog</a><a href="../../notes/">Notes</a><a href="../../about/">About</a><button class="theme-btn tbtheme" type="button" aria-label="Switch to the dark theme"></button></nav></div></div><!-- /pk-topbar -->
+<header class="mast"><div class="container">
+ <a class="back" href="../../tools/">Back to Tools</a>
+ <p class="kicker">Open-source app</p>
+ <h1>TryPost (a post scheduler that your agent can use)</h1>
+ <p class="nmeta postmeta"><span class="tag">Open-source app (also hosted) with an MCP server</span> <a class="btn" href="https://github.com/trypostit/trypost" target="_blank" rel="noopener">Open</a></p>
+<!-- pk-card-actions --><div class="card-actions"><button class="card-act card-share-btn" type="button" aria-haspopup="dialog" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 14.5V3M7.8 7.2L12 3l4.2 4.2M8.5 10.5H6v10h12v-10h-2.5"/></svg><span>Share pane</span></button><button class="card-act card-star-btn" type="button" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.4l2.65 5.37 5.93.86-4.29 4.18 1.01 5.9L12 16.92l-5.3 2.79 1.01-5.9-4.29-4.18 5.93-.86z"/></svg><span>Star</span></button></div><!-- /pk-card-actions -->
+</div></header>
+<section class="exs container" aria-labelledby="useTitle">
+<h2 id="useTitle">What to use it for</h2>
+<p>Use it when you or your agent write posts for several networks, and somebody must see them before they go out.</p>
+<ul class="uses"><li><h3>A week of posts</h3><b>Yes, this is its main job</b><p>The agent fills the calendar, and you see it all in one place.</p><a href="#nothing-without-you">Nothing goes out without you</a></li><li><h3>A second pair of eyes</h3><b>Yes</b><p>Members can send a post for approval before it goes out.</p><a href="#nothing-without-you">Nothing goes out without you</a></li><li><h3>Several brands</h3><b>Yes</b><p>Each one gets its own workspace.</p></li><li><h3>Bad days</h3><b>Only with a person</b><p>A calendar doesn’t know what happened this morning.</p><a href="#stop-the-queue">The day that changes the plan</a></li><li><h3>Answering people</h3><b>No</b><p>It publishes posts. The conversation after that is your job.</p></li><li><h3>One post a week</h3><b>No</b><p>Do it by hand. It’s faster than the setup.</p></li></ul>
+</section>
+<section class="exs container" aria-labelledby="exsTitle">
+<h2 id="exsTitle">See what it can do</h2>
+<p>Approve a week of posts, then see what a calendar can’t know.</p>
+<section class="ex" id="nothing-without-you" data-frame="../../assets/demos/trypost/nothing-without-you.html">
+<p class="exfor">A second pair of eyes</p>
+<h3>Nothing goes out without you</h3>
+<p>Approve the good drafts and send the others back. Two of them have a problem.</p>
+<p class="ask"><b>What you could ask</b>Write five posts for next week and put them in the calendar as drafts. Mark every number and every name that I must check. Don’t publish anything.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this example with its own code and texts. It isn’t TryPost’s screen, and the app wasn’t run. The museum is invented.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="stop-the-queue" data-frame="../../assets/demos/trypost/stop-the-queue.html">
+<p class="exfor">Bad days</p>
+<h3>The day that changes the plan</h3>
+<p>Five posts are ready. Choose what happened this morning, and see which ones must wait.</p>
+<p class="ask"><b>What you could ask</b>Every morning at eight, read today’s posts and the local news. If a post doesn’t fit today, hold it and ask me.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this example with its own code and texts. TryPost doesn’t check the news itself. That would be your agent’s job. The shop is invented.</p>
+<div class="exbar"></div>
+</section>
+</section>
+<section class="exs container" aria-labelledby="ideasTitle">
+<h2 id="ideasTitle">More ideas to try</h2>
+<p>Copy one, change the details, and see what you get.</p>
+<ul class="uses ideas"><li><h3>Start with drafts</h3><p class="idea">Put these ten ideas in the calendar as drafts, two each week. Leave the time empty.</p></li><li><h3>Find the holes</h3><p class="idea">Look at next month. On which days do we post three times, and when do we say nothing for a week?</p></li><li><h3>The birthday calendar</h3><p class="idea">Here is a list of our plants with the day that we got each one. Make one birthday post for each month.</p></li><li><h3>Old but good</h3><p class="idea">Find five posts from last year that are still true. Suggest a new first line for each one.</p></li><li><h3>A quiet week</h3><p class="idea">We’re on vacation from the 10th to the 17th. Move everything that needs an answer from us.</p></li></ul>
+</section>
+<div class="doc container">
+<main class="post cardbody">
+
+<h2>What it is</h2>
+<p>A calendar for social media posts. You or your agent write a post once, change it for each network and choose a time. TryPost then publishes it.</p>
+<p>It works with Instagram, TikTok, LinkedIn, X, YouTube, Facebook, Threads, Bluesky, Pinterest and more. Its MCP server has more than 80 tools, so Claude can make drafts, fill the calendar and read the results.</p>
+<h2>Why it matters</h2>
+<p>An agent that writes posts still needs a place to put them. Here you see the whole month, and a person can approve each post before it goes out.</p>
+<h2>Watch out</h2>
+<p>A published post is public immediately, and people can save it before you delete it. Keep approvals on, and connect a test account first.</p>
+<ul><li><b>The code is free, the service is not.</b> TryPost Cloud costs $19 a month, or $15.83 with yearly billing, for one workspace. Many workspaces cost $99 a month, or $82.50 yearly.</li><li>Your own copy has every feature, but you need a server, updates and backups. You may also have to register your own app with each network.</li><li>If you change the code and offer it as a service, the AGPL-3.0 license says that you must share your changes.</li><li>About 1,800 stars, last changed 2026-12-29 (checked the same day).</li></ul>
+<h2>Things to try</h2>
+<ul><li>☐ Connect one test account and ask Claude to put three drafts in the calendar, without publishing.</li><li>☐ Turn on approvals, then check that the agent really can't publish without you.</li></ul>
+<h2>Where it comes from</h2><ul><li><a href="../../sources/2026-12-29_morensaraev_five-repos-ai-social-media-team/">Five GitHub repos for an AI social media team</a></li></ul>
+</main>
+<aside class="related" aria-labelledby="relTitle"><h2 id="relTitle">More in Tools</h2><a class="relcard" href="../../tools/api-anything/"><b>API Anything (call websites without a browser)</b><span>Open-source plugin (skill + MCP server) for Claude Code, also Codex, Cursor, Claude Desktop, Gemini CLI, VS Code</span></a><a class="relcard" href="../../tools/sellbird/"><b>Sellbird (AI agent that finds customers and writes cold email)</b><span>Open-source app (runs through Claude Code)</span></a><a class="relcard" href="../../tools/social-media-skills/"><b>Social Media Skills (106 skills for planning, writing and measuring posts)</b><span>Community skills (106 in one pack)</span></a><a class="relcard" href="../../tools/spannercg/"><b>SpannerCG (a shared map of all your code)</b><span>Open-source command-line tool + MCP server + Claude Code plugin, from Google Cloud</span></a></aside>
+</div>
+<footer class="foot-page"><div class="container"><p>Updated 2026-12-29. <a href="../">All Tools</a> · <a href="../../">Library home</a>.</p></div></footer>
+<script>
+document.addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;const t=document.querySelector('.cardbody pre code')?.textContent||'';let ok=false;
+ try{await navigator.clipboard.writeText(t);ok=true}catch(_){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{ok=document.execCommand('copy')}catch(_){}a.remove()}
+ b.textContent=ok?'Copied':'Select the text to copy';setTimeout(()=>{b.textContent='Copy prompt'},1800)});
+{const bs=document.querySelectorAll('.theme-btn'),de=document.documentElement;
+const sync=()=>{const d=de.dataset.theme==='dark';bs.forEach(b=>{b.setAttribute('aria-label',d?'Switch to the light theme':'Switch to the dark theme');b.title=d?'Switch to the light theme':'Switch to the dark theme'})};
+bs.forEach(b=>b.addEventListener('click',()=>{const n=de.dataset.theme==='dark'?'light':'dark';de.dataset.theme=n;try{localStorage.setItem('pk-theme',n)}catch(_){}sync()}));
+new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:['data-theme']});sync()}
+</script>
+<script src="../../assets/examples.js"></script>
+<!-- pk-card-js -->
+<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/trypost.md","kind":"tools","title":"TryPost (a post scheduler that your agent can use)","sections":{"what it is":{"items":[],"todos":[],"prose":"A calendar for social media posts. You or your agent write a post once, change it for each network and choose a time. TryPost then publishes it. It works with Instagram, TikTok, LinkedIn, X, YouTube, Facebook, Threads, Bluesky, Pinterest and more. Its MCP server has more than 80 tools, so Claude can make drafts, fill the calendar and read the results."},"what to use it for":{"items":["**A week of posts: yes, this is its main job.** The agent fills the calendar, and you see it all in one place.","**A second pair of eyes: yes.** Members can send a post for approval before it goes out.","**Several brands: yes.** Each one gets its own workspace.","**Bad days: only with a person.** A calendar doesn’t know what happened this morning.","**Answering people: no.** It publishes posts. The conversation after that is your job.","**One post a week: no.** Do it by hand. It’s faster than the setup.","See the live examples: [promptkeepers.com/tools/trypost](https://promptkeepers.com/tools/trypost/)"],"todos":[],"prose":"Use it when you or your agent write posts for several networks, and somebody must see them before they go out."},"why it matters":{"items":[],"todos":[],"prose":"An agent that writes posts still needs a place to put them. Here you see the whole month, and a person can approve each post before it goes out."},"watch out":{"items":["**The code is free, the service is not.** TryPost Cloud costs $19 a month, or $15.83 with yearly billing, for one workspace. Many workspaces cost $99 a month, or $82.50 yearly.","Your own copy has every feature, but you need a server, updates and backups. You may also have to register your own app with each network.","If you change the code and offer it as a service, the AGPL-3.0 license says that you must share your changes.","About 1,800 stars, last changed 2026-12-29 (checked the same day)."],"todos":[],"prose":"A published post is public immediately, and people can save it before you delete it. Keep approvals on, and connect a test account first."},"things to try":{"items":[],"todos":[{"done":false,"text":"Connect one test account and ask Claude to put three drafts in the calendar, without publishing."},{"done":false,"text":"Turn on approvals, then check that the agent really can't publish without you."}],"prose":""}},"link":"https://github.com/trypostit/trypost","creator":"","creator_url":"","format":"","added":"2026-12-29","status":"untried","label":"Open-source app (also hosted) with an MCP server","level":"","cost":"","source":[{"title":"Five GitHub repos for an AI social media team","link":"https://www.youtube.com/shorts/-7MDZte_ZZ0"}],"tags":["agents","automation","marketing","mcp","open-source","scheduling","social-media","tools"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/trypost/"}</script>
+<script src="../../assets/share.js"></script>
+<!-- /pk-card-js -->
+</body>
+</html>

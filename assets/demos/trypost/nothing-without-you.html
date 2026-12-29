@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Nothing goes out without you</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>.list{display:grid;gap:10px;margin:14px 0 18px}
+.row{display:grid;grid-template-columns:92px 1fr auto;gap:16px;align-items:center;padding:12px 16px;border:1.5px solid var(--line);border-radius:4px}
+.row.yes{background:var(--go-soft);border-color:var(--go)}.row.no{background:var(--soft)}.row.no .tx{text-decoration:line-through;color:var(--muted)}
+.row .b{display:flex;gap:8px}.row p{margin:0}.row small{display:block}
+@media(max-width:700px){.row{grid-template-columns:1fr;gap:8px}}
+#say{min-height:80px}</style>
+</head>
+<body>
+<main>
+<p class="muted">A week for a bicycle museum. The agent wrote five drafts. You decide.</p>
+<div id="list" class="list"></div>
+<p class="say" id="say" aria-live="polite"></p>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const el = (tag, text, cls) => Object.assign(document.createElement(tag), { textContent: text, className: cls || "" });
+const picks = (box, names, go) => { names.forEach((n, i) => { const b = el("button", n); b.type = "button"; b.onclick = () => { [...$(box).children].forEach((x) => x.setAttribute("aria-pressed", String(x === b))); go(i); }; $(box).append(b); }); $(box).children[0].click(); };
+
+const D = [
+  ["Mon 9:00", "Instagram", "The oldest bike in our hall has no pedals. You push it with your feet.", ""],
+  ["Tue 12:00", "LinkedIn", "Our volunteers repaired 1,000 bikes this year.", "The museum’s own page says 100. The agent added a zero."],
+  ["Wed 17:00", "X", "Free entry on Sunday for everybody who comes by bike.", ""],
+  ["Thu 9:00", "Facebook", "Meet Otto, 84. He still rides the bike that he got in 1957.", "Did Otto say yes to this? Ask him before you use his name and his story."],
+  ["Fri 15:00", "Instagram", "Which bell is the loudest? Listen to three and choose.", ""],
+];
+const st = D.map(() => 0);
+const draw = () => {
+  $("list").replaceChildren(...D.map(([w, n, t], i) => {
+    const r = el("div", "", "row" + (st[i] === 1 ? " yes" : st[i] === 2 ? " no" : "")), a = el("p", w), b = el("p", t, "tx"), c = el("div", "", "b");
+    a.append(el("small", n));
+    [["Approve", 1], ["Send back", 2]].forEach(([x, v]) => { const k = el("button", x); k.type = "button"; k.setAttribute("aria-pressed", String(st[i] === v)); k.setAttribute("aria-label", x + ": " + w); k.onclick = () => { st[i] = st[i] === v ? 0 : v; draw(); say(i); $("list").children[i].querySelectorAll("button")[v - 1].focus(); }; c.append(k); });
+    r.append(a, b, c); return r;
+  }));
+};
+const say = (i) => {
+  const missed = D.findIndex((d, k) => d[3] && st[k] === 1), left = st.filter((s) => !s).length;
+  if (i >= 0 && D[i][3] && st[i]) $("say").textContent = (st[i] === 1 ? "Look again. " : "Good that you stopped it. ") + D[i][3];
+  else if (!left) $("say").textContent = missed >= 0 ? "One approved post still has a problem: " + D[missed][3] : "Complete. " + st.filter((s) => s === 1).length + " posts wait for their time, and the others go back to the agent.";
+  else $("say").textContent = left === 5 ? "Two of the five have a problem. Can you find them?" : left + " drafts still wait. A draft without your yes stays a draft.";
+};
+draw(); say(-1);
+</script>
+</body>
+</html>
