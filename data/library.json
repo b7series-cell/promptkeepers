@@ -1,6 +1,77 @@
 {
  "sources": [
   {
+   "file": "videos/2026-12-28_pkskills_backlinks-generator-website.md",
+   "kind": "videos",
+   "title": "I Built a $60,000 Backlinks Generator Website for FREE Using AI",
+   "sections": {
+    "key takeaways": {
+     "items": [
+      "**The model page [0:05]:** a free \"backlink maker\" on Duplichecker. You type your web address and it shows a list of links. A backlink is a link to your site from another site.",
+      "**Claude writes the prompt [2:23]:** he pastes the page's address in Claude, on the free plan, and asks for \"a prompt to create this kind of\" website. Claude writes the prompt and also builds a first version. We made a [safer version of this prompt](https://promptkeepers.com/prompts/build-prompt-from-a-website/).",
+      "**Lovable builds it [4:05]:** he pastes Claude's prompt in Lovable, a website builder, and adds the address of the model page.",
+      "**He tests it, and it fails [5:10]:** the first list looks finished, with 45 links and scores. But many links only open a sign-up page or an upload page. He tells Lovable that they don't work, and it replaces them.",
+      "**He publishes it [6:25]:** some links still don't work. He says that you can repair them with more prompts."
+     ],
+     "todos": [],
+     "prose": "The useful part is the method: show Claude a web page, let Claude write the build prompt, then give that prompt to a website builder. The tool that he builds is a weak example. Read the next section before you copy it."
+    },
+    "context worth knowing": {
+     "items": [
+      "**Most of these \"backlinks\" are not backlinks.** The second list has addresses such as a Google search, a Bing search and a PageSpeed test for your site. They are search and test pages. Nobody has put a link to you on their website.",
+      "**The scores are not measured.** Claude's prompt asks for a page with no server behind it, that shows 40+ sites \"with their Domain Authority scores\". The page has no way to look those up.",
+      "**It can hurt a website.** Google's [spam rules](https://developers.google.com/search/docs/essentials/spam-policies) name \"using automated programs or services to create links to your site\" as link spam. A site that breaks the rules can rank lower or disappear from Google. Don't use this on your own site, and don't sell it to a client.",
+      "**The $60,000 is only in the title.** On screen is a different number: $632.6K \"traffic value\" for all of Duplichecker, an old site with many tools and 5.2M visits. That is an estimate of what the visits would cost as ads. It is not income, and it is not the price of a copy.",
+      "**\"Free\" has limits.** He says that he pays for Lovable. The description also has a hosting link that may pay him."
+     ],
+     "todos": [],
+     "prose": "Checked 2026-12-28 in the video itself and on Google's pages. We didn't build the tool."
+    },
+    "things to try": {
+     "items": [],
+     "todos": [
+      {
+       "done": false,
+       "text": "Use the [prompt](https://promptkeepers.com/prompts/build-prompt-from-a-website/) for a small tool that really works on its own page, such as a calculator, a checklist or a word counter."
+      },
+      {
+       "done": false,
+       "text": "Before you publish something that AI built, click ten of its links and ask \"where does this number come from?\""
+      },
+      {
+       "done": false,
+       "text": "To get real links, make one page that other people want to show to their readers."
+      }
+     ],
+     "prose": ""
+    },
+    "my notes / verdict": {
+     "items": [],
+     "todos": [],
+     "prose": ""
+    }
+   },
+   "link": "https://www.youtube.com/watch?v=gPjOOGhV3_Q",
+   "creator": "PkSkills",
+   "creator_url": "https://www.youtube.com/@pk_skills",
+   "format": "YouTube video (8m37s), posted 2026-06-04",
+   "added": "2026-12-28",
+   "status": "reviewed",
+   "label": "",
+   "level": "",
+   "cost": "",
+   "source": [],
+   "tags": [
+    "business",
+    "claude",
+    "coding",
+    "prompting",
+    "seo",
+    "tools",
+    "websites"
+   ]
+  },
+  {
    "file": "videos/2026-12-28_lloyd-aeo-tips_google-modern-web-guidance.md",
    "kind": "videos",
    "title": "Google Just Fixed AI-Built Websites! Rank More in Minutes!",
@@ -2870,6 +2941,26 @@
    "source_title": "This NEW Prompting Technique Will Make You Better Than 99% of Claude Users (ambitious prompting: ask for 100x)",
    "source_link": "https://www.youtube.com/watch?v=bs5dZr_g2NU",
    "added": "2026-12-18"
+  },
+  {
+   "file": "prompts/build-prompt-from-a-website.md",
+   "title": "Turn a website you like into a build prompt: same idea, your own design",
+   "text": "Look at this page: [PASTE THE ADDRESS]\n\nI want to build a small web tool that does the same kind of job for [WHO WILL USE IT]. Don't build it yet. Write me the prompt that I will give to a website builder.\n\nFIRST, TELL ME WHAT YOU SEE\n1. What does the page do, step by step, for a visitor? If you can't open the page or a part of it, say so. Don't guess.\n2. Which parts work in the browser alone, and which parts need a server, a paid service or live data?\n3. Is there a part that doesn't really do what it promises, or that breaks a rule (for example Google's spam rules)? Leave that part out and tell me why.\n\nTHEN, WRITE THE BUILD PROMPT\n4. Describe the job, the screens, what the visitor types, what comes back, and what happens when the visitor types something wrong.\n5. Ask for my own name, words, colors and layout. Don't copy the logo, text, pictures or brand of the page.\n6. Add this rule: every number and every link on the page must be real. If the tool can't measure something, it must not show it.\n7. Make it work on a phone and with the keyboard.\n\nLAST, GIVE ME A TEST LIST\n8. Write five tests that I can do by hand before I publish, with the result that I should see for each one.",
+   "category": "planning",
+   "rating": "untested",
+   "source": "videos/2026-12-28_pkskills_backlinks-generator-website.md",
+   "added": "2026-12-28",
+   "tags": [
+    "claude",
+    "coding",
+    "planning",
+    "prompting",
+    "websites"
+   ],
+   "use": "You see a small online tool and think \"I want one like that\". Use it in a normal Claude chat. Then paste the result in Claude Code, a Claude artifact, or a builder such as Lovable.",
+   "notes": "The idea comes from the video: give Claude the address and let it write the prompt. His own prompt was one sentence, and the first result had links that didn't work and scores that nobody measured. We added the honest check, the \"real numbers only\" rule, your own design and the test list.",
+   "source_title": "I Built a $60,000 Backlinks Generator Website for FREE Using AI",
+   "source_link": "https://www.youtube.com/watch?v=gPjOOGhV3_Q"
   },
   {
    "file": "prompts/build-your-own-analytics.md",
