@@ -1,6 +1,69 @@
 {
  "sources": [
   {
+   "file": "videos/2026-12-29_kev-builds-apps_sellbird-sdr-pipeline.md",
+   "kind": "videos",
+   "title": "Someone Just Open Sourced the Entire SDR Pipeline (Sellbird, runs on Claude)",
+   "sections": {
+    "key takeaways": {
+     "items": [
+      "**What it replaces [0:00]:** the screen shows Apollo ($49), Clay ($50), Apify ($19) and Instantly ($47), together $165 a month.",
+      "**The steps [0:07]:** find, research, email, reply, book.",
+      "**What you tell it [0:13]:** what you sell, and who your ideal customer is.",
+      "**Find and research [0:19]:** it finds businesses and reads their websites. The example looks for dental offices in Denver with no online booking.",
+      "**Email [0:28]:** it finds the owner, checks the address and writes a personal email.",
+      "**Reply [0:32]:** it drafts your answers until the meeting is booked.",
+      "**Your choice [0:39]:** approve or reject every email, or turn on autopilot."
+     ],
+     "todos": [],
+     "prose": "One free app can do the steps that people often pay four apps for. The app is [Sellbird](https://promptkeepers.com/tools/sellbird/). An SDR is a salesperson who finds new customers and writes to them first. You don't need to comment \"bird\" for the link. The description has it: [ethanplusai/sellbird](https://github.com/ethanplusai/sellbird)."
+    },
+    "context worth knowing": {
+     "items": [
+      "**\"Completely free\" is only partly right.** The code is free. You also need a paid Claude or ChatGPT plan, a mailbox (about $7 a month) and an address checker (one has a free tier).",
+      "**The video shows no results.** The dental offices, the emails and the booked meeting are drawn examples. You don't see a real campaign.",
+      "**Autopilot is off at first.** Each email waits for your OK until you change that.",
+      "**It is the second video here about Sellbird.** In [the first one](https://promptkeepers.com/sources/2026-12-23_esha-ai_sellbird-finds-customers/), you see the real setup and a real draft."
+     ],
+     "todos": [],
+     "prose": "Checked 2026-12-29 against Sellbird's own documentation. We didn't check the four app prices."
+    },
+    "things to try": {
+     "items": [],
+     "todos": [
+      {
+       "done": false,
+       "text": "Before you cancel a paid app, use Sellbird for one small list. Compare the businesses and addresses that each one finds."
+      }
+     ],
+     "prose": ""
+    },
+    "my notes / verdict": {
+     "items": [],
+     "todos": [],
+     "prose": ""
+    }
+   },
+   "link": "https://www.youtube.com/shorts/0KuGyobv9o8",
+   "creator": "Kev Builds Apps",
+   "creator_url": "https://www.youtube.com/@KevBuildsApps",
+   "format": "YouTube Short (50s), posted 2026-12-27",
+   "added": "2026-12-29",
+   "status": "reviewed",
+   "label": "",
+   "level": "",
+   "cost": "",
+   "source": [],
+   "tags": [
+    "agents",
+    "automation",
+    "claude-code",
+    "email",
+    "marketing",
+    "open-source"
+   ]
+  },
+  {
    "file": "videos/2026-12-29_morensaraev_five-repos-ai-social-media-team.md",
    "kind": "videos",
    "title": "Five GitHub repos for an AI social media team",
@@ -11197,10 +11260,11 @@
     "what it is": {
      "items": [],
      "todos": [],
-     "prose": "An app that runs on your own computer and does the steps of cold email. It finds businesses that fit your customer, reads their websites, finds the person who decides, checks the email address, writes a short personal email and drafts answers to replies. It was called Harvey before. It isn't a skill. It's a separate Python program that uses your Claude plan (through Claude Code) or your ChatGPT plan (through Codex) to think. You watch it in a dashboard in your browser. To set it up, run these lines in a terminal: `git clone https://github.com/ethanplusai/sellbird.git` `cd sellbird` `claude` Then type: `set up Sellbird for me`. Claude installs what is missing and asks about your product."
+     "prose": "An app that runs on your own computer and does the steps of cold email. It finds businesses that fit your customer, reads their websites, finds the person who decides, checks the email address, writes a short personal email and drafts answers to replies. It was called Harvey before. It isn't a skill. It's a separate Python program that uses your Claude plan (through Claude Code) or your ChatGPT plan (through Codex) to think. You watch it in a dashboard in your browser. To set it up, run these lines in a terminal: `git clone https://github.com/ethanplusai/sellbird.git` `cd sellbird` `claude` Then type: `set up Sellbird for me`. Claude installs what is missing and asks about your product. Since version 0.5, you can also use it from Claude Code, Claude desktop or Codex. Run `sellbird connect` once, then ask `What needs me?`. Claude shows what waits for your OK."
     },
     "what to use it for": {
      "items": [
+      "See the live examples: [promptkeepers.com/tools/sellbird](https://promptkeepers.com/tools/sellbird/)",
       "**Email: yes, this is its main job.** First emails to new businesses, two follow-ups, and answers.",
       "**Lists of businesses: yes.** You can stop after the list and never send an email.",
       "**Website sales: yes.** It can look for businesses that lack something you offer. Check each one yourself.",
@@ -11232,8 +11296,9 @@
       "**You are the legal sender.** US law needs a postal address and a way to opt out. Some countries, such as Germany, want consent first, even for business email.",
       "**Check each claim before you approve.** Its own docs warn that an automated read of a website can be wrong, for example about missing online booking.",
       "**Leave autopilot off until you trust it.** Autopilot sends emails without asking you.",
+      "**Watch the dashboard when Claude opens it.** Claude's own key can't approve or send. But in a browser pane that is signed in as you, an agent could click Approve. Sign the pane out when you finish.",
       "To find people who already posted about a problem, see [Lead Finder](https://github.com/maverickmaltin/lead-finder) (own card). It only reads, and you send each message yourself.",
-      "Needs Python 3.11 or newer. AGPL-3.0 license, about 12,200 stars, updated 2026-12-21 (checked 2026-12-23)."
+      "Needs Python 3.11 or newer. AGPL-3.0 license, about 13,100 stars, updated 2026-12-27 (checked 2026-12-29)."
      ],
      "todos": [],
      "prose": ""
@@ -11270,6 +11335,10 @@
     {
      "title": "I let an AI agent find customers for my startup (Sellbird)",
      "link": "https://www.youtube.com/shorts/KlB63IjyuYY"
+    },
+    {
+     "title": "Someone Just Open Sourced the Entire SDR Pipeline (Sellbird, runs on Claude)",
+     "link": "https://www.youtube.com/shorts/0KuGyobv9o8"
     }
    ],
    "tags": [
