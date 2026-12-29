@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Somebody else's pizza</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Lobster&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:22px;background:#ffb4a2;color:#331832}h2{font:400 clamp(31px,5.8vw,52px)/1.05 Lobster,cursive}.w{background:#fff;border:3px solid #331832;margin-top:14px}.u{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:#e5989b;padding:10px 12px;font:700 17px/1.3 monospace}.u input{width:84px;height:44px;border:2px solid #331832;background:#fff;color:#331832;font:700 19px monospace;padding:0 8px}.u button{border-color:#331832}.u button:hover{background:#ffcdb2}.p{padding:18px;min-height:230px}.p h3{font:400 28px/1.2 Lobster,cursive;margin:0 0 8px}.p p{margin:0 0 6px;font-size:18px;max-width:none}.p.no{background:#331832;color:#fff}.bar{margin:14px 0 0}.bar button{border-color:#331832}.bar button:hover{background:#ffcdb2}.bar button[aria-pressed=true]{background:#331832;color:#fff}#s{font-size:19px;min-height:4.4em;margin-top:12px}
+@media(max-width:600px){main{padding:18px 12px}#s{min-height:7.4em}}
+</style></head><body><main><h2>Somebody else’s pizza</h2><p>You’re Kim, and your order is number 1042. Change the number at the top and press Open.</p><div class="w"><form class="u" id="f"><label for="n">pizza.example/order/</label><input id="n" type="number" min="1" max="9999" value="1042"><button>Open</button></form><div class="p" id="p" aria-live="polite"></div></div><div class="bar" id="b"></div><p id="s"></p></main>
+<script>
+const $ = (i) => document.getElementById(i);
+const O = { 1040: ["Theo B.", "Four cheeses, extra cheese", "“Please don’t ring, the baby is asleep.”", "Mill Lane, blue door"], 1041: ["Ms. Winter", "Spinach, no garlic", "“It’s a surprise for my husband!”", "Station Road, 2nd floor"], 1042: ["Kim (you)", "Margherita with olives", "“Hungry.”", "Your street"], 1043: ["The mayor", "Three times Hawaii", "“Nobody may know this.”", "Town hall, back door"], 1044: ["Room 12", "Salami, very hot", "“Leave it under the window.”", "Hospital, garden side"] };
+const V = [["The first version", "This page checks that the number exists. It never asks who is looking."], ["The guessing guard", "Now the numbers are long and random. Harder to guess, but whoever finds a link on a shared computer still gets in."], ["The fixed version", "Before it shows anything, the server asks: does this order belong to the person who’s signed in? That’s one line, and it was missing."]]; let k = 0, n = 1042;
+const show = () => { const o = O[n], me = n === 1042, P = $("p"); let ok = !!o; let t = ""; if (k === 2 && !me) ok = false; if (k === 1 && !me) ok = false; P.className = "p" + (ok ? "" : " no"); t = ok ? `<h3>Order ${k === 1 ? "x7Qf-93Lm-Tz" : n}</h3><p><b>${o[0]}</b></p><p>${o[1]}</p><p>${o[2]}</p><p>${o[3]}</p>` : `<h3>${k === 2 ? "Not your order" : "Nothing here"}</h3><p>${k === 2 ? "You’re signed in as Kim. Kim can only see Kim’s orders." : k === 1 ? "Orders no longer have simple numbers." : "There’s no order with this number."}</p>`; P.innerHTML = t; $("b").innerHTML = V.map((v, i) => `<button type="button" data-i="${i}" aria-pressed="${i === k}">${v[0]}</button>`).join(""); $("s").textContent = k === 0 ? (me ? "Your own order. All fine. Now try 1041 or 1043." : ok ? `You’ve just read somebody else’s name, address and secret. No trick, no tool, only another number. ${V[0][1]}` : "Not every number has an order. Try one close to yours.") : V[k][1]; };
+$("f").onsubmit = (e) => { e.preventDefault(); n = Math.round(+$("n").value) || 0; show(); }; $("b").onclick = (e) => { if (e.target.dataset.i) { k = +e.target.dataset.i; show(); $("b").children[k].focus(); } }; show();
+</script></body></html>

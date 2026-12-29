@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Who answers first?</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@700&family=Climate+Crisis&family=Rubik:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>
+main{padding:22px;background:#240046;color:#fff}h2{font:800 clamp(28px,5vw,44px)/1.08 Rubik,sans-serif}.g{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}.s{background:#fff;color:#240046;padding:14px 16px;min-height:270px}.s h3{font:800 21px/1.2 Rubik,sans-serif;margin:0 0 8px}.s p{margin:0 0 8px;font-size:17px;max-width:none}.s .big{font:800 34px/1.1 Rubik,sans-serif}.s.win{background:#ffd60a}label{display:block;font-weight:700;margin-top:14px}input{width:100%;height:38px;accent-color:#ff9e00}.l{position:relative;height:66px;margin-top:8px;background:#3c096c}.l i{position:absolute;top:0;bottom:0;width:5px}.l span{position:absolute;font-size:14px;white-space:nowrap;top:5px}.l .n{position:absolute;top:0;bottom:0;background:#10002b}#s{font-size:19px;min-height:3em;margin-top:12px}
+@media(max-width:640px){main{padding:18px 12px}.g{grid-template-columns:minmax(0,1fr)}.s{min-height:0}#s{min-height:4.4em}}
+</style></head><body><main><h2>“Do you still have a piano tuner for Friday?”</h2><p>The same question goes to two piano shops. When does it arrive?</p><label><span id="o"></span><input type="range" id="r" min="0" max="167" value="142"></label><div class="l" id="l" aria-hidden="true"></div><div class="g"><div class="s" id="a"></div><div class="s" id="b"></div></div><p id="s" aria-live="polite"></p></main>
+<script>
+const $ = (i) => document.getElementById(i), D = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+const open = (h) => { const d = Math.floor(h / 24) % 7, t = h % 24; return d < 5 && t >= 9 && t < 17; };
+const name = (h) => `${D[Math.floor(h / 24) % 7]}, ${Math.floor(h % 24)}:${String(Math.round(h % 1 * 60)).padStart(2, "0")}`;
+const show = () => { const h = +$("r").value + .2; let man = h; if (open(h)) { man = h + 1.5; if (!open(man)) while (!open(man)) man += .1; } else { while (!open(man)) man += .1; man = Math.round(man) + .5; } const wait = man - h, W = 168 + 72, x = (v) => v / W * 100; $("o").textContent = name(h); $("l").innerHTML = Array.from({ length: 10 }, (_, d) => d % 7 > 4 ? `<div class="n" style="left:${x(d * 24)}%;width:${x(24)}%"></div>` : `<div class="n" style="left:${x(d * 24)}%;width:${x(9)}%"></div><div class="n" style="left:${x(d * 24 + 17)}%;width:${x(7)}%"></div>`).join("") + `<i style="left:${x(h)}%;background:#ffd60a"></i><i style="left:${x(man)}%;background:#ff5d8f"></i><span style="top:42px;left:4px">dark = closed</span>`;
+  const w = wait < 24 ? `${wait < 2 ? `${Math.round(wait * 60)} minutes` : `${Math.round(wait)} hours`}` : `${(wait / 24).toFixed(1)} days`; $("a").className = "s win"; $("a").innerHTML = `<h3>Shop with an automatic first answer</h3><div class="big">40 seconds</div><p style="margin-top:8px">“Hello! Yes, Friday at 10 or at 15 is free. Which one? Is it an upright or a grand piano?”</p><p>${open(h) ? "Ben sees it at once and takes over." : "Ben is asleep or at home. He finds a finished appointment in the morning."}</p>`; $("b").className = "s"; $("b").innerHTML = `<h3>Shop that answers by hand</h3><div class="big">${w}</div><p style="margin-top:8px">${name(man)}: “Dear customer, thank you for your message. When would suit you?”</p><p>${wait > 12 ? "By then the piano has been tuned. By the other shop." : wait > 3 ? "She has asked two more shops in the meantime." : "Not bad at all. Somebody was sitting next to the phone."}</p>`;
+  $("s").textContent = open(h) ? "During opening hours the difference is small. Move it to the evening or the weekend." : "Most people write when they have time, and that’s when shops are closed. The machine only sends the first answer. Ben still tunes the piano."; }; $("r").oninput = show; show();
+</script></body></html>

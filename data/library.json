@@ -2963,6 +2963,27 @@
    "source_link": "https://www.youtube.com/watch?v=gPjOOGhV3_Q"
   },
   {
+   "file": "prompts/build-your-own-analytics.md",
+   "title": "Build your own analytics: a private dashboard for your website",
+   "text": "Let's build an analytics platform for my website, like Google Analytics or Fathom Analytics, but smaller.\n\nMy website: [address, and the folder where its code is]\nWho will use the dashboard: [only me / me and one client]\nThe questions it must answer:\n1. [Which pages do people visit most?]\n2. [Which videos or ads bring in customers?]\n3. [What do people do before they contact me?]\n\nPRIVACY\n- Don't use cookies. Don't save names, email addresses or IP addresses.\n- Tell me about each thing that you store in the visitor's browser, and why.\n\nWHAT TO TRACK\n- Visits, top pages, and where people come from: search, ads, social media, AI tools, and links with UTM tags.\n- These actions: [a tap on the phone number, a sent form, a click on \"Book now\"].\n- Read the UTM tags when a person arrives. Keep them for that visit, but keep them out of the next page addresses and out of my page report.\n\nTHE DASHBOARD\n- Put it behind a login. Show the answers to my questions first, then the details. Let me click a number to see what is behind it.\n\nHOW TO WORK\n1. First, give me a short plan: the parts, where the data is stored, the monthly cost, and the limits of the free plan. Wait for my OK.\n2. Build the smallest version first: visits, sources and one action. Test it on my computer with sample visits, and show me that the numbers are right.\n3. Then help me put it online with GitHub and Cloudflare. Tell me which keys you need and where I must put them. Never put a key in the code.\n4. Before you change my live website, show me the change and wait for my OK.\n5. End with a list: what it can't measure, what can make the numbers wrong, and what my privacy page must say.",
+   "category": "claude-code",
+   "rating": "untested",
+   "source": "tutorials/2026-12-28_convology_build-your-own-analytics.md",
+   "added": "2026-12-28",
+   "tags": [
+    "analytics",
+    "claude-code",
+    "marketing",
+    "planning",
+    "privacy",
+    "websites"
+   ],
+   "use": "You want to know what people do on your website, and Google Analytics is too much for you. Open Claude Code in the folder that holds your website, fill in the parts in [brackets], and paste this.",
+   "notes": "The creator explains his prompts in his own words and doesn't give one text to copy, so we wrote this from his steps. We added the plan first, the small first version, the test with sample visits and the OK before a change to your live website. To connect visits to customers in a CRM, ask for that later as its own step. From then on the data is about real people, so it isn't anonymous.",
+   "source_title": "Build your own website analytics with Claude Code",
+   "source_link": "https://www.youtube.com/watch?v=rPfz81ZbZpk"
+  },
+  {
    "file": "prompts/cold-email-sample-first.md",
    "title": "Cold email, sample first: lead with a free sample",
    "text": "Subject: {WHAT_THE_SAMPLE_IS} for {COMPANY_NAME}\n\nHi {FIRST_NAME},\n\n{ONE_LINE_ON_WHAT_YOU_NOTICED}\n\nSo I made this for you: {SAMPLE_LINK}\n\nIt's yours to keep either way. Here's the offer: {OUTCOME_IN_ONE_SENTENCE}\n\nWant me to {NEXT_STEP}?\n\n{MY_NAME}",
@@ -3822,6 +3843,113 @@
     "higgsfield",
     "prompting",
     "video",
+    "websites"
+   ]
+  },
+  {
+   "file": "tutorials/2026-12-28_convology_build-your-own-analytics.md",
+   "kind": "tutorials",
+   "title": "Build your own website analytics with Claude Code",
+   "sections": {
+    "what you'll make": {
+     "items": [],
+     "todos": [],
+     "prose": "Your own small version of Google Analytics: a private dashboard that shows how many people visit your website, where they come from, and which visits end in a call, a form or a sale. You describe it in plain words and Claude Code builds it. Original title: \"How to Build Your Own Analytics With AI (Bye Google Analytics!)\"."
+    },
+    "you need": {
+     "items": [
+      "Claude Code, and a website that you can edit.",
+      "A GitHub account for the code, and a Cloudflare account to run it.",
+      "A Resend account, only if you want reports by email.",
+      "Access to your CRM (your customer list), only if you want to connect visits to sales."
+     ],
+     "todos": [],
+     "prose": ""
+    },
+    "steps": {
+     "items": [
+      "[0:53] **Choose the size.** Either a simple dashboard for you, or a separate platform that clients can log in to. The video builds the second one.",
+      "[1:59] **Start in the right folder.** Make a folder for the platform inside the folder with your other projects. Open Claude Code in the outer folder, so that it can learn from what you built before.",
+      "[2:46] **Write the first prompt.** Say that you want something like Google Analytics or Fathom, with no cookies and no details about individual people.",
+      "[3:14] **One platform for all, or one for each client?** He uses one for each client, at an address such as analytics.yourclient.com. Then he doesn't keep everybody's data in one place.",
+      "[4:22] **Say what you want to see.** Visits, top pages, sources, free or paid traffic, visits from AI tools, and campaigns. Ask to click on a number to see what is behind it.",
+      "[5:07] **Say how it looks.** Side menu or top menu, one dashboard or many pages. You can also ask for a report by email every two weeks or every 30 days.",
+      "[5:50] **Track actions, not only visits.** For example: a tap on the phone number, a sent form, or a click in a \"How can we help?\" box.",
+      "[8:24] **Ask for a flow map.** It shows what people do next when they come from an ad, a Google listing or a video.",
+      "[10:37] **Keep the source with the visit.** The source is in the link (UTM tags, or Google's ad click code). Save it when the person arrives, keep it out of the next page addresses, and add it to the form that they send.",
+      "[12:43] **Send it to your CRM.** The form sends the source with it, so you can see which video or ad brought each customer. He says that Claude can also make the fields and automations in HighLevel.",
+      "[14:20] **Tell Google Ads about results.** His CRM reports the sale to Google Ads, so Google's tracking code isn't on the website.",
+      "[15:41] **Install it.** Claude adds one small script to your website.",
+      "[16:03] **Put it online.** The code goes to GitHub. It runs as a Cloudflare Worker with a database. Claude will ask you for keys, such as the one from Resend: put them in Cloudflare's secrets, not in the code.",
+      "[18:39] **Add money.** Give each result a value in dollars. Then you see what an ad or a video really earned."
+     ],
+     "todos": [],
+     "prose": ""
+    },
+    "tips": {
+     "items": [
+      "[9:57] Don't know the right words? Describe the real situation: \"I make YouTube videos. I need to know which videos bring in customers.\" Claude suggests how to track it.",
+      "[7:14] Ask Claude questions about the numbers too, such as \"What do most people click on, and how can we use that to make a better website?\"",
+      "[19:48] He no longer likes to report the number of visits, because it isn't accurate. He reports what brings in money.",
+      "Our prompt [Build your own analytics](https://promptkeepers.com/prompts/build-your-own-analytics/) puts these steps into one request."
+     ],
+     "todos": [],
+     "prose": ""
+    },
+    "watch out": {
+     "items": [
+      "**\"Anonymous\" stops at the form.** The first prompt asks for no personal details. Later steps connect the visit to a named customer in the CRM. That can be useful, but it isn't anonymous any more, so your privacy page must say it.",
+      "**\"No cookies\" doesn't always mean \"no consent\".** The UK rules also cover other ways to store or read things on a visitor's device, and codes in links. Simple statistics can be free from consent there, but ads are a different matter. Ask an expert if you have visitors in the UK or EU, or if you handle health data.",
+      "**You don't see a real build.** The screens in the video are animated examples with sample numbers. He explains what to ask for, but he doesn't show Claude's work or the errors. \"A couple of hours\" is his own estimate.",
+      "**The free plans have daily limits.** Cloudflare's free plan stops at 100,000 requests and 100,000 saved database rows a day, for all your sites together. Resend's free plan gives 3,000 emails a month, but only 100 a day.",
+      "**You are the repair person.** If the script breaks, you lose those numbers. Run it next to your old analytics for a month before you switch.",
+      "**He earns from some links.** The video's links are affiliate links, and he offers his paid community as the place to get help."
+     ],
+     "todos": [],
+     "prose": ""
+    },
+    "things to try": {
+     "items": [],
+     "todos": [
+      {
+       "done": false,
+       "text": "Write down three questions that you want your numbers to answer, before you build anything."
+      },
+      {
+       "done": false,
+       "text": "Look at [Umami](https://github.com/umami-software/umami) first. It is free, open source, uses no cookies, and already does the basic part."
+      },
+      {
+       "done": false,
+       "text": "Build the simple version for one website, with visits, sources and one action."
+      }
+     ],
+     "prose": ""
+    },
+    "context worth knowing": {
+     "items": [],
+     "todos": [],
+     "prose": "We read the whole transcript and looked at 68 frames from the video. We didn't build the platform ourselves. Limits and prices were checked 2026-12-28: [Cloudflare Workers](https://developers.cloudflare.com/workers/platform/pricing/), [Cloudflare's D1 database](https://developers.cloudflare.com/d1/platform/pricing/) and [Resend](https://resend.com/docs/knowledge-base/what-is-resend-pricing). For the UK rules, see the [ICO guidance](https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guidance-on-the-use-of-storage-and-access-technologies/about-this-guidance/)."
+    }
+   },
+   "link": "https://www.youtube.com/watch?v=rPfz81ZbZpk",
+   "creator": "Convology",
+   "creator_url": "https://www.youtube.com/@Convology",
+   "format": "YouTube video (20 min 43 s), published 2026-12-28",
+   "added": "2026-12-28",
+   "status": "todo",
+   "label": "Video tutorial",
+   "level": "Intermediate",
+   "cost": "Claude plan with Claude Code; hosting is free for a small site, or $5 a month on Cloudflare",
+   "source": [],
+   "tags": [
+    "analytics",
+    "business",
+    "claude-code",
+    "cloudflare",
+    "marketing",
+    "privacy",
+    "prompting",
     "websites"
    ]
   }
@@ -10312,6 +10440,19 @@
      "todos": [],
      "prose": "From Corey Ganim's \"43 repos\" video. Repos he pairs with chatbot, voice and automation offers: the repo, what he sells with it, and his price (setup + monthly)."
     },
+    "what to use it for": {
+     "items": [
+      "**A bot for the staff or the guests: yes.** Dify answers from your own papers, and says so when it doesn’t know.",
+      "**New customers: yes.** Activepieces can answer in a minute, also at night.",
+      "**Phone calls: yes.** whisperX writes down who said what. Pipecat can pick up.",
+      "**One place for all messages: yes.** Chatwoot collects mail, chat and the rest.",
+      "**Recording people: only with their yes.** In many places you must ask before you record a call.",
+      "**Emergencies: no.** A person has to pick up.",
+      "See the live examples: [promptkeepers.com/tools/repo-offers-chat-automation](https://promptkeepers.com/tools/repo-offers-chat-automation/)"
+     ],
+     "todos": [],
+     "prose": "Use these when a business loses customers or time because nobody answers, writes it down or passes it on."
+    },
     "why it matters": {
      "items": [],
      "todos": [],
@@ -10375,6 +10516,19 @@
      ],
      "todos": [],
      "prose": "From Corey Ganim's \"43 repos\" video. Repos he pairs with content and media offers: the repo, what he sells with it, and his price (setup + monthly)."
+    },
+    "what to use it for": {
+     "items": [
+      "**Pictures for a shop: yes.** ComfyUI can make a whole set in one style.",
+      "**Short films: yes.** HyperFrames fills a template. OpenShorts cuts clips from long talks.",
+      "**Sound: yes.** Open Notebook turns papers into a talk. VoiceStudio speaks other languages.",
+      "**Spare parts: yes.** text-to-cad draws a part you can print.",
+      "**Nicer than the truth: no.** A picture that promises too much brings the thing back.",
+      "**Somebody’s face or voice: only with their yes.** Ask first, in writing.",
+      "See the live examples: [promptkeepers.com/tools/repo-offers-content](https://promptkeepers.com/tools/repo-offers-content/)"
+     ],
+     "todos": [],
+     "prose": "Use these when a business has something good to show, but no time to make pictures, films or sound out of it."
     },
     "why it matters": {
      "items": [],
@@ -10443,6 +10597,19 @@
      "todos": [],
      "prose": "From Corey Ganim's \"43 repos\" video. Repos he pairs with marketing and lead offers: the repo, what he sells with it, and his price (setup + monthly)."
     },
+    "what to use it for": {
+     "items": [
+      "**Watching other shops: yes.** Scrapling and changedetection.io look every day, so you don’t have to.",
+      "**Posters and leaflets: yes.** Dub gives each one its own link and counts.",
+      "**Asking customers: yes.** Formbricks asks short questions and rings when somebody is unhappy.",
+      "**Mails and posts: yes.** listmonk sends letters, Postiz plans posts.",
+      "**Only happy reviews: no.** Google doesn’t allow asking only the happy ones. Ask everybody.",
+      "**Reading any website: only if it’s allowed.** Check the site’s rules first, and don’t collect people’s data.",
+      "See the live examples: [promptkeepers.com/tools/repo-offers-marketing](https://promptkeepers.com/tools/repo-offers-marketing/)"
+     ],
+     "todos": [],
+     "prose": "Use these when a business wants to know what works, what the others do, or who might come back."
+    },
     "why it matters": {
      "items": [],
      "todos": [],
@@ -10503,6 +10670,19 @@
      ],
      "todos": [],
      "prose": "From Corey Ganim's \"43 repos\" video. Repos he pairs with watch-and-alert offers: the repo, what he sells with it, and his price (setup + monthly)."
+    },
+    "what to use it for": {
+     "items": [
+      "**Cameras: yes.** Frigate tells a person from a branch.",
+      "**Vans and visits: yes.** Traccar shows where they are, and customers know when to be home.",
+      "**Apps built with AI: yes.** The Security Audit skill looks for the usual holes.",
+      "**Your own time: yes.** ActivityWatch notes what you did, on your own computer.",
+      "**Watching staff: only if they know.** Tell people what’s recorded, why and for how long. The law often says so, too.",
+      "**Somebody else’s website: only with their yes.** Test only what is yours, or what you were asked to test in writing.",
+      "See the live examples: [promptkeepers.com/tools/repo-offers-monitoring](https://promptkeepers.com/tools/repo-offers-monitoring/)"
+     ],
+     "todos": [],
+     "prose": "Use these when somebody should keep an eye on things: a garden, a van, a website or your own day."
     },
     "why it matters": {
      "items": [],
@@ -11601,6 +11781,19 @@
      ],
      "todos": [],
      "prose": "The four free repos Miles Deutscher wires into his own trading terminal, each with a different job:"
+    },
+    "what to use it for": {
+     "items": [
+      "**Testing an idea: yes.** quantstats shows how rough the ride was, not only where it ended.",
+      "**Planning a day: yes.** The Time Machine in day-trader-skill replays the rest of a day many times.",
+      "**Hearing both sides: yes.** TradingAgents lets several analysts argue before it answers.",
+      "**Forecasts: only as a guess.** Kronos draws the next candles. Always compare it with a coin.",
+      "**Real money: no.** Practise on paper. These tools can be wrong, and they can’t know you.",
+      "**Tips for friends: no.** A call from a computer isn’t advice. In many places you need a licence for that.",
+      "See the live examples: [promptkeepers.com/tools/trading-repos](https://promptkeepers.com/tools/trading-repos/)"
+     ],
+     "todos": [],
+     "prose": "Use these to test a trading idea and to doubt it. They are for research and don’t tell you what to buy."
     },
     "why it matters": {
      "items": [],
