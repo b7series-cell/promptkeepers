@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Real numbers or demo numbers?</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>td{vertical-align:middle;height:78px}td:nth-child(3){width:46%}td button{white-space:nowrap}
+#say{min-height:104px}@media(max-width:560px){td button{padding:0 10px}td{height:104px;padding-right:10px}#say{min-height:150px}}</style>
+</head>
+<body>
+<main>
+<p class="muted">What this repo does today, network by network</p>
+<div class="wrap" style="margin-top:12px"><table><thead><tr><th>Network</th><th>Your key</th><th>What the report shows</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="say" id="say" aria-live="polite" style="margin-top:18px"></p>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const el = (tag, text, cls) => Object.assign(document.createElement(tag), { textContent: text, className: cls || "" });
+const picks = (box, names, go) => { names.forEach((n, i) => { const b = el("button", n); b.type = "button"; b.onclick = () => { [...$(box).children].forEach((x) => x.setAttribute("aria-pressed", String(x === b))); go(i); }; $(box).append(b); }); $(box).children[0].click(); };
+
+// From lib/adapters/index.ts and lib/adapters/*/real.ts, read 2026-12-29. The view counts are ours.
+const N = [["X", 18240], ["YouTube", 42910], ["LinkedIn", 6380], ["Instagram", 27550], ["TikTok", 91300]], on = N.map(() => false);
+const draw = () => {
+  $("rows").replaceChildren(...N.map(([n, v], i) => { const r = el("tr", ""), k = el("td", ""), s = el("td", ""), b = el("button", on[i] ? "Take it out" : "Add key"); b.type = "button"; b.setAttribute("aria-label", (on[i] ? "Take out the key for " : "Add a key for ") + n); b.onclick = () => { on[i] = !on[i]; draw(); $("rows").querySelectorAll("button")[i].focus(); }; k.append(b); if (on[i]) s.append(el("span", "Error", "tag stop"), el("div", "“" + n + " live adapter not yet implemented”")); else s.append(el("b", v.toLocaleString("en-US") + " views"), " ", el("span", "Demo", "tag warn")); r.append(el("td", n), k, s); return r; }));
+  const c = on.filter(Boolean).length;
+  $("say").textContent = c === 0 ? "It looks finished: five networks, five numbers. All of them are invented by the demo. Add a key to see what happens." : c < 5 ? "The key is correct, but the part that asks the network for your numbers isn’t written. And because the report waits for all five, one error is enough to stop it." : "Five keys, no numbers. A developer must write these five parts first. This is good to know before you ask five networks for access.";
+};
+draw();
+</script>
+</body>
+</html>

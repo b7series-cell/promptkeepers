@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>X Growth Dashboard (which of your X posts work, and why) | Tools | Prompt Keepers</title>
+<script>(function(){var t;try{t=localStorage.getItem('pk-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
+<meta name="description" content="A small Python script. You export two files from X&#x27;s analytics page, run one command and get one web page with charts about your posts. It sorts your posts by…">
+<link rel="canonical" href="https://promptkeepers.com/tools/x-growth-dashboard/">
+<meta property="og:title" content="X Growth Dashboard (which of your X posts work, and why)">
+<meta property="og:description" content="A small Python script. You export two files from X&#x27;s analytics page, run one command and get one web page with charts about your posts. It sorts your posts by…">
+<meta property="og:url" content="https://promptkeepers.com/tools/x-growth-dashboard/">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../assets/examples.css">
+</head>
+<body class="docpage cardpage sec-tools">
+<!-- pk-topbar --><div class="topbar"><div class="container tb"><a class="brand" href="../../"><b>Prompt Keepers</b><span>Claude learning library</span></a><nav class="menu" aria-label="Site"><a href="../../" aria-current=page>Library</a><a href="../../guide/">Guide</a><a href="../../blog/">Blog</a><a href="../../notes/">Notes</a><a href="../../about/">About</a><button class="theme-btn tbtheme" type="button" aria-label="Switch to the dark theme"></button></nav></div></div><!-- /pk-topbar -->
+<header class="mast"><div class="container">
+ <a class="back" href="../../tools/">Back to Tools</a>
+ <p class="kicker">Open-source script</p>
+ <h1>X Growth Dashboard (which of your X posts work, and why)</h1>
+ <p class="nmeta postmeta"><span class="tag">Open-source script (Python)</span> <a class="btn" href="https://github.com/AM1403x/x-growth-dashboard" target="_blank" rel="noopener">Open</a></p>
+<!-- pk-card-actions --><div class="card-actions"><button class="card-act card-share-btn" type="button" aria-haspopup="dialog" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 14.5V3M7.8 7.2L12 3l4.2 4.2M8.5 10.5H6v10h12v-10h-2.5"/></svg><span>Share pane</span></button><button class="card-act card-star-btn" type="button" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.4l2.65 5.37 5.93.86-4.29 4.18 1.01 5.9L12 16.92l-5.3 2.79 1.01-5.9-4.29-4.18 5.93-.86z"/></svg><span>Star</span></button></div><!-- /pk-card-actions -->
+</div></header>
+<section class="exs container" aria-labelledby="useTitle">
+<h2 id="useTitle">What to use it for</h2>
+<p>Use it when you post on X often, and you want to know which kind of post works for you.</p>
+<ul class="uses"><li><h3>First lines</h3><b>Yes</b><p>It groups your posts by their first words.</p><a href="#first-words">Is that really your best first line?</a></li><li><h3>Saves and followers</h3><b>Yes</b><p>It counts more than views.</p><a href="#seen-or-saved">Seen, saved or followed?</a></li><li><h3>The best hour</h3><b>Only with an X API key</b><p>The export has no time of day. The key costs money for each post that it reads.</p></li><li><h3>Its advice</h3><b>Only with care</b><p>The text is fixed, also when a group has two posts.</p><a href="#first-words">Is that really your best first line?</a></li><li><h3>Small accounts</h3><b>No</b><p>It counts posts with more than a million views.</p></li><li><h3>Other networks</h3><b>No</b><p>It reads the files from X only.</p></li></ul>
+</section>
+<section class="exs container" aria-labelledby="exsTitle">
+<h2 id="exsTitle">See what it can do</h2>
+<p>Two questions that you can also ask Claude with your own export, without this script.</p>
+<section class="ex" id="first-words" data-frame="../../assets/demos/x-growth-dashboard/first-words.html">
+<p class="exfor">First lines</p>
+<h3>Is that really your best first line?</h3>
+<p>Start with the average. Then choose the middle post, and hide the small groups.</p>
+<p class="ask"><b>What you could ask</b>Group my posts by their first words. Show the middle value, not the average, and write the number of posts next to each group.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this example with its own code and texts. The script wasn’t run. It groups by first words and uses the middle value too, but it doesn’t warn you about small groups. The beekeeper’s numbers are invented.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="seen-or-saved" data-frame="../../assets/demos/x-growth-dashboard/seen-or-saved.html">
+<p class="exfor">Saves and followers</p>
+<h3>Seen, saved or followed?</h3>
+<p>The same six posts in three orders. Each question has another winner.</p>
+<p class="ask"><b>What you could ask</b>Sort my posts three times: by views, by saves for each view, and by new followers for each view. What do the winners of each list have in common?</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this example with its own code and texts. The museum and its numbers are invented.</p>
+<div class="exbar"></div>
+</section>
+</section>
+<section class="exs container" aria-labelledby="ideasTitle">
+<h2 id="ideasTitle">More ideas to try</h2>
+<p>Copy one, change the details, and see what you get.</p>
+<ul class="uses ideas"><li><h3>What nobody saw</h3><p class="idea">Find three posts with few views but many saves. Write a new first line for each one.</p></li><li><h3>The long pause</h3><p class="idea">Did I lose followers in the weeks when I didn’t post? Show me both lines in one chart.</p></li><li><h3>One word less</h3><p class="idea">Compare my posts under 100 characters with the longer ones. Only tell me if the difference is clear.</p></li><li><h3>My three topics</h3><p class="idea">Read all my posts and sort them into topics that you find yourself. Don’t use a ready-made list.</p></li><li><h3>The lucky one</h3><p class="idea">Take my best post out of the numbers. Which results are still true?</p></li></ul>
+</section>
+<div class="doc container">
+<main class="post cardbody">
+
+<h2>What it is</h2>
+<p>A small Python script. You export two files from X's analytics page, run one command and get one web page with charts about your posts.</p>
+<p>It sorts your posts by first words, topic, day and saves. With a paid X API key it also shows the best hour and how your threads do.</p>
+<h2>Why it matters</h2>
+<p>X shows you numbers for each post. This puts the posts in groups, so you can see a pattern, for example that posts with a number in the first line get saved more.</p>
+<h2>Watch out</h2>
+<p>It was made for a very big account. It counts how many posts passed one million views, and its topic list has words such as "Oscar", "capybara" and "SpaceX". For a normal account, many boxes will show zero or "Other".</p>
+<ul><li>Its advice is fixed text around your numbers. A group with two posts can become your "best" group.</li><li>It calls its scores the "actual" signals of X. The repo gives no source for them.</li><li>The X API has no fixed plan: you pay about $0.005 for each post that it reads.</li><li>The instructions say MIT, but the repo has no license file. It has 6 stars and was last changed 2026-04-10 (checked 2026-12-29).</li></ul>
+<h2>Things to try</h2>
+<ul><li>☐ Export your two files, give them to Claude and ask for the same groups, with the number of posts next to each result.</li><li>☐ Before you believe a "best first line", check that the group has ten posts or more.</li></ul>
+<h2>Where it comes from</h2><ul><li><a href="../../sources/2026-12-29_morensaraev_five-repos-ai-social-media-team/">Five GitHub repos for an AI social media team</a></li></ul>
+</main>
+<aside class="related" aria-labelledby="relTitle"><h2 id="relTitle">More in Tools</h2><a class="relcard" href="../../tools/daily-social-report/"><b>Daily Social Report (a morning report, but only with demo numbers)</b><span>Open-source app (a starting point for developers)</span></a><a class="relcard" href="../../tools/social-media-skills/"><b>Social Media Skills (106 skills for planning, writing and measuring posts)</b><span>Community skills (106 in one pack)</span></a><a class="relcard" href="../../tools/trypost/"><b>TryPost (a post scheduler that your agent can use)</b><span>Open-source app (also hosted) with an MCP server</span></a><a class="relcard" href="../../tools/repo-offers-marketing/"><b>Repo offers: marketing and leads</b><span>Repo list (11 free repos, each with a service to sell)</span></a></aside>
+</div>
+<footer class="foot-page"><div class="container"><p>Updated 2026-12-29. <a href="../">All Tools</a> · <a href="../../">Library home</a>.</p></div></footer>
+<script>
+document.addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;const t=document.querySelector('.cardbody pre code')?.textContent||'';let ok=false;
+ try{await navigator.clipboard.writeText(t);ok=true}catch(_){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{ok=document.execCommand('copy')}catch(_){}a.remove()}
+ b.textContent=ok?'Copied':'Select the text to copy';setTimeout(()=>{b.textContent='Copy prompt'},1800)});
+{const bs=document.querySelectorAll('.theme-btn'),de=document.documentElement;
+const sync=()=>{const d=de.dataset.theme==='dark';bs.forEach(b=>{b.setAttribute('aria-label',d?'Switch to the light theme':'Switch to the dark theme');b.title=d?'Switch to the light theme':'Switch to the dark theme'})};
+bs.forEach(b=>b.addEventListener('click',()=>{const n=de.dataset.theme==='dark'?'light':'dark';de.dataset.theme=n;try{localStorage.setItem('pk-theme',n)}catch(_){}sync()}));
+new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:['data-theme']});sync()}
+</script>
+<script src="../../assets/examples.js"></script>
+<!-- pk-card-js -->
+<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/x-growth-dashboard.md","kind":"tools","title":"X Growth Dashboard (which of your X posts work, and why)","sections":{"what it is":{"items":[],"todos":[],"prose":"A small Python script. You export two files from X's analytics page, run one command and get one web page with charts about your posts. It sorts your posts by first words, topic, day and saves. With a paid X API key it also shows the best hour and how your threads do."},"what to use it for":{"items":["**First lines: yes.** It groups your posts by their first words.","**Saves and followers: yes.** It counts more than views.","**The best hour: only with an X API key.** The export has no time of day. The key costs money for each post that it reads.","**Its advice: only with care.** The text is fixed, also when a group has two posts.","**Small accounts: no.** It counts posts with more than a million views.","**Other networks: no.** It reads the files from X only.","See the live examples: [promptkeepers.com/tools/x-growth-dashboard](https://promptkeepers.com/tools/x-growth-dashboard/)"],"todos":[],"prose":"Use it when you post on X often, and you want to know which kind of post works for you."},"why it matters":{"items":[],"todos":[],"prose":"X shows you numbers for each post. This puts the posts in groups, so you can see a pattern, for example that posts with a number in the first line get saved more."},"watch out":{"items":["Its advice is fixed text around your numbers. A group with two posts can become your \"best\" group.","It calls its scores the \"actual\" signals of X. The repo gives no source for them.","The X API has no fixed plan: you pay about $0.005 for each post that it reads.","The instructions say MIT, but the repo has no license file. It has 6 stars and was last changed 2026-04-10 (checked 2026-12-29)."],"todos":[],"prose":"It was made for a very big account. It counts how many posts passed one million views, and its topic list has words such as \"Oscar\", \"capybara\" and \"SpaceX\". For a normal account, many boxes will show zero or \"Other\"."},"things to try":{"items":[],"todos":[{"done":false,"text":"Export your two files, give them to Claude and ask for the same groups, with the number of posts next to each result."},{"done":false,"text":"Before you believe a \"best first line\", check that the group has ten posts or more."}],"prose":""}},"link":"https://github.com/AM1403x/x-growth-dashboard","creator":"","creator_url":"","format":"","added":"2026-12-29","status":"untried","label":"Open-source script (Python)","level":"","cost":"","source":[{"title":"Five GitHub repos for an AI social media team","link":"https://www.youtube.com/shorts/-7MDZte_ZZ0"}],"tags":["analytics","marketing","open-source","python","social-media","tools"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/x-growth-dashboard/"}</script>
+<script src="../../assets/share.js"></script>
+<!-- /pk-card-js -->
+</body>
+</html>

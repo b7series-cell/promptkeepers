@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Your morning in three sentences</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>.nums{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:18px}.nums div{padding:10px 12px;background:var(--soft);border-radius:4px}.nums b{display:block;font-size:20px}.nums small{display:block}
+.rep{padding:18px 20px;background:var(--tint);border-radius:4px;min-height:200px}.rep ol{margin-top:10px}
+@media(max-width:640px){.nums{grid-template-columns:repeat(2,1fr)}.rep{min-height:310px}}</style>
+</head>
+<body>
+<main>
+<p class="muted">A small theater, yesterday. The numbers come from five apps.</p>
+<div class="bar" id="pick" style="margin-top:14px"></div>
+<div class="nums" id="nums"></div>
+<div class="rep" aria-live="polite"><h3>Good morning</h3><ol id="rep"></ol></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const el = (tag, text, cls) => Object.assign(document.createElement(tag), { textContent: text, className: cls || "" });
+const picks = (box, names, go) => { names.forEach((n, i) => { const b = el("button", n); b.type = "button"; b.onclick = () => { [...$(box).children].forEach((x) => x.setAttribute("aria-pressed", String(x === b))); go(i); }; $(box).append(b); }); $(box).children[0].click(); };
+
+const A = ["X", "YouTube", "LinkedIn", "Instagram", "TikTok"];
+const D = [
+  ["A normal day", [["1,210", "+2%"], ["640", "-4%"], ["310", "+1%"], ["4,480", "+3%"], ["2,900", "-2%"]], ["Nothing special happened yesterday.", "All five numbers moved by less than 5%, as on most days.", "You don’t have to do anything."]],
+  ["One post took off", [["1,190", "-1%"], ["2,870", "+348%"], ["290", "-6%"], ["5,020", "+12%"], ["38,400", "+1,224%"]], ["The video of the falling chandelier had 36,000 views on TikTok, and people went from there to YouTube.", "41 people ask in the comments if it is in the show. Nobody has answered.", "Do this today: answer them, and put the link to the tickets in the first comment."]],
+  ["Something is wrong", [["1,230", "+1%"], ["655", "+2%"], ["305", "-2%"], ["0", "-100%"], ["2,960", "+2%"]], ["Instagram shows zero views. That is almost never true.", "The other four are normal, so it is probably the connection and not your posts.", "Do this today: sign in to Instagram again. Don’t count yesterday until you have the real number."]],
+];
+picks("pick", D.map((d) => d[0]), (i) => { $("nums").replaceChildren(...D[i][1].map(([v, c], k) => { const b = el("div", A[k]); b.append(el("b", v), el("small", c)); return b; })); $("rep").replaceChildren(...D[i][2].map((t) => el("li", t))); });
+</script>
+</body>
+</html>

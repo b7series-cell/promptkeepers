@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>One story, four places</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>.post{padding:18px 20px;border:1.5px solid var(--line);border-radius:4px;min-height:236px}.post p{white-space:pre-line}
+#why{min-height:80px}@media(max-width:560px){.post{min-height:330px}#why{min-height:128px}}</style>
+</head>
+<body>
+<main>
+<p class="muted">The news: a small zoo has a baby tapir, and children may choose the name.</p>
+<div class="bar" id="pick" style="margin-top:14px"></div>
+<div class="post"><p id="text"></p></div>
+<p id="count" class="muted" style="margin-top:8px"></p>
+<p class="say" id="why" aria-live="polite" style="margin-top:14px"></p>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const el = (tag, text, cls) => Object.assign(document.createElement(tag), { textContent: text, className: cls || "" });
+const picks = (box, names, go) => { names.forEach((n, i) => { const b = el("button", n); b.type = "button"; b.onclick = () => { [...$(box).children].forEach((x) => x.setAttribute("aria-pressed", String(x === b))); go(i); }; $(box).append(b); }); $(box).children[0].click(); };
+
+const P = [
+  ["LinkedIn", "Our smallest colleague started on Tuesday. He weighs 6 kilos and sleeps through every meeting.\n\nWe wanted to choose his name in the office. Then one of our keepers asked: who visits him most?\n\nSo now 14 school classes decide. We only count.\n\nWhich decision could you give to the people it is for?", "Here the story is about how people work. The baby tapir opens the door, and the question at the end is for colleagues."],
+  ["Instagram", "Striped like a watermelon. Six kilos. No name yet.\n\nThat’s your job. Ask your kids and write their best idea below.\n\nWe put the five nicest names on his door on Sunday.", "The picture does most of the work. The first line describes it, and there is one clear thing to do."],
+  ["X", "We have a baby tapir and no name.\n\nChildren decide. Adults may only suggest “Watermelon” once.", "Short, with one joke. No link and no list of hashtags."],
+  ["A 15-second video", "0:00  Close up: a striped back. Voice: “This is not a watermelon.”\n0:03  He turns around. Words on the picture: “He has no name.”\n0:07  Three children say one name each.\n0:12  Voice: “What’s yours?”", "This isn’t a text that somebody reads aloud. Each line says what you see and what you hear, and it also works without sound."],
+];
+picks("pick", P.map((p) => p[0]), (i) => { $("text").textContent = P[i][1]; $("why").textContent = P[i][2]; $("count").textContent = P[i][1].length + " characters"; });
+</script>
+</body>
+</html>

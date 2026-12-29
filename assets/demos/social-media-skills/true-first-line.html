@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Which first line is true?</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>.fact{padding:16px 18px;background:var(--soft);border-radius:4px;margin-top:8px;max-width:none}
+.lines{display:grid;gap:8px;margin:8px 0 18px}.lines button{text-align:left;padding:10px 16px}
+.ans{padding:16px 18px;border-radius:4px;min-height:112px}.ans.go{background:var(--go-soft)}.ans.stop{background:var(--stop-soft)}.ans.warn{background:var(--warn-soft)}
+@media(max-width:560px){.ans{min-height:170px}}</style>
+</head>
+<body>
+<main>
+<p class="muted">The story: a lighthouse keeper</p>
+<p class="fact">Mara has looked after a small lighthouse for 31 years. In 2009 the lamp failed in a storm, so she stood outside with a hand lamp for four hours. One fishing boat came home safely.</p>
+<p style="margin-top:18px"><b>Choose a first line for the post:</b></p>
+<div id="pick" class="lines"></div>
+<div class="ans" id="ans" aria-live="polite"><h3 id="v"></h3><p id="t"></p></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const el = (tag, text, cls) => Object.assign(document.createElement(tag), { textContent: text, className: cls || "" });
+const picks = (box, names, go) => { names.forEach((n, i) => { const b = el("button", n); b.type = "button"; b.onclick = () => { [...$(box).children].forEach((x) => x.setAttribute("aria-pressed", String(x === b))); go(i); }; $(box).append(b); }); $(box).children[0].click(); };
+
+const H = [
+  ["For four hours, Mara was the lighthouse.", "go", "True, and you want to know more", "It takes the strongest moment of the story and leaves one question open: how can a person be a lighthouse?"],
+  ["This woman saved HUNDREDS of lives with one simple trick", "stop", "Not true", "The story has one boat. People open the post, see that it isn’t true, and don’t trust the next one."],
+  ["Let’s talk about lighthouses.", "warn", "True, but nobody stops for it", "It names the topic and nothing else. The best part of the story is hidden below."],
+  ["31 years, one broken lamp, one boat.", "go", "True, short and exact", "Three facts from the story. It works well as big words on a picture or on the first slide."],
+  ["You won’t believe what happened in 2009", "warn", "It says nothing", "It could stand above any story. If a line fits every post, it doesn’t belong to this one."],
+];
+picks("pick", H.map((h) => h[0]), (i) => { $("ans").className = "ans " + H[i][1]; $("v").textContent = H[i][2]; $("t").textContent = H[i][3]; });
+</script>
+</body>
+</html>

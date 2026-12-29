@@ -1,6 +1,74 @@
 {
  "sources": [
   {
+   "file": "videos/2026-12-29_morensaraev_five-repos-ai-social-media-team.md",
+   "kind": "videos",
+   "title": "Five GitHub repos for an AI social media team",
+   "sections": {
+    "key takeaways": {
+     "items": [
+      "**Trends [0:04]:** [Last 30 Days](https://promptkeepers.com/tools/last-30-days/) looks for what people talk about on Reddit, X, YouTube and the web.",
+      "**Content [0:11]:** [Social Media Skills](https://promptkeepers.com/tools/social-media-skills/) gives your agent more than 100 skills for strategy, writing, design and analytics.",
+      "**Posting [0:20]:** [TryPost](https://promptkeepers.com/tools/trypost/) is a scheduler that your agent can use over MCP.",
+      "**Growth [0:26]:** [X Growth Dashboard](https://promptkeepers.com/tools/x-growth-dashboard/) shows how your X posts perform and which first lines work.",
+      "**Reports [0:33]:** [Daily Social Report](https://promptkeepers.com/tools/daily-social-report/) is shown as one daily summary of every app. Read the next section before you install it."
+     ],
+     "todos": [],
+     "prose": "Five repos, one for each job of a social media team. The order is the useful part: find a topic, write, schedule, measure, report."
+    },
+    "context worth knowing": {
+     "items": [
+      "**The fifth repo can't read your real numbers yet.** Its connections to X, YouTube, LinkedIn, Instagram and TikTok are empty: the code says \"not yet implemented\". Without keys it shows invented demo numbers.",
+      "**The fourth is small and old.** It has 6 stars, the last change was in April 2026, and you export two files from X by hand first.",
+      "**The first three are active.** Last 30 Days has about 88,500 stars, TryPost about 1,800 and Social Media Skills about 720. All three changed in the last three months.",
+      "**The video doesn't show the repo addresses.** We matched four by name and owner picture. For Social Media Skills, the owner picture is different now. We matched it by its name and its 106 skills.",
+      "**\"An entire team\" is too much.** The tools draft, plan and count. A person must still check the facts, approve each post and answer people."
+     ],
+     "todos": [],
+     "prose": "Checked 2026-12-29 in the repos themselves. We read the code and the instructions. We didn't run them."
+    },
+    "things to try": {
+     "items": [],
+     "todos": [
+      {
+       "done": false,
+       "text": "Start with two: find one topic with Last 30 Days, then write three posts about it with Social Media Skills."
+      },
+      {
+       "done": false,
+       "text": "Read every post yourself for two weeks before you let an agent schedule anything."
+      }
+     ],
+     "prose": ""
+    },
+    "my notes / verdict": {
+     "items": [],
+     "todos": [],
+     "prose": ""
+    }
+   },
+   "link": "https://www.youtube.com/shorts/-7MDZte_ZZ0",
+   "creator": "morensaraev",
+   "creator_url": "https://www.youtube.com/@morensaraev",
+   "format": "YouTube Short (44s), posted 2026-11-16",
+   "added": "2026-12-29",
+   "status": "reviewed",
+   "label": "",
+   "level": "",
+   "cost": "",
+   "source": [],
+   "tags": [
+    "automation",
+    "business",
+    "marketing",
+    "mcp",
+    "open-source",
+    "skills",
+    "social-media",
+    "tools"
+   ]
+  },
+  {
    "file": "videos/2026-12-28_pkskills_backlinks-generator-website.md",
    "kind": "videos",
    "title": "I Built a $60,000 Backlinks Generator Website for FREE Using AI",
@@ -5866,6 +5934,86 @@
    ]
   },
   {
+   "file": "tools/daily-social-report.md",
+   "kind": "tools",
+   "title": "Daily Social Report (a morning report, but only with demo numbers)",
+   "sections": {
+    "my take": {
+     "items": [],
+     "todos": [],
+     "prose": "Don't install this to read your own numbers: it can't do that yet. The design of the report is a good idea to copy. Written with Claude, from the code only."
+    },
+    "what it is": {
+     "items": [],
+     "todos": [],
+     "prose": "A dashboard for X, YouTube, LinkedIn, Instagram and TikTok. It shows yesterday next to the day before, and it can send that report to Slack or Discord every morning. The screens and the report are there. The part that gets your real numbers is missing for all five networks."
+    },
+    "what to use it for": {
+     "items": [
+      "**Your real numbers: no.** The connections to all five networks are empty.",
+      "**The idea: yes.** One short message in the morning is better than five apps.",
+      "**A start for a developer: yes.** The screens, the report and the Slack message are there.",
+      "**Showing a client: only if you say so.** The demo numbers look real. Say that they are invented.",
+      "**Learning to check a repo: yes.** It’s a good example of a repo that looks finished and isn’t.",
+      "See the live examples: [promptkeepers.com/tools/daily-social-report](https://promptkeepers.com/tools/daily-social-report/)"
+     ],
+     "todos": [],
+     "prose": "Use it as an idea, or as a start for a developer. It can’t read your real numbers today."
+    },
+    "why it matters": {
+     "items": [],
+     "todos": [],
+     "prose": "The idea is right: one short message in the morning is better than five apps. The page also shows how to check a repo before you spend an evening on it."
+    },
+    "watch out": {
+     "items": [
+      "The instructions do say this, but far down the page, under \"Connecting real data\".",
+      "To finish it, a developer must write five connections. Some networks must also approve you first, and that can take weeks.",
+      "MIT license, 12 stars, last changed 2026-04-28 (checked 2026-12-29)."
+     ],
+     "todos": [],
+     "prose": "Without keys, it shows invented numbers that look real. If you add a key, the code stops with \"live adapter not yet implemented\"."
+    },
+    "things to try": {
+     "items": [],
+     "todos": [
+      {
+       "done": false,
+       "text": "Ask Claude to write your morning report from the numbers that you export yourself, in three sentences."
+      },
+      {
+       "done": false,
+       "text": "Before you install any dashboard, ask Claude: \"Which parts of this repo are real, and which parts are demo data or stubs?\""
+      }
+     ],
+     "prose": ""
+    }
+   },
+   "link": "https://github.com/dizzyx/daily-social-report",
+   "creator": "",
+   "creator_url": "",
+   "format": "",
+   "added": "2026-12-29",
+   "status": "skip",
+   "label": "Open-source app (a starting point for developers)",
+   "level": "",
+   "cost": "",
+   "source": [
+    {
+     "title": "Five GitHub repos for an AI social media team",
+     "link": "https://www.youtube.com/shorts/-7MDZte_ZZ0"
+    }
+   ],
+   "tags": [
+    "analytics",
+    "dashboards",
+    "open-source",
+    "reports",
+    "social-media",
+    "tools"
+   ]
+  },
+  {
    "file": "tools/deepseek-harness.md",
    "kind": "tools",
    "title": "DeepSeek Harness (open-source coding agent)",
@@ -7719,6 +7867,10 @@
     {
      "title": "The seven fastest growing skills on GitHub in the last 30 days (Claude BugHunter, Last 30 Days, CLI-Anything, Anthropic's skills, Lemo-Opuscar, FFmpeg Skill, Superpowers)",
      "link": "https://www.youtube.com/shorts/IBuAX275SLU"
+    },
+    {
+     "title": "Five GitHub repos for an AI social media team",
+     "link": "https://www.youtube.com/shorts/-7MDZte_ZZ0"
     }
    ],
    "tags": [
@@ -11289,6 +11441,93 @@
    ]
   },
   {
+   "file": "tools/social-media-skills.md",
+   "kind": "tools",
+   "title": "Social Media Skills (106 skills for planning, writing and measuring posts)",
+   "sections": {
+    "what it is": {
+     "items": [],
+     "todos": [],
+     "prose": "A free pack of 106 skills for Claude Code, the Claude app and other agents. Each skill does one job, such as a first line, a LinkedIn post, a Reels script or a content calendar. You start with two skills that write down your brand and your voice. The writing skills read those files first, so the posts sound like you."
+    },
+    "install it": {
+     "items": [
+      "**Claude Code:** `/plugin marketplace add social-media-skills/skills`, then `/plugin install social-media-skills@social-media-skills`.",
+      "**Claude app:** download a topic pack from the repo's Releases page, then upload its skills under Customize, Skills.",
+      "**Only one skill:** `npx skills add social-media-skills/skills -s hook-writer`."
+     ],
+     "todos": [],
+     "prose": ""
+    },
+    "what to use it for": {
+     "items": [
+      "**First lines: yes.** The skill writes several, and drops the ones that promise too much.",
+      "**One story, many places: yes.** Each network gets its own version, not a copy.",
+      "**A plan for the month: yes.** It has skills for topics, a calendar and a launch.",
+      "**Video scripts: yes.** For Reels, TikTok and Shorts, with what you see and hear.",
+      "**Pictures and videos: only with other tools.** The skills write the request. Another service makes the picture, often for money.",
+      "**Facts about you: no.** It knows only what you tell it. Check every number and name.",
+      "See the live examples: [promptkeepers.com/tools/social-media-skills](https://promptkeepers.com/tools/social-media-skills/)"
+     ],
+     "todos": [],
+     "prose": "Use it when you write posts often, and they sound as if anybody could have written them."
+    },
+    "why it matters": {
+     "items": [],
+     "todos": [],
+     "prose": "\"Write me a post\" gives you a post that could be from anybody. These skills make the agent ask who you are, what is true and where the post goes before it writes."
+    },
+    "watch out": {
+     "items": [
+      "The team behind it makes WoopSocial, a posting service, and the scheduling skill uses that service. For another scheduler, change that step.",
+      "The image, video and voice skills use other companies' tools. Many of those cost money.",
+      "MIT license, about 720 stars, created 2026-07-16, last changed 2026-10-15 (checked 2026-12-29)."
+     ],
+     "todos": [],
+     "prose": "You don't need all 106. Start with the repo's starter set of 12, because a long list of skills makes it harder for the agent to choose."
+    },
+    "things to try": {
+     "items": [],
+     "todos": [
+      {
+       "done": false,
+       "text": "Run `brand-profile` and `voice-builder` first, with three posts that you wrote yourself."
+      },
+      {
+       "done": false,
+       "text": "Ask `hook-writer` for eight first lines for one post, and delete each one that promises too much."
+      }
+     ],
+     "prose": ""
+    }
+   },
+   "link": "https://github.com/social-media-skills/skills",
+   "creator": "",
+   "creator_url": "",
+   "format": "",
+   "added": "2026-12-29",
+   "status": "untried",
+   "label": "Community skills (106 in one pack)",
+   "level": "",
+   "cost": "",
+   "source": [
+    {
+     "title": "Five GitHub repos for an AI social media team",
+     "link": "https://www.youtube.com/shorts/-7MDZte_ZZ0"
+    }
+   ],
+   "tags": [
+    "claude-code",
+    "marketing",
+    "open-source",
+    "plugins",
+    "skills",
+    "social-media",
+    "tools",
+    "writing"
+   ]
+  },
+  {
    "file": "tools/spannercg.md",
    "kind": "tools",
    "title": "SpannerCG (a shared map of all your code)",
@@ -11926,6 +12165,85 @@
    ]
   },
   {
+   "file": "tools/trypost.md",
+   "kind": "tools",
+   "title": "TryPost (a post scheduler that your agent can use)",
+   "sections": {
+    "what it is": {
+     "items": [],
+     "todos": [],
+     "prose": "A calendar for social media posts. You or your agent write a post once, change it for each network and choose a time. TryPost then publishes it. It works with Instagram, TikTok, LinkedIn, X, YouTube, Facebook, Threads, Bluesky, Pinterest and more. Its MCP server has more than 80 tools, so Claude can make drafts, fill the calendar and read the results."
+    },
+    "what to use it for": {
+     "items": [
+      "**A week of posts: yes, this is its main job.** The agent fills the calendar, and you see it all in one place.",
+      "**A second pair of eyes: yes.** Members can send a post for approval before it goes out.",
+      "**Several brands: yes.** Each one gets its own workspace.",
+      "**Bad days: only with a person.** A calendar doesn’t know what happened this morning.",
+      "**Answering people: no.** It publishes posts. The conversation after that is your job.",
+      "**One post a week: no.** Do it by hand. It’s faster than the setup.",
+      "See the live examples: [promptkeepers.com/tools/trypost](https://promptkeepers.com/tools/trypost/)"
+     ],
+     "todos": [],
+     "prose": "Use it when you or your agent write posts for several networks, and somebody must see them before they go out."
+    },
+    "why it matters": {
+     "items": [],
+     "todos": [],
+     "prose": "An agent that writes posts still needs a place to put them. Here you see the whole month, and a person can approve each post before it goes out."
+    },
+    "watch out": {
+     "items": [
+      "**The code is free, the service is not.** TryPost Cloud costs $19 a month, or $15.83 with yearly billing, for one workspace. Many workspaces cost $99 a month, or $82.50 yearly.",
+      "Your own copy has every feature, but you need a server, updates and backups. You may also have to register your own app with each network.",
+      "If you change the code and offer it as a service, the AGPL-3.0 license says that you must share your changes.",
+      "About 1,800 stars, last changed 2026-12-29 (checked the same day)."
+     ],
+     "todos": [],
+     "prose": "A published post is public immediately, and people can save it before you delete it. Keep approvals on, and connect a test account first."
+    },
+    "things to try": {
+     "items": [],
+     "todos": [
+      {
+       "done": false,
+       "text": "Connect one test account and ask Claude to put three drafts in the calendar, without publishing."
+      },
+      {
+       "done": false,
+       "text": "Turn on approvals, then check that the agent really can't publish without you."
+      }
+     ],
+     "prose": ""
+    }
+   },
+   "link": "https://github.com/trypostit/trypost",
+   "creator": "",
+   "creator_url": "",
+   "format": "",
+   "added": "2026-12-29",
+   "status": "untried",
+   "label": "Open-source app (also hosted) with an MCP server",
+   "level": "",
+   "cost": "",
+   "source": [
+    {
+     "title": "Five GitHub repos for an AI social media team",
+     "link": "https://www.youtube.com/shorts/-7MDZte_ZZ0"
+    }
+   ],
+   "tags": [
+    "agents",
+    "automation",
+    "marketing",
+    "mcp",
+    "open-source",
+    "scheduling",
+    "social-media",
+    "tools"
+   ]
+  },
+  {
    "file": "tools/uptime-kuma.md",
    "kind": "tools",
    "title": "Uptime Kuma (website monitoring)",
@@ -12304,6 +12622,83 @@
     "open-source",
     "skills",
     "video"
+   ]
+  },
+  {
+   "file": "tools/x-growth-dashboard.md",
+   "kind": "tools",
+   "title": "X Growth Dashboard (which of your X posts work, and why)",
+   "sections": {
+    "what it is": {
+     "items": [],
+     "todos": [],
+     "prose": "A small Python script. You export two files from X's analytics page, run one command and get one web page with charts about your posts. It sorts your posts by first words, topic, day and saves. With a paid X API key it also shows the best hour and how your threads do."
+    },
+    "what to use it for": {
+     "items": [
+      "**First lines: yes.** It groups your posts by their first words.",
+      "**Saves and followers: yes.** It counts more than views.",
+      "**The best hour: only with an X API key.** The export has no time of day. The key costs money for each post that it reads.",
+      "**Its advice: only with care.** The text is fixed, also when a group has two posts.",
+      "**Small accounts: no.** It counts posts with more than a million views.",
+      "**Other networks: no.** It reads the files from X only.",
+      "See the live examples: [promptkeepers.com/tools/x-growth-dashboard](https://promptkeepers.com/tools/x-growth-dashboard/)"
+     ],
+     "todos": [],
+     "prose": "Use it when you post on X often, and you want to know which kind of post works for you."
+    },
+    "why it matters": {
+     "items": [],
+     "todos": [],
+     "prose": "X shows you numbers for each post. This puts the posts in groups, so you can see a pattern, for example that posts with a number in the first line get saved more."
+    },
+    "watch out": {
+     "items": [
+      "Its advice is fixed text around your numbers. A group with two posts can become your \"best\" group.",
+      "It calls its scores the \"actual\" signals of X. The repo gives no source for them.",
+      "The X API has no fixed plan: you pay about $0.005 for each post that it reads.",
+      "The instructions say MIT, but the repo has no license file. It has 6 stars and was last changed 2026-04-10 (checked 2026-12-29)."
+     ],
+     "todos": [],
+     "prose": "It was made for a very big account. It counts how many posts passed one million views, and its topic list has words such as \"Oscar\", \"capybara\" and \"SpaceX\". For a normal account, many boxes will show zero or \"Other\"."
+    },
+    "things to try": {
+     "items": [],
+     "todos": [
+      {
+       "done": false,
+       "text": "Export your two files, give them to Claude and ask for the same groups, with the number of posts next to each result."
+      },
+      {
+       "done": false,
+       "text": "Before you believe a \"best first line\", check that the group has ten posts or more."
+      }
+     ],
+     "prose": ""
+    }
+   },
+   "link": "https://github.com/AM1403x/x-growth-dashboard",
+   "creator": "",
+   "creator_url": "",
+   "format": "",
+   "added": "2026-12-29",
+   "status": "untried",
+   "label": "Open-source script (Python)",
+   "level": "",
+   "cost": "",
+   "source": [
+    {
+     "title": "Five GitHub repos for an AI social media team",
+     "link": "https://www.youtube.com/shorts/-7MDZte_ZZ0"
+    }
+   ],
+   "tags": [
+    "analytics",
+    "marketing",
+    "open-source",
+    "python",
+    "social-media",
+    "tools"
    ]
   },
   {
