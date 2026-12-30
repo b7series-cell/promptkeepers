@@ -413,6 +413,12 @@ code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:v
 .post .take h2{margin:0 0 8px;padding:0;border:0;font:700 15px var(--font);letter-spacing:.1em;text-transform:uppercase}
 .take p{font-size:18px}
 .take .takenote{font-size:13px;color:var(--muted);margin-top:14px}
+.warnbox{border-color:#a3281c;border-left-color:#a3281c;background:#f9e2de;color:#1b1a19;box-shadow:none}
+.warnbox a{color:inherit}
+.post .warnbox h2,.warnbox h2{margin:0 0 8px;font:700 20px var(--font);letter-spacing:.04em;text-transform:uppercase;color:#a3281c}
+.warnwrap{padding-top:36px}
+[data-theme=dark] .warnbox{border-color:#f2a79d;border-left-color:#f2a79d;background:#46231f;color:#ecebe7}
+[data-theme=dark] .post .warnbox h2,[data-theme=dark] .warnbox h2{color:#f2a79d}
 .related{position:sticky;top:24px;display:flex;flex-direction:column;gap:12px}
 .related h2{font:700 14px var(--font);letter-spacing:.1em;text-transform:uppercase;padding-bottom:8px;border-bottom:2px solid var(--ink)}
 .relcard{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border:2px solid var(--ink);border-top:8px solid var(--series);background:var(--card);color:var(--ink);text-decoration:none}

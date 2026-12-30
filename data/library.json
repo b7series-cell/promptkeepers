@@ -5,13 +5,20 @@
    "kind": "videos",
    "title": "Five connectors for Claude: research, browse and run your apps",
    "sections": {
+    "warning": {
+     "items": [
+      "*The video recommends Composio, but doesn't mention its break-in in May 2026.** Attackers reached accounts that people had connected, most of them on GitHub and some on Gmail. Read the [warning on our Composio page](https://promptkeepers.com/tools/composio/) before you connect an app."
+     ],
+     "todos": [],
+     "prose": ""
+    },
     "key takeaways": {
      "items": [
       "**Research [0:04]:** [Perplexity](https://promptkeepers.com/tools/perplexity-mcp/) searches the live web and writes long reports with sources.",
       "**Reading websites [0:11]:** [Firecrawl](https://promptkeepers.com/tools/firecrawl/) reads one page or a whole site, also for a look at your competitors.",
       "**Your own website's numbers [0:18]:** [PostHog](https://promptkeepers.com/tools/posthog-mcp/) shows where visitors leave and which errors they see.",
       "**A browser [0:25]:** Playwright opens pages, clicks and fills out forms. It helps with tools that have no connection for AI. See our [Playwright page](https://promptkeepers.com/tools/playwright-cli/).",
-      "**Many apps at once [0:31]:** [Composio](https://promptkeepers.com/tools/composio/) puts Gmail, Calendar, Notion, GitHub and many others behind one connector."
+      "**Many apps at once [0:31]:** [Composio](https://promptkeepers.com/tools/composio/) puts Gmail, Calendar, Notion, GitHub and many others behind one connector. Read the warning above first."
      ],
      "todos": [],
      "prose": "Five connectors, one for each kind of work. You don't need all five. Choose the one that fits the job you do most."
@@ -6237,6 +6244,16 @@
    "kind": "tools",
    "title": "Composio (one connector for many apps)",
    "sections": {
+    "warning": {
+     "items": [
+      "*Composio had a break-in in May 2026.** Attackers got into its systems and reached accounts that people had connected, among them 5,001 GitHub connections and 12 Gmail connections.",
+      "**Before you connect anything:** read [Composio's report](https://composio.dev/content/composio-may-2026-security-incident). It says what it repaired, and that outside experts checked the work.",
+      "**Connect as little as possible.** Leave out your mail and private code if the job doesn't need them.",
+      "**Did you use it before May 23, 2026?** Make a new key in each app that you connected with an API key. Connect the other apps again."
+     ],
+     "todos": [],
+     "prose": ""
+    },
     "what it is": {
      "items": [],
      "todos": [],
@@ -6277,7 +6294,7 @@
       "MIT license for the developer tools, about 31,800 stars. The service itself runs on Composio's computers."
      ],
      "todos": [],
-     "prose": "One service holds the keys to all the apps that you connect, so connect only the ones that the job needs."
+     "prose": "Composio had a break-in in May 2026. One service holds the keys to all the apps that you connect, so connect only the ones that the job needs."
     },
     "things to try": {
      "items": [],
