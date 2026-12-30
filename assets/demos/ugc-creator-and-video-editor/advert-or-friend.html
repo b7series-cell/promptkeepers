@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Advert or friend?</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>textarea{display:block;width:100%;margin-top:6px;padding:12px;font:inherit;font-size:18px;line-height:1.5;color:inherit;background:var(--bg);border:1.5px solid var(--ink);border-radius:4px;resize:vertical}
+.nums{display:flex;gap:36px;margin:18px 0}.nums p{margin:0}.nums b{font:700 40px/1 "Cabin Condensed",Cabin,sans-serif}
+#out{list-style:none;padding:0;min-height:176px}#out .tag{margin-right:8px}
+@media(max-width:560px){#out{min-height:300px}}</style>
+</head>
+<body>
+<main>
+<div class="bar" id="pre"></div>
+<label for="t"><b>Your words</b></label><textarea id="t" rows="5"></textarea>
+<div class="nums"><p><b id="n"></b><br>words</p><p><b id="s"></b><br>seconds to say it</p></div>
+<ul id="out" aria-live="polite"></ul>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const el = (tag, text, cls) => Object.assign(document.createElement(tag), { textContent: text, className: cls || "" });
+
+const PRE = { "Sounds like an advert": "Keep your lunch fresh all day with one simple box. The ultimate solution for busy people. Order yours now!",
+ "Sounds like a friend": "My salad was soup again by twelve. Soup. So, this: it’s a lunch box with two parts, and the wet stuff stays in the top one. It closes with one click. And no, it doesn’t make you eat the salad.",
+ "Invents a customer": "My sister got me this lunch box and I’ve used it every day for a month. It changed my life. I’ve ordered three more." };
+// Simple word lists. They find common cases, not every case.
+const AD = ["ultimate", "solution", "simple", "transform", "elevate", "game.changer", "order (?:yours )?now", "stay \\w+ all day", "fresh all day", "perfect for", "introducing", "discover", "revolutionary", "effortless(?:ly)?", "say goodbye to", "must.have", "busy people"];
+const ME = ["my (?:sister|brother|mum|mom|friend|husband|wife|doctor)[^.!?]{0,30}(?:got|gave|bought|told|recommended)", "i(?:’|')ve (?:used|had|tried|been using|ordered|bought|lost)", "i (?:use|bought|ordered|love|tried|swear by)", "changed my life", "works for me", "best \\w+ i(?:’|')ve"];
+const find = (list, text) => [...new Set(list.flatMap((r) => text.match(new RegExp("\\b" + r + "\\b", "gi")) || []))];
+const line = (cls, tag, text) => { const li = el("li", ""); li.append(el("span", tag, "tag " + cls), text); return li; };
+const check = () => {
+  const text = $("t").value.trim(), n = text ? text.split(/\s+/).length : 0, a = find(AD, text), m = find(ME, text), out = [];
+  $("n").textContent = n; $("s").textContent = n ? Math.max(1, Math.round(n / 2.9)) + "–" + Math.max(1, Math.round(n / 2.3)) : "0";
+  if (!n) out.push(line("", "Empty", "Write a line, or choose one of the three above."));
+  else {
+    if (a.length) out.push(line("warn", "Advert words", "“" + a.join("”, “") + "”. Would you say this to a friend?"));
+    if (m.length) out.push(line("stop", "Needs a real person", "“" + m.join("”, “") + "”. An AI person never did this. Use a fact, or film a real customer."));
+    if (n > 75) out.push(line("warn", "Too long", "One take can be 30 seconds. That is about 70 words."));
+    if (!a.length && !m.length) out.push(line("go", "Nothing found", "Now read it aloud. That is the real test."));
+  }
+  $("out").replaceChildren(...out);
+  document.querySelectorAll("#pre button").forEach((b) => b.setAttribute("aria-pressed", String(PRE[b.textContent] === $("t").value)));
+};
+for (const k in PRE) { const b = el("button", k); b.type = "button"; b.onclick = () => { $("t").value = PRE[k]; check(); }; $("pre").append(b); }
+$("t").oninput = check; $("t").value = PRE["Invents a customer"]; check();
+</script>
+</body>
+</html>

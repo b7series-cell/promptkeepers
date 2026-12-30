@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>What one ad costs</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>input[type=range]{display:block;width:100%;height:44px;accent-color:var(--ink)}
+.sum{margin:14px 0;font:700 44px/1 "Cabin Condensed",Cabin,sans-serif;font-variant-numeric:tabular-nums}
+#say{min-height:78px}@media(max-width:560px){#say{min-height:128px}}</style>
+</head>
+<body>
+<main>
+<p><b>When do you make it?</b></p><div class="bar" id="day" style="margin-top:8px"></div>
+<p><b>Which Higgsfield plan?</b></p><div class="bar" id="plan" style="margin-top:8px"></div>
+<label for="pics"><b>Pictures: <span id="pn"></span></b></label><input type="range" id="pics" min="1" max="20" value="5">
+<label for="tests"><b>Tests of 8 seconds: <span id="tn"></span></b></label><input type="range" id="tests" min="0" max="8" value="1">
+<label for="take"><b>Talking clip: <span id="kn"></span> seconds</b></label><input type="range" id="take" min="4" max="30" value="15">
+<label for="extra"><b>Extra shots of 5 seconds: <span id="en"></span></b></label><input type="range" id="extra" min="0" max="6" value="3">
+<p class="sum" id="sum" aria-live="polite"></p><p class="say" id="say"></p>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const el = (tag, text, cls) => Object.assign(document.createElement(tag), { textContent: text, className: cls || "" });
+
+// Credits for a picture and a second: the skill's own guide. 2.75: aliteq.com, from Higgsfield's post of 17 December. Plans, paid by the month: higgsfield.ai/pricing. All read on 2026-12-29.
+const DAY = [["Until January 3", 1], ["From January 4", 2.75]], PLAN = [["$19 for 270 credits", 19 / 270], ["$59 for 1,200 credits", 59 / 1200]];
+let d = 0, p = 1;
+const draw = () => {
+  for (const [id, v] of [["day", d], ["plan", p]]) document.querySelectorAll("#" + id + " button").forEach((b, i) => b.setAttribute("aria-pressed", String(i === v)));
+  const [a, b, c, e] = ["pics", "tests", "take", "extra"].map((k) => +$(k).value);
+  $("pn").textContent = a; $("tn").textContent = b; $("kn").textContent = c; $("en").textContent = e;
+  const pic = a * .75, vid = (b * 8 + c + e * 5) * DAY[d][1], all = pic + vid;
+  const num = (x) => String(Math.round(x * 100) / 100);
+  $("sum").textContent = num(all) + " credits, about $" + (all * PLAN[p][1]).toFixed(2);
+  $("say").textContent = "Pictures " + num(pic) + " credits, video " + num(vid) + ". " + (a === 5 && b === 1 && c === 15 && e === 3 ? (d ? "The same ad as in the video costs 41.75 credits before January 4." : "This is the ad in the video.") : "Every new try costs credits again.") + " Your real price is on the screen before you press the button.";
+};
+DAY.forEach(([t], i) => { const b = el("button", t); b.type = "button"; b.onclick = () => { d = i; draw(); }; $("day").append(b); });
+PLAN.forEach(([t], i) => { const b = el("button", t); b.type = "button"; b.onclick = () => { p = i; draw(); }; $("plan").append(b); });
+["pics", "tests", "take", "extra"].forEach((k) => ($(k).oninput = draw)); draw();
+</script>
+</body>
+</html>
