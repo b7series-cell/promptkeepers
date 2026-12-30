@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Plan the extra shots</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>#lines{list-style:none;padding:0;margin-top:14px}#lines button{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;width:100%;padding:10px 14px;text-align:left;font-weight:400}
+#lines button[aria-pressed=true]{background:var(--tint);color:var(--ink)}#lines button.on{outline:3px solid var(--blue)}
+.strip{position:relative;display:flex;gap:3px;height:54px;margin-top:18px}.strip i{display:grid;place-items:center;font-style:normal;font-size:14px;font-weight:700;background:var(--soft);border-radius:4px;overflow:hidden}.strip .b{background:var(--warn-soft);color:var(--warn)}
+.strip u{position:absolute;top:-6px;bottom:-6px;width:4px;border-radius:2px;background:var(--blue)}
+#out{list-style:none;padding:0;min-height:150px}#out .tag{margin-right:8px}
+@media(max-width:560px){#lines button{grid-template-columns:1fr;gap:4px}#out{min-height:230px}}</style>
+</head>
+<body>
+<main>
+<p>Press a line to change what we see. The voice goes on all the time.</p>
+<ol id="lines"></ol>
+<div class="strip" id="strip" role="img" aria-label="The ad from start to end"></div>
+<div class="bar" style="margin-top:14px"><button type="button" id="play">Play the plan</button><button type="button" id="good">Show a good plan</button></div>
+<ul id="out" aria-live="polite"></ul>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const el = (tag, text, cls) => Object.assign(document.createElement(tag), { textContent: text, className: cls || "" });
+
+// Seconds: words divided by 2.6, the middle of the skill's 2.3 to 2.9 words a second.
+const S = [["My salad was soup again by twelve. Soup.", "Look down at the wet salad"], ["Every bag I own smells of dressing.", "Look down into the bag"], ["So, this. It’s a lunch box with two parts.", "Close look at the box"], ["The wet stuff stays in the top one, and it closes with one click.", "A hand closes the lid"], ["And no, it doesn’t make you eat the salad.", "The box on the desk"]];
+const sec = S.map(([t]) => t.split(" ").length / 2.6), all = sec.reduce((a, b) => a + b);
+let on = [true, false, true, false, false], timer = 0;
+const line = (ok, text) => { const li = el("li", ""); li.append(el("span", ok ? "Good" : "Change it", "tag " + (ok ? "go" : "stop")), text); return li; };
+const btns = S.map(([t], i) => { const b = el("button", ""), li = el("li", ""); b.type = "button"; b.append(el("span", "“" + t + "”"), el("small", "")); b.onclick = () => { on[i] = !on[i]; draw(); }; li.append(b); $("lines").append(li); return b; });
+const head = el("u", ""); head.hidden = true;
+const draw = () => {
+  stop();
+  btns.forEach((b, i) => { b.setAttribute("aria-pressed", String(on[i])); b.lastChild.textContent = on[i] ? S[i][1] : "Face"; });
+  $("strip").replaceChildren(...S.map((_, i) => { const x = el("i", on[i] ? "extra" : "face", on[i] ? "b" : ""); x.style.flex = sec[i]; return x; }), head);
+  const n = on.filter(Boolean).length, out = [];
+  if (on[4]) out.push(line(false, "The last line is a joke. Finish on the face."));
+  if (on[2]) out.push(line(false, "Here the person picks the box up. If you cover this, nobody sees them together."));
+  if (on.some((x, i) => x && on[i + 1])) out.push(line(false, "Two extra shots follow each other. Leave about four seconds of talking between them."));
+  if (n > 2) out.push(line(false, "There are " + n + " extra shots in " + Math.round(all) + " seconds. One or two are enough."));
+  if (on[0]) out.push(line(false, "Start on the face, so that people see who is talking."));
+  if (!out.length) out.push(line(true, n ? "The ad still works if you take the extra " + (n === 1 ? "shot" : "shots") + " away. That is the test." : "No extra shots is fine too. The talking is the ad."));
+  $("out").replaceChildren(...out);
+};
+const stop = () => { clearInterval(timer); timer = 0; head.hidden = true; btns.forEach((b) => b.classList.remove("on")); $("play").textContent = "Play the plan"; };
+$("play").onclick = () => {
+  if (timer) return stop();
+  const t0 = performance.now(); head.hidden = false; $("play").textContent = "Stop";
+  const step = () => { const t = (performance.now() - t0) / 1000; if (t >= all) return stop(); head.style.left = t / all * 100 + "%"; let a = 0; const i = sec.findIndex((s) => (a += s) > t); btns.forEach((b, j) => b.classList.toggle("on", i === j)); };
+  timer = setInterval(step, 60); step();
+};
+$("good").onclick = () => { on = [false, true, false, true, false]; draw(); };
+draw();
+</script>
+</body>
+</html>
