@@ -23,6 +23,8 @@ Live at https://promptkeepers.com
 
 Topics in the Topic filter are the card tags used at least twice in a section. A stamp (status or rating) is hidden when every card of that kind has the same one.
 
+Search words: `data/search-terms.json` lists everyday words and the tags they stand for, so "animate" finds every card tagged `animation` or `motion`. Give a new card the tags from that list that fit. A word that is not in the list searches the whole card text.
+
 ## Design
 
 The **Paperback** look (chosen 2026-12-10) stays: each section has its own colour, cards fold to a title and short summary, and there is a light and dark theme.
