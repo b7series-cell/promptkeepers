@@ -1,6 +1,71 @@
 {
  "sources": [
   {
+   "file": "videos/2026-12-30_luke-dexter_self-host-forgejo.md",
+   "kind": "videos",
+   "title": "Self-Host Forgejo NOW! (your own private place for code)",
+   "sections": {
+    "key takeaways": {
+     "items": [
+      "**What it is [0:02]:** a place for code that you host yourself, with a focus on privacy.",
+      "**Copy from GitHub [0:07]:** you paste the address of a project into the page \"Migrate from GitHub\". One checkbox makes the copy a mirror, which updates itself.",
+      "**Your own work, too [0:09]:** you can also write new projects there, and nobody else sees them.",
+      "**Why keep copies (from the description):** the channel showed projects that were taken down soon after. People without a copy lost them."
+     ],
+     "todos": [],
+     "prose": "[Forgejo](https://promptkeepers.com/tools/forgejo/) is a free app that works like GitHub, but it runs on your own computer. The channel is about ethical hacking, and it suggests Forgejo for keeping copies of projects that could disappear."
+    },
+    "context worth knowing": {
+     "items": [
+      "**One claim is wrong.** At 0:12 the video says that GitLab sends a lot of data to Microsoft. [GitLab's own page](https://docs.gitlab.com/administration/settings/usage_statistics) says that the usage data goes to GitLab, once a week, and that the free version can switch it off. Microsoft owns GitHub, not GitLab.",
+      "**A mirror isn't a backup.** It follows the original. If the author wipes the project, your mirror can become empty, too.",
+      "**It is not about Claude.** The video doesn't use AI. We keep it here because Claude Code works with any Git project, also one on your own computer.",
+      "**The video shows no setup.** You see finished pages, but not the installation or the upkeep."
+     ],
+     "todos": [],
+     "prose": "Checked 2026-12-30 in the clip, its description and the official pages of both projects."
+    },
+    "things to try": {
+     "items": [],
+     "todos": [
+      {
+       "done": false,
+       "text": "See what a mirror keeps, and what it loses, on the [Forgejo page](https://promptkeepers.com/tools/forgejo/)."
+      },
+      {
+       "done": false,
+       "text": "List the five free projects that you need most, and ask what happens if one of them is gone tomorrow."
+      }
+     ],
+     "prose": ""
+    },
+    "my notes / verdict": {
+     "items": [],
+     "todos": [],
+     "prose": ""
+    }
+   },
+   "link": "https://www.youtube.com/shorts/uFVOpkghWJA",
+   "creator": "Luke Dexter",
+   "creator_url": "https://www.youtube.com/@lukedexter_",
+   "format": "YouTube Short (21s), posted 2026-12-28",
+   "added": "2026-12-30",
+   "status": "reviewed",
+   "label": "",
+   "level": "",
+   "cost": "",
+   "source": [],
+   "tags": [
+    "backup",
+    "coding",
+    "github",
+    "open-source",
+    "privacy",
+    "self-hosted",
+    "tools"
+   ]
+  },
+  {
    "file": "videos/2026-12-29_aisuperhub_bike-game-six-prompts.md",
    "kind": "videos",
    "title": "Six named techniques turn a box bike into a film scene",
@@ -6842,6 +6907,100 @@
     "open-source",
     "privacy",
     "skills"
+   ]
+  },
+  {
+   "file": "tools/forgejo.md",
+   "kind": "tools",
+   "title": "Forgejo (your own private GitHub)",
+   "sections": {
+    "what it is": {
+     "items": [],
+     "todos": [],
+     "prose": "Forgejo gives you a website like GitHub, but on your own machine. It has projects, issues, pull requests, a wiki and automatic jobs. You say it \"for-JAY-oh\". It can also copy a project from GitHub. You can copy it once, or make a mirror that updates itself, every 8 hours if you change nothing. It is free under the GPL license. The project is run by its community, and the non-profit Codeberg e.V. holds its web addresses. It is small enough for a Raspberry Pi. The newest version was 17.0.5 when we looked on 2026-12-30."
+    },
+    "what to use it for": {
+     "items": [
+      "**Free projects that you depend on: yes, this is a good first use.** Your copy stays when the original is taken down.",
+      "**Private code: yes, if you look after the machine.** Nobody else holds it, and nobody else repairs it.",
+      "**Websites: only for the code.** It keeps the files and their history. It isn't made to host your site.",
+      "**Work with Claude Code: yes, for the code itself.** Claude Code can use any Git project. Features that connect to GitHub don't connect to Forgejo by themselves.",
+      "**Showing your work to the world: no.** People look for projects on GitHub. You can keep both.",
+      "**Your only backup: no.** It is one more machine that can break.",
+      "See the live examples: [promptkeepers.com/tools/forgejo](https://promptkeepers.com/tools/forgejo/)"
+     ],
+     "todos": [],
+     "prose": "Use it when you want your own copy of a project, or a place for code that no big company holds."
+    },
+    "how we made the examples": {
+     "items": [],
+     "todos": [],
+     "prose": "We didn't install Forgejo. The rules come from its official guides, from its default settings and from the page that you see in the video. Claude made the examples with code, and the projects in them are invented."
+    },
+    "why it matters": {
+     "items": [],
+     "todos": [],
+     "prose": "Many of the free tools on this site are only a link to somebody else's page. If that person deletes the project, the link is dead. A copy of your own costs little, and you make it before you need it."
+    },
+    "watch out": {
+     "items": [
+      "A mirror follows the original. If the author wipes the files, your mirror can lose them, too. Make a one-time copy of anything you can't lose.",
+      "You can't turn an existing copy into a mirror later. Choose at the start.",
+      "A mirror brings the code and the wiki. For issues and pull requests, you need a one-time copy and a GitHub token.",
+      "New accounts are open by default. Close them before other people can reach the page: `DISABLE_REGISTRATION = true`.",
+      "A normal version gets updates for only about three months. Version 15 is the long-term one, until July 2027.",
+      "A copy doesn't change the license. The author's rules are still valid, and a tool that was taken down can be unsafe.",
+      "The official install page has no Windows guide. It explains Docker and the Linux version."
+     ],
+     "todos": [],
+     "prose": "You become the person who looks after it. You need a computer that stays on, updates, and a backup in a second place."
+    },
+    "things to try": {
+     "items": [],
+     "todos": [
+      {
+       "done": false,
+       "text": "Look around first: Codeberg.org is a public website that runs on Forgejo."
+      },
+      {
+       "done": false,
+       "text": "Ask Claude Code to write the Docker file for a test on your own computer, open only to you, and to explain each line."
+      },
+      {
+       "done": false,
+       "text": "Mirror one small project, and press \"Synchronize Now\" to see an update arrive."
+      },
+      {
+       "done": false,
+       "text": "Without Forgejo: `git clone --mirror` and a second disk already save the code of a project."
+      }
+     ],
+     "prose": ""
+    }
+   },
+   "link": "https://forgejo.org/",
+   "creator": "",
+   "creator_url": "",
+   "format": "",
+   "added": "2026-12-30",
+   "status": "untried",
+   "label": "Open-source app that runs on your own computer or server. It is not a Claude skill",
+   "level": "",
+   "cost": "",
+   "source": [
+    {
+     "title": "Self-Host Forgejo NOW! (your own private place for code)",
+     "link": "https://www.youtube.com/shorts/uFVOpkghWJA"
+    }
+   ],
+   "tags": [
+    "backup",
+    "coding",
+    "github",
+    "open-source",
+    "privacy",
+    "self-hosted",
+    "tools"
    ]
   },
   {

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The original disappears</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>.cols{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.c{padding:14px 16px;border:1.5px solid var(--line);border-radius:4px;min-height:168px}
+.c.go{border-color:var(--go);background:var(--go-soft)}.c.stop{border-color:var(--stop);background:var(--stop-soft)}
+.c b{display:block}.c small{display:block;min-height:46px}.c strong{display:block;margin-top:10px;font:700 21px/1.15 "Cabin Condensed",Cabin,sans-serif}
+#say{margin-top:16px;min-height:104px}
+@media(max-width:720px){.cols{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){#say{min-height:150px}.c{min-height:180px}}</style>
+</head>
+<body>
+<main>
+<p><b>The project:</b> a free tool that turns knitting patterns into charts. You use it every week.</p>
+<p style="margin-top:14px"><b>What does the author do?</b></p>
+<div class="bar" id="ev" style="margin-top:8px"></div>
+<div class="cols" id="cols"></div>
+<div class="say" id="say" aria-live="polite"></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const el = (tag, text, cls) => Object.assign(document.createElement(tag), { textContent: text, className: cls || "" });
+
+// A small model of the rules: a mirror takes over what the original has, as long as the original can be reached.
+let orig, once, mirror, last;
+const reset = () => { orig = { v: 1, gone: false }; once = 1; mirror = 1; last = ""; };
+const DO = [
+  ["Adds a new version", () => { orig.v++; last = "new"; }, () => orig.gone],
+  ["Wipes the files and the history", () => { orig.v = 0; last = "wipe"; }, () => orig.gone || !orig.v],
+  ["Deletes the project", () => { orig.gone = true; last = "gone"; }, () => orig.gone],
+];
+const btn = DO.map(([t, f]) => { const b = el("button", t); b.type = "button"; b.onclick = () => { f(); if (!orig.gone) mirror = orig.v; draw(); }; $("ev").append(b); return b; });
+const again = el("button", "Start again"); again.type = "button"; again.onclick = () => { reset(); draw(); }; $("ev").append(again);
+const word = (v) => (v ? "Version " + v : "Empty");
+const draw = () => {
+  btn.forEach((b, i) => { b.disabled = DO[i][2](); b.style.opacity = b.disabled ? 0.45 : 1; });
+  const now = orig.gone ? "Page not found" : word(orig.v), bad = orig.gone || !orig.v;
+  $("cols").replaceChildren(...[
+    ["The original", "On GitHub", now, bad],
+    ["A bookmark", "You saved the link", now, bad],
+    ["A copy, made once", "Taken on the first day", word(once), false],
+    ["A mirror", "Looks for changes every 8 hours", word(mirror), !mirror],
+  ].map(([a, b, c, s]) => { const d = el("div", "", "c " + (s ? "stop" : "go")); d.append(el("b", a), el("small", b), el("strong", c)); return d; }));
+  const T = {
+    "": ["Everybody has version 1.", "Press a button and see who still has the tool."],
+    new: ["The mirror has the new version. The copy is still the old one.", "A one-time copy never changes. You must copy again to get news."],
+    wipe: ["The mirror is empty, too.", "It did its job: it followed the original. Only the one-time copy still works, so keep one of anything you can’t lose."],
+    gone: mirror ? ["You still have it.", "The mirror can’t find the original any more, so it keeps version " + mirror + "." + (once < mirror ? " Your one-time copy is older, but it works." : "")] : ["Only the one-time copy is left.", "The mirror was already empty when the project was deleted."],
+  }[last];
+  $("say").replaceChildren(el("b", T[0]), el("p", T[1]));
+};
+reset(); draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Where should it live?</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>.qq{margin-bottom:18px}.qq .bar{margin:8px 0 0}
+#say{min-height:150px;padding:20px}#say h2{font-size:28px}
+@media(max-width:560px){#say{min-height:236px}}</style>
+</head>
+<body>
+<main>
+<div id="qs"></div>
+<div class="say" id="say" aria-live="polite"></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const el = (tag, text, cls) => Object.assign(document.createElement(tag), { textContent: text, className: cls || "" });
+
+const Q = [
+  ["What is it?", ["A recipe app that everybody may use", "Private code for a small bakery", "A free tool that somebody else made"]],
+  ["Can someone look after a computer that stays on?", ["Yes", "No"]],
+  ["What worries you most?", ["It disappears", "A company can see it", "Nobody finds it"]],
+];
+const A = [1, 0, 0];
+Q.forEach(([t, o], i) => {
+  const d = el("div", "", "qq"), b = el("div", "", "bar"); d.append(el("b", t), b);
+  o.forEach((x, j) => { const y = el("button", x); y.type = "button"; y.onclick = () => { A[i] = j; draw(); }; b.append(y); });
+  $("qs").append(d);
+});
+const pick = ([what, no, fear]) => {
+  if (what === 2) return no ? ["A plain copy on a second disk", "One Git command saves the code. You don’t need a website for that.", "You must remember to do it again."] : ["A mirror in Forgejo, and one plain copy", "The mirror stays up to date. The plain copy is safe if the author wipes the project.", "It is for you. The author’s license is still valid."];
+  if (what === 0) return fear === 2 ? ["GitHub", "Most people look for projects there.", "Keep a copy somewhere else, too. An account can be closed."] : no ? ["Codeberg", "It is a public website that runs on Forgejo, and a non-profit looks after it.", "It is made for free and open projects, so read its rules first."] : ["GitHub for people, Forgejo for you", "Work in one place, and let Forgejo keep the other one up to date.", "Two places need a little more care."];
+  return no ? ["A private project on GitHub", "Without someone for updates and backups, your own server is the bigger risk.", fear === 1 ? "The company that runs it holds your code. If that isn’t OK, find a person to look after a server." : "Keep a second copy on a disk."] : fear === 2 ? ["GitHub, private or public", "Your own server is hard to find, and for private code that is the idea.", "Decide first who must find it."] : ["Forgejo on your own machine", "The code stays with you, and only the people that you add can see it.", "Make a backup in another place before you put real work there."];
+};
+const draw = () => {
+  document.querySelectorAll(".qq").forEach((d, i) => d.querySelectorAll("button").forEach((b, j) => b.setAttribute("aria-pressed", String(A[i] === j))));
+  const [t, w, c] = pick(A), p = el("p", ""); p.append(el("b", "Remember: "), c);
+  $("say").replaceChildren(el("h2", t), el("p", w), p);
+};
+draw();
+</script>
+</body>
+</html>
