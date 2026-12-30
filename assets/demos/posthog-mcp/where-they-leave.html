@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Where do they leave?</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>#steps{display:grid;gap:10px}.s{display:grid;grid-template-columns:150px 1fr 118px;gap:14px;align-items:center;min-height:44px}.s i{display:block;height:30px;background:var(--blue);border-radius:3px}.s small{display:block}.s.bad i{background:var(--stop)}.s.bad small{color:var(--stop);font-weight:700}
+#say{min-height:104px}@media(max-width:560px){.s{grid-template-columns:1fr auto;gap:4px 12px}.s>div:nth-child(2){grid-column:1/-1;grid-row:2}#say{min-height:176px}}</style>
+</head>
+<body>
+<main>
+<p class="muted">A pottery school. From the first page to a paid class, last month.</p>
+<div class="bar" id="pick" style="margin-top:14px"></div>
+<div id="steps"></div>
+<p class="say" id="say" aria-live="polite" style="margin-top:18px"></p>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const el = (tag, text, cls) => Object.assign(document.createElement(tag), { textContent: text, className: cls || "" });
+const picks = (box, names, go) => { names.forEach((n, i) => { const b = el("button", n); b.type = "button"; b.onclick = () => { [...$(box).children].forEach((x) => x.setAttribute("aria-pressed", String(x === b))); go(i); }; $(box).append(b); }); $(box).children[0].click(); };
+
+const N = ["First page", "List of classes", "Choose a date", "Your details", "Paid"];
+const C = [640, 430, 310, 262, 221], P = [1160, 742, 488, 402, 61], A = C.map((c, i) => c + P[i]);
+const V = [
+  ["Everybody", A, "Six out of ten people who write their details don’t pay. That’s a lot, but you still don’t know why. Now look at phones and computers separately."],
+  ["Computers", C, "Nothing is wrong here. Most people who write their details also pay. If you only test on your own computer, you never see the problem."],
+  ["Phones", P, "Here it is: 402 people wrote their details, and only 61 paid. Next question for Claude: “Which errors do people on phones see on the last page? Show me three recordings.”"],
+];
+picks("pick", V.map((v) => v[0]), (k) => {
+  const d = V[k][1], keep = d.map((x, i) => i ? x / d[i - 1] : 1), low = keep.indexOf(Math.min(...keep));
+  $("steps").replaceChildren(...d.map((x, i) => { const r = el("div", "", "s" + (i === low && keep[i] < 0.5 ? " bad" : "")), b = el("div", ""), l = el("i", ""), n = el("div", "", "num"); l.style.width = x / d[0] * 100 + "%"; b.append(l); n.append(el("b", x.toLocaleString("en-US")), el("small", i ? Math.round(keep[i] * 100) + "% go on" : "start")); r.append(el("b", N[i]), b, n); return r; }));
+  $("say").textContent = V[k][2];
+});
+</script>
+</body>
+</html>

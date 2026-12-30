@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>One connector, three doors</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>#doors{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}.d{padding:14px 16px;border:1.5px solid var(--line);border-radius:4px;display:grid;gap:10px;align-content:space-between}.d.on{background:var(--go-soft);border-color:var(--go)}.d small{display:block}.d button{width:100%;padding:0 8px}
+#log{min-height:132px}@media(max-width:760px){#doors{grid-template-columns:1fr 1fr}}@media(max-width:560px){#log{min-height:210px}.d button{font-size:15px}}</style>
+</head>
+<body>
+<main>
+<p class="muted">The job for a small dance school</p>
+<p class="say" style="margin-top:8px">“When a new student writes, put the trial class in the calendar and add the name to our list.”</p>
+<div id="doors"></div>
+<div class="bar" style="margin:0 0 14px"><button type="button" id="run">Do the job</button><button type="button" id="again">Start again</button></div>
+<ol id="log" aria-live="polite"></ol>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const el = (tag, text, cls) => Object.assign(document.createElement(tag), { textContent: text, className: cls || "" });
+const picks = (box, names, go) => { names.forEach((n, i) => { const b = el("button", n); b.type = "button"; b.onclick = () => { [...$(box).children].forEach((x) => x.setAttribute("aria-pressed", String(x === b))); go(i); }; $(box).append(b); }); $(box).children[0].click(); };
+
+const D = [["Composio", "the connector"], ["Mail", "reads the message"], ["Calendar", "adds the class"], ["Table", "adds the name"]];
+const START = "One connector is added in Claude. Is everything connected now? Select “Do the job”.";
+let on = [], log = [];
+const draw = () => {
+  $("doors").replaceChildren(...D.map(([n, t], i) => { const d = el("div", "", "d" + (on[i] ? " on" : "")), h = el("div", ""), b = el("button", on[i] ? "Take back" : "Sign in"); h.append(el("b", n), el("small", t)); b.type = "button"; b.setAttribute("aria-label", (on[i] ? "Take back access: " : "Sign in: ") + n); b.onclick = () => { on[i] = !on[i]; log = [on[i] ? n + " is open for Claude now." : n + " is closed again. Claude can’t use it."]; draw(); $("doors").querySelectorAll("button")[i].focus(); }; d.append(h, b); return d; }));
+  $("log").replaceChildren(...log.map((x) => el("li", x)));
+};
+$("run").onclick = () => {
+  log = [];
+  if (!on[0]) log.push("Claude can’t reach Composio. Sign in there first.");
+  else {
+    const T = ["", "Mail: a message from Ines. She wants a trial class on Thursday.", "Calendar: trial class, Thursday 17:00. Claude asks you before it saves.", "Table: Ines is on the list, with the date."];
+    for (let i = 1; i < 4; i++) { if (on[i]) log.push(T[i]); else { log.push(D[i][0] + ": stop. Composio gives you a link, and you sign in for this app."); break; } }
+    if (on.every(Boolean)) log.push("Complete. You signed in four times today, but the next job starts at once.");
+  }
+  draw();
+};
+$("again").onclick = () => { on = [true, false, false, false]; log = [START]; draw(); };
+$("again").click();
+</script>
+</body>
+</html>
