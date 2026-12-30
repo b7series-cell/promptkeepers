@@ -13,6 +13,8 @@ import html, json, os, re, datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, 'data', 'library.json')
+# Everyday search words and the tags they stand for ("animate" finds cards tagged animation or motion).
+TERMS = json.load(open(os.path.join(ROOT, 'data', 'search-terms.json'), encoding='utf-8'))
 TODAY = datetime.date.today().isoformat()
 
 SECTIONS = [
@@ -160,7 +162,7 @@ def section_page(lib, counts, sid, title, desc, items, current):
             '<main class="container">\n <p class="count2"><span id="count"></span> <button class="clear" id="clear" type="button" hidden>Clear filters</button></p>\n'
             ' <div class="grid" id="grid"></div>\n</main>\n'
             f'<footer class="foot-page"><div class="container"><p>Built from the library on {TODAY}. Each card also has its own page: select Full page.</p></div></footer>\n'
-            f'<script id="lib" type="application/json">{json_block({"section": sid, "base": base, "items": items})}</script>\n'
+            f'<script id="lib" type="application/json">{json_block({"section": sid, "base": base, "terms": TERMS, "items": items})}</script>\n'
             f'<script src="{base}assets/share.js"></script>\n'
             f'<script src="{base}assets/library.js"></script>\n{THEME_JS}\n{APP_ICON_JS}\n</body>\n</html>\n')
 

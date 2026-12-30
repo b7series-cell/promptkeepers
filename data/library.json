@@ -401,6 +401,7 @@
    "source": [],
    "tags": [
     "3d",
+    "animation",
     "claude-code",
     "design",
     "games",
@@ -1010,7 +1011,8 @@
     "mcp",
     "open-source",
     "tokens",
-    "tools"
+    "tools",
+    "websites"
    ]
   },
   {
@@ -1340,6 +1342,7 @@
    "source": [],
    "tags": [
     "chatgpt",
+    "images",
     "photo-editing",
     "prompting"
    ]
@@ -1528,7 +1531,8 @@
     "cost",
     "deepseek",
     "open-source",
-    "tools"
+    "tools",
+    "websites"
    ]
   },
   {
@@ -1599,6 +1603,7 @@
     "3d",
     "animation",
     "claude-code",
+    "graphics",
     "motion",
     "open-source",
     "skills",
@@ -2416,10 +2421,13 @@
    "cost": "",
    "source": [],
    "tags": [
+    "animation",
     "chatgpt",
     "gemini",
+    "images",
     "prompting",
     "video",
+    "voice",
     "workflow"
    ]
   },
@@ -2476,6 +2484,7 @@
    "cost": "",
    "source": [],
    "tags": [
+    "animation",
     "claude-code",
     "design",
     "open-source",
@@ -2669,7 +2678,9 @@
    "tags": [
     "open-source",
     "self-hosted",
-    "tools"
+    "tools",
+    "video",
+    "voice"
    ]
   },
   {
@@ -3470,7 +3481,9 @@
    "rating": "untested",
    "source": "videos/2026-12-22_matt-penny_20-repos-ai-motion-graphics.md",
    "tags": [
+    "animation",
     "claude-code",
+    "graphics",
     "motion",
     "open-source",
     "prompting",
@@ -3528,6 +3541,7 @@
    "source": "videos/2026-12-23_chinese-ai-master_four-chatgpt-photo-words.md",
    "tags": [
     "chatgpt",
+    "images",
     "photo-editing",
     "prompting"
    ],
@@ -3792,9 +3806,11 @@
    "cost": "Paid Higgsfield credits; he puts a 45-second HD episode at about 236 credits",
    "source": [],
    "tags": [
+    "audio",
     "claude",
     "connectors",
     "higgsfield",
+    "images",
     "prompting",
     "skills",
     "video"
@@ -3883,6 +3899,7 @@
    "cost": "Included in Claude Team and Enterprise plans (beta); counts toward your plan's usage limits",
    "source": [],
    "tags": [
+    "animation",
     "artifacts",
     "claude",
     "motion",
@@ -4078,6 +4095,7 @@
    "cost": "Claude plan with Claude Code; a paid Higgsfield plan (he used about 770 credits); blank NFC cards",
    "source": [],
    "tags": [
+    "animation",
     "business",
     "claude-code",
     "connectors",
@@ -4290,6 +4308,7 @@
     "claude",
     "connectors",
     "higgsfield",
+    "images",
     "marketing",
     "prompting",
     "skills",
@@ -4455,6 +4474,7 @@
     }
    ],
    "tags": [
+    "3d",
     "claude-code",
     "diagrams",
     "learning",
@@ -4636,7 +4656,8 @@
     "open-source",
     "plugins",
     "tokens",
-    "tools"
+    "tools",
+    "websites"
    ]
   },
   {
@@ -4831,8 +4852,10 @@
     }
    ],
    "tags": [
+    "animation",
     "claude-code",
     "design",
+    "graphics",
     "motion",
     "open-source",
     "skills",
@@ -5662,6 +5685,7 @@
     "animation",
     "claude-code",
     "design",
+    "graphics",
     "open-source",
     "skills",
     "video"
@@ -5808,6 +5832,7 @@
     }
    ],
    "tags": [
+    "animation",
     "artifacts",
     "motion",
     "official",
@@ -6362,7 +6387,8 @@
     "cost",
     "deepseek",
     "open-source",
-    "plugins"
+    "plugins",
+    "websites"
    ]
   },
   {
@@ -6442,6 +6468,7 @@
     }
    ],
    "tags": [
+    "animation",
     "claude-code",
     "design",
     "diagrams",
@@ -6525,7 +6552,8 @@
     "plugins",
     "skills",
     "sound-effects",
-    "tools"
+    "tools",
+    "video"
    ]
   },
   {
@@ -6667,6 +6695,8 @@
     }
    ],
    "tags": [
+    "animation",
+    "audio",
     "claude-code",
     "mcp",
     "open-source",
@@ -6744,7 +6774,8 @@
     "open-source",
     "research",
     "scraping",
-    "web"
+    "web",
+    "websites"
    ]
   },
   {
@@ -7165,8 +7196,10 @@
    ],
    "tags": [
     "gemini",
+    "images",
     "tools",
-    "video"
+    "video",
+    "voice"
    ]
   },
   {
@@ -7691,6 +7724,7 @@
    ],
    "tags": [
     "connectors",
+    "images",
     "mcp",
     "tools",
     "video"
@@ -7763,6 +7797,7 @@
     "animation",
     "art",
     "claude-code",
+    "graphics",
     "open-source",
     "skills",
     "video"
@@ -7841,7 +7876,10 @@
     }
    ],
    "tags": [
+    "animation",
+    "audio",
     "claude-code",
+    "graphics",
     "open-source",
     "skills",
     "video"
@@ -7912,6 +7950,7 @@
    ],
    "tags": [
     "3d",
+    "animation",
     "claude-code",
     "images",
     "skills",
@@ -8002,6 +8041,7 @@
     }
    ],
    "tags": [
+    "animation",
     "claude-code",
     "design",
     "open-source",
@@ -8299,7 +8339,9 @@
    ],
    "tags": [
     "animation",
+    "audio",
     "claude-code",
+    "graphics",
     "motion",
     "open-source",
     "plugins",
@@ -8739,6 +8781,7 @@
     }
    ],
    "tags": [
+    "animation",
     "claude-code",
     "codex",
     "coding",
@@ -8829,6 +8872,7 @@
     "3d",
     "animation",
     "claude-code",
+    "graphics",
     "motion",
     "open-source",
     "skills",
@@ -8912,6 +8956,7 @@
     "animation",
     "art",
     "claude-code",
+    "graphics",
     "learning",
     "motion",
     "open-source",
@@ -8993,6 +9038,7 @@
     "animation",
     "audio",
     "claude-code",
+    "graphics",
     "motion",
     "open-source",
     "skills",
@@ -9077,6 +9123,7 @@
     "animation",
     "audio",
     "claude-code",
+    "graphics",
     "motion",
     "open-source",
     "skills",
@@ -9165,6 +9212,7 @@
     }
    ],
    "tags": [
+    "3d",
     "animation",
     "claude-code",
     "design",
@@ -9399,6 +9447,8 @@
    ],
    "tags": [
     "ai",
+    "animation",
+    "audio",
     "images",
     "open-source",
     "video"
@@ -9535,7 +9585,8 @@
    "tags": [
     "marketing",
     "open-source",
-    "seo"
+    "seo",
+    "websites"
    ]
   },
   {
@@ -9777,6 +9828,7 @@
    "tags": [
     "api",
     "audio",
+    "images",
     "open-source",
     "sound-effects",
     "tools"
@@ -10139,8 +10191,10 @@
     }
    ],
    "tags": [
+    "animation",
     "claude-code",
     "design",
+    "graphics",
     "plugins",
     "skills"
    ]
@@ -10367,7 +10421,9 @@
     }
    ],
    "tags": [
+    "animation",
     "claude-code",
+    "graphics",
     "marketing",
     "plugins",
     "skills",
@@ -10767,6 +10823,7 @@
     }
    ],
    "tags": [
+    "animation",
     "claude-code",
     "design",
     "open-source",
@@ -10998,8 +11055,12 @@
     }
    ],
    "tags": [
+    "animation",
+    "audio",
     "business",
     "design",
+    "graphics",
+    "images",
     "open-source",
     "tools",
     "video",
@@ -11082,7 +11143,8 @@
     "marketing",
     "open-source",
     "seo",
-    "tools"
+    "tools",
+    "websites"
    ]
   },
   {
@@ -11642,11 +11704,13 @@
    "tags": [
     "3d",
     "animation",
+    "audio",
     "claude-code",
     "open-source",
     "skills",
     "tools",
     "video",
+    "voice",
     "youtube"
    ]
   },
@@ -11803,6 +11867,7 @@
    ],
    "tags": [
     "claude-code",
+    "graphics",
     "marketing",
     "open-source",
     "plugins",
@@ -12068,6 +12133,7 @@
     "claude-code",
     "design",
     "games",
+    "graphics",
     "open-source",
     "skills",
     "tools"
@@ -12221,6 +12287,7 @@
     }
    ],
    "tags": [
+    "animation",
     "claude-code",
     "design",
     "skills",
@@ -12617,12 +12684,14 @@
     }
    ],
    "tags": [
+    "animation",
     "connectors",
     "higgsfield",
     "marketing",
     "skills",
     "tools",
-    "video"
+    "video",
+    "voice"
    ]
   },
   {
@@ -13003,7 +13072,8 @@
     "claude-code",
     "open-source",
     "skills",
-    "video"
+    "video",
+    "voice"
    ]
   },
   {
@@ -13179,9 +13249,11 @@
    "tags": [
     "automation",
     "claude-code",
+    "images",
     "mcp",
     "open-source",
     "video",
+    "voice",
     "youtube"
    ]
   }
@@ -13927,6 +13999,7 @@
     }
    ],
    "tags": [
+    "images",
     "video",
     "workflow"
    ]

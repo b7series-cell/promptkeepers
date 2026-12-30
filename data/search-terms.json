@@ -1,0 +1,15 @@
+[
+ {"tags": ["animation", "motion"], "words": ["animate", "animates", "animated", "animating", "animation", "animations", "animator", "motion"]},
+ {"tags": ["graphics", "motion", "art", "diagrams", "images", "photo-editing"], "words": ["graphic", "graphics", "illustration", "illustrations", "drawing", "draw", "art"]},
+ {"tags": ["video", "compositing", "editing", "vfx", "shorts", "youtube"], "words": ["video", "videos", "film", "films", "movie", "movies", "clip", "clips", "reel", "reels", "footage"]},
+ {"tags": ["images", "photo-editing"], "words": ["image", "images", "photo", "photos", "picture", "pictures"]},
+ {"tags": ["audio", "sound-effects"], "words": ["audio", "sound", "sounds", "music", "sfx"]},
+ {"tags": ["voice", "dictation"], "words": ["voice", "voices", "voiceover", "speech", "narration", "dictate", "dictation"]},
+ {"tags": ["3d", "sketchup"], "words": ["3d", "three.js", "threejs"]},
+ {"tags": ["websites"], "words": ["website", "websites", "webpage", "webpages", "site", "sites"]},
+ {"tags": ["design"], "words": ["design", "designs", "designer", "designing"]},
+ {"tags": ["games"], "words": ["game", "games", "gaming"]},
+ {"tags": ["writing", "copywriting"], "words": ["write", "writing", "writer", "copywriting"]},
+ {"tags": ["marketing", "ads", "social-media", "seo"], "words": ["marketing", "market", "advertising", "promote"]},
+ {"tags": ["trading", "tradingview", "finance"], "words": ["trading", "trade", "trader", "stocks"]}
+]

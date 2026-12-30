@@ -149,9 +149,12 @@ const hide=[...new Set(ITEMS.map(z=>z.v))].filter(v=>{const vals=new Set(ITEMS.f
 grid.dataset.hide=hide.join(' ');
 
 const render1=z=>(z.v==='videos'?card(z.x):z.v==='prompts'?pcard(z.x,z.i):z.v==='tutorials'?tcard(z.x):gcard(z.x)).replace('<article ',`<article data-v="${z.v}" `);
+/* A word from data/search-terms.json finds cards by tag (or title); any other word searches the whole card text. */
+const TERMS=new Map((LIB.terms||[]).flatMap(t=>t.words.map(w=>[w,t.tags])));
+const hit=(z,w)=>{const ts=TERMS.get(w);return ts?(z.x.tags||[]).some(t=>ts.includes(t))||String(z.x.title).toLowerCase().split(/[^a-z0-9.]+/).includes(w):z.h.includes(w)};
 function render(){
  const ws=S.q.toLowerCase().split(/\s+/).filter(Boolean);
- let list=ITEMS.filter(z=>(!S.type||z.type===S.type)&&(!S.topic||z.tags.includes(S.topic))&&(!S.rate||z.x.rating===S.rate)&&(!S.star||isStar(z.x.file))&&ws.every(w=>z.h.includes(w)));
+ let list=ITEMS.filter(z=>(!S.type||z.type===S.type)&&(!S.topic||z.tags.includes(S.topic))&&(!S.rate||z.x.rating===S.rate)&&(!S.star||isStar(z.x.file))&&ws.every(w=>hit(z,w)));
  const by={new:(a,b)=>String(b.x.added||'').localeCompare(String(a.x.added||'')),old:(a,b)=>String(a.x.added||'').localeCompare(String(b.x.added||'')),az:(a,b)=>a.x.title.localeCompare(b.x.title),star:(a,b)=>isStar(b.x.file)-isStar(a.x.file)}[S.sort];
  if(by)list=list.map(z=>z).sort((a,b)=>by(a,b)||a.i-b.i);
  const groupBy=SECTION!=='prompts'&&!S.type&&S.sort==='default'&&types.length>1;
