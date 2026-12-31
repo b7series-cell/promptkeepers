@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>What does one lost key open?</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>#apps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}#apps button{text-align:left;padding:10px 16px}
+.ans{padding:16px 18px;border-radius:4px;min-height:270px}.ans.go{background:var(--go-soft)}.ans.warn{background:var(--warn-soft)}.ans.stop{background:var(--stop-soft)}.ans ul{margin-top:10px}
+@media(max-width:560px){#apps{grid-template-columns:1fr 1fr}.ans{min-height:432px}}</style>
+</head>
+<body>
+<main>
+<p class="muted">Choose the apps that you would connect to one service.</p>
+<div id="apps"></div>
+<div class="bar" style="margin:14px 0"><button type="button" id="all">Connect all</button><button type="button" id="job">Only for the job: “Plan my week”</button></div>
+<div class="ans" id="ans" aria-live="polite"><h3 id="v"></h3><ul id="t"></ul></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const el = (tag, text, cls) => Object.assign(document.createElement(tag), { textContent: text, className: cls || "" });
+const picks = (box, names, go) => { names.forEach((n, i) => { const b = el("button", n); b.type = "button"; b.onclick = () => { [...$(box).children].forEach((x) => x.setAttribute("aria-pressed", String(x === b))); go(i); }; $(box).append(b); }); $(box).children[0].click(); };
+
+const A = [["Calendar", "They know when nobody is at home."], ["Mail", "They can ask for a new password for almost every other account."], ["Files", "They can read contracts, scans and old tax papers."], ["Code", "They can copy private projects, and look for keys in them."], ["Customers", "They have names and phone numbers of people who trusted you."], ["Social media", "They can post in your name."]];
+let on = A.map((_, i) => i === 0);
+const draw = () => {
+  $("apps").replaceChildren(...A.map(([n], i) => { const b = el("button", n); b.type = "button"; b.setAttribute("aria-pressed", String(on[i])); b.onclick = () => { on[i] = !on[i]; draw(); $("apps").children[i].focus(); }; return b; }));
+  const c = on.filter(Boolean).length, bad = on[1] || c > 3;
+  $("ans").className = "ans " + (c < 2 && !on[1] ? "go" : bad ? "stop" : "warn");
+  $("v").textContent = c ? "If somebody breaks in there, " + c + (c === 1 ? " door is" : " doors are") + " open" : "No door is open, and Claude can’t help with your apps";
+  $("t").replaceChildren(...A.filter((_, i) => on[i]).map((a) => el("li", a[0] + ": " + a[1])));
+};
+$("all").onclick = () => { on = on.map(() => true); draw(); };
+$("job").onclick = () => { on = A.map((_, i) => i === 0); draw(); };
+draw();
+</script>
+</body>
+</html>

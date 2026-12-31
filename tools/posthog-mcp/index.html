@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PostHog for Claude (find out where your visitors leave) | Tools | Prompt Keepers</title>
+<script>(function(){var t;try{t=localStorage.getItem('pk-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
+<meta name="description" content="PostHog counts what people do on your website or in your app: visits, clicks, errors and recordings of visits. With its connector, you ask Claude about these…">
+<link rel="canonical" href="https://promptkeepers.com/tools/posthog-mcp/">
+<meta property="og:title" content="PostHog for Claude (find out where your visitors leave)">
+<meta property="og:description" content="PostHog counts what people do on your website or in your app: visits, clicks, errors and recordings of visits. With its connector, you ask Claude about these…">
+<meta property="og:url" content="https://promptkeepers.com/tools/posthog-mcp/">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../assets/examples.css">
+</head>
+<body class="docpage cardpage sec-tools">
+<!-- pk-topbar --><div class="topbar"><div class="container tb"><a class="brand" href="../../"><b>Prompt Keepers</b><span>Claude learning library</span></a><nav class="menu" aria-label="Site"><a href="../../" aria-current=page>Library</a><a href="../../guide/">Guide</a><a href="../../blog/">Blog</a><a href="../../notes/">Notes</a><a href="../../about/">About</a><button class="theme-btn tbtheme" type="button" aria-label="Switch to the dark theme"></button></nav></div></div><!-- /pk-topbar -->
+<header class="mast"><div class="container">
+ <a class="back" href="../../tools/">Back to Tools</a>
+ <p class="kicker">Official connector</p>
+ <h1>PostHog for Claude (find out where your visitors leave)</h1>
+ <p class="nmeta postmeta"><span class="tag">Official connector (MCP server) for a website analytics service</span> <a class="btn" href="https://posthog.com/docs/model-context-protocol" target="_blank" rel="noopener">Open</a></p>
+<!-- pk-card-actions --><div class="card-actions"><button class="card-act card-share-btn" type="button" aria-haspopup="dialog" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 14.5V3M7.8 7.2L12 3l4.2 4.2M8.5 10.5H6v10h12v-10h-2.5"/></svg><span>Share pane</span></button><button class="card-act card-star-btn" type="button" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.4l2.65 5.37 5.93.86-4.29 4.18 1.01 5.9L12 16.92l-5.3 2.79 1.01-5.9-4.29-4.18 5.93-.86z"/></svg><span>Star</span></button></div><!-- /pk-card-actions -->
+</div></header>
+<section class="exs container" aria-labelledby="useTitle">
+<h2 id="useTitle">What to use it for</h2>
+<p>Use it when your website already sends its numbers to PostHog, and you want answers and not more charts.</p>
+<ul class="uses"><li><h3>Where people leave</h3><b>Yes, this is its main job</b><p>Ask about one path, step by step.</p><a href="#where-they-leave">Where do they leave?</a></li><li><h3>Errors</h3><b>Yes</b><p>See which ones most visitors get.</p><a href="#only-reading">Only reading, please</a></li><li><h3>Tests with two versions</h3><b>Yes, with care</b><p>Claude can prepare the test. Real people will see it.</p><a href="#only-reading">Only reading, please</a></li><li><h3>Repairing the website</h3><b>Not with the connector</b><p>Another PostHog feature writes code changes, and you review them.</p></li><li><h3>A new website</h3><b>Only later</b><p>With 40 visits a month, the numbers say very little.</p></li><li><h3>A site without PostHog</h3><b>No</b><p>There is nothing to read.</p></li></ul>
+</section>
+<section class="exs container" aria-labelledby="exsTitle">
+<h2 id="exsTitle">See what it can do</h2>
+<p>Find the step where people give up, and see what the read-only address stops.</p>
+<section class="ex" id="where-they-leave" data-frame="../../assets/demos/posthog-mcp/where-they-leave.html">
+<p class="exfor">Where people leave</p>
+<h3>Where do they leave?</h3>
+<p>Start with everybody. Then choose computers and phones.</p>
+<p class="ask"><b>What you could ask</b>Show me each step from the first page to the payment, separately for phones and computers. Tell me the worst step and how many people it is based on.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this example with its own code and texts. PostHog wasn’t connected. The pottery school and its numbers are invented, but the page really calculates the percentages.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="only-reading" data-frame="../../assets/demos/posthog-mcp/only-reading.html">
+<p class="exfor">Tests and changes</p>
+<h3>Only reading, please</h3>
+<p>Ask for five things. Then turn the read-only address off and ask again.</p>
+<p class="ask"><b>What you could ask</b>Use only the reading tools. If something should change, write down what, where and why, and I’ll do it myself.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this example with its own code and texts. PostHog wasn’t connected. It follows PostHog’s own description of the read-only mode, read on 30 December 2026.</p>
+<div class="exbar"></div>
+</section>
+</section>
+<section class="exs container" aria-labelledby="ideasTitle">
+<h2 id="ideasTitle">More ideas to try</h2>
+<p>Copy one, change the details, and see what you get.</p>
+<ul class="uses ideas"><li><h3>Monday in three lines</h3><p class="idea">Compare last week with the week before. Write three lines, and only mention changes that more than 50 people caused.</p></li><li><h3>The angry click</h3><p class="idea">Find places where people click again and again and nothing happens.</p></li><li><h3>Nobody reads this</h3><p class="idea">Which pages did almost nobody open in three months? Suggest what I can put together or delete.</p></li><li><h3>Before and after</h3><p class="idea">I changed the form on Tuesday. Is it better now, or do we need more visitors before we can say that?</p></li><li><h3>The way of a happy customer</h3><p class="idea">Look at people who came back three times. What did they do on their first visit?</p></li></ul>
+</section>
+<div class="doc container">
+<main class="post cardbody">
+
+<h2>What it is</h2>
+<p>PostHog counts what people do on your website or in your app: visits, clicks, errors and recordings of visits. With its connector, you ask Claude about these numbers in plain words.</p>
+<p>Claude can also make things in PostHog, such as a dashboard, a survey or an A/B test.</p>
+<h2>Install it</h2>
+<ul><li><b>First:</b> your website must already send its data to PostHog. Without data, Claude has nothing to read.</li><li><b>Claude app:</b> open the connector directory, find PostHog, select Connect and sign in.</li><li><b>Only reading:</b> for a custom connector, use the address <code><a href="https://mcp.posthog.com/mcp?readonly=true">https://mcp.posthog.com/mcp?readonly=true</a></code>. It takes away the tools that create, change or delete.</li></ul>
+<h2>Why it matters</h2>
+<p>Most people open a dashboard, look at the biggest number and close it again. A question such as "At which step do people on phones give up?" leads to something that you can repair.</p>
+<h2>Watch out</h2>
+<p>Start with the read-only address, because the normal one can also change and delete things in your PostHog project.</p>
+<ul><li>The connector doesn't repair your website. A separate PostHog feature, self-driving, can write a code change, and you must review and merge it. It costs AI credits.</li><li>PostHog warns about hidden instructions in the data, for example in a form that a stranger filled out. Read each action before you allow it.</li><li>Recordings and visitor data are personal data. Tell your visitors, and follow the rules of your country.</li><li>The connector is free. PostHog itself is free up to 1 million events and 5,000 recordings a month (checked 2026-12-30).</li></ul>
+<h2>Things to try</h2>
+<ul><li>☐ Ask for the one step where you lose the most people, separately for phones and computers.</li><li>☐ Ask Claude how many people a number is based on before you change anything.</li></ul>
+<h2>Where it comes from</h2><ul><li><a href="../../sources/2026-12-30_morensaraev_five-connectors-for-claude/">Five connectors for Claude: research, browse and run your apps</a></li></ul>
+</main>
+<aside class="related" aria-labelledby="relTitle"><h2 id="relTitle">More in Tools</h2><a class="relcard" href="../../tools/api-anything/"><b>API Anything (call websites without a browser)</b><span>Open-source plugin (skill + MCP server) for Claude Code, also Codex, Cursor, Claude Desktop, Gemini CLI, VS Code</span></a><a class="relcard" href="../../tools/higgsfield-virality-predictor/"><b>Higgsfield Virality Predictor (score a short video before you post)</b><span>Feature of a paid web platform, works through the Higgsfield connector (MCP). Not a Claude skill</span></a><a class="relcard" href="../../tools/perplexity-mcp/"><b>Perplexity for Claude (web research with sources)</b><span>Official connector (MCP server), paid per request</span></a><a class="relcard" href="../../tools/sandcastles/"><b>Sandcastles (research short videos from Claude)</b><span>Paid web app with a Claude connector and plugin</span></a></aside>
+</div>
+<footer class="foot-page"><div class="container"><p>Updated 2026-12-30. <a href="../">All Tools</a> · <a href="../../">Library home</a>.</p></div></footer>
+<script>
+document.addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;const t=document.querySelector('.cardbody pre code')?.textContent||'';let ok=false;
+ try{await navigator.clipboard.writeText(t);ok=true}catch(_){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{ok=document.execCommand('copy')}catch(_){}a.remove()}
+ b.textContent=ok?'Copied':'Select the text to copy';setTimeout(()=>{b.textContent='Copy prompt'},1800)});
+{const bs=document.querySelectorAll('.theme-btn'),de=document.documentElement;
+const sync=()=>{const d=de.dataset.theme==='dark';bs.forEach(b=>{b.setAttribute('aria-label',d?'Switch to the light theme':'Switch to the dark theme');b.title=d?'Switch to the light theme':'Switch to the dark theme'})};
+bs.forEach(b=>b.addEventListener('click',()=>{const n=de.dataset.theme==='dark'?'light':'dark';de.dataset.theme=n;try{localStorage.setItem('pk-theme',n)}catch(_){}sync()}));
+new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:['data-theme']});sync()}
+</script>
+<script src="../../assets/examples.js"></script>
+<!-- pk-card-js -->
+<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/posthog-mcp.md","kind":"tools","title":"PostHog for Claude (find out where your visitors leave)","sections":{"what it is":{"items":[],"todos":[],"prose":"PostHog counts what people do on your website or in your app: visits, clicks, errors and recordings of visits. With its connector, you ask Claude about these numbers in plain words. Claude can also make things in PostHog, such as a dashboard, a survey or an A/B test."},"install it":{"items":["**First:** your website must already send its data to PostHog. Without data, Claude has nothing to read.","**Claude app:** open the connector directory, find PostHog, select Connect and sign in.","**Only reading:** for a custom connector, use the address `https://mcp.posthog.com/mcp?readonly=true`. It takes away the tools that create, change or delete."],"todos":[],"prose":""},"what to use it for":{"items":["**Where people leave: yes, this is its main job.** Ask about one path, step by step.","**Errors: yes.** See which ones most visitors get.","**Tests with two versions: yes, with care.** Claude can prepare the test. Real people will see it.","**Repairing the website: not with the connector.** Another PostHog feature writes code changes, and you review them.","**A new website: only later.** With 40 visits a month, the numbers say very little.","**A site without PostHog: no.** There is nothing to read.","See the live examples: [promptkeepers.com/tools/posthog-mcp](https://promptkeepers.com/tools/posthog-mcp/)"],"todos":[],"prose":"Use it when your website already sends its numbers to PostHog, and you want answers and not more charts."},"why it matters":{"items":[],"todos":[],"prose":"Most people open a dashboard, look at the biggest number and close it again. A question such as \"At which step do people on phones give up?\" leads to something that you can repair."},"watch out":{"items":["The connector doesn't repair your website. A separate PostHog feature, self-driving, can write a code change, and you must review and merge it. It costs AI credits.","PostHog warns about hidden instructions in the data, for example in a form that a stranger filled out. Read each action before you allow it.","Recordings and visitor data are personal data. Tell your visitors, and follow the rules of your country.","The connector is free. PostHog itself is free up to 1 million events and 5,000 recordings a month (checked 2026-12-30)."],"todos":[],"prose":"Start with the read-only address, because the normal one can also change and delete things in your PostHog project."},"things to try":{"items":[],"todos":[{"done":false,"text":"Ask for the one step where you lose the most people, separately for phones and computers."},{"done":false,"text":"Ask Claude how many people a number is based on before you change anything."}],"prose":""}},"link":"https://posthog.com/docs/model-context-protocol","creator":"","creator_url":"","format":"","added":"2026-12-30","status":"untried","label":"Official connector (MCP server) for a website analytics service","level":"","cost":"","source":[{"title":"Five connectors for Claude: research, browse and run your apps","link":"https://www.youtube.com/shorts/rTR9KsaWjPE"}],"tags":["analytics","claude-code","connectors","mcp","tools","websites"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/posthog-mcp/"}</script>
+<script src="../../assets/share.js"></script>
+<!-- /pk-card-js -->
+</body>
+</html>

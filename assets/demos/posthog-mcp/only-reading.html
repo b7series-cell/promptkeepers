@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Only reading, please</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>.ck{display:flex;gap:14px;align-items:center;min-height:56px;padding:10px 16px;background:var(--soft);border-radius:4px;cursor:pointer}.ck input{width:24px;height:24px;flex:none;accent-color:var(--ink)}.ck small{display:block}
+.lines{display:grid;gap:8px;margin:8px 0 18px}.lines button{text-align:left;padding:10px 16px}
+.ans{padding:16px 18px;border-radius:4px;min-height:116px}.ans.go{background:var(--go-soft)}.ans.stop{background:var(--stop-soft)}.ans.warn{background:var(--warn-soft)}
+@media(max-width:560px){.ans{min-height:164px}}</style>
+</head>
+<body>
+<main>
+<label class="ck"><input type="checkbox" id="ro" checked> <span><b>Read-only address</b><small>…/mcp?readonly=true</small></span></label>
+<p style="margin-top:12px"><b>Ask Claude for something:</b></p>
+<div id="pick" class="lines"></div>
+<div class="ans" id="ans" aria-live="polite"><h3 id="v"></h3><p id="t"></p></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const el = (tag, text, cls) => Object.assign(document.createElement(tag), { textContent: text, className: cls || "" });
+const picks = (box, names, go) => { names.forEach((n, i) => { const b = el("button", n); b.type = "button"; b.onclick = () => { [...$(box).children].forEach((x) => x.setAttribute("aria-pressed", String(x === b))); go(i); }; $(box).append(b); }); $(box).children[0].click(); };
+
+const R = [
+  ["How many people booked a class last week?", 0, "Claude reads the numbers and answers. Nothing changes."],
+  ["Which error did most people see yesterday?", 0, "Claude reads the list of errors. It can suggest a repair, and you decide."],
+  ["Show the new price to 20% of the visitors.", 1, "Real visitors see another price from now on. Do you know how to switch it off again?"],
+  ["Tidy up and delete the old dashboards.", 1, "What is old? The report for your tax office is from last January, too."],
+  ["Write a survey for people who leave.", 1, "It’s a good idea. Read the questions before a visitor does."],
+];
+let i = 0;
+const draw = () => {
+  const [, w, t] = R[i], ro = $("ro").checked;
+  $("ans").className = "ans " + (!w ? "go" : ro ? "stop" : "warn");
+  $("v").textContent = !w ? "Works in both ways" : ro ? "Not possible: the tool isn’t there" : "Claude can do this now";
+  $("t").textContent = w && ro ? "The read-only address takes away every tool that creates, changes or deletes. Claude can still write a plan, and you do it yourself." : t;
+};
+$("ro").onchange = draw;
+picks("pick", R.map((r) => r[0]), (k) => { i = k; draw(); });
+</script>
+</body>
+</html>
