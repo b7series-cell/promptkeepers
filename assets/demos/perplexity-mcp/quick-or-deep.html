@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Quick question or deep research?</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>.lines{display:grid;gap:8px;margin:8px 0 18px}.lines button{text-align:left;padding:10px 16px}
+.ans{padding:16px 18px;border-radius:4px;background:var(--tint);min-height:116px}
+.ck{display:block;margin-top:18px}input[type=range]{width:100%;height:44px;accent-color:var(--ink)}
+.cost{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.cost div{padding:12px 14px;border-radius:4px;background:var(--soft)}.cost div.on{background:var(--go-soft)}.cost b{display:block;font-size:22px}.cost small{display:block}
+@media(max-width:560px){.ans{min-height:164px}.cost{grid-template-columns:1fr}}</style>
+</head>
+<body>
+<main>
+<p class="muted">Choose a question</p>
+<div id="pick" class="lines"></div>
+<div class="ans" aria-live="polite"><h3 id="v"></h3><p id="t"></p></div>
+<label class="ck" for="n">How often do you ask something like this in a month? <b id="nn" class="num"></b></label>
+<input type="range" id="n" min="1" max="300" value="30">
+<div class="cost" id="cost"></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const el = (tag, text, cls) => Object.assign(document.createElement(tag), { textContent: text, className: cls || "" });
+const picks = (box, names, go) => { names.forEach((n, i) => { const b = el("button", n); b.type = "button"; b.onclick = () => { [...$(box).children].forEach((x) => x.setAttribute("aria-pressed", String(x === b))); go(i); }; $(box).append(b); }); $(box).children[0].click(); };
+
+// Cost per request: the higher value of the two tests in Perplexity's own table (Agent API, read 2026-12-30).
+const K = [["Quick answer", 0.0018], ["Reasoning", 0.031], ["Deep research", 0.136]];
+const Q = [
+  ["What time does the sun set in Oslo today?", 0, "One fact, one source. Claude’s own web search can do this, too."],
+  ["Which of these three tents is best for a windy beach?", 1, "Few sources, but somebody must compare them and explain the choice."],
+  ["Why did small bookshops come back in some countries and not in others?", 2, "Many sources that don’t agree. Here a long search is worth its time and its price."],
+  ["Is my neighbor’s cat the father?", -1, "No search engine knows this. A vet can do a test."],
+];
+let q = 0;
+const money = (x) => x < 0.01 ? "under $0.01" : "$" + x.toFixed(2);
+const draw = () => {
+  const n = +$("n").value; $("nn").textContent = n;
+  $("v").textContent = Q[q][1] < 0 ? "None of them" : K[Q[q][1]][0]; $("t").textContent = Q[q][2];
+  $("cost").replaceChildren(...K.map(([k, c], i) => { const d = el("div", k, i === Q[q][1] ? "on" : ""); d.append(el("b", money(c * n)), el("small", "for " + n + (n === 1 ? " question" : " questions"))); return d; }));
+};
+$("n").oninput = draw;
+picks("pick", Q.map((x) => x[0]), (i) => { q = i; draw(); });
+</script>
+</body>
+</html>

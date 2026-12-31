@@ -66,6 +66,82 @@
    ]
   },
   {
+   "file": "videos/2026-12-30_morensaraev_five-connectors-for-claude.md",
+   "kind": "videos",
+   "title": "Five connectors for Claude: research, browse and run your apps",
+   "sections": {
+    "warning": {
+     "items": [
+      "*The video recommends Composio, but doesn't mention its break-in in May 2026.** Attackers reached accounts that people had connected, most of them on GitHub and some on Gmail. Read the [warning on our Composio page](https://promptkeepers.com/tools/composio/) before you connect an app."
+     ],
+     "todos": [],
+     "prose": ""
+    },
+    "key takeaways": {
+     "items": [
+      "**Research [0:04]:** [Perplexity](https://promptkeepers.com/tools/perplexity-mcp/) searches the live web and writes long reports with sources.",
+      "**Reading websites [0:11]:** [Firecrawl](https://promptkeepers.com/tools/firecrawl/) reads one page or a whole site, also for a look at your competitors.",
+      "**Your own website's numbers [0:18]:** [PostHog](https://promptkeepers.com/tools/posthog-mcp/) shows where visitors leave and which errors they see.",
+      "**A browser [0:25]:** Playwright opens pages, clicks and fills out forms. It helps with tools that have no connection for AI. See our [Playwright page](https://promptkeepers.com/tools/playwright-cli/).",
+      "**Many apps at once [0:31]:** [Composio](https://promptkeepers.com/tools/composio/) puts Gmail, Calendar, Notion, GitHub and many others behind one connector. Read the warning above first."
+     ],
+     "todos": [],
+     "prose": "Five connectors, one for each kind of work. You don't need all five. Choose the one that fits the job you do most."
+    },
+    "context worth knowing": {
+     "items": [
+      "**\"All connected in a single shot\" is not right.** You add Composio once, but [its own guide](https://docs.composio.dev/docs/composio-connect) says that you still approve each app.",
+      "**\"Upgrades your site all on its own\" is not right.** PostHog can suggest a code change. [Its own page](https://posthog.com/docs/self-driving) says that you review and merge it, and that nothing ships without you.",
+      "**Composio had a break-in in May 2026.** Attackers got into connected accounts, most of them on GitHub. [Its report](https://composio.dev/content/composio-may-2026-security-incident) says what happened and what changed. Read it before you connect your mail.",
+      "**\"Copy any site\" needs care.** You can read a public page. The texts, pictures and logo still belong to the owner.",
+      "**The setup is different for each one.** Firecrawl and PostHog are in Claude's connector directory. Perplexity and Composio are added by their address. Playwright runs on your own computer.",
+      "**On Claude's free plan you can add only one connector by its address.**"
+     ],
+     "todos": [],
+     "prose": "Checked 2026-12-30 in the clip and on the tools' own pages. We didn't connect any of the five."
+    },
+    "things to try": {
+     "items": [],
+     "todos": [
+      {
+       "done": false,
+       "text": "Write down the one job that you repeat most, and connect only the tool for that job."
+      },
+      {
+       "done": false,
+       "text": "Ask Claude to do the research with its own web search first. Add Perplexity only if that isn't enough."
+      }
+     ],
+     "prose": ""
+    },
+    "my notes / verdict": {
+     "items": [],
+     "todos": [],
+     "prose": ""
+    }
+   },
+   "link": "https://www.youtube.com/shorts/rTR9KsaWjPE",
+   "creator": "morensaraev",
+   "creator_url": "https://www.youtube.com/@morensaraev",
+   "format": "YouTube Short (40s), posted 2026-12-28",
+   "added": "2026-12-30",
+   "status": "reviewed",
+   "label": "",
+   "level": "",
+   "cost": "",
+   "source": [],
+   "tags": [
+    "analytics",
+    "automation",
+    "browser",
+    "claude",
+    "connectors",
+    "mcp",
+    "research",
+    "tools"
+   ]
+  },
+  {
    "file": "videos/2026-12-29_aisuperhub_bike-game-six-prompts.md",
    "kind": "videos",
    "title": "Six named techniques turn a box bike into a film scene",
@@ -6229,6 +6305,102 @@
    ]
   },
   {
+   "file": "tools/composio.md",
+   "kind": "tools",
+   "title": "Composio (one connector for many apps)",
+   "sections": {
+    "warning": {
+     "items": [
+      "*Composio had a break-in in May 2026.** Attackers got into its systems and reached accounts that people had connected, among them 5,001 GitHub connections and 12 Gmail connections.",
+      "**Before you connect anything:** read [Composio's report](https://composio.dev/content/composio-may-2026-security-incident). It says what it repaired, and that outside experts checked the work.",
+      "**Connect as little as possible.** Leave out your mail and private code if the job doesn't need them.",
+      "**Did you use it before May 23, 2026?** Make a new key in each app that you connected with an API key. Connect the other apps again."
+     ],
+     "todos": [],
+     "prose": ""
+    },
+    "what it is": {
+     "items": [],
+     "todos": [],
+     "prose": "Composio stands between Claude and your apps. You add one connector, and Claude can reach more than 2,000 apps through it, such as Gmail, Calendar, Notion, GitHub and HubSpot. You still approve each app. The first time Claude needs one, Composio gives you a link, and you sign in there."
+    },
+    "install it": {
+     "items": [
+      "**Claude app:** Connectors, Add custom connector. Name it Composio and enter `https://connect.composio.dev/mcp`. Then sign in.",
+      "**Check first:** look for your app in Claude's own connector directory. If it's there, you don't need a service in between."
+     ],
+     "todos": [],
+     "prose": ""
+    },
+    "what to use it for": {
+     "items": [
+      "**A job in several apps: yes, this is its main job.** From a mail to the calendar to a table.",
+      "**An app without its own connector: yes.** Look in Claude’s directory first.",
+      "**Everything at once: no.** You sign in for each app, and each one is a risk.",
+      "**Private or secret things: only after you read the report.** The service had a break-in in May 2026.",
+      "**One app that Claude already knows: no.** Connect it directly.",
+      "**Building your own app: yes, for developers.** There are packages for TypeScript and Python.",
+      "See the live examples: [promptkeepers.com/tools/composio](https://promptkeepers.com/tools/composio/)"
+     ],
+     "todos": [],
+     "prose": "Use it when a job needs several apps, and at least one of them isn’t in Claude’s own connector directory."
+    },
+    "why it matters": {
+     "items": [],
+     "todos": [],
+     "prose": "Some apps have no connector of their own, and a job often needs three of them. One service saves setup work, and Claude can take a result from one app to the next."
+    },
+    "watch out": {
+     "items": [
+      "In May 2026 attackers broke in and got into connected accounts, among them 5,001 GitHub connections and 12 Gmail connections. Composio's [report](https://composio.dev/content/composio-may-2026-security-incident) lists what it changed, and outside experts checked the repairs.",
+      "Disconnect an app when the job is done. Also remove the access in the app's own settings.",
+      "Let Claude ask you before it sends, changes or deletes anything.",
+      "Free for one person up to 10,000 actions a month. After that, it stops until the next month. A paid team plan is marked \"coming soon\" (checked 2026-12-30).",
+      "MIT license for the developer tools, about 31,800 stars. The service itself runs on Composio's computers."
+     ],
+     "todos": [],
+     "prose": "Composio had a break-in in May 2026. One service holds the keys to all the apps that you connect, so connect only the ones that the job needs."
+    },
+    "things to try": {
+     "items": [],
+     "todos": [
+      {
+       "done": false,
+       "text": "Connect only your calendar, and ask for a plan of next week."
+      },
+      {
+       "done": false,
+       "text": "Make a list of all apps that are connected to your AI tools. Remove each one that you didn't use this month."
+      }
+     ],
+     "prose": ""
+    }
+   },
+   "link": "https://github.com/ComposioHQ/composio",
+   "creator": "",
+   "creator_url": "",
+   "format": "",
+   "added": "2026-12-30",
+   "status": "untried",
+   "label": "Hosted connector service (MCP server), with open-source developer tools",
+   "level": "",
+   "cost": "",
+   "source": [
+    {
+     "title": "Five connectors for Claude: research, browse and run your apps",
+     "link": "https://www.youtube.com/shorts/rTR9KsaWjPE"
+    }
+   ],
+   "tags": [
+    "agents",
+    "automation",
+    "connectors",
+    "email",
+    "mcp",
+    "tools"
+   ]
+  },
+  {
    "file": "tools/contract-reader.md",
    "kind": "tools",
    "title": "Contract Reader (contract review skill)",
@@ -6778,7 +6950,7 @@
     "what it is": {
      "items": [],
      "todos": [],
-     "prose": "Turns any website into clean text an AI can read: scrape, crawl, search and watch pages for changes. AGPL-3.0, ~221,000 stars. There's an official MCP server ([firecrawl/firecrawl-mcp-server](https://github.com/firecrawl/firecrawl-mcp-server)) so Claude can use it directly."
+     "prose": "Turns any website into clean text an AI can read: scrape, crawl, search and watch pages for changes. AGPL-3.0, ~221,000 stars. There's an official MCP server ([firecrawl/firecrawl-mcp-server](https://github.com/firecrawl/firecrawl-mcp-server)) so Claude can use it directly. In the Claude app, you can add it from the connector directory."
     },
     "what to use it for": {
      "items": [
@@ -6831,6 +7003,10 @@
     {
      "title": "I investigated 43 open-source GitHub repos that print $$$ (43 free repos, each with a service to sell)",
      "link": "https://www.youtube.com/watch?v=Vp_4em-d7SE"
+    },
+    {
+     "title": "Five connectors for Claude: research, browse and run your apps",
+     "link": "https://www.youtube.com/shorts/rTR9KsaWjPE"
     }
    ],
    "tags": [
@@ -10060,6 +10236,93 @@
    ]
   },
   {
+   "file": "tools/perplexity-mcp.md",
+   "kind": "tools",
+   "title": "Perplexity for Claude (web research with sources)",
+   "sections": {
+    "what it is": {
+     "items": [],
+     "todos": [],
+     "prose": "Perplexity is a search engine that answers with sources. Its official connector gives Claude five tools: search, read a page, quick answer, reasoning and deep research. Deep research can take some minutes. The answer comes back to Claude, which can use it for your text, table or plan."
+    },
+    "install it": {
+     "items": [
+      "**First:** make an API key at console.perplexity.ai. You pay for what you use.",
+      "**Claude Code:** `claude mcp add --transport http perplexity https://api.perplexity.ai/mcp --header \"Authorization: Bearer YOUR_API_KEY\"`",
+      "**Claude app:** add a custom connector with the address `https://api.perplexity.ai/mcp`, and enter the key as its API key."
+     ],
+     "todos": [],
+     "prose": ""
+    },
+    "what to use it for": {
+     "items": [
+      "**Long reports with sources: yes, this is its main job.** It reads many pages and can take some minutes.",
+      "**A second opinion: yes.** Compare its sources with those that Claude found.",
+      "**News and new prices: yes.** You can ask only for pages after a certain date.",
+      "**Quick facts: only if you need it.** Claude can search the web without it.",
+      "**Proof: no.** A link shows where to look. You must still look.",
+      "**Your own files and mails: no.** It searches the public web.",
+      "See the live examples: [promptkeepers.com/tools/perplexity-mcp](https://promptkeepers.com/tools/perplexity-mcp/)"
+     ],
+     "todos": [],
+     "prose": "Use it when a question needs many sources, and Claude’s own web search isn’t enough."
+    },
+    "why it matters": {
+     "items": [],
+     "todos": [],
+     "prose": "Claude can already search the web. A second search engine helps when a question needs many sources, or when you want to compare two independent answers."
+    },
+    "watch out": {
+     "items": [
+      "Deep research costs much more than a quick question: about $0.12 to $0.14 against less than $0.01 in Perplexity's own test. Simple search is $5 for 1,000 requests, or $1 for the fast kind.",
+      "A source link isn't proof. Open the page and look for the sentence.",
+      "\"Perplexity Computer\" in Claude's connector directory is something else. It hands dashboards over to Perplexity.",
+      "Your key is like a card for this service. Don't paste it into a chat or a public file.",
+      "MIT license, about 2,700 stars, last changed 2026-12-22 (checked 2026-12-30)."
+     ],
+     "todos": [],
+     "prose": "Try Claude's own web search first, because it needs no extra key and no extra bill."
+    },
+    "things to try": {
+     "items": [],
+     "todos": [
+      {
+       "done": false,
+       "text": "Ask Claude the same question twice, once with its own search and once with Perplexity. Compare the sources, not the style."
+      },
+      {
+       "done": false,
+       "text": "Ask for a report in which each sentence has a source and a date."
+      }
+     ],
+     "prose": ""
+    }
+   },
+   "link": "https://github.com/perplexityai/modelcontextprotocol",
+   "creator": "",
+   "creator_url": "",
+   "format": "",
+   "added": "2026-12-30",
+   "status": "untried",
+   "label": "Official connector (MCP server), paid per request",
+   "level": "",
+   "cost": "",
+   "source": [
+    {
+     "title": "Five connectors for Claude: research, browse and run your apps",
+     "link": "https://www.youtube.com/shorts/rTR9KsaWjPE"
+    }
+   ],
+   "tags": [
+    "claude-code",
+    "connectors",
+    "mcp",
+    "research",
+    "tools",
+    "web"
+   ]
+  },
+  {
    "file": "tools/pipecat.md",
    "kind": "tools",
    "title": "Pipecat (build AI voice agents, like a receptionist)",
@@ -10161,7 +10424,7 @@
     "watch out": {
      "items": [],
      "todos": [],
-     "prose": "Needs Node.js 20+ and a global npm install. Lower risk than most third-party tools since it is from Microsoft. For long exploratory browsing, Microsoft still suggests the MCP version."
+     "prose": "Needs Node.js 20+ and a global npm install. Lower risk than most third-party tools since it is from Microsoft. For long exploratory browsing, Microsoft still suggests the MCP version ([microsoft/playwright-mcp](https://github.com/microsoft/playwright-mcp)). It runs on your own computer, and it keeps the sign-ins of its browser between visits."
     },
     "things to try": {
      "items": [],
@@ -10192,6 +10455,10 @@
     {
      "title": "Added directly by Bryant (2026-12-06)",
      "link": ""
+    },
+    {
+     "title": "Five connectors for Claude: research, browse and run your apps",
+     "link": "https://www.youtube.com/shorts/rTR9KsaWjPE"
     }
    ],
    "tags": [
@@ -10707,6 +10974,92 @@
     "plugins",
     "skills",
     "tokens"
+   ]
+  },
+  {
+   "file": "tools/posthog-mcp.md",
+   "kind": "tools",
+   "title": "PostHog for Claude (find out where your visitors leave)",
+   "sections": {
+    "what it is": {
+     "items": [],
+     "todos": [],
+     "prose": "PostHog counts what people do on your website or in your app: visits, clicks, errors and recordings of visits. With its connector, you ask Claude about these numbers in plain words. Claude can also make things in PostHog, such as a dashboard, a survey or an A/B test."
+    },
+    "install it": {
+     "items": [
+      "**First:** your website must already send its data to PostHog. Without data, Claude has nothing to read.",
+      "**Claude app:** open the connector directory, find PostHog, select Connect and sign in.",
+      "**Only reading:** for a custom connector, use the address `https://mcp.posthog.com/mcp?readonly=true`. It takes away the tools that create, change or delete."
+     ],
+     "todos": [],
+     "prose": ""
+    },
+    "what to use it for": {
+     "items": [
+      "**Where people leave: yes, this is its main job.** Ask about one path, step by step.",
+      "**Errors: yes.** See which ones most visitors get.",
+      "**Tests with two versions: yes, with care.** Claude can prepare the test. Real people will see it.",
+      "**Repairing the website: not with the connector.** Another PostHog feature writes code changes, and you review them.",
+      "**A new website: only later.** With 40 visits a month, the numbers say very little.",
+      "**A site without PostHog: no.** There is nothing to read.",
+      "See the live examples: [promptkeepers.com/tools/posthog-mcp](https://promptkeepers.com/tools/posthog-mcp/)"
+     ],
+     "todos": [],
+     "prose": "Use it when your website already sends its numbers to PostHog, and you want answers and not more charts."
+    },
+    "why it matters": {
+     "items": [],
+     "todos": [],
+     "prose": "Most people open a dashboard, look at the biggest number and close it again. A question such as \"At which step do people on phones give up?\" leads to something that you can repair."
+    },
+    "watch out": {
+     "items": [
+      "The connector doesn't repair your website. A separate PostHog feature, self-driving, can write a code change, and you must review and merge it. It costs AI credits.",
+      "PostHog warns about hidden instructions in the data, for example in a form that a stranger filled out. Read each action before you allow it.",
+      "Recordings and visitor data are personal data. Tell your visitors, and follow the rules of your country.",
+      "The connector is free. PostHog itself is free up to 1 million events and 5,000 recordings a month (checked 2026-12-30)."
+     ],
+     "todos": [],
+     "prose": "Start with the read-only address, because the normal one can also change and delete things in your PostHog project."
+    },
+    "things to try": {
+     "items": [],
+     "todos": [
+      {
+       "done": false,
+       "text": "Ask for the one step where you lose the most people, separately for phones and computers."
+      },
+      {
+       "done": false,
+       "text": "Ask Claude how many people a number is based on before you change anything."
+      }
+     ],
+     "prose": ""
+    }
+   },
+   "link": "https://posthog.com/docs/model-context-protocol",
+   "creator": "",
+   "creator_url": "",
+   "format": "",
+   "added": "2026-12-30",
+   "status": "untried",
+   "label": "Official connector (MCP server) for a website analytics service",
+   "level": "",
+   "cost": "",
+   "source": [
+    {
+     "title": "Five connectors for Claude: research, browse and run your apps",
+     "link": "https://www.youtube.com/shorts/rTR9KsaWjPE"
+    }
+   ],
+   "tags": [
+    "analytics",
+    "claude-code",
+    "connectors",
+    "mcp",
+    "tools",
+    "websites"
    ]
   },
   {

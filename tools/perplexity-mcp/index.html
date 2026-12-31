@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perplexity for Claude (web research with sources) | Tools | Prompt Keepers</title>
+<script>(function(){var t;try{t=localStorage.getItem('pk-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
+<meta name="description" content="Perplexity is a search engine that answers with sources. Its official connector gives Claude five tools: search, read a page, quick answer, reasoning and deep…">
+<link rel="canonical" href="https://promptkeepers.com/tools/perplexity-mcp/">
+<meta property="og:title" content="Perplexity for Claude (web research with sources)">
+<meta property="og:description" content="Perplexity is a search engine that answers with sources. Its official connector gives Claude five tools: search, read a page, quick answer, reasoning and deep…">
+<meta property="og:url" content="https://promptkeepers.com/tools/perplexity-mcp/">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../assets/examples.css">
+</head>
+<body class="docpage cardpage sec-tools">
+<!-- pk-topbar --><div class="topbar"><div class="container tb"><a class="brand" href="../../"><b>Prompt Keepers</b><span>Claude learning library</span></a><nav class="menu" aria-label="Site"><a href="../../" aria-current=page>Library</a><a href="../../guide/">Guide</a><a href="../../blog/">Blog</a><a href="../../notes/">Notes</a><a href="../../about/">About</a><button class="theme-btn tbtheme" type="button" aria-label="Switch to the dark theme"></button></nav></div></div><!-- /pk-topbar -->
+<header class="mast"><div class="container">
+ <a class="back" href="../../tools/">Back to Tools</a>
+ <p class="kicker">Official connector</p>
+ <h1>Perplexity for Claude (web research with sources)</h1>
+ <p class="nmeta postmeta"><span class="tag">Official connector (MCP server), paid per request</span> <a class="btn" href="https://github.com/perplexityai/modelcontextprotocol" target="_blank" rel="noopener">Open</a></p>
+<!-- pk-card-actions --><div class="card-actions"><button class="card-act card-share-btn" type="button" aria-haspopup="dialog" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 14.5V3M7.8 7.2L12 3l4.2 4.2M8.5 10.5H6v10h12v-10h-2.5"/></svg><span>Share pane</span></button><button class="card-act card-star-btn" type="button" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.4l2.65 5.37 5.93.86-4.29 4.18 1.01 5.9L12 16.92l-5.3 2.79 1.01-5.9-4.29-4.18 5.93-.86z"/></svg><span>Star</span></button></div><!-- /pk-card-actions -->
+</div></header>
+<section class="exs container" aria-labelledby="useTitle">
+<h2 id="useTitle">What to use it for</h2>
+<p>Use it when a question needs many sources, and Claude’s own web search isn’t enough.</p>
+<ul class="uses"><li><h3>Long reports with sources</h3><b>Yes, this is its main job</b><p>It reads many pages and can take some minutes.</p><a href="#quick-or-deep">Quick question or deep research?</a></li><li><h3>A second opinion</h3><b>Yes</b><p>Compare its sources with those that Claude found.</p><a href="#open-the-source">Does the source really say that?</a></li><li><h3>News and new prices</h3><b>Yes</b><p>You can ask only for pages after a certain date.</p></li><li><h3>Quick facts</h3><b>Only if you need it</b><p>Claude can search the web without it.</p><a href="#quick-or-deep">Quick question or deep research?</a></li><li><h3>Proof</h3><b>No</b><p>A link shows where to look. You must still look.</p><a href="#open-the-source">Does the source really say that?</a></li><li><h3>Your own files and mails</h3><b>No</b><p>It searches the public web.</p></li></ul>
+</section>
+<section class="exs container" aria-labelledby="exsTitle">
+<h2 id="exsTitle">See what it can do</h2>
+<p>Find out which questions are worth a deep search, and check an answer against its sources.</p>
+<section class="ex" id="quick-or-deep" data-frame="../../assets/demos/perplexity-mcp/quick-or-deep.html">
+<p class="exfor">Long reports</p>
+<h3>Quick question or deep research?</h3>
+<p>Choose a question and move the slider. The prices come from Perplexity’s own test.</p>
+<p class="ask"><b>What you could ask</b>Answer this with a quick search first. If the sources don’t agree, tell me what a deep search would add, and ask me before you start one.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this example with its own code and texts. Perplexity wasn’t run. The prices are average costs in Perplexity’s own benchmark table, read on 30 December 2026. Your price can be different.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="open-the-source" data-frame="../../assets/demos/perplexity-mcp/open-the-source.html">
+<p class="exfor">A second opinion</p>
+<h3>Does the source really say that?</h3>
+<p>Four sentences, four sources. Only one of them is as good as it looks.</p>
+<p class="ask"><b>What you could ask</b>For each sentence in your answer, show me the exact words from the source and the date of the page. Mark each sentence that says more than its source.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this example with its own code and texts. Perplexity wasn’t run. The island, the ferry and the sources are invented.</p>
+<div class="exbar"></div>
+</section>
+</section>
+<section class="exs container" aria-labelledby="ideasTitle">
+<h2 id="ideasTitle">More ideas to try</h2>
+<p>Copy one, change the details, and see what you get.</p>
+<ul class="uses ideas"><li><h3>The other side</h3><p class="idea">Find the three best arguments against my plan. Each one needs a source that is not a blog.</p></li><li><h3>What changed?</h3><p class="idea">What is new about this topic since October? Leave out everything that was known before.</p></li><li><h3>A trip for one wheelchair</h3><p class="idea">Plan two days in this town for somebody who uses a wheelchair. Say where you found each fact, and what I must ask by phone.</p></li><li><h3>Who said it first?</h3><p class="idea">Everybody repeats this number. Find the first page that published it, and tell me how they measured it.</p></li><li><h3>Only the gaps</h3><p class="idea">Read my article and the best five pages about the same topic. What do they explain that I don’t?</p></li></ul>
+</section>
+<div class="doc container">
+<main class="post cardbody">
+
+<h2>What it is</h2>
+<p>Perplexity is a search engine that answers with sources. Its official connector gives Claude five tools: search, read a page, quick answer, reasoning and deep research.</p>
+<p>Deep research can take some minutes. The answer comes back to Claude, which can use it for your text, table or plan.</p>
+<h2>Install it</h2>
+<ul><li><b>First:</b> make an API key at console.perplexity.ai. You pay for what you use.</li><li><b>Claude Code:</b> <code>claude mcp add --transport http perplexity <a href="https://api.perplexity.ai/mcp">https://api.perplexity.ai/mcp</a> --header "Authorization: Bearer YOUR_API_KEY"</code></li><li><b>Claude app:</b> add a custom connector with the address <code><a href="https://api.perplexity.ai/mcp">https://api.perplexity.ai/mcp</a></code>, and enter the key as its API key.</li></ul>
+<h2>Why it matters</h2>
+<p>Claude can already search the web. A second search engine helps when a question needs many sources, or when you want to compare two independent answers.</p>
+<h2>Watch out</h2>
+<p>Try Claude's own web search first, because it needs no extra key and no extra bill.</p>
+<ul><li>Deep research costs much more than a quick question: about $0.12 to $0.14 against less than $0.01 in Perplexity's own test. Simple search is $5 for 1,000 requests, or $1 for the fast kind.</li><li>A source link isn't proof. Open the page and look for the sentence.</li><li>"Perplexity Computer" in Claude's connector directory is something else. It hands dashboards over to Perplexity.</li><li>Your key is like a card for this service. Don't paste it into a chat or a public file.</li><li>MIT license, about 2,700 stars, last changed 2026-12-22 (checked 2026-12-30).</li></ul>
+<h2>Things to try</h2>
+<ul><li>☐ Ask Claude the same question twice, once with its own search and once with Perplexity. Compare the sources, not the style.</li><li>☐ Ask for a report in which each sentence has a source and a date.</li></ul>
+<h2>Where it comes from</h2><ul><li><a href="../../sources/2026-12-30_morensaraev_five-connectors-for-claude/">Five connectors for Claude: research, browse and run your apps</a></li></ul>
+</main>
+<aside class="related" aria-labelledby="relTitle"><h2 id="relTitle">More in Tools</h2><a class="relcard" href="../../tools/higgsfield-virality-predictor/"><b>Higgsfield Virality Predictor (score a short video before you post)</b><span>Feature of a paid web platform, works through the Higgsfield connector (MCP). Not a Claude skill</span></a><a class="relcard" href="../../tools/posthog-mcp/"><b>PostHog for Claude (find out where your visitors leave)</b><span>Official connector (MCP server) for a website analytics service</span></a><a class="relcard" href="../../tools/sandcastles/"><b>Sandcastles (research short videos from Claude)</b><span>Paid web app with a Claude connector and plugin</span></a><a class="relcard" href="../../tools/api-anything/"><b>API Anything (call websites without a browser)</b><span>Open-source plugin (skill + MCP server) for Claude Code, also Codex, Cursor, Claude Desktop, Gemini CLI, VS Code</span></a></aside>
+</div>
+<footer class="foot-page"><div class="container"><p>Updated 2026-12-30. <a href="../">All Tools</a> · <a href="../../">Library home</a>.</p></div></footer>
+<script>
+document.addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;const t=document.querySelector('.cardbody pre code')?.textContent||'';let ok=false;
+ try{await navigator.clipboard.writeText(t);ok=true}catch(_){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{ok=document.execCommand('copy')}catch(_){}a.remove()}
+ b.textContent=ok?'Copied':'Select the text to copy';setTimeout(()=>{b.textContent='Copy prompt'},1800)});
+{const bs=document.querySelectorAll('.theme-btn'),de=document.documentElement;
+const sync=()=>{const d=de.dataset.theme==='dark';bs.forEach(b=>{b.setAttribute('aria-label',d?'Switch to the light theme':'Switch to the dark theme');b.title=d?'Switch to the light theme':'Switch to the dark theme'})};
+bs.forEach(b=>b.addEventListener('click',()=>{const n=de.dataset.theme==='dark'?'light':'dark';de.dataset.theme=n;try{localStorage.setItem('pk-theme',n)}catch(_){}sync()}));
+new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:['data-theme']});sync()}
+</script>
+<script src="../../assets/examples.js"></script>
+<!-- pk-card-js -->
+<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/perplexity-mcp.md","kind":"tools","title":"Perplexity for Claude (web research with sources)","sections":{"what it is":{"items":[],"todos":[],"prose":"Perplexity is a search engine that answers with sources. Its official connector gives Claude five tools: search, read a page, quick answer, reasoning and deep research. Deep research can take some minutes. The answer comes back to Claude, which can use it for your text, table or plan."},"install it":{"items":["**First:** make an API key at console.perplexity.ai. You pay for what you use.","**Claude Code:** `claude mcp add --transport http perplexity https://api.perplexity.ai/mcp --header \"Authorization: Bearer YOUR_API_KEY\"`","**Claude app:** add a custom connector with the address `https://api.perplexity.ai/mcp`, and enter the key as its API key."],"todos":[],"prose":""},"what to use it for":{"items":["**Long reports with sources: yes, this is its main job.** It reads many pages and can take some minutes.","**A second opinion: yes.** Compare its sources with those that Claude found.","**News and new prices: yes.** You can ask only for pages after a certain date.","**Quick facts: only if you need it.** Claude can search the web without it.","**Proof: no.** A link shows where to look. You must still look.","**Your own files and mails: no.** It searches the public web.","See the live examples: [promptkeepers.com/tools/perplexity-mcp](https://promptkeepers.com/tools/perplexity-mcp/)"],"todos":[],"prose":"Use it when a question needs many sources, and Claude’s own web search isn’t enough."},"why it matters":{"items":[],"todos":[],"prose":"Claude can already search the web. A second search engine helps when a question needs many sources, or when you want to compare two independent answers."},"watch out":{"items":["Deep research costs much more than a quick question: about $0.12 to $0.14 against less than $0.01 in Perplexity's own test. Simple search is $5 for 1,000 requests, or $1 for the fast kind.","A source link isn't proof. Open the page and look for the sentence.","\"Perplexity Computer\" in Claude's connector directory is something else. It hands dashboards over to Perplexity.","Your key is like a card for this service. Don't paste it into a chat or a public file.","MIT license, about 2,700 stars, last changed 2026-12-22 (checked 2026-12-30)."],"todos":[],"prose":"Try Claude's own web search first, because it needs no extra key and no extra bill."},"things to try":{"items":[],"todos":[{"done":false,"text":"Ask Claude the same question twice, once with its own search and once with Perplexity. Compare the sources, not the style."},{"done":false,"text":"Ask for a report in which each sentence has a source and a date."}],"prose":""}},"link":"https://github.com/perplexityai/modelcontextprotocol","creator":"","creator_url":"","format":"","added":"2026-12-30","status":"untried","label":"Official connector (MCP server), paid per request","level":"","cost":"","source":[{"title":"Five connectors for Claude: research, browse and run your apps","link":"https://www.youtube.com/shorts/rTR9KsaWjPE"}],"tags":["claude-code","connectors","mcp","research","tools","web"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/perplexity-mcp/"}</script>
+<script src="../../assets/share.js"></script>
+<!-- /pk-card-js -->
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Does the source really say that?</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>.lines{display:grid;gap:8px;margin:8px 0 18px}.lines button{text-align:left;padding:10px 16px}
+.src{padding:18px 20px;border:1.5px solid var(--line);border-radius:4px;min-height:236px}blockquote{margin:12px 0 4px;padding-left:14px;border-left:3px solid var(--line);font-size:18px}#why{margin-top:12px}
+@media(max-width:560px){.src{min-height:310px}}</style>
+</head>
+<body>
+<main>
+<p class="muted">The question: can we take the ferry to Little Gull Island on Sunday, January 4?</p>
+<p style="margin-top:12px"><b>The answer has four sentences. Select one and look at its source.</b></p>
+<div id="pick" class="lines"></div>
+<div class="src" aria-live="polite"><p><span id="tag" class="tag"></span></p><blockquote id="quote"></blockquote><small id="from"></small><p id="why"></p></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const el = (tag, text, cls) => Object.assign(document.createElement(tag), { textContent: text, className: cls || "" });
+const picks = (box, names, go) => { names.forEach((n, i) => { const b = el("button", n); b.type = "button"; b.onclick = () => { [...$(box).children].forEach((x) => x.setAttribute("aria-pressed", String(x === b))); go(i); }; $(box).append(b); }); $(box).children[0].click(); };
+
+const S = [
+  ["The ferry runs every day in winter.", "stop", "The source says something else", "Winter timetable: Monday to Saturday, 9:00 and 15:00.", "Harbor office, updated 12 December 2026", "Sunday is missing. The answer turned “Monday to Saturday” into “every day”, and you would stand on an empty pier."],
+  ["A return ticket costs $14.", "warn", "True once, but old", "Return tickets are now $14 for adults.", "Island newspaper, 3 May 2022", "The sentence is in the source. But the source is more than four years old, so call the harbor or look for this year’s price."],
+  ["The trip takes 25 minutes.", "go", "The source says exactly this", "Crossing time: 25 minutes.", "Harbor office, updated 12 December 2026", "Same words, a new page, and written by the people who run the ferry."],
+  ["Dogs are welcome on board.", "warn", "One person’s story", "We took our dog and nobody said anything!", "Travel forum, 2025", "It was true for one dog on one day. It isn’t a rule."],
+];
+picks("pick", S.map((s) => s[0]), (i) => { const s = S[i]; $("tag").className = "tag " + s[1]; $("tag").textContent = s[2]; $("quote").textContent = "“" + s[3] + "”"; $("from").textContent = s[4]; $("why").textContent = s[5]; });
+</script>
+</body>
+</html>
