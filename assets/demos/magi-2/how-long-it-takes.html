@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>How long it takes</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>.r{display:grid;grid-template-columns:230px 1fr 92px;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.r small{display:block}.t{height:26px;background:var(--soft);border-radius:4px;overflow:hidden}.t i{display:block;height:100%;background:var(--blue);border-radius:4px}.slow .t i{background:var(--stop)}
+.r b:last-child{text-align:right;font-variant-numeric:tabular-nums}#say{margin-top:18px;min-height:104px}
+@media(max-width:560px){.r{grid-template-columns:1fr 84px}.r .t{grid-column:1/-1;grid-row:2;height:18px}#say{min-height:176px}}</style>
+</head>
+<body>
+<main>
+<div class="bar" id="size"></div>
+<div id="rows"></div>
+<p class="say" id="say" aria-live="polite"></p>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const el = (tag, text, cls) => Object.assign(document.createElement(tag), { textContent: text, className: cls || "" });
+
+// Measured by the project (docs/results.md, 31 December 2026). 5 seconds of video at 12.5 frames per second. Nothing here is calculated.
+const D = {
+  "896 × 512, best quality": { note: "16 steps. The two RTX 5090 rows with 24 GB are the same card with a limit, and only the SSD is different: 6:56 instead of 2:11. The disk alone makes it three times slower.", rows: [["RTX 5090", "32 GB, SSD 10.2 GB/s", 124], ["RTX 5090, limited to 24 GB", "SSD 11.4 GB/s", 131], ["RTX 4090", "24 GB, SSD 7.4 GB/s", 225], ["RTX PRO 4000", "24 GB, SSD 7.4 GB/s", 354], ["RTX 5090, limited to 24 GB", "slow SSD, 3.5 GB/s", 416, 1], ["RTX 4000 Ada", "20 GB, SSD 6.4 GB/s", 566]] },
+  "1280 × 720, best quality": { note: "16 steps. A bigger picture takes two to three times as long. Try your words at the smaller size first.", rows: [["RTX 5090, limited to 24 GB", "SSD 11.4 GB/s", 315], ["RTX 4090", "24 GB, SSD 7.3 GB/s", 463], ["RTX PRO 4000", "24 GB, SSD 7.4 GB/s", 966], ["RTX 4000 Ada", "20 GB, SSD 6.5 GB/s", 1383]] },
+  "640 × 368, fast try": { note: "8 steps with the fast add-on. Careful: these are not small cards. It is an RTX 5090 with a memory limit, so a real card with 8, 12 or 16 GB takes longer. Small faces break at this size.", rows: [["Limited to 16 GB", "RTX 5090, SSD 10.2 GB/s", 103], ["Limited to 12 GB", "RTX 5090, SSD 10.2 GB/s", 106], ["Limited to 8 GB", "RTX 5090, SSD 10.3 GB/s", 114]] },
+};
+const mmss = (s) => Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+const show = (k) => {
+  document.querySelectorAll("#size button").forEach((b) => b.setAttribute("aria-pressed", String(b.textContent === k)));
+  const m = Math.max(...D[k].rows.map((r) => r[2]));
+  $("rows").replaceChildren(...D[k].rows.map(([a, b, s, slow]) => { const r = el("div", "", "r" + (slow ? " slow" : "")), n = el("div", ""), tr = el("div", "", "t"), i = el("i", ""); n.append(el("b", a), el("small", b)); i.style.width = s / m * 100 + "%"; tr.append(i); r.append(n, tr, el("b", mmss(s))); return r; }));
+  $("say").textContent = D[k].note + " The times are in minutes and seconds.";
+};
+for (const k in D) { const b = el("button", k); b.type = "button"; b.onclick = () => show(k); $("size").append(b); }
+show(Object.keys(D)[0]);
+</script>
+</body>
+</html>

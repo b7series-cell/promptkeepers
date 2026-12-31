@@ -3779,6 +3779,25 @@
    "added": "2026-12-05"
   },
   {
+   "file": "prompts/video-scene-in-order.md",
+   "title": "Describe a video scene in the right order: people, action, camera, sound",
+   "text": "Turn my idea into one prompt for an AI video model that also makes sound.\n\nMY IDEA: [WHAT HAPPENS]\nLength: [5] seconds\nLook: [REALISTIC / ANIME / CLAY / OTHER]\nModel: [MAGI-2 / OTHER]\n\nWRITE FULL SENTENCES, IN THIS ORDER\n1. Style and place: the look, the light, and how much of the person we see (face, chest up, whole body).\n2. People: age, hair and clothes for each one. If there are several, say exactly how many, and where each one stands.\n3. What happens, one thing after the other. One or two actions for 5 seconds, not more.\n4. Speech: who speaks, how the voice sounds, and the words in quotation marks. About 12 words for 5 seconds.\n5. The camera: it stays still, or it makes one clear move.\n6. The sounds that we hear. End with: No music, no captions.\n\nCHECK IT BEFORE YOU GIVE IT TO ME\n- Name the parts of every creature or machine: \"two large leathery bat-like wings\", not \"torn wings\".\n- Give every effect a target: the fire hits the stone wall, the water runs over the steps.\n- Give the background its own movement: the rain keeps falling, the fog drifts, the flags move.\n- Say the physics that you want: her hair floats up, the cloth falls slowly.\n- Change fast spins and big jumps into simpler moves, and tell me what you changed.\n- Leave out signs, labels and written words.\n- Don't use a real person, unless I say that they agreed.\n\nGive me the prompt in one block that I can copy. Below it, list what you added to my idea, so that I can remove it.",
+   "category": "video",
+   "rating": "untested",
+   "source": "tutorials/2026-12-31_stuubzzz_magi-2-on-your-own-pc.md",
+   "added": "2026-12-31",
+   "tags": [
+    "audio",
+    "prompting",
+    "video",
+    "writing"
+   ],
+   "use": "You have an idea for a short AI clip, and your first tries look wrong or half frozen. The order is for [MAGI-2](https://promptkeepers.com/tools/magi-2/). Other video models read full sentences too, but we didn't test them.",
+   "notes": "We wrote this prompt from the video and from the [project's own prompt guide](https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/blob/main/docs/prompts.md). The order and the 12 words are from the guide. The check list comes mostly from the mistakes that he shows in the video. The rule about real people is from the model's license. If the clip is still wrong, try two or three other seeds before you change the words. That is the author's own tip.",
+   "source_title": "Run MAGI-2, a video model with sound, on your own PC",
+   "source_link": "https://www.youtube.com/watch?v=cWXka1ETJN0"
+  },
+  {
    "file": "prompts/voice-chart-analysis.md",
    "title": "Voice chart analysis: set up a TradingView chart and write a market-structure report",
    "text": "Open Bitcoin on TradingView. Add the RSI, the volume profile, and the 50-day and 200-day moving averages.\nMake the indicator colours stand out against the background.\nDraw horizontal support and resistance levels from the daily time frame.\nThen switch to the weekly chart and analyse the market structure. Write a full analysis of what you see.\nFinally, turn that analysis into an interactive HTML report and open it in my browser.",
@@ -4388,6 +4407,111 @@
     "marketing",
     "prompting",
     "skills",
+    "video"
+   ]
+  },
+  {
+   "file": "tutorials/2026-12-31_stuubzzz_magi-2-on-your-own-pc.md",
+   "kind": "tutorials",
+   "title": "Run MAGI-2, a video model with sound, on your own PC",
+   "sections": {
+    "what you'll make": {
+     "items": [],
+     "todos": [],
+     "prose": "Short video clips with sound, from a written description. They are made on your own computer, with nothing uploaded. The model is [MAGI-2](https://promptkeepers.com/tools/magi-2/) from Sand.ai, and it runs in ComfyUI, a free program for AI pictures and video. Original title: \"MAGI-2 Is Out in ComfyUI! Run the 482B Video Model Locally on One GPU, Full Install Guide\". This one isn't about Claude. Claude can help you write the descriptions, with our prompt [Describe a video scene in the right order](https://promptkeepers.com/prompts/video-scene-in-order/)."
+    },
+    "you need": {
+     "items": [
+      "An NVIDIA RTX 30, 40 or 50 card. His advice is 24 GB of card memory or more.",
+      "64 GB of RAM for comfort. The makers of the nodes say 32 GB.",
+      "A fast NVMe SSD. The video needs 340 GB, or 199 GB for the smaller way. **Since then it became smaller:** the project's page now says 140 GB.",
+      "NVIDIA driver 580 or newer, and ComfyUI 0.50 or newer with PyTorch for CUDA 12.8."
+     ],
+     "todos": [],
+     "prose": ""
+    },
+    "steps": {
+     "items": [
+      "[5:00] **Add the nodes.** Open a terminal in your ComfyUI folder and run `git clone https://github.com/mamad8c/ComfyUI-MAGI2-Mamad custom_nodes/ComfyUI-MAGI2-Mamad`. The project now has an installer, too.",
+      "[5:30] **Get the model files.** The video downloads four files by hand: the model, the text reader, the picture part and the sound part. Now you can press *Download* in the *Load Model* node, and it puts everything in place.",
+      "[5:55] **Use your fastest SSD.** The model is too big for the card, so the PC reads parts of it from the disk all the time.",
+      "[8:41] **Restart ComfyUI and open the template.** In the video, it is \"magi2_home_t2v\" under Templates. Press Run. The first time, it tests your card for up to 30 seconds.",
+      "[9:03] **Watch the steps.** After each step you see a rough picture and the time for one step.",
+      "[10:10] **If the time looks wrong, type your SSD speed yourself.** Another program was reading his disk, so the test measured 0.5 GB a second instead of 3.5. The field is `ssd_gb_s` on the loader.",
+      "[16:22] **Choose the frames per second.** The normal setting is 12.5. It's fast, but real-looking scenes jump. He uses 25, which took about twice as long.",
+      "[17:41] **Choose 16 steps, or the fast add-on.** The add-on (a LoRA) needs only 6 steps. His clip took 4:46 instead of 10:42, but one crate and one wave were gone.",
+      "[19:05] **Write what happens, then the camera, then the sounds.** Put speech in quotation marks. He ends every prompt with \"No music, no captions.\"",
+      "[23:04] **Try a few seeds before you change the words.** A seed is the random start. The same words can give a much better clip."
+     ],
+     "todos": [],
+     "prose": ""
+    },
+    "tips": {
+     "items": [
+      "[13:03] The SSD matters almost as much as the card. The same RTX 5090 needed 2:11 with a fast SSD and 6:56 with a slow one.",
+      "[20:32] Name the parts of a creature. \"Torn wings\" gave a flat sheet with holes. \"Two large leathery bat-like wings\" gave real wings.",
+      "[21:02] Give an effect a target. The dragon's fire stopped in the air until he wrote that it hits the stone castle wall.",
+      "[21:46] Say how much of the person we see. His skater was cut off at the waist.",
+      "[22:30] Leave signs and letters out of the picture. And give the background its own movement, for example \"the rain keeps falling\".",
+      "Play with these rules in our [live examples](https://promptkeepers.com/tools/magi-2/). You don't need the model for that."
+     ],
+     "todos": [],
+     "prose": ""
+    },
+    "watch out": {
+     "items": [
+      "**\"Fully free\" is only true for private use.** The [license](https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/blob/main/LICENSE) also covers the clips that you make. Adverts, work for a company and videos that earn money all need a written license from Sand.ai first. The video says only \"non-commercial\", in the last two minutes.",
+      "**It takes time.** On his RTX 5090 with a slow SSD, 6 seconds at 896×512 took 6.5 to 8 minutes. At 1280×720, they took about 17 minutes.",
+      "**The \"8 GB\" times are not from a small card.** They come from an RTX 5090 with a memory limit. A real 8 GB card is slower. He says this, too.",
+      "**Fast turns often go wrong.** In the project's own tests, half of 12 clips failed. Small faces in a crowd can smear.",
+      "**Real people need to agree.** The license doesn't let you show a person who can be recognized without their clear permission."
+     ],
+     "todos": [],
+     "prose": ""
+    },
+    "things to try": {
+     "items": [],
+     "todos": [
+      {
+       "done": false,
+       "text": "Look at the [time table](https://promptkeepers.com/tools/magi-2/) for your card before you download 134 GB."
+      },
+      {
+       "done": false,
+       "text": "Write one scene with the [prompt](https://promptkeepers.com/prompts/video-scene-in-order/), and make it with three seeds."
+      },
+      {
+       "done": false,
+       "text": "Make the same clip at 12.5 and at 25 frames per second, and choose with your own eyes."
+      }
+     ],
+     "prose": ""
+    },
+    "context worth knowing": {
+     "items": [
+      "The project changes every day. He used version 2.3.3, and it was already at 2.9.6 when we looked. The buttons and the file names in the video can be different now.",
+      "He says that it's as good as Seedance 2.5, and better than MiniMax H3 was at the start. That is his opinion after a few hours. For anime, he stays with MiniMax."
+     ],
+     "todos": [],
+     "prose": "Checked 2026-12-31. We read the whole transcript, looked at more than 40 moments in the clip, and read the project's guides and the license. We didn't run the model."
+    }
+   },
+   "link": "https://www.youtube.com/watch?v=cWXka1ETJN0",
+   "creator": "Stuubzzz Creative Studios",
+   "creator_url": "https://www.youtube.com/@StuubzzzCreativeStudios",
+   "format": "YouTube video (30 min 58 s), published 2026-12-30. He says that it isn't sponsored",
+   "added": "2026-12-31",
+   "status": "todo",
+   "label": "Video tutorial",
+   "level": "Intermediate",
+   "cost": "Free for private use, but you need a strong NVIDIA card and a lot of fast disk space. Paid work needs a license from Sand.ai",
+   "source": [],
+   "tags": [
+    "audio",
+    "comfyui",
+    "local-ai",
+    "prompting",
+    "tools",
     "video"
    ]
   }
@@ -8688,6 +8812,100 @@
     "editing",
     "tools",
     "vfx",
+    "video"
+   ]
+  },
+  {
+   "file": "tools/magi-2.md",
+   "kind": "tools",
+   "title": "MAGI-2 in ComfyUI (video with sound, on your own PC)",
+   "sections": {
+    "what it is": {
+     "items": [],
+     "todos": [],
+     "prose": "You write what happens, and you get a video clip with sound and speech. MAGI-2 is a very big model from Sand.ai, with 482 billion weights. Sand.ai opened it for download on 2026-12-29. Its own guide asks for eight very large graphics cards. This add-on for ComfyUI, made by mamad8, runs it on one normal NVIDIA card. It makes the model much smaller, and it reads the parts that it needs from your SSD during the work. One clip can be up to 30 seconds long. It is not from Sand.ai, and it isn't the only one. Other people make similar add-ons."
+    },
+    "what to use it for": {
+     "items": [
+      "**Short scenes for fun: yes, this is its main job.** People, animals, speech and drawn styles work well.",
+      "**Learning to write video prompts: yes.** You can try many times, and no try costs credits.",
+      "**Private footage that must stay at home: yes.** Nothing is uploaded.",
+      "**Adverts and client work: no, not without a license.** The rule covers the clips, too, not only the model.",
+      "**A channel that earns money: no, not without a license.** Adverts, tips and paid members all count as commercial.",
+      "**Text and signs in the picture: no.** The letters come out wrong. Add them later in a video editor.",
+      "See the live examples: [promptkeepers.com/tools/magi-2](https://promptkeepers.com/tools/magi-2/)"
+     ],
+     "todos": [],
+     "prose": "Use it for private film ideas, when you have a strong PC and time to wait."
+    },
+    "what it costs": {
+     "items": [],
+     "todos": [],
+     "prose": "The download is free for private use. The real price is the computer: an NVIDIA RTX 30, 40 or 50 card with 8 GB or more, 32 GB of RAM, and 140 GB free on a fast NVMe SSD (checked 2026-12-31). For paid work, you must ask Sand.ai for a written license."
+    },
+    "how we made the examples": {
+     "items": [],
+     "todos": [],
+     "prose": "We didn't run MAGI-2. The times, sizes and prompt rules come from the project's own guides, and the license rules from the license. Claude drew the pictures with code."
+    },
+    "why it matters": {
+     "items": [],
+     "todos": [],
+     "prose": "Good AI video usually means credits: each try costs money, and your pictures go to somebody else's computer. Here, a new try costs only time and electricity."
+    },
+    "watch out": {
+     "items": [
+      "The license says that any use by a company is commercial, and also a test inside the company.",
+      "You can't use the model or its clips to train another AI model.",
+      "It doesn't allow a person who can be recognized without their clear permission.",
+      "A slow SSD makes it about three times slower: 6:56 instead of 2:11 for the same 5 seconds.",
+      "Fast turns, small faces in a crowd and written words often go wrong.",
+      "The Windows installer is a file from the internet, and Windows can warn you about it. Read it first, or add the nodes by hand with `git clone`.",
+      "The files with the name \"MAGI-2-preview\" are an older, smaller model. They don't work with this add-on."
+     ],
+     "todos": [],
+     "prose": "You can't use the clips to earn money without a written license from Sand.ai."
+    },
+    "things to try": {
+     "items": [],
+     "todos": [
+      {
+       "done": false,
+       "text": "Find your card in the time table on this page before you download anything."
+      },
+      {
+       "done": false,
+       "text": "Start with the button *Only shot 1 (8 s)* in the main workflow. It's a short first try."
+      },
+      {
+       "done": false,
+       "text": "Ask Claude: \"Read the README of ComfyUI-MAGI2-Mamad. My PC has [CARD], [RAM] and [FREE SPACE]. Which files do I need, and what will be slow?\""
+      }
+     ],
+     "prose": ""
+    }
+   },
+   "link": "https://github.com/mamad8c/ComfyUI-MAGI2-Mamad",
+   "creator": "",
+   "creator_url": "",
+   "format": "",
+   "added": "2026-12-31",
+   "status": "untried",
+   "label": "AI video model that you run yourself, with an add-on for ComfyUI. It is not a Claude skill",
+   "level": "",
+   "cost": "",
+   "source": [
+    {
+     "title": "Run MAGI-2, a video model with sound, on your own PC",
+     "link": "https://www.youtube.com/watch?v=cWXka1ETJN0"
+    }
+   ],
+   "tags": [
+    "audio",
+    "comfyui",
+    "local-ai",
+    "prompting",
+    "tools",
     "video"
    ]
   },
