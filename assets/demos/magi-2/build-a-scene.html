@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Build a scene</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>#f label{display:block;font-weight:600;margin-bottom:14px}#f textarea,#f select{display:block;width:100%;margin-top:5px;padding:9px 11px;border:1.5px solid var(--ink);border-radius:4px;background:var(--bg);color:inherit;font:400 16px/1.4 Cabin,system-ui,sans-serif;resize:vertical}
+#f select{min-height:44px}#out{margin-top:6px;white-space:pre-wrap}#chk{list-style:none;padding:0}#chk li{display:flex;gap:10px;align-items:baseline}</style>
+</head>
+<body>
+<main>
+<div class="bar" id="ex"></div>
+<div class="two">
+<form id="f"></form>
+<div><p class="muted">Your prompt</p><p class="say" id="out"></p><div class="bar" style="margin:14px 0"><button type="button" id="copy">Copy the prompt</button></div><ul id="chk"></ul></div>
+</div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const el = (tag, text, cls) => Object.assign(document.createElement(tag), { textContent: text, className: cls || "" });
+
+// The order and "about 12 words for 5 seconds" are from the project's prompt guide. The word checks are short lists that Claude wrote.
+const F = [["look", "1. Style, place and shot size"], ["who", "2. People"], ["act", "3. What happens"], ["talk", "4. Speech, in quotation marks"], ["cam", "5. Camera"], ["snd", "6. Sounds"]];
+const E = {
+  "Lighthouse": { look: "Realistic, wide shot of a small lighthouse kitchen at night, one warm lamp.", who: "One keeper, a man of about seventy with a white beard and a yellow raincoat.", act: "He puts a kettle on the stove, then he turns to the dark window.", talk: 'He says in a low, calm voice: "She is late tonight."', cam: "The camera stays still.", snd: "Wind, rain on the window, a kettle that begins to boil. The rain keeps falling." },
+  "Clay chef": { look: "Clay animation, whole body, a tiny restaurant made of clay.", who: "Exactly one chef, round, with a tall white hat and a green scarf.", act: "She throws a pancake into the air, and it lands on her hat.", talk: "", cam: "The camera slowly moves closer.", snd: "Butter in a hot pan, one soft plop." },
+  "Too much": { look: "Cool city street.", who: "Two people.", act: "He spins, then he jumps over a car, then he runs, then he turns around and then he waves at a sign.", talk: 'He shouts: "I have been looking for you all day and I think that we should really go home now before it rains."', cam: "The camera follows him.", snd: "Traffic." },
+};
+let sec = 5;
+const inp = {};
+const lab = el("label", "Length"), sel = el("select", ""); for (const s of [5, 8, 10]) sel.append(new Option(s + " seconds", s)); sel.onchange = () => { sec = +sel.value; show(); }; lab.append(sel); $("f").append(lab);
+for (const [k, n] of F) { const l = el("label", n), a = el("textarea", ""); a.rows = 2; a.oninput = show; inp[k] = a; l.append(a); $("f").append(l); }
+$("f").onsubmit = (e) => e.preventDefault();
+const words = (s) => (s.match(/[\p{L}\p{N}’']+/gu) || []).length;
+function show() {
+  const v = Object.fromEntries(F.map(([k]) => [k, inp[k].value.trim()]));
+  $("out").textContent = [...F.map(([k]) => v[k]).filter(Boolean), "No music, no captions."].join(" ");
+  const said = (v.talk.match(/["“][^"”]*["”]/g) || []).join(" "), n = words(said), max = Math.round(sec * 12 / 5), acts = v.act ? v.act.split(/\bthen\b/i).length : 0, room = Math.max(2, Math.round(sec * 2 / 5)), all = Object.values(v).join(" ");
+  const C = [
+    [n <= max, n ? n + " spoken words. About " + max + " fit into " + sec + " seconds." : "Nobody speaks. That’s fine."],
+    [acts > 0 && acts <= room, acts + (acts === 1 ? " action" : " actions") + ", counted by the word “then”. About " + room + " fit."],
+    [/close|chest|face|waist|wide|whole|full|shot/i.test(v.look), "The shot size is named.", "Say how much we see: face, chest up, whole body or wide shot."],
+    [/one|two|three|four|exactly|\ba\b/i.test(v.who) && words(v.who) > 6, "The people are described.", "Give each person an age, hair and clothes."],
+    [!/spin|jump|turns? around|flip/i.test(v.act), "No fast spin or jump.", "A spin, jump or fast turn often goes wrong. Choose a simpler move."],
+    [!/\bsigns?\b|\bposters?\b|\blabels?\b|\blogos?\b/i.test(all), "No sign or label.", "Leave out signs and labels. Letters come out wrong."],
+  ];
+  $("chk").replaceChildren(...C.map(([ok, yes, no]) => { const l = el("li", ""); l.append(el("span", ok ? "good" : "look", "tag " + (ok ? "go" : "warn")), el("span", ok ? yes : no || yes)); return l; }));
+}
+const load = (k) => { for (const [f] of F) inp[f].value = E[k][f]; sec = 5; sel.value = 5; document.querySelectorAll("#ex button").forEach((b) => b.setAttribute("aria-pressed", String(b.textContent === k))); show(); };
+for (const k in E) { const b = el("button", k); b.type = "button"; b.onclick = () => load(k); $("ex").append(b); }
+$("copy").onclick = async () => { try { await navigator.clipboard.writeText($("out").textContent); $("copy").textContent = "Copied"; } catch { getSelection().selectAllChildren($("out")); $("copy").textContent = "Selected. Press Ctrl+C"; } setTimeout(() => { $("copy").textContent = "Copy the prompt"; }, 1800); };
+load("Lighthouse");
+</script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAGI-2 in ComfyUI (video with sound, on your own PC) | Tools | Prompt Keepers</title>
+<script>(function(){var t;try{t=localStorage.getItem('pk-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
+<meta name="description" content="You write what happens, and you get a video clip with sound and speech. MAGI-2 is a very big model from Sand.ai, with 482 billion weights. Sand.ai opened it…">
+<link rel="canonical" href="https://promptkeepers.com/tools/magi-2/">
+<meta property="og:title" content="MAGI-2 in ComfyUI (video with sound, on your own PC)">
+<meta property="og:description" content="You write what happens, and you get a video clip with sound and speech. MAGI-2 is a very big model from Sand.ai, with 482 billion weights. Sand.ai opened it…">
+<meta property="og:url" content="https://promptkeepers.com/tools/magi-2/">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../assets/examples.css">
+</head>
+<body class="docpage cardpage sec-tools">
+<!-- pk-topbar --><div class="topbar"><div class="container tb"><a class="brand" href="../../"><b>Prompt Keepers</b><span>Claude learning library</span></a><nav class="menu" aria-label="Site"><a href="../../" aria-current=page>Library</a><a href="../../guide/">Guide</a><a href="../../blog/">Blog</a><a href="../../notes/">Notes</a><a href="../../about/">About</a><button class="theme-btn tbtheme" type="button" aria-label="Switch to the dark theme"></button></nav></div></div><!-- /pk-topbar -->
+<header class="mast"><div class="container">
+ <a class="back" href="../../tools/">Back to Tools</a>
+ <p class="kicker">AI video model that you run yourself, with an add-on for ComfyUI. It is not a Claude skill</p>
+ <h1>MAGI-2 in ComfyUI (video with sound, on your own PC)</h1>
+ <p class="nmeta postmeta"> <a class="btn" href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad" target="_blank" rel="noopener">Open</a></p>
+<!-- pk-card-actions --><div class="card-actions"><button class="card-act card-share-btn" type="button" aria-haspopup="dialog" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 14.5V3M7.8 7.2L12 3l4.2 4.2M8.5 10.5H6v10h12v-10h-2.5"/></svg><span>Share pane</span></button><button class="card-act card-star-btn" type="button" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.4l2.65 5.37 5.93.86-4.29 4.18 1.01 5.9L12 16.92l-5.3 2.79 1.01-5.9-4.29-4.18 5.93-.86z"/></svg><span>Star</span></button></div><!-- /pk-card-actions -->
+</div></header>
+<section class="exs container" aria-labelledby="useTitle">
+<h2 id="useTitle">What to use it for</h2>
+<p>Use it for private film ideas, when you have a strong PC and time to wait.</p>
+<ul class="uses"><li><h3>Short scenes for fun</h3><b>Yes, this is its main job</b><p>People, animals, speech and drawn styles work well.</p><a href="#how-long-it-takes">How long it takes</a></li><li><h3>Learning to write video prompts</h3><b>Yes</b><p>You can try many times, and no try costs credits.</p><a href="#the-dragon-test">The dragon test</a><a href="#build-a-scene">Build a scene</a></li><li><h3>Private footage that must stay at home</h3><b>Yes</b><p>Nothing is uploaded.</p></li><li><h3>Adverts and client work</h3><b>No, not without a license</b><p>The rule covers the clips, too, not only the model.</p><a href="#can-i-use-the-clip">Can I use the clip?</a></li><li><h3>A channel that earns money</h3><b>No, not without a license</b><p>Adverts, tips and paid members all count as commercial.</p><a href="#can-i-use-the-clip">Can I use the clip?</a></li><li><h3>Text and signs in the picture</h3><b>No</b><p>The letters come out wrong. Add them later in a video editor.</p></li></ul>
+</section>
+<section class="exs container" aria-labelledby="exsTitle">
+<h2 id="exsTitle">See what it can do</h2>
+<p>You don’t need the model for these. See what clear words change, build a scene, look at the real times, and check if you can use the clip.</p>
+<section class="ex" id="the-dragon-test" data-frame="../../assets/demos/magi-2/the-dragon-test.html">
+<p class="exfor">Any AI video</p>
+<h3>The dragon test</h3>
+<p>Four vague parts, four mistakes from the video. Make one part clear, and see what changes in the prompt and in the picture.</p>
+<p class="ask"><b>What you could ask</b>Read my video prompt. Name every creature part, give every effect a target, and give the background its own movement. Mark what you changed.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude drew this with code. It isn’t a clip from MAGI-2. The mistakes, and most of the repaired words, are from the video, but a clear prompt doesn’t always repair the clip.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="build-a-scene" data-frame="../../assets/demos/magi-2/build-a-scene.html">
+<p class="exfor">Short films</p>
+<h3>Build a scene</h3>
+<p>Six boxes in the order that the model likes. The page counts the spoken words and the actions. Open “Too much” to see a bad one.</p>
+<p class="ask"><b>What you could ask</b>Turn my idea into one prompt: place, people, action, speech, camera, sound. For 5 seconds, use two actions and 12 spoken words at most.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">The order and the 12 words are from the project’s own guide. The other checks look for words from short lists that Claude wrote, so they miss things.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="how-long-it-takes" data-frame="../../assets/demos/magi-2/how-long-it-takes.html">
+<p class="exfor">Before you download</p>
+<h3>How long it takes</h3>
+<p>Five seconds of video on different cards. Look at the red row: it’s a fast card with a slow disk.</p>
+<p class="ask"><b>What you could ask</b>My PC has this card, this RAM and this SSD. Which row in this table is closest to mine, and what will slow me down?</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">The project measured these times itself, and we copied them on 31 December 2026. We didn’t repeat them. At 25 frames per second, it takes longer.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="can-i-use-the-clip" data-frame="../../assets/demos/magi-2/can-i-use-the-clip.html">
+<p class="exfor">Before you publish</p>
+<h3>Can I use the clip?</h3>
+<p>Three questions about the license. It starts with a channel that earns money, because many people get this one wrong.</p>
+<p class="ask"><b>What you could ask</b>Read this license. Can I use the clips on my channel, in an advert, or for a client? Quote the sentence for each answer.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Our short reading of the license from 29 December 2026. We aren’t lawyers. Read the full text before you publish something important.</p>
+<div class="exbar"></div>
+</section>
+</section>
+<section class="exs container" aria-labelledby="ideasTitle">
+<h2 id="ideasTitle">More ideas to try</h2>
+<p>Copy one, change the details, and see what you get.</p>
+<ul class="uses ideas"><li><h3>A bedtime story</h3><p class="idea">Write four 5-second scenes about a hedgehog who looks for the moon. Drawn style, one sentence of speech in each, the same hedgehog in all four.</p></li><li><h3>A quiet place</h3><p class="idea">Describe one still scene for a relaxing clip: a wooden boat in the fog. Only the fog, the water and one bird move.</p></li><li><h3>A history lesson</h3><p class="idea">Write a scene in a Roman bakery for my class. Two invented people talk about bread in 12 words. Tell me which details are not certain.</p></li><li><h3>Repair my prompt</h3><p class="idea">Here is my prompt, and here is what went wrong in the clip. Change only the words that can repair it, and tell me why.</p></li><li><h3>A plan for one evening</h3><p class="idea">I have three hours, and one clip takes eight minutes. Plan which tries I make first, and when I stop.</p></li></ul>
+</section>
+<div class="doc container">
+<main class="post cardbody">
+
+<h2>What it is</h2>
+<p>You write what happens, and you get a video clip with sound and speech. MAGI-2 is a very big model from Sand.ai, with 482 billion weights. Sand.ai opened it for download on 2026-12-29. Its own guide asks for eight very large graphics cards.</p>
+<p>This add-on for ComfyUI, made by mamad8, runs it on one normal NVIDIA card. It makes the model much smaller, and it reads the parts that it needs from your SSD during the work. One clip can be up to 30 seconds long.</p>
+<p>It is not from Sand.ai, and it isn't the only one. Other people make similar add-ons.</p>
+<h2>What it costs</h2>
+<p>The download is free for private use. The real price is the computer: an NVIDIA RTX 30, 40 or 50 card with 8 GB or more, 32 GB of RAM, and 140 GB free on a fast NVMe SSD (checked 2026-12-31). For paid work, you must ask Sand.ai for a written license.</p>
+<h2>How we made the examples</h2>
+<p>We didn't run MAGI-2. The times, sizes and prompt rules come from the project's own guides, and the license rules from the license. Claude drew the pictures with code.</p>
+<h2>Why it matters</h2>
+<p>Good AI video usually means credits: each try costs money, and your pictures go to somebody else's computer. Here, a new try costs only time and electricity.</p>
+<h2>Watch out</h2>
+<p>You can't use the clips to earn money without a written license from Sand.ai.</p>
+<ul><li>The license says that any use by a company is commercial, and also a test inside the company.</li><li>You can't use the model or its clips to train another AI model.</li><li>It doesn't allow a person who can be recognized without their clear permission.</li><li>A slow SSD makes it about three times slower: 6:56 instead of 2:11 for the same 5 seconds.</li><li>Fast turns, small faces in a crowd and written words often go wrong.</li><li>The Windows installer is a file from the internet, and Windows can warn you about it. Read it first, or add the nodes by hand with <code>git clone</code>.</li><li>The files with the name "MAGI-2-preview" are an older, smaller model. They don't work with this add-on.</li></ul>
+<h2>Things to try</h2>
+<ul><li>☐ Find your card in the time table on this page before you download anything.</li><li>☐ Start with the button <i>Only shot 1 (8 s)</i> in the main workflow. It's a short first try.</li><li>☐ Ask Claude: "Read the README of ComfyUI-MAGI2-Mamad. My PC has [CARD], [RAM] and [FREE SPACE]. Which files do I need, and what will be slow?"</li></ul>
+<h2>Where it comes from</h2><ul><li><a href="../../tutorials/2026-12-31_stuubzzz_magi-2-on-your-own-pc/">Run MAGI-2, a video model with sound, on your own PC</a></li></ul>
+</main>
+<aside class="related" aria-labelledby="relTitle"><h2 id="relTitle">More in Tools</h2><a class="relcard" href="../../tools/earshot/"><b>Earshot (sound effects for coding agents)</b><span>Open-source command-line tool + MCP server + Claude Code plugin and skills</span></a><a class="relcard" href="../../tools/ffmpeg-skill/"><b>FFmpeg Skill (local video editor for Claude)</b><span>Community skill + MCP server</span></a><a class="relcard" href="../../tools/motion-repos-launch-films/"><b>Motion graphics repos: launch films start to finish</b><span>Repo list (4 free repos that make a whole film)</span></a><a class="relcard" href="../../tools/motion-repos-polish/"><b>Motion graphics repos: polish, lip sync and upscaling</b><span>Repo list (5 free helper repos)</span></a></aside>
+</div>
+<footer class="foot-page"><div class="container"><p>Updated 2026-12-31. <a href="../">All Tools</a> · <a href="../../">Library home</a>.</p></div></footer>
+<script>
+document.addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;const t=document.querySelector('.cardbody pre code')?.textContent||'';let ok=false;
+ try{await navigator.clipboard.writeText(t);ok=true}catch(_){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{ok=document.execCommand('copy')}catch(_){}a.remove()}
+ b.textContent=ok?'Copied':'Select the text to copy';setTimeout(()=>{b.textContent='Copy prompt'},1800)});
+{const bs=document.querySelectorAll('.theme-btn'),de=document.documentElement;
+const sync=()=>{const d=de.dataset.theme==='dark';bs.forEach(b=>{b.setAttribute('aria-label',d?'Switch to the light theme':'Switch to the dark theme');b.title=d?'Switch to the light theme':'Switch to the dark theme'})};
+bs.forEach(b=>b.addEventListener('click',()=>{const n=de.dataset.theme==='dark'?'light':'dark';de.dataset.theme=n;try{localStorage.setItem('pk-theme',n)}catch(_){}sync()}));
+new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:['data-theme']});sync()}
+</script>
+<script src="../../assets/examples.js"></script>
+<!-- pk-card-js -->
+<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/magi-2.md","kind":"tools","title":"MAGI-2 in ComfyUI (video with sound, on your own PC)","sections":{"what it is":{"items":[],"todos":[],"prose":"You write what happens, and you get a video clip with sound and speech. MAGI-2 is a very big model from Sand.ai, with 482 billion weights. Sand.ai opened it for download on 2026-12-29. Its own guide asks for eight very large graphics cards. This add-on for ComfyUI, made by mamad8, runs it on one normal NVIDIA card. It makes the model much smaller, and it reads the parts that it needs from your SSD during the work. One clip can be up to 30 seconds long. It is not from Sand.ai, and it isn't the only one. Other people make similar add-ons."},"what to use it for":{"items":["**Short scenes for fun: yes, this is its main job.** People, animals, speech and drawn styles work well.","**Learning to write video prompts: yes.** You can try many times, and no try costs credits.","**Private footage that must stay at home: yes.** Nothing is uploaded.","**Adverts and client work: no, not without a license.** The rule covers the clips, too, not only the model.","**A channel that earns money: no, not without a license.** Adverts, tips and paid members all count as commercial.","**Text and signs in the picture: no.** The letters come out wrong. Add them later in a video editor.","See the live examples: [promptkeepers.com/tools/magi-2](https://promptkeepers.com/tools/magi-2/)"],"todos":[],"prose":"Use it for private film ideas, when you have a strong PC and time to wait."},"what it costs":{"items":[],"todos":[],"prose":"The download is free for private use. The real price is the computer: an NVIDIA RTX 30, 40 or 50 card with 8 GB or more, 32 GB of RAM, and 140 GB free on a fast NVMe SSD (checked 2026-12-31). For paid work, you must ask Sand.ai for a written license."},"how we made the examples":{"items":[],"todos":[],"prose":"We didn't run MAGI-2. The times, sizes and prompt rules come from the project's own guides, and the license rules from the license. Claude drew the pictures with code."},"why it matters":{"items":[],"todos":[],"prose":"Good AI video usually means credits: each try costs money, and your pictures go to somebody else's computer. Here, a new try costs only time and electricity."},"watch out":{"items":["The license says that any use by a company is commercial, and also a test inside the company.","You can't use the model or its clips to train another AI model.","It doesn't allow a person who can be recognized without their clear permission.","A slow SSD makes it about three times slower: 6:56 instead of 2:11 for the same 5 seconds.","Fast turns, small faces in a crowd and written words often go wrong.","The Windows installer is a file from the internet, and Windows can warn you about it. Read it first, or add the nodes by hand with `git clone`.","The files with the name \"MAGI-2-preview\" are an older, smaller model. They don't work with this add-on."],"todos":[],"prose":"You can't use the clips to earn money without a written license from Sand.ai."},"things to try":{"items":[],"todos":[{"done":false,"text":"Find your card in the time table on this page before you download anything."},{"done":false,"text":"Start with the button *Only shot 1 (8 s)* in the main workflow. It's a short first try."},{"done":false,"text":"Ask Claude: \"Read the README of ComfyUI-MAGI2-Mamad. My PC has [CARD], [RAM] and [FREE SPACE]. Which files do I need, and what will be slow?\""}],"prose":""}},"link":"https://github.com/mamad8c/ComfyUI-MAGI2-Mamad","creator":"","creator_url":"","format":"","added":"2026-12-31","status":"untried","label":"AI video model that you run yourself, with an add-on for ComfyUI. It is not a Claude skill","level":"","cost":"","source":[{"title":"Run MAGI-2, a video model with sound, on your own PC","link":"https://www.youtube.com/watch?v=cWXka1ETJN0"}],"tags":["audio","comfyui","local-ai","prompting","tools","video"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/magi-2/"}</script>
+<script src="../../assets/share.js"></script>
+<!-- /pk-card-js -->
+</body>
+</html>
