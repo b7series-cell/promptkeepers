@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Can I use the clip?</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>fieldset{border:0;padding:0;margin:0}legend{font-weight:700;margin-bottom:8px;padding:0}#q .bar{margin:0}
+#a{min-height:130px}#a h3{font-size:20px;margin-bottom:6px}#a.no{background:var(--stop-soft);color:var(--stop)}#a.yes{background:var(--go-soft);color:var(--go)}
+@media(max-width:560px){#q button{width:100%;padding:8px 14px;text-align:left}#a{min-height:200px}}</style>
+</head>
+<body>
+<main>
+<div id="q" class="stack"></div>
+<div class="say" id="a" aria-live="polite" style="margin-top:20px"></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const el = (tag, text, cls) => Object.assign(document.createElement(tag), { textContent: text, className: cls || "" });
+
+// From the MAGI Model Community License v1.0: sections I.6, III and V, and rule 4 of Annex 1. Read on 31 December 2026. A summary, not legal advice.
+const Q = [
+  ["who", "Who makes the clip?", ["Me, at home", "A company, or I for a company", "A school or a non-profit"]],
+  ["why", "What is it for?", ["Fun or learning", "My channel, which earns money", "An advert or a client", "Training another AI model"]],
+  ["face", "Who is in it?", ["Invented people, or nobody", "A real person who agreed", "A real person who doesn’t know"]],
+];
+const S = { who: 0, why: 0, face: 0 };
+const answer = () => {
+  if (S.face === 2) return ["no", "No.", "You can’t show a person who can be recognized without their clear permission. A paid license doesn’t change that by itself."];
+  if (S.why === 3) return ["no", "No, not without permission.", "You can’t use the model or its clips to train a different AI model, also when you earn nothing. Changing MAGI-2 itself for private use is allowed."];
+  if (S.who === 1) return ["no", "No, not without a license.", "Any use by a company is commercial here, also a small test inside the company. You need a written license from Sand.ai first."];
+  if (S.why === 1) return ["no", "No, not without a license.", "Money from adverts, tips, paid members and links counts, also for one person with a small channel."];
+  if (S.why === 2) return ["no", "No, not without a license.", "Adverts and client work are commercial. It doesn’t matter how small the job is, or if you are paid."];
+  return ["yes", "Yes, for this private use.", "You can make it, keep it and show it to people. The other rules of the license still count." + (S.face === 1 ? " Keep the permission in writing." : "")];
+};
+const draw = () => {
+  document.querySelectorAll("#q button").forEach((b) => b.setAttribute("aria-pressed", String(S[b.dataset.k] === +b.dataset.i)));
+  const [c, h, t] = answer(); $("a").className = "say " + c; $("a").replaceChildren(el("h3", h), el("p", t));
+};
+for (const [k, n, o] of Q) { const f = el("fieldset", ""), bar = el("div", "", "bar"); f.append(el("legend", n), bar); o.forEach((s, i) => { const b = el("button", s); b.type = "button"; b.dataset.k = k; b.dataset.i = i; b.onclick = () => { S[k] = i; draw(); }; bar.append(b); }); $("q").append(f); }
+S.why = 1; draw();
+</script>
+</body>
+</html>
