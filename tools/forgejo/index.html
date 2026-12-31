@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forgejo (your own private GitHub) | Tools | Prompt Keepers</title>
+<script>(function(){var t;try{t=localStorage.getItem('pk-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
+<meta name="description" content="Forgejo gives you a website like GitHub, but on your own machine. It has projects, issues, pull requests, a wiki and automatic jobs. You say it &quot;for-JAY-oh&quot;…">
+<link rel="canonical" href="https://promptkeepers.com/tools/forgejo/">
+<meta property="og:title" content="Forgejo (your own private GitHub)">
+<meta property="og:description" content="Forgejo gives you a website like GitHub, but on your own machine. It has projects, issues, pull requests, a wiki and automatic jobs. You say it &quot;for-JAY-oh&quot;…">
+<meta property="og:url" content="https://promptkeepers.com/tools/forgejo/">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../assets/examples.css">
+</head>
+<body class="docpage cardpage sec-tools">
+<!-- pk-topbar --><div class="topbar"><div class="container tb"><a class="brand" href="../../"><b>Prompt Keepers</b><span>Claude learning library</span></a><nav class="menu" aria-label="Site"><a href="../../" aria-current=page>Library</a><a href="../../guide/">Guide</a><a href="../../blog/">Blog</a><a href="../../notes/">Notes</a><a href="../../about/">About</a><button class="theme-btn tbtheme" type="button" aria-label="Switch to the dark theme"></button></nav></div></div><!-- /pk-topbar -->
+<header class="mast"><div class="container">
+ <a class="back" href="../../tools/">Back to Tools</a>
+ <p class="kicker">Open-source app that runs on your own computer or server. It is not a Claude skill</p>
+ <h1>Forgejo (your own private GitHub)</h1>
+ <p class="nmeta postmeta"> <a class="btn" href="https://forgejo.org/" target="_blank" rel="noopener">Open</a></p>
+<!-- pk-card-actions --><div class="card-actions"><button class="card-act card-share-btn" type="button" aria-haspopup="dialog" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 14.5V3M7.8 7.2L12 3l4.2 4.2M8.5 10.5H6v10h12v-10h-2.5"/></svg><span>Share pane</span></button><button class="card-act card-star-btn" type="button" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.4l2.65 5.37 5.93.86-4.29 4.18 1.01 5.9L12 16.92l-5.3 2.79 1.01-5.9-4.29-4.18 5.93-.86z"/></svg><span>Star</span></button></div><!-- /pk-card-actions -->
+</div></header>
+<section class="exs container" aria-labelledby="useTitle">
+<h2 id="useTitle">What to use it for</h2>
+<p>Use it when you want your own copy of a project, or a place for code that no big company holds.</p>
+<ul class="uses"><li><h3>Free projects that you depend on</h3><b>Yes, this is a good first use</b><p>Your copy stays when the original is taken down.</p><a href="#the-original-disappears">The original disappears</a><a href="#what-comes-along">What comes along?</a></li><li><h3>Private code</h3><b>Yes, if you look after the machine</b><p>Nobody else holds it, and nobody else repairs it.</p><a href="#one-bad-week">One bad week</a></li><li><h3>Websites</h3><b>Only for the code</b><p>It keeps the files and their history. It isn’t made to host your site.</p></li><li><h3>Work with Claude Code</h3><b>Yes, for the code itself</b><p>Claude Code can use any Git project. Features that connect to GitHub don’t connect to Forgejo by themselves.</p></li><li><h3>Showing your work to the world</h3><b>No</b><p>People look for projects on GitHub. You can keep both.</p><a href="#where-should-it-live">Where should it live?</a></li><li><h3>Your only backup</h3><b>No</b><p>It is one more machine that can break.</p><a href="#one-bad-week">One bad week</a></li></ul>
+</section>
+<section class="exs container" aria-labelledby="exsTitle">
+<h2 id="exsTitle">See what it can do</h2>
+<p>Delete a project and see who still has it, find out what a copy brings along, and survive a bad week with your own server.</p>
+<section class="ex" id="the-original-disappears" data-frame="../../assets/demos/forgejo/the-original-disappears.html">
+<p class="exfor">Free tools that you use</p>
+<h3>The original disappears</h3>
+<p>A bookmark, a copy and a mirror look the same on the first day. Delete the project, or wipe it, and compare them.</p>
+<p class="ask"><b>What you could ask</b>List the free projects that this folder depends on. For each one, tell me what stops working if its page is gone tomorrow.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude made this model with code. It follows the rules in Forgejo’s guide and its default time of 8 hours. The project is invented.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="what-comes-along" data-frame="../../assets/demos/forgejo/what-comes-along.html">
+<p class="exfor">Moving a project</p>
+<h3>What comes along?</h3>
+<p>The video shows the page “Migrate from GitHub” for two seconds. Try its two most important choices here.</p>
+<p class="ask"><b>What you could ask</b>I want to move this project away from GitHub. List what a copy brings along, what stays behind, and what I must save by hand.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">The rules come from the page in the video and from Forgejo’s own code, which we read in a public copy on GitHub. This isn’t the real page.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="where-should-it-live" data-frame="../../assets/demos/forgejo/where-should-it-live.html">
+<p class="exfor">Apps and small businesses</p>
+<h3>Where should it live?</h3>
+<p>Your own server isn’t always the best answer. Answer three questions, and get one suggestion.</p>
+<p class="ask"><b>What you could ask</b>Ask me three questions about this project. Then tell me where to keep it, and say what I would have to look after myself.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">The suggestions are Claude’s opinion, not a rule from Forgejo.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="one-bad-week" data-frame="../../assets/demos/forgejo/one-bad-week.html">
+<p class="exfor">Clubs and home servers</p>
+<h3>One bad week</h3>
+<p>A robot, a security hole and a broken disk, all in five days. Four settings decide how it ends.</p>
+<p class="ask"><b>What you could ask</b>I run this app at home. Check these settings for open sign-ups, missing updates and a backup in the wrong place. Don’t change anything yet.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">The story and its numbers are invented. Open sign-ups are Forgejo’s real default setting.</p>
+<div class="exbar"></div>
+</section>
+</section>
+<section class="exs container" aria-labelledby="ideasTitle">
+<h2 id="ideasTitle">More ideas to try</h2>
+<p>Copy one, change the details, and see what you get.</p>
+<ul class="uses ideas"><li><h3>A test on your own computer</h3><p class="idea">Write a Docker Compose file for Forgejo that only this computer can open, with new accounts closed. Explain each line before I start it.</p></li><li><h3>A list of what to save</h3><p class="idea">Look at the projects that I starred on GitHub. Which ten would be hard to replace? Say why for each one.</p></li><li><h3>A backup that you have tested</h3><p class="idea">Write a backup plan for this server. Include a test that proves I can bring everything back on a different computer.</p></li><li><h3>Permission to copy</h3><p class="idea">Read the license of this project and tell me in simple words: may I keep a copy, change it, and share it?</p></li><li><h3>A calendar for the upkeep</h3><p class="idea">I run three free apps at home. Make a monthly list of updates and checks that takes less than 20 minutes.</p></li></ul>
+</section>
+<div class="doc container">
+<main class="post cardbody">
+
+<h2>What it is</h2>
+<p>Forgejo gives you a website like GitHub, but on your own machine. It has projects, issues, pull requests, a wiki and automatic jobs. You say it "for-JAY-oh".</p>
+<p>It can also copy a project from GitHub. You can copy it once, or make a mirror that updates itself, every 8 hours if you change nothing.</p>
+<p>It is free under the GPL license. The project is run by its community, and the non-profit Codeberg e.V. holds its web addresses. It is small enough for a Raspberry Pi. The newest version was 17.0.5 when we looked on 2026-12-30.</p>
+<h2>How we made the examples</h2>
+<p>We didn't install Forgejo. The rules come from its official guides, from its default settings and from the page that you see in the video. Claude made the examples with code, and the projects in them are invented.</p>
+<h2>Why it matters</h2>
+<p>Many of the free tools on this site are only a link to somebody else's page. If that person deletes the project, the link is dead. A copy of your own costs little, and you make it before you need it.</p>
+<h2>Watch out</h2>
+<p>You become the person who looks after it. You need a computer that stays on, updates, and a backup in a second place.</p>
+<ul><li>A mirror follows the original. If the author wipes the files, your mirror can lose them, too. Make a one-time copy of anything you can't lose.</li><li>You can't turn an existing copy into a mirror later. Choose at the start.</li><li>A mirror brings the code and the wiki. For issues and pull requests, you need a one-time copy and a GitHub token.</li><li>New accounts are open by default. Close them before other people can reach the page: <code>DISABLE_REGISTRATION = true</code>.</li><li>A normal version gets updates for only about three months. Version 15 is the long-term one, until July 2027.</li><li>A copy doesn't change the license. The author's rules are still valid, and a tool that was taken down can be unsafe.</li><li>The official install page has no Windows guide. It explains Docker and the Linux version.</li></ul>
+<h2>Things to try</h2>
+<ul><li>☐ Look around first: Codeberg.org is a public website that runs on Forgejo.</li><li>☐ Ask Claude Code to write the Docker file for a test on your own computer, open only to you, and to explain each line.</li><li>☐ Mirror one small project, and press "Synchronize Now" to see an update arrive.</li><li>☐ Without Forgejo: <code>git clone --mirror</code> and a second disk already save the code of a project.</li></ul>
+<h2>Where it comes from</h2><ul><li><a href="../../sources/2026-12-30_luke-dexter_self-host-forgejo/">Self-Host Forgejo NOW! (your own private place for code)</a></li></ul>
+</main>
+<aside class="related" aria-labelledby="relTitle"><h2 id="relTitle">More in Tools</h2><a class="relcard" href="../../tools/gitdiagram/"><b>GitDiagram (turn a GitHub project into a map)</b><span>Free website (open source), also a connector and Claude Code plugin</span></a><a class="relcard" href="../../tools/gitingest/"><b>Gitingest (turn a GitHub project into text for Claude)</b><span>Free website (open source), also a browser extension and command-line tool</span></a><a class="relcard" href="../../tools/bla/"><b>BLA (traps for AI that copies your app)</b><span>Open-source command line tool + MCP server for Claude Code, also Codex, Cursor, Gemini CLI, VS Code</span></a><a class="relcard" href="../../tools/ecc/"><b>ECC, or Everything Claude Code (a full setup in one install)</b><span>Community plugin bundle for Claude Code (skills, agents, hooks and memory)</span></a></aside>
+</div>
+<footer class="foot-page"><div class="container"><p>Updated 2026-12-31. <a href="../">All Tools</a> · <a href="../../">Library home</a>.</p></div></footer>
+<script>
+document.addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;const t=document.querySelector('.cardbody pre code')?.textContent||'';let ok=false;
+ try{await navigator.clipboard.writeText(t);ok=true}catch(_){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{ok=document.execCommand('copy')}catch(_){}a.remove()}
+ b.textContent=ok?'Copied':'Select the text to copy';setTimeout(()=>{b.textContent='Copy prompt'},1800)});
+{const bs=document.querySelectorAll('.theme-btn'),de=document.documentElement;
+const sync=()=>{const d=de.dataset.theme==='dark';bs.forEach(b=>{b.setAttribute('aria-label',d?'Switch to the light theme':'Switch to the dark theme');b.title=d?'Switch to the light theme':'Switch to the dark theme'})};
+bs.forEach(b=>b.addEventListener('click',()=>{const n=de.dataset.theme==='dark'?'light':'dark';de.dataset.theme=n;try{localStorage.setItem('pk-theme',n)}catch(_){}sync()}));
+new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:['data-theme']});sync()}
+</script>
+<script src="../../assets/examples.js"></script>
+<!-- pk-card-js -->
+<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/forgejo.md","kind":"tools","title":"Forgejo (your own private GitHub)","sections":{"what it is":{"items":[],"todos":[],"prose":"Forgejo gives you a website like GitHub, but on your own machine. It has projects, issues, pull requests, a wiki and automatic jobs. You say it \"for-JAY-oh\". It can also copy a project from GitHub. You can copy it once, or make a mirror that updates itself, every 8 hours if you change nothing. It is free under the GPL license. The project is run by its community, and the non-profit Codeberg e.V. holds its web addresses. It is small enough for a Raspberry Pi. The newest version was 17.0.5 when we looked on 2026-12-30."},"what to use it for":{"items":["**Free projects that you depend on: yes, this is a good first use.** Your copy stays when the original is taken down.","**Private code: yes, if you look after the machine.** Nobody else holds it, and nobody else repairs it.","**Websites: only for the code.** It keeps the files and their history. It isn't made to host your site.","**Work with Claude Code: yes, for the code itself.** Claude Code can use any Git project. Features that connect to GitHub don't connect to Forgejo by themselves.","**Showing your work to the world: no.** People look for projects on GitHub. You can keep both.","**Your only backup: no.** It is one more machine that can break.","See the live examples: [promptkeepers.com/tools/forgejo](https://promptkeepers.com/tools/forgejo/)"],"todos":[],"prose":"Use it when you want your own copy of a project, or a place for code that no big company holds."},"how we made the examples":{"items":[],"todos":[],"prose":"We didn't install Forgejo. The rules come from its official guides, from its default settings and from the page that you see in the video. Claude made the examples with code, and the projects in them are invented."},"why it matters":{"items":[],"todos":[],"prose":"Many of the free tools on this site are only a link to somebody else's page. If that person deletes the project, the link is dead. A copy of your own costs little, and you make it before you need it."},"watch out":{"items":["A mirror follows the original. If the author wipes the files, your mirror can lose them, too. Make a one-time copy of anything you can't lose.","You can't turn an existing copy into a mirror later. Choose at the start.","A mirror brings the code and the wiki. For issues and pull requests, you need a one-time copy and a GitHub token.","New accounts are open by default. Close them before other people can reach the page: `DISABLE_REGISTRATION = true`.","A normal version gets updates for only about three months. Version 15 is the long-term one, until July 2027.","A copy doesn't change the license. The author's rules are still valid, and a tool that was taken down can be unsafe.","The official install page has no Windows guide. It explains Docker and the Linux version."],"todos":[],"prose":"You become the person who looks after it. You need a computer that stays on, updates, and a backup in a second place."},"things to try":{"items":[],"todos":[{"done":false,"text":"Look around first: Codeberg.org is a public website that runs on Forgejo."},{"done":false,"text":"Ask Claude Code to write the Docker file for a test on your own computer, open only to you, and to explain each line."},{"done":false,"text":"Mirror one small project, and press \"Synchronize Now\" to see an update arrive."},{"done":false,"text":"Without Forgejo: `git clone --mirror` and a second disk already save the code of a project."}],"prose":""}},"link":"https://forgejo.org/","creator":"","creator_url":"","format":"","added":"2026-12-30","status":"untried","label":"Open-source app that runs on your own computer or server. It is not a Claude skill","level":"","cost":"","source":[{"title":"Self-Host Forgejo NOW! (your own private place for code)","link":"https://www.youtube.com/shorts/uFVOpkghWJA"}],"tags":["backup","coding","github","open-source","privacy","self-hosted","tools"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/forgejo/"}</script>
+<script src="../../assets/share.js"></script>
+<!-- /pk-card-js -->
+</body>
+</html>

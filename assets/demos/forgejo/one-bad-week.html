@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>One bad week</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>#set{display:grid;gap:14px;margin:18px 0}.s{display:grid;grid-template-columns:200px 1fr;gap:8px 14px;align-items:center}.s .bar{margin:0}
+.week{list-style:none;padding:0;display:grid;gap:10px}.week li{margin:0;padding:14px 16px;border-left:6px solid var(--go);background:var(--soft);border-radius:4px;min-height:82px}
+.week .stop{border-color:var(--stop)}.week .warn{border-color:var(--warn)}
+.ans{margin-top:16px;padding:18px 20px;border-radius:4px;min-height:104px}.ans.go{background:var(--go-soft)}.ans.stop{background:var(--stop-soft)}.ans.warn{background:var(--warn-soft)}
+.ans.go h2{color:var(--go)}.ans.stop h2{color:var(--stop)}.ans.warn h2{color:var(--warn)}
+@media(max-width:560px){.s{grid-template-columns:1fr}.week li{min-height:106px}.ans{min-height:140px}}</style>
+</head>
+<body>
+<main>
+<p><b>A small choir keeps its website and its music lists in Forgejo.</b> Change the settings, and see how the week ends.</p>
+<div id="set"></div>
+<ol class="week" id="week"></ol>
+<div class="ans" id="ans" aria-live="polite"><h2 id="v"></h2><p id="t"></p></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const el = (tag, text, cls) => Object.assign(document.createElement(tag), { textContent: text, className: cls || "" });
+
+const S = [["Who can reach it", ["Only at home", "The whole internet"]], ["New accounts", ["Anyone can sign up", "Only I add people"]], ["Updates", ["When I remember", "Every month"]], ["Backup", ["None", "On the same disk", "In another place"]]];
+const A = [1, 0, 0, 0];
+S.forEach(([t, o], i) => {
+  const d = el("div", "", "s"), b = el("div", "", "bar"); d.append(el("b", t), b);
+  o.forEach((x, j) => { const y = el("button", x); y.type = "button"; y.onclick = () => { A[i] = j; draw(); }; b.append(y); });
+  $("set").append(d);
+});
+const draw = () => {
+  document.querySelectorAll(".s").forEach((d, i) => d.querySelectorAll("button").forEach((b, j) => b.setAttribute("aria-pressed", String(A[i] === j))));
+  const [net, closed, upd, bak] = A;
+  const W = [
+    ["Monday: a robot looks for sign-up pages.", ...(!net ? ["go", "It can’t reach your machine."] : closed ? ["go", "It finds the page, but it can’t make an account."] : ["stop", "It makes 300 accounts and fills them with advertising."])],
+    ["Wednesday: a hole in the app becomes public.", ...(upd ? ["go", "Your next update is planned, and you see the news in time."] : net ? ["stop", "Everybody can try the hole on your machine, and you don’t know about it."] : ["warn", "Only people in your home network could use it. Update soon."])],
+    ["Friday: the disk stops working.", ...(bak === 2 ? ["go", "You buy a disk and put the backup on it. Saturday’s concert list is there."] : bak ? ["stop", "The backup was on the disk that broke. Both are gone."] : ["stop", "The website, the music lists and their history are gone."])],
+  ];
+  $("week").replaceChildren(...W.map(([a, c, b]) => { const l = el("li", "", c); l.append(el("b", a), el("p", b)); l.lastChild.style.marginTop = "2px"; return l; }));
+  const bad = W.filter((w) => w[1] === "stop").length, c = bad ? "stop" : W.some((w) => w[1] === "warn") ? "warn" : "go";
+  $("ans").className = "ans " + c;
+  $("v").textContent = bad ? bad + (bad === 1 ? " problem" : " problems") + " this week" : c === "warn" ? "Nearly a quiet week" : "A quiet week";
+  $("t").textContent = bad ? (bak < 2 ? "Begin with the backup. It is the only one of the four that can bring your work back." : "Your work is safe, but strangers can still cause trouble.") : c === "warn" ? "Put the updates in your calendar, and you are done." : "This is the work that GitHub normally does for you. Now it is yours.";
+};
+draw();
+</script>
+</body>
+</html>

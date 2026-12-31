@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>What comes along?</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>fieldset{margin:0 0 18px;padding:0;border:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}legend{font-weight:700;margin-bottom:8px}
+label{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:1.5px solid var(--line);border-radius:4px;cursor:pointer}
+label:has(:checked){border-color:var(--ink);background:var(--soft)}label small{display:block}
+input{width:22px;height:22px;margin:1px 0 0;flex:none;accent-color:var(--ink)}
+td:last-child,th:last-child{width:150px}#say{margin-top:18px;min-height:84px}
+@media(max-width:560px){fieldset{grid-template-columns:1fr}td:last-child,th:last-child{width:112px}#say{min-height:128px}}</style>
+</head>
+<body>
+<main>
+<fieldset><legend>Your choices</legend>
+<label><input type="checkbox" id="m"> <span><b>This repository will be a mirror</b><small>It updates itself later.</small></span></label>
+<label><input type="checkbox" id="k"> <span><b>I give it a GitHub token</b><small>A token is a key that you make on GitHub.</small></span></label>
+</fieldset>
+<div class="wrap"><table><thead><tr><th>Part of the project</th><th>Comes along?</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="say" id="say" aria-live="polite"></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const el = (tag, text, cls) => Object.assign(document.createElement(tag), { textContent: text, className: cls || "" });
+
+// The rules of the "Migrate from GitHub" page: extra items need a token, and a mirror allows only the wiki.
+const R = [
+  ["Files and their history", () => 1], ["Branches and tags", () => 1], ["Wiki", () => 1],
+  ["Issues", (m, k) => !m && k], ["Pull requests", (m, k) => !m && k], ["Labels and milestones", (m, k) => !m && k], ["Releases", (m, k) => !m && k],
+  ["Stars and followers", () => 0],
+];
+const draw = () => {
+  const m = $("m").checked, k = $("k").checked;
+  $("rows").replaceChildren(...R.map(([t, f]) => { const r = el("tr", ""), d = el("td", ""), y = f(m, k); d.append(el("span", y ? "Yes" : "No", "tag " + (y ? "go" : "stop"))); r.append(el("td", t), d); return r; }));
+  $("say").replaceChildren(...(m && k ? [el("b", "The mirror wins."), el("p", "Even with a token, a mirror takes only the code and the wiki. For the issues, make a one-time copy.")]
+    : m ? [el("b", "Good for a tool that you use."), el("p", "You get the code, and it stays up to date. The discussions stay on GitHub.")]
+    : k ? [el("b", "Good for moving house."), el("p", "Everything that Forgejo can take comes with you, once. After that, the two projects go separate ways.")]
+    : [el("b", "The quickest copy."), el("p", "You get the code as it is today. Nothing changes later, so nothing can be taken away.")]));
+};
+$("m").onchange = $("k").onchange = draw; draw();
+</script>
+</body>
+</html>
