@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>What did the AI change?</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>figure{margin:0}figure svg{display:block;width:100%;margin-top:6px;border-radius:4px;background:#efe6d6}
+#w{position:relative}#w button{position:absolute;min-height:0;padding:0;border:3px solid transparent;border-radius:50%;background:transparent;transform:translate(-50%,-50%);width:15%;aspect-ratio:1}
+#w button:hover{background:transparent}#w button.ok{border-color:#a3281c}#w button:focus-visible{outline-color:#1c5a94}</style>
+</head>
+<body>
+<main>
+<p>Select the five places in the AI picture that don’t match the real shoe.</p>
+<div class="two" style="margin-top:16px">
+<figure><figcaption><b>The real shoe</b></figcaption><svg id="a" viewBox="0 0 320 210" role="img" aria-label="The real shoe: one row of stitching, three holes for the laces, a yellow heel, a thin sole and a label that says PICO"></svg></figure>
+<figure><figcaption><b>The AI picture</b></figcaption><div id="w"><svg id="b" viewBox="0 0 320 210" aria-hidden="true"></svg></div></figure>
+</div>
+<div class="bar" style="margin:16px 0 0"><button type="button" id="show">Show me all five</button><button type="button" id="again">Start again</button></div>
+<p class="say" id="msg" aria-live="polite" style="margin-top:14px"></p>
+<ul id="found" style="margin-top:14px"></ul>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+// One drawing, two sets of details. "ai" changes five of them.
+function shoe(ai) {
+  const sole = ai ? 36 : 22, hole = ai ? [0, 1, 2, 3] : [0, 1.5, 3];
+  return `<ellipse cx="164" cy="${152 + sole}" rx="140" ry="7" fill="#000" opacity=".15"/>
+<path d="M34 150V72q0-12 12-12h54q10 0 15 8l24 34q42 27 110 32 36 4 42 18z" fill="#c8553d"/>
+<path d="M34 72q0-12 12-12h8v58H34z" fill="${ai ? "#c8553d" : "#e9b949"}"/>
+<path d="M238 133q48 3 54 19h-66q-1-12 12-19z" fill="#f4ead7"/>
+<path d="M64 66q2 60 62 82" fill="none" stroke="#f4ead7" stroke-width="2.5" stroke-dasharray="6 4"/>
+${ai ? '<path d="M75 66q3 54 62 82" fill="none" stroke="#f4ead7" stroke-width="2.5" stroke-dasharray="6 4"/>' : ""}
+${hole.map((i) => { const x = 118 + i * 17, y = 86 + i * 13; return `<circle cx="${x}" cy="${y}" r="4" fill="#3a1a12"/><path d="M${x} ${y}l16-12" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`; }).join("")}
+<rect x="164" y="128" width="42" height="17" rx="2" fill="#fff"/><text x="185" y="141" text-anchor="middle" font-family="Cabin,sans-serif" font-weight="700" font-size="13" fill="#1b1a19">${ai ? "PIOC" : "PICO"}</text>
+<path d="M28 150h272v${sole - 10}q0 10-10 10H40q-12 0-12-12z" fill="#fff" stroke="#c9bfae"/>`;
+}
+$("a").innerHTML = shoe(false); $("b").innerHTML = shoe(true);
+const D = [ // place in percent of the picture, name, why it matters
+  ["Stitching", 31, 57, "There are two rows. The real shoe has one. The video’s first picture also had wrong stitching."],
+  ["Heel", 13.5, 43, "The yellow part is gone. A buyer sees this at once."],
+  ["Lace holes", 46, 50, "Four, not three. Ask the AI to keep the number of parts."],
+  ["Label", 58, 65, "It says PIOC. Letters often come out wrong, so read every one."],
+  ["Sole", 75, 81, "It is thicker. The customer would get a different shape."],
+];
+let got = new Set();
+function say() { $("msg").textContent = got.size === 5 ? "All five. This picture can’t go online: the customer would get a different shoe." : got.size ? `${got.size} of 5 found.` : "Nothing found yet. Look at the lines, the parts, the colors and the letters."; $("found").innerHTML = [...got].map((i) => `<li><b>${D[i][0]}:</b> ${D[i][3]}</li>`).join(""); $("show").hidden = got.size === 5; }
+const hit = D.map(([, x, y], i) => { const b = document.createElement("button"); b.type = "button"; b.style.left = x + "%"; b.style.top = y + "%"; b.setAttribute("aria-label", "Check place " + (i + 1)); b.onclick = () => { got.add(i); b.className = "ok"; b.setAttribute("aria-label", D[i][0] + ", found"); say(); }; $("w").append(b); return b; });
+$("show").onclick = () => hit.forEach((b) => b.click());
+$("again").onclick = () => { got = new Set(); hit.forEach((b, i) => { b.className = ""; b.setAttribute("aria-label", "Check place " + (i + 1)); }); say(); };
+say();
+</script>
+</body>
+</html>
