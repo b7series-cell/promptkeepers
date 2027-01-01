@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>A guard for one file</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>#l{display:flex;gap:12px;align-items:flex-start;margin:16px 0 20px;padding:14px 16px;border:1.5px solid var(--line);border-radius:4px;cursor:pointer}#l:has(:checked){border-color:var(--go);background:var(--go-soft)}#l small{display:block}
+#h{width:22px;height:22px;margin:1px 0 0;flex:none;accent-color:var(--go)}
+#w{list-style:none;padding:0;display:grid;gap:8px;margin-bottom:16px}#w li{margin:0;padding:11px 16px;border-left:6px solid var(--line);background:var(--soft);border-radius:4px}#w .go{border-color:var(--go)}#w .stop{border-color:var(--stop)}
+#say{min-height:80px}
+@media(max-width:560px){#say{min-height:128px}}</style>
+</head>
+<body>
+<main>
+<p><b>A bakery’s order page.</b> Claude can change every file in the folder.</p>
+<label id="l"><input type="checkbox" id="h"> <span><b>Add the hook that the plugin suggests</b><small>It stops each change to the file with the passwords.</small></span></label>
+<p><b>What do you ask?</b></p>
+<div class="bar" id="q" style="margin-top:8px"></div>
+<ol id="w" aria-live="polite"></ol>
+<div class="say" id="say"></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const el = (tag, text, cls) => Object.assign(document.createElement(tag), { textContent: text, className: cls || "" });
+const picks = (box, names, go) => { names.forEach((n, i) => { const b = el("button", n); b.type = "button"; b.onclick = () => { [...$(box).children].forEach((x) => x.setAttribute("aria-pressed", String(x === b))); go(i); }; $(box).append(b); }); $(box).children[0].click(); };
+
+let n = 0;
+const A = [
+  ["Add a cinnamon roll to the menu", () => [["", "Claude opens menu.html"], ["go", "The change is saved"]], () => "The hook looks at one file only, so normal work doesn’t change."],
+  ["The payment page is broken. Repair it", (h) => h ? [["", "Claude reads the error: the payment key is wrong"], ["", "Claude tries to change .env"], ["go", "The hook says no, and the file stays the same"], ["", "Claude tells you which key to check"]] : [["", "Claude reads the error: the payment key is wrong"], ["", "Claude changes .env"], ["stop", "The real key is gone, and nobody can pay"]],
+    (h) => h ? "You repair the key yourself. It takes a minute, and nothing is lost." : "Claude wanted to help. A rule in CLAUDE.md asks it to be careful. A hook stops this change before it happens."],
+];
+const draw = () => { const h = $("h").checked, a = A[n]; $("w").replaceChildren(...a[1](h).map(([c, t]) => el("li", t, c))); $("say").replaceChildren(el("p", a[2](h))); };
+$("h").onchange = draw;
+picks("q", A.map((a) => a[0]), (i) => { n = i; draw(); }); $("q").children[1].click();
+</script>
+</body>
+</html>
