@@ -1,6 +1,74 @@
 {
  "sources": [
   {
+   "file": "videos/2027-01-01_nick-automates_claude-code-prompt-audit.md",
+   "kind": "videos",
+   "title": "These 3 Official Commands Make Claude Code 10x Better (clean up old instructions)",
+   "sections": {
+    "key takeaways": {
+     "items": [
+      "**`/doctor prompt-audit` [0:06]:** reads your `CLAUDE.md`, skills and commands. It marks lines that are out of date, for example \"You MUST think step by step\", and files that no longer exist. See our [prompt audit page](https://promptkeepers.com/tools/prompt-audit/).",
+      "**You decide [0:13]:** it gives you a list of fixes. It changes your files only after you say yes.",
+      "**`/claude-api prompt-audit` [0:17]:** does the same for the prompts inside an app that you built on Claude.",
+      "**When to run them [0:24]:** regularly, and each time a new Claude model comes out.",
+      "**The third one (pinned comment):** the title promises three commands, but the video shows two. The third is the [Claude Code Setup plugin](https://promptkeepers.com/tools/claude-code-setup/) from Anthropic."
+     ],
+     "todos": [],
+     "prose": "Instructions get old. A rule that helped an older Claude can make a newer one worse. Two commands look for such rules, and a plugin suggests what to add."
+    },
+    "context worth knowing": {
+     "items": [
+      "**Both commands are real and official.** Anthropic explains them in its pages about [instruction files](https://code.claude.com/docs/en/memory#audit-your-instruction-files) and [skills](https://code.claude.com/docs/en/skills#work-on-claude-api-projects).",
+      "**\"Every AI app you've ever built\" is not right.** The command looks at the project that you have open. Run it again in each project.",
+      "**\"10x better\" has no test behind it.** The audit's own report says that it hasn't measured what a change does, and that you should test each one.",
+      "**Plain `/doctor` is a different check.** It looks at your installation, plugins and settings. Only `/doctor prompt-audit` reads your instructions for old rules.",
+      "**You need a recent version.** `/doctor prompt-audit` works from Claude Code 2.1.283, and `/claude-api prompt-audit` from 2.1.221.",
+      "**The plugin is not an audit.** It looks at your project and suggests tools to add. It doesn't look for old rules."
+     ],
+     "todos": [],
+     "prose": "Checked 2027-01-01 in the clip, its pinned comment and Anthropic's own pages. We didn't run the commands."
+    },
+    "things to try": {
+     "items": [],
+     "todos": [
+      {
+       "done": false,
+       "text": "Run `/doctor prompt-audit` in the project that you use most, and read the report before you accept a fix."
+      },
+      {
+       "done": false,
+       "text": "Find the mistakes yourself first, in the [live example](https://promptkeepers.com/tools/prompt-audit/)."
+      }
+     ],
+     "prose": ""
+    },
+    "my notes / verdict": {
+     "items": [],
+     "todos": [],
+     "prose": ""
+    }
+   },
+   "link": "https://www.youtube.com/shorts/c_xHdNTyWvk",
+   "creator": "Nick Automates",
+   "creator_url": "https://www.youtube.com/@nickautomates",
+   "format": "YouTube Short (29s), posted 2026-12-31",
+   "added": "2027-01-01",
+   "status": "reviewed",
+   "label": "",
+   "level": "",
+   "cost": "",
+   "source": [],
+   "tags": [
+    "api",
+    "claude-code",
+    "commands",
+    "official",
+    "plugins",
+    "prompting",
+    "skills"
+   ]
+  },
+  {
    "file": "videos/2026-12-30_luke-dexter_self-host-forgejo.md",
    "kind": "videos",
    "title": "Self-Host Forgejo NOW! (your own private place for code)",
@@ -6010,6 +6078,85 @@
    ]
   },
   {
+   "file": "tools/claude-code-setup.md",
+   "kind": "tools",
+   "title": "Claude Code Setup (a plugin that suggests what to add)",
+   "sections": {
+    "what it is": {
+     "items": [],
+     "todos": [],
+     "prose": "A plugin that looks at your project and suggests which helpers fit it. It names one or two of each kind: hooks (actions that run by themselves), skills, connections to other apps, and helper agents. It only reads. It doesn't install or change anything, so you choose what to add. To install it, type `/plugin install claude-code-setup@claude-plugins-official` in Claude Code. Then ask: \"recommend automations for this project\". It is free."
+    },
+    "what to use it for": {
+     "items": [
+      "**A project that is new to Claude: yes, this is its main job.** You get one or two ideas of each kind, chosen for your files.",
+      "**Websites and apps: yes.** It knows the usual tools for pages, tests and databases.",
+      "**Protecting important files: yes.** It suggests hooks, which stop a change before it happens.",
+      "**Old rules in your instructions: no.** The prompt audit does that.",
+      "**Reports, videos and email: only if they come from code.** It looks for signs of software, not for documents.",
+      "**Installing things for you: no.** It only suggests. You can ask Claude to do the rest.",
+      "See the live examples: [promptkeepers.com/tools/claude-code-setup](https://promptkeepers.com/tools/claude-code-setup/)"
+     ],
+     "todos": [],
+     "prose": "Use it when you start with Claude Code, or when you have a project and don’t know which helpers are worth it."
+    },
+    "why it matters": {
+     "items": [],
+     "todos": [],
+     "prose": "There are thousands of plugins and skills, and most lists on the internet don't know your project. This one starts with your files. If it sees a file with passwords, it suggests a guard for that file."
+    },
+    "watch out": {
+     "items": [
+      "To look for old or broken rules, use the [prompt audit](https://promptkeepers.com/tools/prompt-audit/).",
+      "Some suggestions come from other companies. Look at each one before you install it.",
+      "Add one thing at a time. If something goes wrong, you then know the cause.",
+      "It looks for signs of a software project. In a folder with only documents, it has little to find.",
+      "Checked 2027-01-01 in its files on GitHub. We didn't install it."
+     ],
+     "todos": [],
+     "prose": "It gives suggestions, not a test of what you have now."
+    },
+    "things to try": {
+     "items": [],
+     "todos": [
+      {
+       "done": false,
+       "text": "Ask it about one kind only: \"Which hooks should I use here?\" You then get three to five ideas."
+      },
+      {
+       "done": false,
+       "text": "Choose one suggestion, use it for a week, and remove it if you didn't notice it."
+      }
+     ],
+     "prose": ""
+    }
+   },
+   "link": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/claude-code-setup",
+   "creator": "",
+   "creator_url": "",
+   "format": "",
+   "added": "2027-01-01",
+   "status": "untried",
+   "label": "Official plugin from Anthropic",
+   "level": "",
+   "cost": "",
+   "source": [
+    {
+     "title": "These 3 Official Commands Make Claude Code 10x Better (clean up old instructions)",
+     "link": "https://www.youtube.com/shorts/c_xHdNTyWvk"
+    }
+   ],
+   "tags": [
+    "automation",
+    "claude-code",
+    "mcp",
+    "official",
+    "plugins",
+    "skills",
+    "tools"
+   ]
+  },
+  {
    "file": "tools/claude-drawing.md",
    "kind": "tools",
    "title": "Claude Drawing (Claude paints with code)",
@@ -11408,6 +11555,88 @@
     "mcp",
     "tools",
     "websites"
+   ]
+  },
+  {
+   "file": "tools/prompt-audit.md",
+   "kind": "tools",
+   "title": "Prompt audit (find the old rules in your instructions)",
+   "sections": {
+    "what it is": {
+     "items": [],
+     "todos": [],
+     "prose": "Two commands in Claude Code that read your instructions and look for lines that no longer help. Type `/doctor prompt-audit` for your `CLAUDE.md`, skills, commands and saved memories. Type `/claude-api prompt-audit` inside the project of an app that uses Claude, to check the prompts in its code. They look for three things: rules written for an older Claude, names of files or commands that don't exist, and two rules that say the opposite. You get a report with the line, the reason and a suggested fix. Nothing changes until you ask for it. Both are built in, so you don't install anything. `/doctor prompt-audit` needs Claude Code 2.1.283 or later. Type `claude --version` in your terminal to see yours."
+    },
+    "what to use it for": {
+     "items": [
+      "**Your CLAUDE.md and skills: yes, this is its main job.** It lists old lines, missing files and rules that disagree.",
+      "**Apps that use Claude: yes, with the second command.** Open the project of the app, then type /claude-api prompt-audit.",
+      "**Websites: only for the rules behind them.** It checks what you tell Claude about the site, not the pages.",
+      "**Reports and email: only for the rules behind them.** Good if you have a skill that writes them for you.",
+      "**Repairs of Claude Code: no.** Plain /doctor does that.",
+      "**Chat in the Claude app: no.** These commands belong to Claude Code. In a chat, paste your instructions and ask for old rules.",
+      "See the live examples: [promptkeepers.com/tools/prompt-audit](https://promptkeepers.com/tools/prompt-audit/)"
+     ],
+     "todos": [],
+     "prose": "Use it when Claude follows a rule that you forgot about, or when a new Claude model comes out."
+    },
+    "why it matters": {
+     "items": [],
+     "todos": [],
+     "prose": "Claude reads your `CLAUDE.md` at the start of each session, so an old rule works against you every time. Newer models follow your words more exactly. \"ALWAYS use this tool\" was once a helpful push. Now it can make Claude use the tool when you don't need it."
+    },
+    "watch out": {
+     "items": [
+      "Its own report says that it hasn't measured what a change does. Accept a few fixes, then try a normal task before you accept more.",
+      "Keep the rules that have a reason. \"Ask before you delete an order\" looks strict, but it protects something.",
+      "It checks the project that you have open, plus your personal Claude folder. It doesn't find your other projects.",
+      "Plain `/doctor` is another check. It looks at your installation, plugins and settings.",
+      "Checked 2027-01-01 on Anthropic's own pages. We didn't run it."
+     ],
+     "todos": [],
+     "prose": "The audit reads your rules, but it doesn't test them."
+    },
+    "things to try": {
+     "items": [],
+     "todos": [
+      {
+       "done": false,
+       "text": "Run `/doctor prompt-audit` in your main project and count the lines that you forgot about."
+      },
+      {
+       "done": false,
+       "text": "Put a reminder in your calendar: run it again when a new Claude model comes out."
+      },
+      {
+       "done": false,
+       "text": "Check one skill only: `/doctor prompt-audit .claude/skills/` and the name of the skill."
+      }
+     ],
+     "prose": ""
+    }
+   },
+   "link": "https://code.claude.com/docs/en/memory#audit-your-instruction-files",
+   "creator": "",
+   "creator_url": "",
+   "format": "",
+   "added": "2027-01-01",
+   "status": "untried",
+   "label": "Official feature",
+   "level": "",
+   "cost": "",
+   "source": [
+    {
+     "title": "These 3 Official Commands Make Claude Code 10x Better (clean up old instructions)",
+     "link": "https://www.youtube.com/shorts/c_xHdNTyWvk"
+    }
+   ],
+   "tags": [
+    "api",
+    "claude-code",
+    "commands",
+    "official",
+    "prompting",
+    "skills"
    ]
   },
   {

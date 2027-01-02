@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prompt audit (find the old rules in your instructions) | Tools | Prompt Keepers</title>
+<script>(function(){var t;try{t=localStorage.getItem('pk-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
+<meta name="description" content="Two commands in Claude Code that read your instructions and look for lines that no longer help. Type /doctor prompt-audit for your CLAUDE.md, skills, commands…">
+<link rel="canonical" href="https://promptkeepers.com/tools/prompt-audit/">
+<meta property="og:title" content="Prompt audit (find the old rules in your instructions)">
+<meta property="og:description" content="Two commands in Claude Code that read your instructions and look for lines that no longer help. Type /doctor prompt-audit for your CLAUDE.md, skills, commands…">
+<meta property="og:url" content="https://promptkeepers.com/tools/prompt-audit/">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../assets/examples.css">
+</head>
+<body class="docpage cardpage sec-tools">
+<!-- pk-topbar --><div class="topbar"><div class="container tb"><a class="brand" href="../../"><b>Prompt Keepers</b><span>Claude learning library</span></a><nav class="menu" aria-label="Site"><a href="../../" aria-current=page>Library</a><a href="../../guide/">Guide</a><a href="../../blog/">Blog</a><a href="../../notes/">Notes</a><a href="../../about/">About</a><button class="theme-btn tbtheme" type="button" aria-label="Switch to the dark theme"></button></nav></div></div><!-- /pk-topbar -->
+<header class="mast"><div class="container">
+ <a class="back" href="../../tools/">Back to Tools</a>
+ <p class="kicker">Official feature</p>
+ <h1>Prompt audit (find the old rules in your instructions)</h1>
+ <p class="nmeta postmeta"> <a class="btn" href="https://code.claude.com/docs/en/memory#audit-your-instruction-files" target="_blank" rel="noopener">Open</a></p>
+<!-- pk-card-actions --><div class="card-actions"><button class="card-act card-share-btn" type="button" aria-haspopup="dialog" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 14.5V3M7.8 7.2L12 3l4.2 4.2M8.5 10.5H6v10h12v-10h-2.5"/></svg><span>Share pane</span></button><button class="card-act card-star-btn" type="button" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.4l2.65 5.37 5.93.86-4.29 4.18 1.01 5.9L12 16.92l-5.3 2.79 1.01-5.9-4.29-4.18 5.93-.86z"/></svg><span>Star</span></button></div><!-- /pk-card-actions -->
+</div></header>
+<section class="exs container" aria-labelledby="useTitle">
+<h2 id="useTitle">What to use it for</h2>
+<p>Use it when Claude follows a rule that you forgot about, or when a new Claude model comes out.</p>
+<ul class="uses"><li><h3>Your CLAUDE.md and skills</h3><b>Yes, this is its main job</b><p>It lists old lines, missing files and rules that disagree.</p><a href="#find-the-old-rules">Find the old rules</a><a href="#choose-the-fixes">Choose the fixes</a></li><li><h3>Apps that use Claude</h3><b>Yes, with the second command</b><p>Open the project of the app, then type /claude-api prompt-audit.</p><a href="#which-command">Which command fits?</a></li><li><h3>Websites</h3><b>Only for the rules behind them</b><p>It checks what you tell Claude about the site, not the pages.</p><a href="#find-the-old-rules">Find the old rules</a></li><li><h3>Reports and email</h3><b>Only for the rules behind them</b><p>Good if you have a skill that writes them for you.</p><a href="#choose-the-fixes">Choose the fixes</a></li><li><h3>Repairs of Claude Code</h3><b>No</b><p>Plain /doctor does that.</p><a href="#which-command">Which command fits?</a></li><li><h3>Chat in the Claude app</h3><b>No</b><p>These commands belong to Claude Code. In a chat, paste your instructions and ask for old rules.</p></li></ul>
+</section>
+<section class="exs container" aria-labelledby="exsTitle">
+<h2 id="exsTitle">See what it can do</h2>
+<p>Look for the old rules yourself, decide which fixes you accept, and find the command that fits your problem.</p>
+<section class="ex" id="find-the-old-rules" data-frame="../../assets/demos/prompt-audit/find-the-old-rules.html">
+<p class="exfor">Your instructions</p>
+<h3>Find the old rules</h3>
+<p>Eight rules for a website. Four help, and four do harm. Can you see which ones?</p>
+<p class="ask"><b>What you could ask</b>/doctor prompt-audit</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">The shop and its rules are invented. The reasons follow Anthropic’s public guide for the audit. We didn’t run the command.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="choose-the-fixes" data-frame="../../assets/demos/prompt-audit/choose-the-fixes.html">
+<p class="exfor">Clubs and teams</p>
+<h3>Choose the fixes</h3>
+<p>The audit gives you a list. Accept a fix and see the file change. One of them is a trap.</p>
+<p class="ask"><b>What you could ask</b>Apply only the fixes for line 2 and line 3. Leave the others, and show me the file before you save it.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">This is a model made by Claude, not a real report. A real one also names the file, the line and the reason for each finding.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="which-command" data-frame="../../assets/demos/prompt-audit/which-command.html">
+<p class="exfor">Finding help</p>
+<h3>Which command fits?</h3>
+<p>The names look almost the same, but they do different jobs. Choose your problem.</p>
+<p class="ask"><b>What you could ask</b>Claude follows a rule that I don’t remember. Where can it come from, and which command finds it?</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">The explanations come from Anthropic’s own pages, checked on January 1, 2027.</p>
+<div class="exbar"></div>
+</section>
+</section>
+<section class="exs container" aria-labelledby="ideasTitle">
+<h2 id="ideasTitle">More ideas to try</h2>
+<p>Copy one, change the details, and see what you get.</p>
+<ul class="uses ideas"><li><h3>Without the command</h3><p class="idea">Read my CLAUDE.md. List every rule that names a file or command that doesn’t exist, or that says the opposite of another rule. Don’t change anything yet.</p></li><li><h3>One skill only</h3><p class="idea">/doctor prompt-audit .claude/skills/weekly-menu</p></li><li><h3>The reason behind each rule</h3><p class="idea">Go through my instructions line by line. Ask me for the reason behind each strict rule, and write the reason next to it.</p></li><li><h3>A test before and after</h3><p class="idea">Write down three normal tasks for this project. Do them with the old rules and with the new rules, and show me the differences.</p></li><li><h3>Instructions for a chat</h3><p class="idea">Here are the instructions that I paste into each chat. Which lines were useful for older models only? Give me a shorter version and explain each cut.</p></li></ul>
+</section>
+<div class="doc container">
+<main class="post cardbody">
+
+<h2>What it is</h2>
+<p>Two commands in Claude Code that read your instructions and look for lines that no longer help. Type <code>/doctor prompt-audit</code> for your <code>CLAUDE.md</code>, skills, commands and saved memories. Type <code>/claude-api prompt-audit</code> inside the project of an app that uses Claude, to check the prompts in its code.</p>
+<p>They look for three things: rules written for an older Claude, names of files or commands that don't exist, and two rules that say the opposite. You get a report with the line, the reason and a suggested fix. Nothing changes until you ask for it.</p>
+<p>Both are built in, so you don't install anything. <code>/doctor prompt-audit</code> needs Claude Code 2.1.283 or later. Type <code>claude --version</code> in your terminal to see yours.</p>
+<h2>Why it matters</h2>
+<p>Claude reads your <code>CLAUDE.md</code> at the start of each session, so an old rule works against you every time. Newer models follow your words more exactly. "ALWAYS use this tool" was once a helpful push. Now it can make Claude use the tool when you don't need it.</p>
+<h2>Watch out</h2>
+<p>The audit reads your rules, but it doesn't test them.</p>
+<ul><li>Its own report says that it hasn't measured what a change does. Accept a few fixes, then try a normal task before you accept more.</li><li>Keep the rules that have a reason. "Ask before you delete an order" looks strict, but it protects something.</li><li>It checks the project that you have open, plus your personal Claude folder. It doesn't find your other projects.</li><li>Plain <code>/doctor</code> is another check. It looks at your installation, plugins and settings.</li><li>Checked 2027-01-01 on Anthropic's own pages. We didn't run it.</li></ul>
+<h2>Things to try</h2>
+<ul><li>☐ Run <code>/doctor prompt-audit</code> in your main project and count the lines that you forgot about.</li><li>☐ Put a reminder in your calendar: run it again when a new Claude model comes out.</li><li>☐ Check one skill only: <code>/doctor prompt-audit .claude/skills/</code> and the name of the skill.</li></ul>
+<h2>Where it comes from</h2><ul><li><a href="../../sources/2027-01-01_nick-automates_claude-code-prompt-audit/">These 3 Official Commands Make Claude Code 10x Better (clean up old instructions)</a></li></ul>
+</main>
+<aside class="related" aria-labelledby="relTitle"><h2 id="relTitle">More in Tools</h2><a class="relcard" href="../../tools/claude-code-setup/"><b>Claude Code Setup (a plugin that suggests what to add)</b><span>Official plugin from Anthropic</span></a><a class="relcard" href="../../tools/claude-code-commands/"><b>Claude Code commands (25 to know)</b><span>Official feature</span></a><a class="relcard" href="../../tools/goal/"><b>/goal</b><span>Official feature</span></a><a class="relcard" href="../../tools/loop-and-schedule/"><b>/loop and /schedule</b><span>Official feature</span></a></aside>
+</div>
+<footer class="foot-page"><div class="container"><p>Updated 2027-01-01. <a href="../">All Tools</a> · <a href="../../">Library home</a>.</p></div></footer>
+<script>
+document.addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;const t=document.querySelector('.cardbody pre code')?.textContent||'';let ok=false;
+ try{await navigator.clipboard.writeText(t);ok=true}catch(_){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{ok=document.execCommand('copy')}catch(_){}a.remove()}
+ b.textContent=ok?'Copied':'Select the text to copy';setTimeout(()=>{b.textContent='Copy prompt'},1800)});
+{const bs=document.querySelectorAll('.theme-btn'),de=document.documentElement;
+const sync=()=>{const d=de.dataset.theme==='dark';bs.forEach(b=>{b.setAttribute('aria-label',d?'Switch to the light theme':'Switch to the dark theme');b.title=d?'Switch to the light theme':'Switch to the dark theme'})};
+bs.forEach(b=>b.addEventListener('click',()=>{const n=de.dataset.theme==='dark'?'light':'dark';de.dataset.theme=n;try{localStorage.setItem('pk-theme',n)}catch(_){}sync()}));
+new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:['data-theme']});sync()}
+</script>
+<script src="../../assets/examples.js"></script>
+<!-- pk-card-js -->
+<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/prompt-audit.md","kind":"tools","title":"Prompt audit (find the old rules in your instructions)","sections":{"what it is":{"items":[],"todos":[],"prose":"Two commands in Claude Code that read your instructions and look for lines that no longer help. Type `/doctor prompt-audit` for your `CLAUDE.md`, skills, commands and saved memories. Type `/claude-api prompt-audit` inside the project of an app that uses Claude, to check the prompts in its code. They look for three things: rules written for an older Claude, names of files or commands that don't exist, and two rules that say the opposite. You get a report with the line, the reason and a suggested fix. Nothing changes until you ask for it. Both are built in, so you don't install anything. `/doctor prompt-audit` needs Claude Code 2.1.283 or later. Type `claude --version` in your terminal to see yours."},"what to use it for":{"items":["**Your CLAUDE.md and skills: yes, this is its main job.** It lists old lines, missing files and rules that disagree.","**Apps that use Claude: yes, with the second command.** Open the project of the app, then type /claude-api prompt-audit.","**Websites: only for the rules behind them.** It checks what you tell Claude about the site, not the pages.","**Reports and email: only for the rules behind them.** Good if you have a skill that writes them for you.","**Repairs of Claude Code: no.** Plain /doctor does that.","**Chat in the Claude app: no.** These commands belong to Claude Code. In a chat, paste your instructions and ask for old rules.","See the live examples: [promptkeepers.com/tools/prompt-audit](https://promptkeepers.com/tools/prompt-audit/)"],"todos":[],"prose":"Use it when Claude follows a rule that you forgot about, or when a new Claude model comes out."},"why it matters":{"items":[],"todos":[],"prose":"Claude reads your `CLAUDE.md` at the start of each session, so an old rule works against you every time. Newer models follow your words more exactly. \"ALWAYS use this tool\" was once a helpful push. Now it can make Claude use the tool when you don't need it."},"watch out":{"items":["Its own report says that it hasn't measured what a change does. Accept a few fixes, then try a normal task before you accept more.","Keep the rules that have a reason. \"Ask before you delete an order\" looks strict, but it protects something.","It checks the project that you have open, plus your personal Claude folder. It doesn't find your other projects.","Plain `/doctor` is another check. It looks at your installation, plugins and settings.","Checked 2027-01-01 on Anthropic's own pages. We didn't run it."],"todos":[],"prose":"The audit reads your rules, but it doesn't test them."},"things to try":{"items":[],"todos":[{"done":false,"text":"Run `/doctor prompt-audit` in your main project and count the lines that you forgot about."},{"done":false,"text":"Put a reminder in your calendar: run it again when a new Claude model comes out."},{"done":false,"text":"Check one skill only: `/doctor prompt-audit .claude/skills/` and the name of the skill."}],"prose":""}},"link":"https://code.claude.com/docs/en/memory#audit-your-instruction-files","creator":"","creator_url":"","format":"","added":"2027-01-01","status":"untried","label":"Official feature","level":"","cost":"","source":[{"title":"These 3 Official Commands Make Claude Code 10x Better (clean up old instructions)","link":"https://www.youtube.com/shorts/c_xHdNTyWvk"}],"tags":["api","claude-code","commands","official","prompting","skills"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/prompt-audit/"}</script>
+<script src="../../assets/share.js"></script>
+<!-- /pk-card-js -->
+</body>
+</html>
