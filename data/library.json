@@ -3912,6 +3912,27 @@
    "added": "2026-12-05"
   },
   {
+   "file": "prompts/video-format-library.md",
+   "title": "Video format library: plan once, use it for every product",
+   "text": "Help me build a small library of short-video formats that I can use again for every product.\n\nMY PRODUCTS: [PRODUCT 1, PRODUCT 2, PRODUCT 3]\nFACTS THAT I CAN PROVE: [SIZE, MATERIAL, PRICE, WHAT IT DOES]\nHOW I MAKE THE CLIPS: [MY PHONE / AI PICTURES AND CLIPS]\nVIDEOS THAT I LIKE, shot by shot: [WHAT WE SEE AND THE SECONDS, or \"none\"]\n\n1. Write three formats that are clearly different from each other. For each one, give me a number (F01), a name, two to four shots, what moves in each shot, and how many seconds we see it. The whole video is 12 to 15 seconds.\n2. From the videos that I like, use only the order and the length of the shots. Don't copy the people, clothes, rooms, words or exact movements.\n3. Make a table: my products down the side, the formats across the top. Write in each box what must change for that product. If a format doesn't fit a product, say so.\n4. Then write everything for the first product in format F01:\n   - If I use my phone: where the phone stands, what my hands do, and the light.\n   - If I use AI: one request for each first picture, and one for each movement. Say that my product photos decide the shape, colors, stitching, labels and number of parts, and that nothing on the product may change. Ask for 9:16 and one small, slow movement.\n   - The cut list: which shot we see, from which second to which second.\n5. Give me a list of the details on my product that I must compare with the real one before I post. If I use AI, add a short line for the screen that says so.\n6. Plan two weeks of posts. Never use the same product in the same format twice, and change the first second every time.\n\nUse only my facts. Ask me if something is missing.",
+   "category": "video",
+   "rating": "untested",
+   "source": "tutorials/2027-01-01_project-midas_video-format-library.md",
+   "added": "2027-01-01",
+   "tags": [
+    "business",
+    "images",
+    "marketing",
+    "prompting",
+    "social-media",
+    "video"
+   ],
+   "use": "You sell or show several products and lose time because you plan each short video from zero. It works for your own phone videos and for AI clips.",
+   "notes": "See it work: the [live examples](https://promptkeepers.com/prompts/video-format-library/) play three formats with three products, and let you look for mistakes in an AI picture. We wrote this prompt from the method in the video: number the formats, save a first picture for each shot, change only the product, and swap between short clips. The video has its own request for the first picture, on screen at 5:22. We added the rules about copying, the check against the real product, the line about AI and the posting plan.",
+   "source_title": "Build a library of short-video formats and reuse them for every product",
+   "source_link": "https://www.youtube.com/watch?v=L3k3Vw7DjoE"
+  },
+  {
    "file": "prompts/video-scene-in-order.md",
    "title": "Describe a video scene in the right order: people, action, camera, sound",
    "text": "Turn my idea into one prompt for an AI video model that also makes sound.\n\nMY IDEA: [WHAT HAPPENS]\nLength: [5] seconds\nLook: [REALISTIC / ANIME / CLAY / OTHER]\nModel: [MAGI-2 / OTHER]\n\nWRITE FULL SENTENCES, IN THIS ORDER\n1. Style and place: the look, the light, and how much of the person we see (face, chest up, whole body).\n2. People: age, hair and clothes for each one. If there are several, say exactly how many, and where each one stands.\n3. What happens, one thing after the other. One or two actions for 5 seconds, not more.\n4. Speech: who speaks, how the voice sounds, and the words in quotation marks. About 12 words for 5 seconds.\n5. The camera: it stays still, or it makes one clear move.\n6. The sounds that we hear. End with: No music, no captions.\n\nCHECK IT BEFORE YOU GIVE IT TO ME\n- Name the parts of every creature or machine: \"two large leathery bat-like wings\", not \"torn wings\".\n- Give every effect a target: the fire hits the stone wall, the water runs over the steps.\n- Give the background its own movement: the rain keeps falling, the fog drifts, the flags move.\n- Say the physics that you want: her hair floats up, the cloth falls slowly.\n- Change fast spins and big jumps into simpler moves, and tell me what you changed.\n- Leave out signs, labels and written words.\n- Don't use a real person, unless I say that they agreed.\n\nGive me the prompt in one block that I can copy. Below it, list what you added to my idea, so that I can remove it.",
@@ -4645,6 +4666,107 @@
     "local-ai",
     "prompting",
     "tools",
+    "video"
+   ]
+  },
+  {
+   "file": "tutorials/2027-01-01_project-midas_video-format-library.md",
+   "kind": "tutorials",
+   "title": "Build a library of short-video formats and reuse them for every product",
+   "sections": {
+    "what you'll make": {
+     "items": [],
+     "todos": [],
+     "prose": "A small set of video plans (\"formats\") that you can use again. You change the product, and the shots stay the same. The video makes shoe ads for TikTok Shop with AI pictures and clips. Original title: \"How I Used AI to Copy a $1.44M TikTok Shop Strategy\"."
+    },
+    "you need": {
+     "items": [
+      "Three clear photos of your product, from different sides.",
+      "ChatGPT or another app that makes pictures from photos.",
+      "A [Higgsfield](https://promptkeepers.com/tools/higgsfield/) account with credits, or your own phone for the clips.",
+      "Any simple video editor. The video uses the one in TikTok."
+     ],
+     "todos": [],
+     "prose": ""
+    },
+    "steps": {
+     "items": [
+      "[3:14] **Find a format that works.** Look for a short video that does well, and watch how it is built. The example is only two clips of 6 to 8 seconds. They swap every 1.5 to 3 seconds.",
+      "[4:10] **Save the first frame of each clip.** This picture shows where the hand, the foot and the camera are. Give it a number, such as F01-S01 for format 1, shot 1.",
+      "[5:22] **Make your own first frame.** Upload three product photos and the reference picture. Say that the reference is only for the position, and that the clothes, floor and furniture must be new. Ask for 9:16.",
+      "[5:46] **Compare it with the real product.** The first try put the stitching in the wrong place. The creator asked again until it was right.",
+      "[6:10] **Do the same for the second clip.** Here the person stands on their toes.",
+      "[6:42] **Turn each picture into a clip.** In Higgsfield, use the picture as the start frame and ask for a small movement. Each clip is 8 seconds. Then go back and forth between the two, until you have 12 to 15 seconds.",
+      "[7:22] **Add a second format.** This one has four parts: an outfit without the shoes, the shoes, a close shot of the feet, and the whole outfit.",
+      "[8:10] **Change the product, keep the formats.** The creator has 8 to 10 formats for shoes, and other sets for shirts, earrings and jackets.",
+      "[10:34] **Extra: copy a movement.** Kling Motion Control in Higgsfield takes a video for the movement and a picture for the person and the place."
+     ],
+     "todos": [],
+     "prose": ""
+    },
+    "tips": {
+     "items": [
+      "Our prompt [Video format library](https://promptkeepers.com/prompts/video-format-library/) writes the formats, the picture requests and the cut list for your product. It has two live examples.",
+      "Film the clips with your phone if you have the product. The format works the same way, it's free, and the product is always right.",
+      "Kling Motion Control needs a reference video of 3 to 30 seconds without cuts. It costs about 17 to 27 credits for 10 seconds, says an [independent price page](https://aliteq.com/higgsfield-motion-control) that earns money from its links."
+     ],
+     "todos": [],
+     "prose": ""
+    },
+    "watch out": {
+     "items": [
+      "**AI can show a product that doesn't exist.** The creator doesn't own the products in these videos. [TikTok Shop's AI rules](https://seller-us.tiktok.com/university/essay?knowledge_id=491489038501663&lang=en) forbid AI pictures that don't match what the customer gets. You can lose the product link, or your right to sell. The video doesn't mention this.",
+      "**Label the video as AI.** The same rules ask for it when a video is made fully or mostly with AI.",
+      "**Copy the plan, not the video.** The video downloads other people's clips and copies their first frame and their movements. TikTok Shop's [content guide](https://seller-us.tiktok.com/university/essay?knowledge_id=4984474064766737&lang=en) says not to share other people's content without big changes. Use the order and the length of the shots, and film your own movement.",
+      "**Don't post the same video again and again.** The same guide says not to repost or recycle your own content. The video warns about this too, at 2:34.",
+      "**Some brands don't allow AI videos.** SharkNinja told its partners that they can lose their commission, says [Affiverse](https://www.affiversemedia.com/tiktok-shop-ai-generated-videos-affiliate-trust/). Ask the brand first.",
+      "**$1.44 million is not income.** It is an estimate of product sales from a company called Kalodata, and it belongs to someone else's account. The description says so. The account with $1.44 million films a real person. The video shows no sales from its own AI clips."
+     ],
+     "todos": [],
+     "prose": ""
+    },
+    "things to try": {
+     "items": [],
+     "todos": [
+      {
+       "done": false,
+       "text": "Choose a cut speed and see three formats play with three products in the [live example](https://promptkeepers.com/prompts/video-format-library/)."
+      },
+      {
+       "done": false,
+       "text": "Watch three short videos that you like with the sound off. Write down each shot and its seconds."
+      },
+      {
+       "done": false,
+       "text": "Film one format with your phone for two different products."
+      }
+     ],
+     "prose": ""
+    },
+    "context worth knowing": {
+     "items": [],
+     "todos": [],
+     "prose": "Checked 2027-01-01. We read the whole transcript, looked at 96 frames, and read TikTok's rules for sellers in the US. We didn't make a clip with it, and we aren't lawyers. This is not a Claude video, but Claude can write the plans and the requests."
+    }
+   },
+   "link": "https://www.youtube.com/watch?v=L3k3Vw7DjoE",
+   "creator": "Project Midas",
+   "creator_url": "https://www.youtube.com/@projectmidasai",
+   "format": "YouTube video (12 min 55 s), published 2026-12-29, with links to the creator's paid course",
+   "added": "2027-01-01",
+   "status": "todo",
+   "label": "Video tutorial",
+   "level": "Beginner",
+   "cost": "ChatGPT for the pictures; the clips need paid Higgsfield credits",
+   "source": [],
+   "tags": [
+    "business",
+    "chatgpt",
+    "higgsfield",
+    "images",
+    "marketing",
+    "prompting",
+    "social-media",
     "video"
    ]
   }
@@ -8295,6 +8417,10 @@
       },
       {
        "done": false,
+       "text": "Film your own movement with your phone, and give it to another character with Kling Motion Control. The [format library tutorial](https://promptkeepers.com/tutorials/2027-01-01_project-midas_video-format-library/) shows where it is."
+      },
+      {
+       "done": false,
        "text": "Turn one photo into a talking video for a [hologram business card](https://promptkeepers.com/prompts/hologram-business-card/)."
       }
      ],
@@ -8326,6 +8452,10 @@
     {
      "title": "Make a phone-style product ad with an AI person, using Claude",
      "link": "https://www.youtube.com/watch?v=_TkSg7hx7WA"
+    },
+    {
+     "title": "Build a library of short-video formats and reuse them for every product",
+     "link": "https://www.youtube.com/watch?v=L3k3Vw7DjoE"
     }
    ],
    "tags": [
@@ -14920,7 +15050,7 @@
     "why it matters": {
      "items": [],
      "todos": [],
-     "prose": "Without it, characters drift from shot to shot. One shared reference keeps faces, clothes and style the same across the whole video."
+     "prose": "Without it, characters drift from shot to shot. One shared reference keeps faces, clothes and style the same across the whole video. Project Midas does this for each shot of an ad: one first picture for the position, plus photos of the real product for the details."
     },
     "watch out": {
      "items": [],
@@ -14955,6 +15085,10 @@
     {
      "title": "Make a short AI film (microdrama) with Claude, Higgsfield and HappyWan",
      "link": "https://www.youtube.com/watch?v=pVsfXKKm5xk"
+    },
+    {
+     "title": "Build a library of short-video formats and reuse them for every product",
+     "link": "https://www.youtube.com/watch?v=L3k3Vw7DjoE"
     }
    ],
    "tags": [

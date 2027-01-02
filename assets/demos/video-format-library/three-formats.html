@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Three formats, three products</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>.lay{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:28px}
+.ph{position:relative;align-self:start}.ph svg{display:block;width:100%;border-radius:20px;border:2px solid var(--ink)}
+#shot{position:absolute;left:12px;top:12px;padding:2px 10px;border-radius:4px;background:#1b1a19;color:#fff;font-weight:700;font-size:14px}
+.lay .bar{margin:6px 0 14px}input[type=range]{display:block;width:100%;height:44px;accent-color:var(--blue)}
+#tl{position:relative;display:flex;height:34px;border-radius:4px;overflow:hidden}#tl i{display:grid;place-items:center;font:700 14px Cabin,sans-serif;color:#1b1a19;border-right:2px solid var(--bg)}
+#tl u{position:absolute;top:0;bottom:0;left:0;width:3px;background:var(--ink)}
+@media(max-width:620px){.lay{grid-template-columns:minmax(0,1fr)}.ph{width:210px;margin:0 auto}}</style>
+</head>
+<body>
+<main>
+<div class="lay">
+<div class="ph"><svg id="st" viewBox="0 0 180 320" role="img" aria-label="A drawing of the short video that you chose"></svg><p id="shot" aria-hidden="true"></p></div>
+<div class="stack">
+<div><p><b>Product</b></p><div class="bar" id="pr"></div><p><b>Format</b></p><div class="bar" id="fo"></div></div>
+<label for="cut"><b>Change the shot every <span id="cs"></span> seconds</b><input type="range" id="cut" min="1" max="4" step="0.5" value="2"></label>
+<div><div id="tl" aria-hidden="true"></div><div class="bar" style="margin:10px 0 0"><button type="button" id="play"></button></div></div>
+<p class="say" id="sum" aria-live="polite"></p>
+<div class="wrap"><table><thead><tr><th>Shot</th><th>First picture</th><th>What moves</th></tr></thead><tbody id="tb"></tbody></table></div>
+</div>
+</div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+// Each product is drawn around the point 0,0 and is about 100 wide.
+const P = {
+  Mug: { c: ["#e9c46a", "#7a4a2b"], d: '<path d="M36-22c34-6 34 44 0 38" fill="none" stroke="#2f6f73" stroke-width="9"/><path d="M-40-36h78l-6 70q-2 8-10 8h-46q-8 0-10-8z" fill="#2f6f73"/><ellipse cx="-1" cy="-36" rx="39" ry="7" fill="#5b3420"/><path d="M-37-8h72l-1 14h-69z" fill="#f4ead7"/>' },
+  Shoe: { c: ["#9ec5d8", "#4a5a63"], d: '<path d="M-52 24v-50q0-6 7-6h22q6 0 9 5l12 17q22 14 44 17 12 2 14 17z" fill="#c8553d"/><path d="M-52-26h9v26h-9z" fill="#f4ead7"/><path d="M32 8q22 2 24 16h-28q-2-10 4-16z" fill="#f4ead7"/><path d="M-10-17l10-7M-3-8l10-7M6 0l9-8" stroke="#f4ead7" stroke-width="4" stroke-linecap="round"/><path d="M-54 22h112v6q0 8-8 8h-96q-8 0-8-8z" fill="#fff"/>' },
+  Bag: { c: ["#b9cf9a", "#5d6b3c"], d: '<path d="M-22-22v-14q0-20 22-20t22 20v14" fill="none" stroke="#6b3f22" stroke-width="6"/><path d="M-42-24h84l6 62q0 8-8 8h-80q-8 0-8-8z" fill="#3d5a80"/><path d="M-43-10h86l1 14h-88z" fill="#2c4260"/><rect x="-8" y="-4" width="16" height="14" rx="2" fill="#e9c46a"/>' },
+};
+const F = {
+  "Turn and close-up": [["On a table, from the front", "It turns slowly, left and right"], ["Very close to one detail", "The camera slides sideways"]],
+  "On the move": [["From the side, in a street", "The street goes past"], ["From the front", "It comes toward us"]],
+  "Build the scene": [["The other things, one empty place", "Nothing. It makes you wait"], ["The same picture with the product", "It drops into its place"], ["Close, from the side", "The camera slides sideways"], ["Everything together", "The camera moves back"]],
+};
+const C = ["#f2b880", "#9ec5d8", "#b9cf9a", "#d9b8e3"], L = "ABCD";
+let p = "Mug", f = "Turn and close-up", cut = 2, t = 0, last = 0, on = !matchMedia("(prefers-reduced-motion:reduce)").matches;
+const g = (x, y, s, r = 0) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">${P[p].d}</g>`;
+const shadow = (x, y, w) => `<ellipse cx="${x}" cy="${y}" rx="${w}" ry="${w / 8}" fill="#000" opacity=".22"/>`;
+const room = (z) => `<rect width="180" height="320" fill="${P[p].c[0]}"/><rect y="${z}" width="180" height="320" fill="${P[p].c[1]}"/>`;
+const things = '<g><rect x="18" y="196" width="40" height="52" rx="3" fill="#f4ead7"/><path d="M24 208h28M24 218h28M24 228h18" stroke="#8a7f6c" stroke-width="3"/><circle cx="146" cy="120" r="17" fill="#f6e7b0"/><path d="M146 137v62" stroke="#3c3a36" stroke-width="4"/><path d="M128 199h36l-6 22h-24z" fill="#a44a3f"/><rect x="22" y="56" width="48" height="54" rx="2" fill="#f4ead7" stroke="#3c3a36" stroke-width="3"/><path d="M30 84q16-30 32 0-16 22-32 0z" fill="#5b8c5a"/></g>';
+function draw(s, k) { // s = shot number, k = seconds inside this shot's own clip
+  const w = Math.sin(k * 1.5);
+  if (f === "Turn and close-up") return s ? room(250) + g(95 - w * 34, 170, 3.1, -6) : room(200) + shadow(90, 226, 56) + `<g transform="translate(90 176) scale(${Math.cos(w * .55)} 1) rotate(${w * 5})">${P[p].d}</g>`;
+  if (f === "On the move") {
+    if (s) { const z = .5 + (k % 8) / 8 * 1.5; return room(150) + `<path d="M90 150L-60 320h300z" fill="#000" opacity=".15"/>` + shadow(90, 180 + z * 48, 52 * z) + g(90, 180 + Math.abs(Math.sin(k * 5)) * -5, z); }
+    let h = ""; for (let i = -1; i < 5; i++) { const x = i * 70 - (k * 46) % 70; h += `<rect x="${x}" y="${60 + (i & 1) * 0}" width="46" height="140" fill="#fff" opacity=".28"/><rect x="${x + 12}" y="80" width="22" height="28" fill="${P[p].c[1]}" opacity=".5"/><rect x="${x}" y="262" width="36" height="5" fill="#fff" opacity=".5"/>`; }
+    return room(200) + h + shadow(90, 240, 50) + g(90, 194 - Math.abs(Math.sin(k * 4)) * 9, 1, Math.sin(k * 4) * 3);
+  }
+  if (s === 0) return room(200) + things + `<ellipse cx="96" cy="250" rx="48" ry="9" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="6 6"/>`;
+  if (s === 1) { const q = Math.min(1, k / .6), y = q < 1 ? 214 - (1 - q * q) * 260 : 214 - Math.abs(Math.sin((k - .6) * 9)) * 12 * Math.exp(-(k - .6) * 4); return room(200) + things + shadow(96, 250, 52 * q) + g(96, y, .9); }
+  if (s === 2) return room(250) + g(120 - k * 16, 175, 2.8, -4);
+  const z = 1.35 - Math.min(1, k / 2) * .35; return `<g transform="translate(90 190) scale(${z}) translate(-90 -190)">` + room(200) + things + shadow(96, 250, 52) + g(96, 214, .9) + "</g>";
+}
+// Two clips swap until the video has at least 12 seconds. The scene with four shots plays once.
+const list = () => { const n = F[f].length; if (n > 2) return F[f].map((_, i) => i); const m = Math.ceil(12 / cut); return Array.from({ length: m }, (_, i) => i % 2); };
+const total = () => list().length * cut;
+function paint() {
+  const q = list(), i = Math.min(q.length - 1, Math.floor(t / cut)), s = q[i], before = q.slice(0, i).filter((x) => x === s).length * cut;
+  $("st").innerHTML = draw(s, before + t - i * cut);
+  $("shot").textContent = "Shot " + L[s];
+  $("tl").querySelector("u").style.left = `calc(${t / total() * 100}% - 1px)`;
+}
+function set() {
+  const q = list(), n = F[f].length; t = 0;
+  for (const b of document.querySelectorAll("#pr button")) b.setAttribute("aria-pressed", String(b.textContent === p));
+  for (const b of document.querySelectorAll("#fo button")) b.setAttribute("aria-pressed", String(b.textContent === f));
+  $("cs").textContent = cut;
+  $("tl").innerHTML = q.map((s) => `<i style="flex:1;background:${C[s]}">${L[s]}</i>`).join("") + "<u></u>";
+  const each = q.filter((x) => x === 0).length * cut, len = total();
+  $("sum").textContent = `${n} first pictures, ${n} clips, ${q.length - 1} cuts, ${len} seconds. ` + (each > 8 ? `Shot A needs ${each} seconds, but the clips in the video are only 8 seconds long. Change shots faster.` : len < 12 ? "It is short. The video aims for 12 to 15 seconds." : len > 15 ? "It is a little long. The video aims for 12 to 15 seconds." : "That is the length that the video aims for.");
+  $("tb").innerHTML = F[f].map(([a, b], i) => `<tr><td><b>${L[i]}</b></td><td>${a}</td><td>${b}</td></tr>`).join("");
+  paint();
+}
+const btn = () => { $("play").textContent = on ? "Stop" : "Play"; };
+for (const k in P) { const b = document.createElement("button"); b.type = "button"; b.textContent = k; b.onclick = () => { p = k; set(); }; $("pr").append(b); }
+for (const k in F) { const b = document.createElement("button"); b.type = "button"; b.textContent = k; b.onclick = () => { f = k; set(); }; $("fo").append(b); }
+$("cut").oninput = (e) => { cut = +e.target.value; set(); };
+$("play").onclick = () => { on = !on; btn(); };
+btn(); set();
+requestAnimationFrame(function go(n) { if (on && last) { t = (t + Math.min(.1, (n - last) / 1000)) % total(); paint(); } last = n; requestAnimationFrame(go); });
+</script>
+</body>
+</html>
