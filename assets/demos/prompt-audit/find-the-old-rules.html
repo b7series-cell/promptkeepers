@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Find the old rules</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>#f{list-style:none;padding:0;margin:16px 0 18px;border:1.5px solid var(--line);border-radius:4px;overflow:hidden}
+#f li{margin:0}#f li+li{border-top:1px solid var(--line)}
+#f button{display:block;width:100%;min-height:48px;padding:11px 16px;border:0;border-radius:0;text-align:left;font:15px/1.5 ui-monospace,Consolas,monospace}
+#f button[aria-pressed=true]{background:var(--warn-soft);color:var(--ink);box-shadow:inset 6px 0 0 var(--warn)}
+#f button:disabled{cursor:default}
+#f p{padding:0 16px 13px}#f button[aria-pressed=true]+p{padding-top:10px}#f p .tag{margin-right:8px}
+#say{min-height:80px}
+@media(max-width:560px){#say{min-height:128px}}</style>
+</head>
+<body>
+<main>
+<p><b>The rules of a small bike shop’s website.</b> Mark the lines that you would change, then check them.</p>
+<ol id="f"></ol>
+<div class="bar"><button type="button" id="go">Check my choices</button><button type="button" id="re">Start again</button></div>
+<div class="say" id="say" aria-live="polite"></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const el = (tag, text, cls) => Object.assign(document.createElement(tag), { textContent: text, className: cls || "" });
+const picks = (box, names, go) => { names.forEach((n, i) => { const b = el("button", n); b.type = "button"; b.onclick = () => { [...$(box).children].forEach((x) => x.setAttribute("aria-pressed", String(x === b))); go(i); }; $(box).append(b); }); $(box).children[0].click(); };
+
+// text, should it change, why
+const F = [
+  ["The shop is in the old fire station. We sell and repair bikes.", 0, "Claude can’t know this by itself."],
+  ["You MUST think step by step before EVERY answer.", 1, "Written for an older Claude. New models plan by themselves, so this only makes them slower."],
+  ["Prices live in data/prices.json. Never type a price into a page.", 0, "Strict, but it has a clear reason. One place for prices means no wrong prices."],
+  ["Put the site online with scripts/upload-old.sh.", 1, "This file doesn’t exist any more. Claude loses time looking for it."],
+  ["Write short sentences. Many customers read on a phone.", 0, "It says what you want and why."],
+  ["ALWAYS use the search tool!!! CRITICAL!!!", 1, "Shouting makes a new model use the tool also when it isn’t needed. Say when it helps."],
+  ["Ask before you delete a repair order.", 0, "A deleted order can’t come back. Keep this rule."],
+  ["Describe each bike in a long, detailed text.", 1, "It says the opposite of the rule about short sentences. Claude must guess which one you mean."],
+];
+const rows = F.map(([t]) => {
+  const li = el("li", ""), b = el("button", t); b.type = "button"; b.setAttribute("aria-pressed", "false");
+  b.onclick = () => b.setAttribute("aria-pressed", String(b.getAttribute("aria-pressed") !== "true"));
+  li.append(b); $("f").append(li); return { li, b };
+});
+const say = (a, b) => $("say").replaceChildren(el("b", a), el("p", b));
+const start = () => { rows.forEach(({ li, b }) => { b.disabled = false; b.setAttribute("aria-pressed", "false"); li.querySelector("p")?.remove(); }); $("go").disabled = false; say("Eight rules. Some are fine.", "A strict rule isn’t always an old rule. Look for the reason behind it."); };
+$("go").onclick = () => {
+  let ok = 0;
+  rows.forEach(({ li, b }, i) => {
+    const mark = b.getAttribute("aria-pressed") === "true", bad = !!F[i][1]; if (mark === bad) ok++;
+    const p = el("p", ""); p.append(el("span", bad ? "Change" : "Keep", "tag " + (bad ? "stop" : "go")), F[i][2] + (mark === bad ? "" : bad ? " You missed this one." : " You marked this one.")); li.append(p); b.disabled = true;
+  });
+  $("go").disabled = true;
+  say(ok + " of 8 are right.", ok === 8 ? "You did the work of the audit. In a real project you can have hundreds of these lines." : "The hard part is to see which strict rules protect something. The audit must do that, too, so read its reasons.");
+};
+$("re").onclick = start; start();
+</script>
+</body>
+</html>

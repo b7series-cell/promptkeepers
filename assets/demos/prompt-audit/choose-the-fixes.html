@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Choose the fixes</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>#r label{display:flex;gap:12px;align-items:flex-start;margin-top:10px;padding:13px 15px;border:1.5px solid var(--line);border-radius:4px;cursor:pointer}
+#r label:has(:checked){border-color:var(--ink);background:var(--soft)}#r small{display:block;margin-top:2px}
+#r input{width:22px;height:22px;margin:1px 0 0;flex:none;accent-color:var(--ink)}
+#out{margin-top:10px;padding:6px 0;border:1.5px solid var(--line);border-radius:4px;font:14px/1.55 ui-monospace,Consolas,monospace}
+#out p{max-width:none;margin:0;padding:5px 14px}#out .del{background:var(--stop-soft);color:var(--stop);text-decoration:line-through}#out .add{background:var(--go-soft);color:var(--go)}
+#say{margin-top:18px;min-height:84px}
+@media(max-width:560px){#say{min-height:128px}}</style>
+</head>
+<body>
+<main>
+<div class="two">
+<div><h3>The report</h3><div id="r"></div></div>
+<div><h3>Your CLAUDE.md</h3><div id="out"></div><p class="muted" id="n" style="margin-top:10px"></p></div>
+</div>
+<div class="say" id="say" aria-live="polite"></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const el = (tag, text, cls) => Object.assign(document.createElement(tag), { textContent: text, className: cls || "" });
+const picks = (box, names, go) => { names.forEach((n, i) => { const b = el("button", n); b.type = "button"; b.onclick = () => { [...$(box).children].forEach((x) => x.setAttribute("aria-pressed", String(x === b))); go(i); }; $(box).append(b); }); $(box).children[0].click(); };
+
+// line, replacement (null = no finding), what the report says, how sure
+const F = [
+  ["Our choir has 40 singers and gives four concerts a year."],
+  ["NEVER EVER write a long text. IMPORTANT!!!", "Keep a concert notice under 120 words, so it fits on the poster.", "Shouting, without a reason", "Sure"],
+  ["Take the dates from calendar-2024.csv.", "Take the dates from calendar.csv.", "This file doesn’t exist", "Sure"],
+  ["Use the titles of the songs in the original language."],
+  ["Be extra careful. The conductor is very strict.", "", "It names no real risk", "Quite sure"],
+  ["Ask before you send an email to all singers."],
+  ["Sign each text with “Your choir team”.", "", "Another file says “The board”", "You decide"],
+];
+const on = new Set();
+F.forEach((f, i) => {
+  if (f.length < 2) return;
+  const l = el("label", ""), c = el("input", ""), s = el("span", ""); c.type = "checkbox";
+  c.onchange = () => { c.checked ? on.add(i) : on.delete(i); draw(); };
+  s.append(el("b", f[2]), el("small", "Line " + (i + 1) + ". " + f[3] + ". " + (f[1] ? "Write it again." : i === 6 ? "Remove it?" : "Remove it."))); l.append(c, s); $("r").append(l);
+});
+const draw = () => {
+  $("out").replaceChildren(...F.flatMap((f, i) => on.has(i) ? [el("p", f[0], "del"), ...(f[1] ? [el("p", f[1], "add")] : [])] : [el("p", f[0])]));
+  $("n").textContent = on.size ? on.size + (on.size === 1 ? " line changes." : " lines change.") + " The rest stays as it is." : "Nothing has changed yet.";
+  const [a, b] = on.has(6) ? ["Wait. Who signs the texts?", "Two files disagree, and the audit can’t know which one is right. Ask the choir before you remove this line."]
+    : on.size === 3 ? ["Good. Now test it.", "Ask for a normal concert notice and compare it with the last one. The audit hasn’t tried the new rules."]
+    : on.size ? ["One at a time is fine.", "If a result gets worse, you know which change to take back."]
+    : ["You have a list, not a change.", "Choose the fixes that you understand. Your file stays the same until then."];
+  $("say").replaceChildren(el("b", a), el("p", b));
+};
+draw();
+</script>
+</body>
+</html>

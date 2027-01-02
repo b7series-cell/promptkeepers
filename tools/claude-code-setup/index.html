@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code Setup (a plugin that suggests what to add) | Tools | Prompt Keepers</title>
+<script>(function(){var t;try{t=localStorage.getItem('pk-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
+<meta name="description" content="A plugin that looks at your project and suggests which helpers fit it. It names one or two of each kind: hooks (actions that run by themselves), skills…">
+<link rel="canonical" href="https://promptkeepers.com/tools/claude-code-setup/">
+<meta property="og:title" content="Claude Code Setup (a plugin that suggests what to add)">
+<meta property="og:description" content="A plugin that looks at your project and suggests which helpers fit it. It names one or two of each kind: hooks (actions that run by themselves), skills…">
+<meta property="og:url" content="https://promptkeepers.com/tools/claude-code-setup/">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../assets/examples.css">
+</head>
+<body class="docpage cardpage sec-tools">
+<!-- pk-topbar --><div class="topbar"><div class="container tb"><a class="brand" href="../../"><b>Prompt Keepers</b><span>Claude learning library</span></a><nav class="menu" aria-label="Site"><a href="../../" aria-current=page>Library</a><a href="../../guide/">Guide</a><a href="../../blog/">Blog</a><a href="../../notes/">Notes</a><a href="../../about/">About</a><button class="theme-btn tbtheme" type="button" aria-label="Switch to the dark theme"></button></nav></div></div><!-- /pk-topbar -->
+<header class="mast"><div class="container">
+ <a class="back" href="../../tools/">Back to Tools</a>
+ <p class="kicker">Official plugin from Anthropic</p>
+ <h1>Claude Code Setup (a plugin that suggests what to add)</h1>
+ <p class="nmeta postmeta"> <a class="btn" href="https://github.com/anthropics/claude-plugins-official/tree/main/plugins/claude-code-setup" target="_blank" rel="noopener">Open</a></p>
+<!-- pk-card-actions --><div class="card-actions"><button class="card-act card-share-btn" type="button" aria-haspopup="dialog" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 14.5V3M7.8 7.2L12 3l4.2 4.2M8.5 10.5H6v10h12v-10h-2.5"/></svg><span>Share pane</span></button><button class="card-act card-star-btn" type="button" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.4l2.65 5.37 5.93.86-4.29 4.18 1.01 5.9L12 16.92l-5.3 2.79 1.01-5.9-4.29-4.18 5.93-.86z"/></svg><span>Star</span></button></div><!-- /pk-card-actions -->
+</div></header>
+<section class="exs container" aria-labelledby="useTitle">
+<h2 id="useTitle">What to use it for</h2>
+<p>Use it when you start with Claude Code, or when you have a project and don’t know which helpers are worth it.</p>
+<ul class="uses"><li><h3>A project that is new to Claude</h3><b>Yes, this is its main job</b><p>You get one or two ideas of each kind, chosen for your files.</p><a href="#what-fits-your-project">What fits your project?</a></li><li><h3>Websites and apps</h3><b>Yes</b><p>It knows the usual tools for pages, tests and databases.</p><a href="#what-fits-your-project">What fits your project?</a></li><li><h3>Protecting important files</h3><b>Yes</b><p>It suggests hooks, which stop a change before it happens.</p><a href="#a-guard-for-one-file">A guard for one file</a></li><li><h3>Old rules in your instructions</h3><b>No</b><p>The prompt audit does that.</p></li><li><h3>Reports, videos and email</h3><b>Only if they come from code</b><p>It looks for signs of software, not for documents.</p></li><li><h3>Installing things for you</h3><b>No</b><p>It only suggests. You can ask Claude to do the rest.</p></li></ul>
+</section>
+<section class="exs container" aria-labelledby="exsTitle">
+<h2 id="exsTitle">See what it can do</h2>
+<p>Describe your project and see what the plugin looks for. Then try one of its suggestions, where nothing can break.</p>
+<section class="ex" id="what-fits-your-project" data-frame="../../assets/demos/claude-code-setup/what-fits-your-project.html">
+<p class="exfor">New projects</p>
+<h3>What fits your project?</h3>
+<p>Choose what is in your project, and see which helpers match.</p>
+<p class="ask"><b>What you could ask</b>Recommend automations for this project. Explain each one in one sentence, and say which one I should try first.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">Claude built this from the table in the plugin’s own file. The real plugin reads your files and can suggest other things, too.</p>
+<div class="exbar"></div>
+</section>
+<section class="ex" id="a-guard-for-one-file" data-frame="../../assets/demos/claude-code-setup/a-guard-for-one-file.html">
+<p class="exfor">Shops and payments</p>
+<h3>A guard for one file</h3>
+<p>The same request, with the hook and without it. Watch what happens to the passwords.</p>
+<p class="ask"><b>What you could ask</b>Add a hook that blocks each change to the .env file. Then try to change the file, to prove that the hook works.</p>
+<div class="exbox"><p class="exwait">Loading the example…</p></div>
+<p class="exnote">The bakery and the story are invented. Blocking changes to .env is one of the plugin’s real suggestions.</p>
+<div class="exbar"></div>
+</section>
+</section>
+<section class="exs container" aria-labelledby="ideasTitle">
+<h2 id="ideasTitle">More ideas to try</h2>
+<p>Copy one, change the details, and see what you get.</p>
+<ul class="uses ideas"><li><h3>Only hooks</h3><p class="idea">Which hooks should I use in this project? Give me three, and say what each one prevents.</p></li><li><h3>The smallest start</h3><p class="idea">Recommend only one automation for this project: the one that saves me the most time each week. Explain how you chose it.</p></li><li><h3>Clean up first</h3><p class="idea">List the plugins, skills and connections that I have now. Which ones did I not use this month?</p></li><li><h3>A skill for a job that you repeat</h3><p class="idea">Look at the last 20 changes in this project. Which job did I do again and again? Write a skill for it and show me the draft.</p></li><li><h3>A plan for a team</h3><p class="idea">Three people work on this project. Suggest the helpers that all of us should have, and the ones that each person can choose.</p></li></ul>
+</section>
+<div class="doc container">
+<main class="post cardbody">
+
+<h2>What it is</h2>
+<p>A plugin that looks at your project and suggests which helpers fit it. It names one or two of each kind: hooks (actions that run by themselves), skills, connections to other apps, and helper agents.</p>
+<p>It only reads. It doesn't install or change anything, so you choose what to add.</p>
+<p>To install it, type <code>/plugin install claude-code-setup@claude-plugins-official</code> in Claude Code. Then ask: "recommend automations for this project". It is free.</p>
+<h2>Why it matters</h2>
+<p>There are thousands of plugins and skills, and most lists on the internet don't know your project. This one starts with your files. If it sees a file with passwords, it suggests a guard for that file.</p>
+<h2>Watch out</h2>
+<p>It gives suggestions, not a test of what you have now.</p>
+<ul><li>To look for old or broken rules, use the <a href="https://promptkeepers.com/tools/prompt-audit/">prompt audit</a>.</li><li>Some suggestions come from other companies. Look at each one before you install it.</li><li>Add one thing at a time. If something goes wrong, you then know the cause.</li><li>It looks for signs of a software project. In a folder with only documents, it has little to find.</li><li>Checked 2027-01-01 in its files on GitHub. We didn't install it.</li></ul>
+<h2>Things to try</h2>
+<ul><li>☐ Ask it about one kind only: "Which hooks should I use here?" You then get three to five ideas.</li><li>☐ Choose one suggestion, use it for a week, and remove it if you didn't notice it.</li></ul>
+<h2>Where it comes from</h2><ul><li><a href="../../sources/2027-01-01_nick-automates_claude-code-prompt-audit/">These 3 Official Commands Make Claude Code 10x Better (clean up old instructions)</a></li></ul>
+</main>
+<aside class="related" aria-labelledby="relTitle"><h2 id="relTitle">More in Tools</h2><a class="relcard" href="../../tools/api-anything/"><b>API Anything (call websites without a browser)</b><span>Open-source plugin (skill + MCP server) for Claude Code, also Codex, Cursor, Claude Desktop, Gemini CLI, VS Code</span></a><a class="relcard" href="../../tools/earshot/"><b>Earshot (sound effects for coding agents)</b><span>Open-source command-line tool + MCP server + Claude Code plugin and skills</span></a><a class="relcard" href="../../tools/antialgorithm/"><b>Antialgorithm (skip the first, average idea)</b><span>Community skill / Claude Code plugin</span></a><a class="relcard" href="../../tools/claude-bughunter/"><b>Claude BugHunter (security testing skills)</b><span>Community skill bundle (Claude Code plugin)</span></a></aside>
+</div>
+<footer class="foot-page"><div class="container"><p>Updated 2027-01-01. <a href="../">All Tools</a> · <a href="../../">Library home</a>.</p></div></footer>
+<script>
+document.addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;const t=document.querySelector('.cardbody pre code')?.textContent||'';let ok=false;
+ try{await navigator.clipboard.writeText(t);ok=true}catch(_){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{ok=document.execCommand('copy')}catch(_){}a.remove()}
+ b.textContent=ok?'Copied':'Select the text to copy';setTimeout(()=>{b.textContent='Copy prompt'},1800)});
+{const bs=document.querySelectorAll('.theme-btn'),de=document.documentElement;
+const sync=()=>{const d=de.dataset.theme==='dark';bs.forEach(b=>{b.setAttribute('aria-label',d?'Switch to the light theme':'Switch to the dark theme');b.title=d?'Switch to the light theme':'Switch to the dark theme'})};
+bs.forEach(b=>b.addEventListener('click',()=>{const n=de.dataset.theme==='dark'?'light':'dark';de.dataset.theme=n;try{localStorage.setItem('pk-theme',n)}catch(_){}sync()}));
+new MutationObserver(sync).observe(de,{attributes:true,attributeFilter:['data-theme']});sync()}
+</script>
+<script src="../../assets/examples.js"></script>
+<!-- pk-card-js -->
+<script id="pk-card-data" type="application/json">{"v":"tools","x":{"file":"tools/claude-code-setup.md","kind":"tools","title":"Claude Code Setup (a plugin that suggests what to add)","sections":{"what it is":{"items":[],"todos":[],"prose":"A plugin that looks at your project and suggests which helpers fit it. It names one or two of each kind: hooks (actions that run by themselves), skills, connections to other apps, and helper agents. It only reads. It doesn't install or change anything, so you choose what to add. To install it, type `/plugin install claude-code-setup@claude-plugins-official` in Claude Code. Then ask: \"recommend automations for this project\". It is free."},"what to use it for":{"items":["**A project that is new to Claude: yes, this is its main job.** You get one or two ideas of each kind, chosen for your files.","**Websites and apps: yes.** It knows the usual tools for pages, tests and databases.","**Protecting important files: yes.** It suggests hooks, which stop a change before it happens.","**Old rules in your instructions: no.** The prompt audit does that.","**Reports, videos and email: only if they come from code.** It looks for signs of software, not for documents.","**Installing things for you: no.** It only suggests. You can ask Claude to do the rest.","See the live examples: [promptkeepers.com/tools/claude-code-setup](https://promptkeepers.com/tools/claude-code-setup/)"],"todos":[],"prose":"Use it when you start with Claude Code, or when you have a project and don’t know which helpers are worth it."},"why it matters":{"items":[],"todos":[],"prose":"There are thousands of plugins and skills, and most lists on the internet don't know your project. This one starts with your files. If it sees a file with passwords, it suggests a guard for that file."},"watch out":{"items":["To look for old or broken rules, use the [prompt audit](https://promptkeepers.com/tools/prompt-audit/).","Some suggestions come from other companies. Look at each one before you install it.","Add one thing at a time. If something goes wrong, you then know the cause.","It looks for signs of a software project. In a folder with only documents, it has little to find.","Checked 2027-01-01 in its files on GitHub. We didn't install it."],"todos":[],"prose":"It gives suggestions, not a test of what you have now."},"things to try":{"items":[],"todos":[{"done":false,"text":"Ask it about one kind only: \"Which hooks should I use here?\" You then get three to five ideas."},{"done":false,"text":"Choose one suggestion, use it for a week, and remove it if you didn't notice it."}],"prose":""}},"link":"https://github.com/anthropics/claude-plugins-official/tree/main/plugins/claude-code-setup","creator":"","creator_url":"","format":"","added":"2027-01-01","status":"untried","label":"Official plugin from Anthropic","level":"","cost":"","source":[{"title":"These 3 Official Commands Make Claude Code 10x Better (clean up old instructions)","link":"https://www.youtube.com/shorts/c_xHdNTyWvk"}],"tags":["automation","claude-code","mcp","official","plugins","skills","tools"]},"section":"tools","sectionName":"Tools","url":"https://promptkeepers.com/tools/claude-code-setup/"}</script>
+<script src="../../assets/share.js"></script>
+<!-- /pk-card-js -->
+</body>
+</html>

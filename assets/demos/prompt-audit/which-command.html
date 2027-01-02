@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Which command fits?</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>#p{flex-direction:column}#p button{text-align:left;padding:10px 16px}
+#a{padding:20px;border-radius:4px;background:var(--tint);min-height:190px}#a code{display:inline-block;margin-bottom:10px;font-size:20px;font-weight:700}
+@media(max-width:560px){#a{min-height:270px}#a code{font-size:17px}}</style>
+</head>
+<body>
+<main>
+<p><b>What is the problem?</b></p>
+<div class="bar" id="p" style="margin-top:8px"></div>
+<div id="a" aria-live="polite"></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const el = (tag, text, cls) => Object.assign(document.createElement(tag), { textContent: text, className: cls || "" });
+const picks = (box, names, go) => { names.forEach((n, i) => { const b = el("button", n); b.type = "button"; b.onclick = () => { [...$(box).children].forEach((x) => x.setAttribute("aria-pressed", String(x === b))); go(i); }; $(box).append(b); }); $(box).children[0].click(); };
+
+const Q = [
+  ["Claude follows a rule that I forgot about", "/doctor prompt-audit", "It reads your CLAUDE.md, skills, commands and saved memories, and lists the old lines.", "It suggests. You decide."],
+  ["A plugin doesn’t load, or Claude Code starts slowly", "/doctor", "It checks the installation, settings, plugins and hooks, and can repair them after you agree.", "It doesn’t look for old rules in your instructions."],
+  ["My recipe app uses Claude, and its answers got stranger", "/claude-api prompt-audit", "It reads the prompts and tool descriptions in the code of the app.", "Open the project of that app first. It doesn’t find your other apps."],
+  ["My app must move to a newer Claude model", "/claude-api migrate", "It changes the code for the new model, and checks the prompts as a part of that.", "It asks which files it may change."],
+  ["I have a new project and don’t know what to add", "Claude Code Setup plugin", "It looks at the project and suggests hooks, skills and connections.", "You install the plugin first. It only reads."],
+];
+picks("p", Q.map((q) => q[0]), (i) => { const p = el("p", ""); p.append(el("b", "Remember: "), Q[i][3]); $("a").replaceChildren(el("code", Q[i][1]), el("p", Q[i][2]), p); });
+</script>
+</body>
+</html>

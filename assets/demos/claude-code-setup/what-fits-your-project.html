@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>What fits your project?</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Cabin+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css">
+<script src="../demo.js"></script>
+<style>.cols{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.c{padding:16px;border:1.5px solid var(--line);border-radius:4px;min-height:260px}.c>small{display:block;min-height:46px}
+.c div{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}.c div small{display:block}
+@media(max-width:760px){.cols{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.cols{grid-template-columns:1fr}.c{min-height:0}.c>small{min-height:0}}</style>
+</head>
+<body>
+<main>
+<p><b>What is in your project?</b> Choose everything that fits.</p>
+<div class="bar" id="s" style="margin:10px 0 20px"></div>
+<div id="o" class="cols" aria-live="polite"></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const el = (tag, text, cls) => Object.assign(document.createElement(tag), { textContent: text, className: cls || "" });
+const picks = (box, names, go) => { names.forEach((n, i) => { const b = el("button", n); b.type = "button"; b.onclick = () => { [...$(box).children].forEach((x) => x.setAttribute("aria-pressed", String(x === b))); go(i); }; $(box).append(b); }); $(box).children[0].click(); };
+
+// From the table in the plugin's own skill file: sign in the project, kind, suggestion, in plain words.
+const S = [
+  ["A file with passwords (.env)", [[0, "Block changes to .env", "Claude can’t touch the passwords."]]],
+  ["A website with pages to click", [[1, "Playwright", "Claude opens the page and tries it."], [2, "frontend-design", "Help with the look of pages."], [3, "ui-reviewer", "Checks if everybody can use the page."]]],
+  ["Customers log in or pay", [[3, "security-reviewer", "Looks for holes before a thief does."], [0, "Ask before risky changes", "You confirm each one."]]],
+  ["Tests", [[0, "Run the tests after a change", "You see a mistake immediately."], [2, "gen-test", "A skill of your own that writes tests."]]],
+  ["A database", [[1, "A database connection", "Claude can look at the tables."], [2, "create-migration", "A skill of your own for safe changes."]]],
+  ["It is on GitHub", [[1, "GitHub", "Claude reads issues and pull requests."], [2, "pr-check", "Your checklist before you publish."]]],
+];
+const K = [["Hooks", "Run by themselves"], ["Connections", "Reach other apps"], ["Skills", "Know how to do a job"], ["Helper agents", "Check one thing well"]];
+const on = new Set([0, 1]);
+S.forEach(([t], i) => { const b = el("button", t); b.type = "button"; b.onclick = () => { on.has(i) ? on.delete(i) : on.add(i); draw(); }; $("s").append(b); });
+const draw = () => {
+  [...$("s").children].forEach((b, i) => b.setAttribute("aria-pressed", String(on.has(i))));
+  $("o").replaceChildren(...K.map(([t, x], k) => {
+    const all = S.flatMap(([, r], i) => on.has(i) ? r.filter((y) => y[0] === k) : []), c = el("div", "", "c");
+    c.append(el("b", t), el("small", x));
+    all.slice(0, 2).forEach(([, a, b]) => { const d = el("div", ""); d.append(el("b", a), el("small", b)); c.append(d); });
+    if (!all.length) c.append(el("div", "Nothing yet."));
+    if (all.length > 2) c.append(el("div", "And " + (all.length - 2) + " more, if you ask."));
+    return c;
+  }));
+};
+draw();
+</script>
+</body>
+</html>
